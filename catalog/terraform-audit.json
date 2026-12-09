@@ -2,13 +2,13 @@
   "date": "2026-12-09",
   "terraform": "1.13.5",
   "platform": "windows_amd64",
-  "checker_sha256_lf": "8a711eed01f8a30628449b1107cfed34e2145ce478ad1faae4157dc8c3065d4b",
+  "checker_sha256_lf": "e7402a5de493e244db0490df0591a07194570fdad444310d19cef39a9c2d702d",
   "ssh_fixture_sha256_lf": "f888e2c3299f77f4699c40e03d601f7391482ffa880623504f8fe3a42861a657",
   "fmt_command": "terraform fmt -check -recursive -no-color",
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
   "validate_command": "terraform validate -json",
   "mock_command": "terraform test -json -no-color",
-  "scope": "283 original Terraform roots including starter companions and the template. Reproduce with --native-only.",
+  "scope": "Native Terraform configurations for 279 catalogued starters, three companions and the template. Run --native-only to reproduce.",
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
@@ -34,7 +34,7 @@
   },
   "roots": [
     {
-      "root": "_template",
+      "root": "_template/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "no-suite",
@@ -47,7 +47,7 @@
       }
     },
     {
-      "root": "ai-ml/ai-content-safety",
+      "root": "ai-ml/ai-content-safety/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -67,11 +67,11 @@
       }
     },
     {
-      "root": "ai-ml/ai-document-intelligence",
+      "root": "ai-ml/ai-document-intelligence/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "22ddbe131d4b1fe201648cc86d124ac4c2802d9c2231a6bf4e14dc54d2a23d3d",
+      "input_sha256": "ead85607d3ab700cfc0f4a566f6b9e8e3bf3d1c46b0c5349cdd05a837fc6de94",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -89,7 +89,7 @@
       }
     },
     {
-      "root": "ai-ml/ai-foundry-llm-fine-tuning",
+      "root": "ai-ml/ai-foundry-llm-fine-tuning/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -110,7 +110,7 @@
       }
     },
     {
-      "root": "ai-ml/ai-search-semantic",
+      "root": "ai-ml/ai-search-semantic/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -130,11 +130,11 @@
       }
     },
     {
-      "root": "ai-ml/ai-search-vector-rag",
+      "root": "ai-ml/ai-search-vector-rag/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "17beea70a4c68b714c02f418094a1c7516968846be3084268cc32e7324649e71",
+      "input_sha256": "a3c09a2f9e2031a0704aa6359fcf992f723a74fa58244b3b215cb0b01080b956",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -152,7 +152,7 @@
       }
     },
     {
-      "root": "ai-ml/aks-azure-ai-foundry",
+      "root": "ai-ml/aks-azure-ai-foundry/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
@@ -212,11 +212,11 @@
       }
     },
     {
-      "root": "ai-ml/aml-batch-inference",
+      "root": "ai-ml/aml-batch-inference/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "719484e392db880e968ccac9e50c2445980369bc8cbdabfc1623a0e96eac9a65",
+      "input_sha256": "b20a4a23c721813d3442cd55f06b4f2546d1766f60dd61ebad3803a6c0f04d53",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -234,27 +234,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-ai-foundry",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "51e4c67fcf81dda05004f4ec9262235a4732a0b1276fa16f424d189883028bb0",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "ai-ml/azure-ai-foundry-agent-baseline",
+      "root": "ai-ml/azure-ai-foundry-agent-baseline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -275,7 +255,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-ai-foundry-rag",
+      "root": "ai-ml/azure-ai-foundry-rag/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -296,7 +276,27 @@
       }
     },
     {
-      "root": "ai-ml/azure-applied-ai-services",
+      "root": "ai-ml/azure-ai-foundry/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "51e4c67fcf81dda05004f4ec9262235a4732a0b1276fa16f424d189883028bb0",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "ai-ml/azure-applied-ai-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -316,7 +316,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-bot-service",
+      "root": "ai-ml/azure-bot-service/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -337,7 +337,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-form-recognizer",
+      "root": "ai-ml/azure-form-recognizer/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -357,7 +357,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-machine-learning-studio",
+      "root": "ai-ml/azure-machine-learning-studio/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -377,11 +377,11 @@
       }
     },
     {
-      "root": "ai-ml/azure-openai-chat-baseline",
+      "root": "ai-ml/azure-openai-chat-baseline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "84a65f735e7ae9bd7ccd17a3900311f65d7e8bcbeb9a1654d617d30a5fb4cff8",
+      "input_sha256": "7fa6fd55698fce74e8a5e6c5adb03c89cfa1b606ceaace0f387a6ff0b14ea9a2",
       "diagnostics": [
         {
           "severity": "warning",
@@ -428,7 +428,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-openai-embeddings",
+      "root": "ai-ml/azure-openai-embeddings/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -448,7 +448,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-search",
+      "root": "ai-ml/azure-search/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -468,7 +468,7 @@
       }
     },
     {
-      "root": "ai-ml/azure-video-indexer",
+      "root": "ai-ml/azure-video-indexer/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -489,11 +489,11 @@
       }
     },
     {
-      "root": "ai-ml/basic-foundry-chat",
+      "root": "ai-ml/basic-foundry-chat/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e44577a56e267a18fd65c72daab134be08f6b53fb0b6a7bae811f95c0784f8d3",
+      "input_sha256": "27da38f98c26eb626e76b0ac23af6ef43113d9c60d55fee5e04f147458ecc49f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -510,7 +510,7 @@
       }
     },
     {
-      "root": "ai-ml/cognitive-services",
+      "root": "ai-ml/cognitive-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -530,11 +530,11 @@
       }
     },
     {
-      "root": "ai-ml/document-intelligence-pipeline",
+      "root": "ai-ml/document-intelligence-pipeline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "3ecf160150bb81ff1129904c887c519907de13318993abe20786746ceb4ef6d4",
+      "input_sha256": "08f483fa3736b972a2be501d2fa042a5b1edab9ba64f5b4b801a603499f2e89f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -553,11 +553,11 @@
       }
     },
     {
-      "root": "ai-ml/mlops-v2",
+      "root": "ai-ml/mlops-v2/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "9d52667039b88d680ac08822eccb846f54171ba088e007b80a09634f8c41d959",
+      "input_sha256": "84e2cd3d7e455cdb971be8cedb1bde514c1dcbb288e3b24b0e1081ee04ab697a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -574,7 +574,7 @@
       }
     },
     {
-      "root": "ai-ml/multimodal-vision-language",
+      "root": "ai-ml/multimodal-vision-language/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -595,11 +595,11 @@
       }
     },
     {
-      "root": "ai-ml/openai-apim-gateway",
+      "root": "ai-ml/openai-apim-gateway/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "823a1d809120d9820bd332cbeba32aaf256f331aa959059999338273592f60b9",
+      "input_sha256": "72cf30aef6f7f12ef541796e05f045b16f790f1c5b71339cc41cee141fef702a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -618,7 +618,7 @@
       }
     },
     {
-      "root": "ai-ml/openai-assistants",
+      "root": "ai-ml/openai-assistants/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -639,7 +639,7 @@
       }
     },
     {
-      "root": "ai-ml/openai-batch",
+      "root": "ai-ml/openai-batch/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -659,7 +659,7 @@
       }
     },
     {
-      "root": "ai-ml/responsible-ai-dashboard",
+      "root": "ai-ml/responsible-ai-dashboard/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -680,25 +680,46 @@
       }
     },
     {
-      "root": "compute/aks-baseline",
+      "root": "compute/aks-baseline/examples/gitops/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "aa4f7efedf5c0482dc245fb4db11acbbde80dbbae0eff4571a68d8b8207abf33",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "3.117.1"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "compute/aks-baseline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
-      "input_sha256": "d274950585284fec32daf45c1c82412fdfde8aee57347a37ec5f48b624c706f4",
+      "input_sha256": "968de6cde7243b07dcba9649775a3c10f76b0191b901ce8992cd02016bc0762a",
       "diagnostics": [
         {
           "severity": "error",
           "summary": "Invalid index",
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "outputs.tf",
-          "line": 55
+          "line": 60
         },
         {
           "severity": "error",
           "summary": "Invalid index",
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "outputs.tf",
-          "line": 60
+          "line": 55
         },
         {
           "severity": "error",
@@ -754,40 +775,12 @@
       }
     },
     {
-      "root": "compute/aks-baseline/examples/gitops/terraform",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "aa4f7efedf5c0482dc245fb4db11acbbde80dbbae0eff4571a68d8b8207abf33",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "3.117.1"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 1,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "compute/aks-dapr-microservices",
+      "root": "compute/aks-dapr-microservices/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
       "input_sha256": "434681f55a8147bbf79a24f3f9cf0763f57e9b16f63e71f4e34625ae8259cc2f",
       "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-dapr-microservices.tf",
-          "line": 157
-        },
         {
           "severity": "error",
           "summary": "Invalid index",
@@ -801,6 +794,13 @@
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "aks-dapr-microservices.tf",
           "line": 111
+        },
+        {
+          "severity": "error",
+          "summary": "Invalid index",
+          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
+          "file": "aks-dapr-microservices.tf",
+          "line": 157
         },
         {
           "severity": "warning",
@@ -847,7 +847,7 @@
       }
     },
     {
-      "root": "compute/aks-fleet-manager",
+      "root": "compute/aks-fleet-manager/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -868,7 +868,7 @@
       }
     },
     {
-      "root": "compute/aks-keda-autoscaling",
+      "root": "compute/aks-keda-autoscaling/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
@@ -886,14 +886,14 @@
           "summary": "Invalid index",
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "aks-keda-autoscaling.tf",
-          "line": 100
+          "line": 161
         },
         {
           "severity": "error",
           "summary": "Invalid index",
           "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
           "file": "aks-keda-autoscaling.tf",
-          "line": 161
+          "line": 100
         },
         {
           "severity": "warning",
@@ -942,7 +942,7 @@
       }
     },
     {
-      "root": "compute/aks-microservices-service-mesh",
+      "root": "compute/aks-microservices-service-mesh/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -975,7 +975,7 @@
       }
     },
     {
-      "root": "compute/aks-secure-baseline-pci",
+      "root": "compute/aks-secure-baseline-pci/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "partial",
@@ -1032,7 +1032,7 @@
       }
     },
     {
-      "root": "compute/aks-workload-identity",
+      "root": "compute/aks-workload-identity/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1052,27 +1052,7 @@
       }
     },
     {
-      "root": "compute/azure-batch",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "a30f972a79977d2d0ce76fae97c28d2ea116dd64a6146097a440e9b10dda0a88",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "compute/azure-batch-rendering",
+      "root": "compute/azure-batch-rendering/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1093,11 +1073,31 @@
       }
     },
     {
-      "root": "compute/azure-container-apps-jobs",
+      "root": "compute/azure-batch/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "4f735e30754de24da12e7d530c73bea880f730024d1df7533d453fa49bbd30cd",
+      "input_sha256": "a30f972a79977d2d0ce76fae97c28d2ea116dd64a6146097a440e9b10dda0a88",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "compute/azure-container-apps-jobs/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "7cc73ad03f653511be0f5186d454ad4dc4def6d44fa888daa8d34e48f2e130ad",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1114,7 +1114,7 @@
       }
     },
     {
-      "root": "compute/azure-container-instances",
+      "root": "compute/azure-container-instances/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1134,7 +1134,7 @@
       }
     },
     {
-      "root": "compute/azure-cyclecloud",
+      "root": "compute/azure-cyclecloud/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1154,7 +1154,7 @@
       }
     },
     {
-      "root": "compute/azure-digital-twins",
+      "root": "compute/azure-digital-twins/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1174,7 +1174,7 @@
       }
     },
     {
-      "root": "compute/azure-hpc-cache",
+      "root": "compute/azure-hpc-cache/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1230,7 +1230,7 @@
       }
     },
     {
-      "root": "compute/azure-kubernetes-fleet",
+      "root": "compute/azure-kubernetes-fleet/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1250,11 +1250,11 @@
       }
     },
     {
-      "root": "compute/azure-red-hat-openshift",
+      "root": "compute/azure-red-hat-openshift/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e452303128644a8ef4e4cfa0ca771e3664a8d9b35dd849b3118879162c6f02f7",
+      "input_sha256": "49ea9decf4d6e3048c47f0148c89f45b1558e0c83f4a708ef6b074d2aee1082b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1271,7 +1271,168 @@
       }
     },
     {
-      "root": "compute/azure-spring-apps",
+      "root": "compute/azure-spring-apps-v2/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "9b2885db85b87650ad0187b1672e8d0f58558b88babb820f608cdb12578b2874",
+      "diagnostics": [
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        }
+      ],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "compute/azure-spring-apps/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1308,16 +1469,16 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps.tf",
-          "line": 19
+          "line": 11
         },
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps.tf",
-          "line": 11
+          "line": 19
         },
         {
           "severity": "warning",
@@ -1362,168 +1523,7 @@
       }
     },
     {
-      "root": "compute/azure-spring-apps-v2",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "9b2885db85b87650ad0187b1672e8d0f58558b88babb820f608cdb12578b2874",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        }
-      ],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "compute/azure-virtual-desktop",
+      "root": "compute/azure-virtual-desktop/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1545,7 +1545,7 @@
       }
     },
     {
-      "root": "compute/azure-vmss-autoscale",
+      "root": "compute/azure-vmss-autoscale/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1565,11 +1565,11 @@
       }
     },
     {
-      "root": "compute/batch-processing-azure-batch",
+      "root": "compute/batch-processing-azure-batch/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "449466fd3360758d8f865cc14aa00d73e4bf00d3b23af380db70fa5a1c449083",
+      "input_sha256": "d54b59246176ecffb49c2ed08f66fe73c04d0edad8eae14b31014a10196188a1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1588,7 +1588,7 @@
       }
     },
     {
-      "root": "compute/container-apps-dapr",
+      "root": "compute/container-apps-dapr/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1608,7 +1608,7 @@
       }
     },
     {
-      "root": "compute/container-apps-jobs",
+      "root": "compute/container-apps-jobs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1629,7 +1629,7 @@
       }
     },
     {
-      "root": "compute/container-apps-microservices",
+      "root": "compute/container-apps-microservices/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1650,7 +1650,7 @@
       }
     },
     {
-      "root": "compute/container-instances",
+      "root": "compute/container-instances/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1671,11 +1671,11 @@
       }
     },
     {
-      "root": "compute/functions-durable",
+      "root": "compute/functions-durable/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fdf8376d35c499220f11664dac7773ded0abae86bb3b1705d16a8ae314df37ee",
+      "input_sha256": "bcdc16060b9ee494902d1a1e64055312ad00bccfde21149ba5f38604e8ff6fd9",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1692,11 +1692,11 @@
       }
     },
     {
-      "root": "compute/functions-flex-consumption",
+      "root": "compute/functions-flex-consumption/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "774ed346adf469bfe25ae9dfdbbb3a8e8f0b0ea461d6e2a7227bcb37b33289f8",
+      "input_sha256": "34b9be8b274d089e719af1dfd47355099b427f21bd31d3cdaad11df0bdf77731",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1713,7 +1713,7 @@
       }
     },
     {
-      "root": "compute/functions-premium-event-driven",
+      "root": "compute/functions-premium-event-driven/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1735,11 +1735,11 @@
       }
     },
     {
-      "root": "compute/quantum-classical-integration",
+      "root": "compute/quantum-classical-integration/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "824cc25f4683a63428cfac158c115be396c03eb92dc46bae4fda0c93c374e3e8",
+      "input_sha256": "ff580370226587d67a12c2ab0a627aef1dcb4dbbaabade7c0f50c9b94ab51d75",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1757,7 +1757,7 @@
       }
     },
     {
-      "root": "compute/service-fabric-managed",
+      "root": "compute/service-fabric-managed/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1777,7 +1777,7 @@
       }
     },
     {
-      "root": "compute/service-fabric-stateful",
+      "root": "compute/service-fabric-stateful/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1798,7 +1798,7 @@
       }
     },
     {
-      "root": "data/azure-cache-redis",
+      "root": "data/azure-cache-redis/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1820,7 +1820,7 @@
       }
     },
     {
-      "root": "data/azure-data-explorer",
+      "root": "data/azure-data-explorer/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1840,7 +1840,7 @@
       }
     },
     {
-      "root": "data/azure-data-factory",
+      "root": "data/azure-data-factory/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1860,7 +1860,7 @@
       }
     },
     {
-      "root": "data/azure-databricks",
+      "root": "data/azure-databricks/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1880,7 +1880,7 @@
       }
     },
     {
-      "root": "data/azure-hdinsight",
+      "root": "data/azure-hdinsight/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1901,7 +1901,7 @@
       }
     },
     {
-      "root": "data/azure-purview",
+      "root": "data/azure-purview/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1921,7 +1921,7 @@
       }
     },
     {
-      "root": "data/azure-synapse-analytics",
+      "root": "data/azure-synapse-analytics/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1941,7 +1941,7 @@
       }
     },
     {
-      "root": "data/cosmos-db-multi-region",
+      "root": "data/cosmos-db-multi-region/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -1962,11 +1962,11 @@
       }
     },
     {
-      "root": "data/cosmos-db-serverless",
+      "root": "data/cosmos-db-serverless/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "620871c014759ce164343baa54847c2cf8021fcacaf714336b30207659bdad16",
+      "input_sha256": "a9947f3364da49aec8282318dfd574c9c8a2ba420a816266fae22400e695178b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1984,7 +1984,7 @@
       }
     },
     {
-      "root": "data/cosmos-db-synapse-link",
+      "root": "data/cosmos-db-synapse-link/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2041,7 +2041,7 @@
       }
     },
     {
-      "root": "data/data-factory-etl",
+      "root": "data/data-factory-etl/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2062,11 +2062,11 @@
       }
     },
     {
-      "root": "data/data-lake-with-azure-data-lake-storage",
+      "root": "data/data-lake-with-azure-data-lake-storage/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a2487e2c2432d77bb37b77e47f98699365b6a1cdb36d591b4f1890936e768f76",
+      "input_sha256": "f161f8991e654927ac3144f7eb15847e7a85fff95c4ec4a7b2278983b7568917",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2083,11 +2083,11 @@
       }
     },
     {
-      "root": "data/databricks-delta-lake",
+      "root": "data/databricks-delta-lake/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a0ce9af8545a3f9789738ab8a3db5944bb8d426cbfdc772fc0bec3a8cded3d74",
+      "input_sha256": "644045ae5bdb60c9f8b4d1dd8930b84d9ed6d36fff1012c6e19f59bbfaa101b1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2105,11 +2105,11 @@
       }
     },
     {
-      "root": "data/databricks-modern-analytics",
+      "root": "data/databricks-modern-analytics/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0858f33b8a43052d871da91d3812d8bf7e71fb71a4fa008330fa9bf57b9bdb28",
+      "input_sha256": "4c3855ef2758d7ee2780905db4c9915f57caeb0e78c0b8e1f04728d9e1983c4f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2126,7 +2126,7 @@
       }
     },
     {
-      "root": "data/databricks-unity-catalog",
+      "root": "data/databricks-unity-catalog/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2146,7 +2146,7 @@
       }
     },
     {
-      "root": "data/etl-data-factory-synapse",
+      "root": "data/etl-data-factory-synapse/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2167,7 +2167,7 @@
       }
     },
     {
-      "root": "data/event-hubs-capture",
+      "root": "data/event-hubs-capture/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2187,7 +2187,7 @@
       }
     },
     {
-      "root": "data/event-hubs-kafka",
+      "root": "data/event-hubs-kafka/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2208,11 +2208,11 @@
       }
     },
     {
-      "root": "data/fabric-real-time-analytics",
+      "root": "data/fabric-real-time-analytics/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "1d09d779da509ea73daac9f9913e9a40c2d5ffb439a2c80461a51733bebd8483",
+      "input_sha256": "331405f4bdd7a72087848a25943209f096c9473e65fec5f03605b09c75502673",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2229,11 +2229,11 @@
       }
     },
     {
-      "root": "data/microsoft-fabric-analytics",
+      "root": "data/microsoft-fabric-analytics/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "acb4aedb67cfb994ae0b9b2d7d39f623d1184c77122a4eaab8032d42bc728b38",
+      "input_sha256": "a8bd749ab5e8950324eeb8c5b83fb31eacf86de33e1247a54eb3f2a7e6aa26b4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2252,7 +2252,7 @@
       }
     },
     {
-      "root": "data/purview-data-governance",
+      "root": "data/purview-data-governance/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2273,11 +2273,11 @@
       }
     },
     {
-      "root": "data/real-time-analytics-stream-analytics",
+      "root": "data/real-time-analytics-stream-analytics/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "02c59c3c07088329c1517c685d9feb90573cadffcec6b18b6e04235e91640950",
+      "input_sha256": "fede2ba92b69988caa8679cfb7064859c234c438dbee01ea172564e1e7985a4a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2295,28 +2295,7 @@
       }
     },
     {
-      "root": "data/stream-analytics",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "7bca0ed89a79ff2e8085c52a55138f1955adf183f2c2dee6a8c13ec63f08af3b",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "data/stream-analytics-powerbi",
+      "root": "data/stream-analytics-powerbi/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2338,7 +2317,28 @@
       }
     },
     {
-      "root": "data/synapse-analytics-end-to-end",
+      "root": "data/stream-analytics/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "7bca0ed89a79ff2e8085c52a55138f1955adf183f2c2dee6a8c13ec63f08af3b",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "data/synapse-analytics-end-to-end/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2360,7 +2360,7 @@
       }
     },
     {
-      "root": "data/synapse-link-cosmos",
+      "root": "data/synapse-link-cosmos/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2416,7 +2416,7 @@
       }
     },
     {
-      "root": "database/azure-cosmosdb-cassandra",
+      "root": "database/azure-cosmosdb-cassandra/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2436,7 +2436,7 @@
       }
     },
     {
-      "root": "database/azure-postgresql-geo-redundant",
+      "root": "database/azure-postgresql-geo-redundant/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2457,7 +2457,7 @@
       }
     },
     {
-      "root": "database/azure-sql-managed-instance-auto",
+      "root": "database/azure-sql-managed-instance-auto/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2478,11 +2478,11 @@
       }
     },
     {
-      "root": "database/cache-aside-redis-postgresql",
+      "root": "database/cache-aside-redis-postgresql/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "10b9b74c1230b6a5111cb14220b8d9db5b8b76bf17562d7ef1e0668567caa1ad",
+      "input_sha256": "bc73ed22d6767edb3b2b9e42150660ede8e16b846dde2d48595a0efc834b69c7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2500,7 +2500,7 @@
       }
     },
     {
-      "root": "database/cosmos-db-postgresql",
+      "root": "database/cosmos-db-postgresql/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2522,7 +2522,7 @@
       }
     },
     {
-      "root": "database/cosmos-mongodb",
+      "root": "database/cosmos-mongodb/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2542,11 +2542,11 @@
       }
     },
     {
-      "root": "database/event-driven-redis-cosmos",
+      "root": "database/event-driven-redis-cosmos/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "550426a5cf3154fcef8736d3b2e5a457c3781b7fca2e4bcfdd74e37dbab45b1c",
+      "input_sha256": "7c85b81544906e1e9f649127591e1f16b528e6a806d42da408ff15a610a4c544",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2564,7 +2564,7 @@
       }
     },
     {
-      "root": "database/managed-redis",
+      "root": "database/managed-redis/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2586,7 +2586,7 @@
       }
     },
     {
-      "root": "database/mariadb",
+      "root": "database/mariadb/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2595,20 +2595,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
-          "file": "mariadb.tf",
-          "line": 1
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
-          "file": "mariadb.tf",
-          "line": 22
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
           "file": "mariadb.tf",
           "line": 22
@@ -2637,6 +2623,13 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
+          "file": "mariadb.tf",
+          "line": 1
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
           "file": "mariadb.tf",
           "line": 22
@@ -2647,6 +2640,13 @@
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
           "file": "mariadb.tf",
           "line": 1
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
+          "file": "mariadb.tf",
+          "line": 22
         },
         {
           "severity": "warning",
@@ -2678,7 +2678,7 @@
       }
     },
     {
-      "root": "database/mysql-flexible-ha",
+      "root": "database/mysql-flexible-ha/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2699,7 +2699,7 @@
       }
     },
     {
-      "root": "database/mysql-flexible-server",
+      "root": "database/mysql-flexible-server/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2721,7 +2721,7 @@
       }
     },
     {
-      "root": "database/postgresql-flexible-server",
+      "root": "database/postgresql-flexible-server/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2743,7 +2743,7 @@
       }
     },
     {
-      "root": "database/sql-database-security-module",
+      "root": "database/sql-database-security-module/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2764,7 +2764,7 @@
       }
     },
     {
-      "root": "database/sql-elastic-pools",
+      "root": "database/sql-elastic-pools/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2786,7 +2786,7 @@
       }
     },
     {
-      "root": "database/sql-hyperscale",
+      "root": "database/sql-hyperscale/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2807,7 +2807,7 @@
       }
     },
     {
-      "root": "database/sql-ledger",
+      "root": "database/sql-ledger/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2828,7 +2828,7 @@
       }
     },
     {
-      "root": "database/sql-managed-instance",
+      "root": "database/sql-managed-instance/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2850,11 +2850,11 @@
       }
     },
     {
-      "root": "database/write-through-redis-sql",
+      "root": "database/write-through-redis-sql/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "abf3d07626323171ad83e8e33e0d0bba343c117aab8a01d1a7c5e5a85f0e409f",
+      "input_sha256": "0bcc5f1cb093cbc219b79fbfd9bb5422cb01f01a0b75753f2e443f197992236a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2872,7 +2872,7 @@
       }
     },
     {
-      "root": "devops/acr-premium",
+      "root": "devops/acr-premium/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2892,7 +2892,7 @@
       }
     },
     {
-      "root": "devops/acr-tasks",
+      "root": "devops/acr-tasks/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2912,7 +2912,7 @@
       }
     },
     {
-      "root": "devops/app-configuration-feature-flags",
+      "root": "devops/app-configuration-feature-flags/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2933,7 +2933,7 @@
       }
     },
     {
-      "root": "devops/azure-dashboard",
+      "root": "devops/azure-dashboard/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -2989,7 +2989,7 @@
       }
     },
     {
-      "root": "devops/azure-dev-box",
+      "root": "devops/azure-dev-box/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3009,7 +3009,28 @@
       }
     },
     {
-      "root": "devops/azure-load-testing",
+      "root": "devops/azure-load-testing-new/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "72b951cab452e49f71042ab15c1d05df53a9b554a242bcc6b64c30334172e2df",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "devops/azure-load-testing/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3030,28 +3051,7 @@
       }
     },
     {
-      "root": "devops/azure-load-testing-new",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "46951ec0dfefe7db11a0d12f4fb403ece5b0c327afc2bece40d6145567f3d019",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 3,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "devops/azure-managed-grafana",
+      "root": "devops/azure-managed-grafana/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3071,7 +3071,7 @@
       }
     },
     {
-      "root": "devops/azure-monitor-baseline",
+      "root": "devops/azure-monitor-baseline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3092,7 +3092,7 @@
       }
     },
     {
-      "root": "devops/azure-monitor-logs",
+      "root": "devops/azure-monitor-logs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3112,7 +3112,7 @@
       }
     },
     {
-      "root": "devops/backup-disaster-recovery",
+      "root": "devops/backup-disaster-recovery/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3123,20 +3123,6 @@
           "summary": "Argument is deprecated",
           "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
           "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
           "line": 43
         },
         {
@@ -3165,6 +3151,13 @@
           "summary": "Argument is deprecated",
           "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
           "file": "backup-disaster-recovery.tf",
+          "line": 43
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
+          "file": "backup-disaster-recovery.tf",
           "line": 30
         },
         {
@@ -3173,6 +3166,13 @@
           "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
           "file": "backup-disaster-recovery.tf",
           "line": 43
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
+          "file": "backup-disaster-recovery.tf",
+          "line": 30
         },
         {
           "severity": "warning",
@@ -3204,7 +3204,7 @@
       }
     },
     {
-      "root": "devops/backup-recovery-vault",
+      "root": "devops/backup-recovery-vault/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3225,7 +3225,7 @@
       }
     },
     {
-      "root": "devops/chaos-studio",
+      "root": "devops/chaos-studio/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3240,28 +3240,6 @@
       "mock_runs": {
         "status": "pass",
         "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "devops/cicd-pipeline-azure-devops",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "0a8fe01f9140624e4a8d79b72a294e5159ab1888242bd4a60e392a4a9c461464",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0",
-        "hashicorp/random": "3.9.1"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 6,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3289,7 +3267,29 @@
       }
     },
     {
-      "root": "devops/container-registry-geo-replication",
+      "root": "devops/cicd-pipeline-azure-devops/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "b0363fddae8a27b2874ebc6ff4bb3ad4510158ca292fecce28995dbf2247bb31",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0",
+        "hashicorp/random": "3.9.1"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 6,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "devops/container-registry-geo-replication/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3310,7 +3310,7 @@
       }
     },
     {
-      "root": "devops/deployment-environments",
+      "root": "devops/deployment-environments/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3330,7 +3330,7 @@
       }
     },
     {
-      "root": "devops/devtest-labs",
+      "root": "devops/devtest-labs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3351,7 +3351,7 @@
       }
     },
     {
-      "root": "devops/grafana-prometheus",
+      "root": "devops/grafana-prometheus/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3371,7 +3371,7 @@
       }
     },
     {
-      "root": "devops/image-builder",
+      "root": "devops/image-builder/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3391,7 +3391,7 @@
       }
     },
     {
-      "root": "devops/lab-services",
+      "root": "devops/lab-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3442,30 +3442,9 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
         },
         {
           "severity": "warning",
@@ -3491,9 +3470,9 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
-          "line": 28
+          "line": 4
         },
         {
           "severity": "warning",
@@ -3508,6 +3487,27 @@
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
         },
         {
           "severity": "warning",
@@ -3539,7 +3539,7 @@
       }
     },
     {
-      "root": "devops/managed-grafana",
+      "root": "devops/managed-grafana/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3560,7 +3560,7 @@
       }
     },
     {
-      "root": "devops/monitor-alerts-action-groups",
+      "root": "devops/monitor-alerts-action-groups/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3580,7 +3580,7 @@
       }
     },
     {
-      "root": "devops/monitor-workbooks",
+      "root": "devops/monitor-workbooks/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3600,7 +3600,7 @@
       }
     },
     {
-      "root": "devops/service-health-alerts",
+      "root": "devops/service-health-alerts/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3620,7 +3620,7 @@
       }
     },
     {
-      "root": "devops/site-recovery",
+      "root": "devops/site-recovery/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3640,11 +3640,11 @@
       }
     },
     {
-      "root": "disaster-recovery/aks-cross-region",
+      "root": "disaster-recovery/aks-cross-region/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "4472dd7b660e6faa82e340ceea972042ad96b178907809038a61c1387cd24bd4",
+      "input_sha256": "0bd518350345de5797bfbae6c1210a7b0109c4235773a28bc7ba8c175c15e195",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3662,7 +3662,7 @@
       }
     },
     {
-      "root": "disaster-recovery/backup-policy-vms",
+      "root": "disaster-recovery/backup-policy-vms/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3683,7 +3683,7 @@
       }
     },
     {
-      "root": "disaster-recovery/backup-vault",
+      "root": "disaster-recovery/backup-vault/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3739,7 +3739,7 @@
       }
     },
     {
-      "root": "disaster-recovery/backup-vms",
+      "root": "disaster-recovery/backup-vms/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3759,27 +3759,7 @@
       }
     },
     {
-      "root": "disaster-recovery/site-recovery",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "478216501ae31b72916c85557b9f84d614f38830a1fa61b9916a6ddb1fd035f0",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "3.117.1"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "disaster-recovery/site-recovery-avs",
+      "root": "disaster-recovery/site-recovery-avs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3799,7 +3779,27 @@
       }
     },
     {
-      "root": "disaster-recovery/sql-auto-failover",
+      "root": "disaster-recovery/site-recovery/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "478216501ae31b72916c85557b9f84d614f38830a1fa61b9916a6ddb1fd035f0",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "3.117.1"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "disaster-recovery/sql-auto-failover/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3819,7 +3819,7 @@
       }
     },
     {
-      "root": "governance/azure-advisor",
+      "root": "governance/azure-advisor/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3839,7 +3839,7 @@
       }
     },
     {
-      "root": "governance/azure-blueprints",
+      "root": "governance/azure-blueprints/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3859,7 +3859,7 @@
       }
     },
     {
-      "root": "governance/azure-lighthouse",
+      "root": "governance/azure-lighthouse/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3879,7 +3879,7 @@
       }
     },
     {
-      "root": "governance/azure-policy-initiatives",
+      "root": "governance/azure-policy-initiatives/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3899,11 +3899,11 @@
       }
     },
     {
-      "root": "governance/azure-sandbox",
+      "root": "governance/azure-sandbox/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a935d9f6c3824a79fb4b6304fce0fca149085315b3de827e8611550e3fca8b64",
+      "input_sha256": "d23c1ab9f570c77a2c5acadfa10f52a7681d8f347c175d82fec8c0e55ffd5c75",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3920,7 +3920,7 @@
       }
     },
     {
-      "root": "governance/azure-tags-governance",
+      "root": "governance/azure-tags-governance/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3940,7 +3940,7 @@
       }
     },
     {
-      "root": "governance/cost-management",
+      "root": "governance/cost-management/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -3949,27 +3949,6 @@
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "governance/enterprise-scale-landing-zone",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "abf57e1586faa34b079d1d4aaad75c662e3d11894f42ffdf8adf86aa1101428f",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0",
-        "hashicorp/random": "3.9.1"
       },
       "suite": "shared-workspace-contract",
       "mock_runs": {
@@ -4003,11 +3982,32 @@
       }
     },
     {
-      "root": "governance/management-groups",
+      "root": "governance/enterprise-scale-landing-zone/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "558e267510cc9d506ec4cc8e04a05cd715bec2a0c29732597c2f8fdf83e81189",
+      "input_sha256": "9e8ad27492e76b35c6689285cade221c29308ab1b22f94dc64f9e11612eefaf1",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0",
+        "hashicorp/random": "3.9.1"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "governance/management-groups/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "8e636601c99d23b5907ce2e4ec799f14990e78b52209d1d2092f354ab3370f74",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4025,7 +4025,7 @@
       }
     },
     {
-      "root": "governance/policy-exemptions",
+      "root": "governance/policy-exemptions/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4045,7 +4045,7 @@
       }
     },
     {
-      "root": "governance/resource-graph",
+      "root": "governance/resource-graph/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4066,7 +4066,7 @@
       }
     },
     {
-      "root": "governance/sovereign-landing-zone",
+      "root": "governance/sovereign-landing-zone/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4087,7 +4087,7 @@
       }
     },
     {
-      "root": "governance/waf-governance",
+      "root": "governance/waf-governance/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4107,7 +4107,7 @@
       }
     },
     {
-      "root": "hpc/cyclecloud-hpc",
+      "root": "hpc/cyclecloud-hpc/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4128,7 +4128,7 @@
       }
     },
     {
-      "root": "hpc/cyclecloud-slurm",
+      "root": "hpc/cyclecloud-slurm/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4148,11 +4148,11 @@
       }
     },
     {
-      "root": "hybrid/arc-data-services",
+      "root": "hybrid/arc-data-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8c9316ae12b645edaec8967a61a5d6f52a1989661439d0b55749d089c6289350",
+      "input_sha256": "adfe07bc470bee2edd77a266eb7a5ea194f4b62ba61d37584e94a4a966662bed",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4169,7 +4169,7 @@
       }
     },
     {
-      "root": "hybrid/arc-enabled-kubernetes",
+      "root": "hybrid/arc-enabled-kubernetes/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4190,7 +4190,7 @@
       }
     },
     {
-      "root": "hybrid/arc-enabled-sql",
+      "root": "hybrid/arc-enabled-sql/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4211,7 +4211,7 @@
       }
     },
     {
-      "root": "hybrid/arc-kubernetes",
+      "root": "hybrid/arc-kubernetes/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4231,7 +4231,7 @@
       }
     },
     {
-      "root": "hybrid/arc-sql-server",
+      "root": "hybrid/arc-sql-server/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4251,7 +4251,7 @@
       }
     },
     {
-      "root": "hybrid/azure-migrate",
+      "root": "hybrid/azure-migrate/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4272,7 +4272,7 @@
       }
     },
     {
-      "root": "hybrid/azure-stack-hci",
+      "root": "hybrid/azure-stack-hci/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4293,7 +4293,7 @@
       }
     },
     {
-      "root": "hybrid/azure-vmware-solution",
+      "root": "hybrid/azure-vmware-solution/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4313,11 +4313,11 @@
       }
     },
     {
-      "root": "industry/azure-arc",
+      "root": "industry/azure-arc/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8e124f23a9711ce50c0d829bdde1fff764d1ff7d3b74c1ad7b9663cc686dac84",
+      "input_sha256": "df7ac72baf06130e772898d9dc3abb4e9c0e4b70efbf447758f0085932e8c6f8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4335,7 +4335,7 @@
       }
     },
     {
-      "root": "industry/azure-digital-twins",
+      "root": "industry/azure-digital-twins/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4356,7 +4356,7 @@
       }
     },
     {
-      "root": "industry/azure-maps",
+      "root": "industry/azure-maps/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4376,7 +4376,7 @@
       }
     },
     {
-      "root": "industry/azure-operator-nexus",
+      "root": "industry/azure-operator-nexus/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4397,7 +4397,7 @@
       }
     },
     {
-      "root": "industry/azure-orbital",
+      "root": "industry/azure-orbital/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4453,7 +4453,7 @@
       }
     },
     {
-      "root": "industry/connected-factory-iiot",
+      "root": "industry/connected-factory-iiot/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4474,7 +4474,7 @@
       }
     },
     {
-      "root": "industry/finance-payment-fraud",
+      "root": "industry/finance-payment-fraud/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4495,11 +4495,11 @@
       }
     },
     {
-      "root": "industry/gaming-backend",
+      "root": "industry/gaming-backend/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2acc0214fc327b283f78c02d5259a55733ff78a7d5d01bf1381dff72def3789c",
+      "input_sha256": "e85a45b2244a517cde4733f9f0e9da7a500dccf4d79f582ea7b70dc920f656b3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4517,7 +4517,7 @@
       }
     },
     {
-      "root": "industry/healthcare-apis-fhir",
+      "root": "industry/healthcare-apis-fhir/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4539,7 +4539,7 @@
       }
     },
     {
-      "root": "industry/iot-central",
+      "root": "industry/iot-central/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4559,11 +4559,11 @@
       }
     },
     {
-      "root": "industry/iot-hub-architecture",
+      "root": "industry/iot-hub-architecture/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c3a948b180bc402f2b713478a883364bf6fe647b64a74317ad292454e1643751",
+      "input_sha256": "34ecc8e1646b6d81710a38b37f1de695419f5bd9bc9bb332b1c9ac93613ee76f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4580,7 +4580,7 @@
       }
     },
     {
-      "root": "industry/iot-hub-dps",
+      "root": "industry/iot-hub-dps/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4600,7 +4600,7 @@
       }
     },
     {
-      "root": "industry/retail-personalization",
+      "root": "industry/retail-personalization/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4657,11 +4657,11 @@
       }
     },
     {
-      "root": "industry/sap-on-azure",
+      "root": "industry/sap-on-azure/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "4f1d7f4ecc78d9e1a465f849062273c909afbb9925dc7633ebfd0925fd7e9f94",
+      "input_sha256": "44d84ef447114b86652d7fb776e36d38febc0d0e233ac865ce5025855afd67c1",
       "diagnostics": [
         {
           "severity": "warning",
@@ -4669,6 +4669,13 @@
           "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
           "file": "compute-hana.tf",
           "line": 63
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
+          "file": "compute-ascs.tf",
+          "line": 74
         },
         {
           "severity": "warning",
@@ -4688,6 +4695,13 @@
           "severity": "warning",
           "summary": "Argument is deprecated",
           "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
+          "file": "compute-hana.tf",
+          "line": 63
+        },
+        {
+          "severity": "warning",
+          "summary": "Argument is deprecated",
+          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
           "file": "compute-ascs.tf",
           "line": 74
         },
@@ -4718,20 +4732,6 @@
           "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
           "file": "compute-hana.tf",
           "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
         },
         {
           "severity": "warning",
@@ -4763,7 +4763,7 @@
       }
     },
     {
-      "root": "industry/swift-on-azure",
+      "root": "industry/swift-on-azure/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4784,11 +4784,11 @@
       }
     },
     {
-      "root": "integration/api-gateway-application-gateway",
+      "root": "integration/api-gateway-application-gateway/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7e04d9a81e526f5ffacd9c4eb4660d060fdee0cfe59fbc4d54449d22d2a745c6",
+      "input_sha256": "df5ecac274541c96a84f62a761b1a31f8d646f159ceea80b5cebc7835f46e7eb",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4806,7 +4806,7 @@
       }
     },
     {
-      "root": "integration/apim-consumption",
+      "root": "integration/apim-consumption/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4826,7 +4826,7 @@
       }
     },
     {
-      "root": "integration/apim-developer-portal",
+      "root": "integration/apim-developer-portal/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4847,7 +4847,7 @@
       }
     },
     {
-      "root": "integration/apim-event-grid-fanout",
+      "root": "integration/apim-event-grid-fanout/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4868,7 +4868,7 @@
       }
     },
     {
-      "root": "integration/azure-communication-services",
+      "root": "integration/azure-communication-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4888,7 +4888,7 @@
       }
     },
     {
-      "root": "integration/azure-event-grid",
+      "root": "integration/azure-event-grid/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4908,7 +4908,7 @@
       }
     },
     {
-      "root": "integration/azure-logic-apps-consumption",
+      "root": "integration/azure-logic-apps-consumption/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4928,7 +4928,7 @@
       }
     },
     {
-      "root": "integration/azure-notification-hubs",
+      "root": "integration/azure-notification-hubs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4948,7 +4948,7 @@
       }
     },
     {
-      "root": "integration/azure-service-bus-geo-dr",
+      "root": "integration/azure-service-bus-geo-dr/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4968,7 +4968,7 @@
       }
     },
     {
-      "root": "integration/communication-services",
+      "root": "integration/communication-services/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -4988,7 +4988,7 @@
       }
     },
     {
-      "root": "integration/data-share",
+      "root": "integration/data-share/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5009,11 +5009,11 @@
       }
     },
     {
-      "root": "integration/event-driven-architecture",
+      "root": "integration/event-driven-architecture/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fd644230493929c3f9aa5b15f63735c22e25157d78418a25af37f66b70282669",
+      "input_sha256": "42daf782c5936b1f6091728826515073afca991bf304f602747be81132e7f5af",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5031,7 +5031,7 @@
       }
     },
     {
-      "root": "integration/event-grid-driven",
+      "root": "integration/event-grid-driven/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5053,7 +5053,7 @@
       }
     },
     {
-      "root": "integration/event-grid-mqtt",
+      "root": "integration/event-grid-mqtt/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5073,11 +5073,11 @@
       }
     },
     {
-      "root": "integration/event-hubs-functions-performance",
+      "root": "integration/event-hubs-functions-performance/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7d05e97e17650cb4c56f1de2ef87aee1c3d48f94541808106c508d767661345a",
+      "input_sha256": "d44c037333df132c6aecd8c167df8db59fb9b878167daa8ac671cf781942ff6a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5095,7 +5095,7 @@
       }
     },
     {
-      "root": "integration/event-hubs-schema-registry",
+      "root": "integration/event-hubs-schema-registry/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5116,7 +5116,7 @@
       }
     },
     {
-      "root": "integration/logic-apps-enterprise",
+      "root": "integration/logic-apps-enterprise/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5138,11 +5138,11 @@
       }
     },
     {
-      "root": "integration/logic-apps-standard",
+      "root": "integration/logic-apps-standard/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5468b177b52af64e1b1f9d28212dc7bdbbfc8f775b9ac0865119d96c6a3feaaa",
+      "input_sha256": "f9a65ea9be6bb2758ae9ca533b4e37b8785927c06595008d6184e9ccb2126c4a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5159,7 +5159,7 @@
       }
     },
     {
-      "root": "integration/notification-hubs-mobile-push",
+      "root": "integration/notification-hubs-mobile-push/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5181,11 +5181,11 @@
       }
     },
     {
-      "root": "integration/serverless-api",
+      "root": "integration/serverless-api/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "32a2e1e6594a7257a608e10a8db74bf649ace7eac9748770c3d1ba94f48c2bd7",
+      "input_sha256": "61759d9dad45cbd70c72e34312168df6846b2582a0ecb7c9daba69de51354abc",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5203,7 +5203,7 @@
       }
     },
     {
-      "root": "integration/service-bus-dlq",
+      "root": "integration/service-bus-dlq/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5223,7 +5223,7 @@
       }
     },
     {
-      "root": "integration/service-bus-messaging",
+      "root": "integration/service-bus-messaging/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5244,7 +5244,7 @@
       }
     },
     {
-      "root": "integration/service-bus-premium",
+      "root": "integration/service-bus-premium/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5265,7 +5265,7 @@
       }
     },
     {
-      "root": "networking/agic-aks",
+      "root": "networking/agic-aks/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5286,7 +5286,7 @@
       }
     },
     {
-      "root": "networking/apim-internal-vnet",
+      "root": "networking/apim-internal-vnet/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5306,7 +5306,7 @@
       }
     },
     {
-      "root": "networking/application-gateway-v2",
+      "root": "networking/application-gateway-v2/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5327,7 +5327,7 @@
       }
     },
     {
-      "root": "networking/azure-bastion",
+      "root": "networking/azure-bastion/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5347,7 +5347,7 @@
       }
     },
     {
-      "root": "networking/azure-firewall-manager",
+      "root": "networking/azure-firewall-manager/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5367,7 +5367,7 @@
       }
     },
     {
-      "root": "networking/azure-private-dns-resolver",
+      "root": "networking/azure-private-dns-resolver/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5387,7 +5387,7 @@
       }
     },
     {
-      "root": "networking/azure-route-server",
+      "root": "networking/azure-route-server/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5407,7 +5407,7 @@
       }
     },
     {
-      "root": "networking/azure-virtual-network-manager",
+      "root": "networking/azure-virtual-network-manager/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5427,7 +5427,7 @@
       }
     },
     {
-      "root": "networking/ddos-protection",
+      "root": "networking/ddos-protection/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5448,11 +5448,11 @@
       }
     },
     {
-      "root": "networking/dns-private-resolver",
+      "root": "networking/dns-private-resolver/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e133cea3ee6689e3c6d60da29542a10e69af53c9db0746f445cd0c71ae3f0ff8",
+      "input_sha256": "6353973cd53452a94467449cc53247bbf5b42668965d740e0dec1df5c5881594",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5470,7 +5470,7 @@
       }
     },
     {
-      "root": "networking/expressroute-vpn-coexist",
+      "root": "networking/expressroute-vpn-coexist/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5492,7 +5492,7 @@
       }
     },
     {
-      "root": "networking/expressroute-vpn-failover",
+      "root": "networking/expressroute-vpn-failover/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5514,7 +5514,7 @@
       }
     },
     {
-      "root": "networking/firewall-premium",
+      "root": "networking/firewall-premium/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5534,7 +5534,7 @@
       }
     },
     {
-      "root": "networking/front-door-private-link",
+      "root": "networking/front-door-private-link/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5555,7 +5555,7 @@
       }
     },
     {
-      "root": "networking/front-door-waf",
+      "root": "networking/front-door-waf/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5577,11 +5577,11 @@
       }
     },
     {
-      "root": "networking/hub-spoke-topology",
+      "root": "networking/hub-spoke-topology/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "21b3b2d310a2040e7eea9f22537ba2e8ef1105a5cdd23d601c9b71d3ec9a9904",
+      "input_sha256": "ee440f83802ad8d59c414ce24aa66a711c585c6eec76db9580864a14276d002d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5598,11 +5598,11 @@
       }
     },
     {
-      "root": "networking/ipv6-dual-stack",
+      "root": "networking/ipv6-dual-stack/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "15e8929114ca953638ef54cb8cb0932701461c9975d6289d29956b128ca4bbef",
+      "input_sha256": "939dfae05ddf34cf1fad6f738f0fcd184db889359e57288ed5c2a72e7b3c010a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5619,7 +5619,7 @@
       }
     },
     {
-      "root": "networking/load-balancer-internal",
+      "root": "networking/load-balancer-internal/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5639,7 +5639,7 @@
       }
     },
     {
-      "root": "networking/nat-gateway-secure-egress",
+      "root": "networking/nat-gateway-secure-egress/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5661,11 +5661,11 @@
       }
     },
     {
-      "root": "networking/network-security-module",
+      "root": "networking/network-security-module/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5cd56224ef18e28d5f2cf4bb9a671fe9205334956d9d1da4c3f0372f68586fda",
+      "input_sha256": "468c3384f71aa905a52a756fdcb19c7c8174e540b3230fd12399e76b0415c2b8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5682,7 +5682,7 @@
       }
     },
     {
-      "root": "networking/network-watcher",
+      "root": "networking/network-watcher/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5703,11 +5703,11 @@
       }
     },
     {
-      "root": "networking/private-dns-zones",
+      "root": "networking/private-dns-zones/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "588d1a53bf4e34238808b41ecbafa56289a0b0413cfed0cdd5d842679dd40d2a",
+      "input_sha256": "25a63614e4a62d76d872b90b2682556a0daec776062b442370163e9712168bef",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5723,7 +5723,7 @@
       }
     },
     {
-      "root": "networking/private-endpoint-hub",
+      "root": "networking/private-endpoint-hub/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5745,7 +5745,7 @@
       }
     },
     {
-      "root": "networking/private-link-service",
+      "root": "networking/private-link-service/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5765,11 +5765,11 @@
       }
     },
     {
-      "root": "networking/secure-hybrid-network",
+      "root": "networking/secure-hybrid-network/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "cbb1849d60afb5e57a6f74c2b2df9777c905d30f8f2c34445d5a163af8dbef5c",
+      "input_sha256": "57261bf3deb449cf7e488efcb740992148f51b173a49eb935042e2608c5f5a5d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5787,7 +5787,7 @@
       }
     },
     {
-      "root": "networking/traffic-manager",
+      "root": "networking/traffic-manager/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5807,28 +5807,7 @@
       }
     },
     {
-      "root": "networking/virtual-wan",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "36259f1277df3d3e535a2b0ed259c6c7b56b7c1c6421c04792ac02974dacdbc1",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0",
-        "hashicorp/random": "3.9.1"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "networking/virtual-wan-hub-spoke",
+      "root": "networking/virtual-wan-hub-spoke/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5849,7 +5828,28 @@
       }
     },
     {
-      "root": "networking/vpn-gateway",
+      "root": "networking/virtual-wan/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "36259f1277df3d3e535a2b0ed259c6c7b56b7c1c6421c04792ac02974dacdbc1",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0",
+        "hashicorp/random": "3.9.1"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "networking/vpn-gateway/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5870,7 +5870,7 @@
       }
     },
     {
-      "root": "reliability/availability-zones",
+      "root": "reliability/availability-zones/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5890,7 +5890,7 @@
       }
     },
     {
-      "root": "reliability/deployment-stamps",
+      "root": "reliability/deployment-stamps/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5910,7 +5910,7 @@
       }
     },
     {
-      "root": "reliability/health-endpoint-monitoring",
+      "root": "reliability/health-endpoint-monitoring/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5932,7 +5932,7 @@
       }
     },
     {
-      "root": "reliability/mission-critical-baseline",
+      "root": "reliability/mission-critical-baseline/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5965,7 +5965,7 @@
       }
     },
     {
-      "root": "reliability/mission-critical-web",
+      "root": "reliability/mission-critical-web/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -5985,7 +5985,7 @@
       }
     },
     {
-      "root": "reliability/multi-region-active-active",
+      "root": "reliability/multi-region-active-active/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6005,7 +6005,7 @@
       }
     },
     {
-      "root": "security/azure-attestation",
+      "root": "security/azure-attestation/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6026,7 +6026,7 @@
       }
     },
     {
-      "root": "security/azure-confidential-computing",
+      "root": "security/azure-confidential-computing/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6047,7 +6047,7 @@
       }
     },
     {
-      "root": "security/azure-ddos-ip-protection",
+      "root": "security/azure-ddos-ip-protection/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6068,7 +6068,7 @@
       }
     },
     {
-      "root": "security/azure-key-vault-advanced",
+      "root": "security/azure-key-vault-advanced/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6089,7 +6089,7 @@
       }
     },
     {
-      "root": "security/azure-payment-hsm",
+      "root": "security/azure-payment-hsm/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6109,28 +6109,7 @@
       }
     },
     {
-      "root": "security/azure-sentinel",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "04b615ced8ddcb1a8b517bb1c1160102261777dcfd992740804a2336405a326c",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "security/azure-sentinel-siem",
+      "root": "security/azure-sentinel-siem/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6152,7 +6131,28 @@
       }
     },
     {
-      "root": "security/confidential-computing",
+      "root": "security/azure-sentinel/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "04b615ced8ddcb1a8b517bb1c1160102261777dcfd992740804a2336405a326c",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "security/confidential-computing/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6174,7 +6174,7 @@
       }
     },
     {
-      "root": "security/defender-for-cloud",
+      "root": "security/defender-for-cloud/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6194,7 +6194,7 @@
       }
     },
     {
-      "root": "security/defender-for-containers",
+      "root": "security/defender-for-containers/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6215,7 +6215,7 @@
       }
     },
     {
-      "root": "security/defender-for-iot",
+      "root": "security/defender-for-iot/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6236,27 +6236,7 @@
       }
     },
     {
-      "root": "security/entra-external-id",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "020e1c0fb5020a28d77af682189ba98d559ed3c6f3b17108c89ea26b01ab2115",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "3.117.1"
-      },
-      "suite": "shared-workspace-contract",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "security/entra-external-id-b2c",
+      "root": "security/entra-external-id-b2c/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6278,7 +6258,27 @@
       }
     },
     {
-      "root": "security/key-vault-managed-hsm",
+      "root": "security/entra-external-id/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "020e1c0fb5020a28d77af682189ba98d559ed3c6f3b17108c89ea26b01ab2115",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "3.117.1"
+      },
+      "suite": "shared-workspace-contract",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "security/key-vault-managed-hsm/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6300,7 +6300,7 @@
       }
     },
     {
-      "root": "security/managed-identity-federation",
+      "root": "security/managed-identity-federation/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6320,7 +6320,7 @@
       }
     },
     {
-      "root": "security/microsoft-defender-for-cloud",
+      "root": "security/microsoft-defender-for-cloud/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6340,28 +6340,7 @@
       }
     },
     {
-      "root": "security/pim",
-      "init": "passed",
-      "validate": "passed",
-      "mock": "passed",
-      "input_sha256": "7b0647b34e22a3df0d21291255d9f6e33b14f69b33a287858f329a9cdf568507",
-      "diagnostics": [],
-      "fmt": "passed",
-      "providers": {
-        "hashicorp/azurerm": "5.16.0"
-      },
-      "suite": "starter-specific",
-      "mock_scope": "full-plan",
-      "mock_runs": {
-        "status": "pass",
-        "passed": 2,
-        "failed": 0,
-        "errored": 0,
-        "skipped": 0
-      }
-    },
-    {
-      "root": "security/pim-conditional-access",
+      "root": "security/pim-conditional-access/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6384,7 +6363,28 @@
       }
     },
     {
-      "root": "security/policy-governance-landing-zone",
+      "root": "security/pim/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "7b0647b34e22a3df0d21291255d9f6e33b14f69b33a287858f329a9cdf568507",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "security/policy-governance-landing-zone/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6405,7 +6405,7 @@
       }
     },
     {
-      "root": "security/zero-trust-access",
+      "root": "security/zero-trust-access/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6426,7 +6426,7 @@
       }
     },
     {
-      "root": "security/zero-trust-network-firewall",
+      "root": "security/zero-trust-network-firewall/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6448,7 +6448,7 @@
       }
     },
     {
-      "root": "storage/azure-backup-blobs",
+      "root": "storage/azure-backup-blobs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6469,7 +6469,7 @@
       }
     },
     {
-      "root": "storage/azure-container-storage",
+      "root": "storage/azure-container-storage/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6490,7 +6490,7 @@
       }
     },
     {
-      "root": "storage/azure-elastic-san",
+      "root": "storage/azure-elastic-san/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6511,7 +6511,7 @@
       }
     },
     {
-      "root": "storage/azure-file-sync",
+      "root": "storage/azure-file-sync/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6532,7 +6532,7 @@
       }
     },
     {
-      "root": "storage/azure-netapp-files",
+      "root": "storage/azure-netapp-files/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6554,7 +6554,7 @@
       }
     },
     {
-      "root": "storage/azure-storage-account-secure",
+      "root": "storage/azure-storage-account-secure/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6575,11 +6575,11 @@
       }
     },
     {
-      "root": "storage/managed-disks-zrs",
+      "root": "storage/managed-disks-zrs/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "80a12d681cd2d0d8e207d41ab679f5c9689eca988e85a80e5d1f38e6bcdf01a5",
+      "input_sha256": "79747d9f7d44b3ab2e69832883156892a1f454329b665c3383123a93bff2e83a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6595,7 +6595,7 @@
       }
     },
     {
-      "root": "storage/netapp-cross-region",
+      "root": "storage/netapp-cross-region/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6616,11 +6616,11 @@
       }
     },
     {
-      "root": "storage/storage-lifecycle-mgmt",
+      "root": "storage/storage-lifecycle-mgmt/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b36e867ff280d19dfa14435431fccd2030e973a9d2c198da302e38f46cb5deaa",
+      "input_sha256": "9e127b346c9e27667ca0931ee38839824568978e1790fedce430ff94cd2e0251",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6638,7 +6638,7 @@
       }
     },
     {
-      "root": "web/api-center",
+      "root": "web/api-center/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6659,7 +6659,7 @@
       }
     },
     {
-      "root": "web/api-management-developer-portal",
+      "root": "web/api-management-developer-portal/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6679,7 +6679,7 @@
       }
     },
     {
-      "root": "web/app-gateway-waf-v2",
+      "root": "web/app-gateway-waf-v2/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6701,7 +6701,7 @@
       }
     },
     {
-      "root": "web/app-service-autoscale",
+      "root": "web/app-service-autoscale/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6721,7 +6721,7 @@
       }
     },
     {
-      "root": "web/app-service-landing-zone",
+      "root": "web/app-service-landing-zone/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6743,7 +6743,7 @@
       }
     },
     {
-      "root": "web/azure-app-service-environment",
+      "root": "web/azure-app-service-environment/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6763,7 +6763,7 @@
       }
     },
     {
-      "root": "web/azure-front-door-cdn",
+      "root": "web/azure-front-door-cdn/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6784,7 +6784,7 @@
       }
     },
     {
-      "root": "web/azure-static-web-apps-api",
+      "root": "web/azure-static-web-apps-api/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6805,7 +6805,7 @@
       }
     },
     {
-      "root": "web/azure-web-pubsub",
+      "root": "web/azure-web-pubsub/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6825,11 +6825,11 @@
       }
     },
     {
-      "root": "web/basic-web-application",
+      "root": "web/basic-web-application/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ec7c14412b05c8b984cfa6f4cd470feadccc870283c5052f9d2e10d13252e6c9",
+      "input_sha256": "e9e80f839fcc4c548e61ac003b2e575ca5949f9e3e91d4d3a3470acec648fbae",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6847,7 +6847,7 @@
       }
     },
     {
-      "root": "web/cdn-blob-static-site",
+      "root": "web/cdn-blob-static-site/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6867,11 +6867,11 @@
       }
     },
     {
-      "root": "web/moodle-netapp-files",
+      "root": "web/moodle-netapp-files/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "3548e386737be2e0eef3d348ace0d5156654d9dbf01905ba4b4a56eebe9b2d70",
+      "input_sha256": "26cfac1df25a7ab9608609b2bf5e7b6bbcc5a0fa1892660d58daf95f0f902ed4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6888,11 +6888,11 @@
       }
     },
     {
-      "root": "web/multi-region-web-app",
+      "root": "web/multi-region-web-app/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "086e216fa98578d2ce2cb27b99e5edae0a24388d4413a4ca9599d5c8d20455f9",
+      "input_sha256": "cece0f4feacc604f28ed290a5b24fe26d198b6fbb023713459705210434d5fb8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6910,7 +6910,7 @@
       }
     },
     {
-      "root": "web/signalr-realtime",
+      "root": "web/signalr-realtime/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6932,7 +6932,7 @@
       }
     },
     {
-      "root": "web/static-web-apps-cdn",
+      "root": "web/static-web-apps-cdn/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6954,7 +6954,7 @@
       }
     },
     {
-      "root": "web/static-web-apps-hybrid",
+      "root": "web/static-web-apps-hybrid/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
@@ -6974,11 +6974,11 @@
       }
     },
     {
-      "root": "web/static-website",
+      "root": "web/static-website/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "961a3170030be48fe5f2b4623bda53d59c71d71883fe1a2ade0a697464b57fd1",
+      "input_sha256": "b64ebb21ca6cc80038e21f1b3645d3d051605615e0296c3c4375f8253126fc82",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6996,11 +6996,11 @@
       }
     },
     {
-      "root": "web/wordpress-aks",
+      "root": "web/wordpress-aks/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7920fa0e52079291d1782020b836ec8f898f8b00360e1f259eb0a99cfe430673",
+      "input_sha256": "d1972bd04e1a6868afd1bcf43fc091831d1c97b838ac5adda2a100b57f30940f",
       "diagnostics": [
         {
           "severity": "warning",
@@ -7039,11 +7039,11 @@
       }
     },
     {
-      "root": "web/wordpress-app-service",
+      "root": "web/wordpress-app-service/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "3067ba8d0414bd0a1520d4e6ba8920b9a0007895ce5dc109e0dfe7773252a856",
+      "input_sha256": "b84871c046ba38e96d997ce3755ac57112a6d6064092e1f39cb3f9b54784b4b8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7060,5 +7060,5 @@
       }
     }
   ],
-  "commit": "bc6e59204c1508bb7eaee7983d7bf2e7c997f547"
+  "commit": "985e0cafdc89b218fc645efb152234dd9f1fba3b"
 }

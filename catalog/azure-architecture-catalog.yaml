@@ -324,9 +324,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
-        checks: terraform validate and three mock plans
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 5.16.0
         test_path: networking/hub-spoke-topology/terraform/tests/topology.tftest.hcl
-        evidence_commit: 1715cacadfacfd78b9d29451adf89d8ac6e358d4
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         checks: Bicep compile and structural assertions
@@ -383,8 +383,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
-        checks: Terraform validate and five mock plans with AzureRM 4.58.0
+        checks: Terraform 1.13.5 validated the configuration and passed 5 mock plans with AzureRM 4.58.0 and Random 3.9.1
         test_path: web/multi-region-web-app/terraform/tests/routing.tftest.hcl
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         checks: Template compilation and sample, runtime, routing and slot assertions
@@ -1801,8 +1802,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
-        checks: Terraform validate and two mock plans with AzureRM 4.58.0
+        checks: Terraform 1.13.5 validated the configuration and passed 2 mock plans with AzureRM 4.58.0 and Random 3.9.1
         test_path: web/app-service-landing-zone/terraform/tests/landing-zone.tftest.hcl
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         checks: Template and sample parameter compilation plus runtime and resource assertions
@@ -8268,8 +8270,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.58.0
         test_path: networking/ipv6-dual-stack/terraform/tests/topology.tftest.hcl
-        evidence_commit: d10a372d5a242c7ec41e182fd861e46bcc745c4b
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: networking/ipv6-dual-stack/bicep/tests/validate.py
@@ -8302,8 +8305,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.81.0
         test_path: web/wordpress-app-service/terraform/tests/wordpress.tftest.hcl
-        evidence_commit: e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: web/wordpress-app-service/bicep/tests/validate.py
@@ -8336,8 +8340,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 2 mock plans with AzureRM 4.58.0 and AzAPI 1.15.0
         test_path: database/event-driven-redis-cosmos/terraform/tests/infra.tftest.hcl
-        evidence_commit: 8fcd0ec95f2f3b9ca68160d61b55992df7102a6a
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: database/event-driven-redis-cosmos/bicep/tests/validate.py
@@ -8369,8 +8374,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.81.0
         test_path: web/wordpress-aks/terraform/tests/wordpress.tftest.hcl
-        evidence_commit: e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: web/wordpress-aks/bicep/tests/validate.py
@@ -8399,8 +8405,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 7 mock plans across 2 test files with AzureRM 4.58.0
         test_path: ai-ml/basic-foundry-chat/terraform/tests/chat.tftest.hcl
-        evidence_commit: 06af8710d70ab426dcca307c145b701f9a5b8cec
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: ai-ml/basic-foundry-chat/bicep/tests/validate.py
@@ -8430,8 +8437,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.58.0 and AzAPI 1.15.0
         test_path: compute/quantum-classical-integration/terraform/tests/workspace.tftest.hcl
-        evidence_commit: 685897d7d86e2eb56d309d278a6664a22e4aa3e3
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: compute/quantum-classical-integration/bicep/tests/validate.py
@@ -8456,8 +8464,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.58.0 and AzAPI 1.15.0
         test_path: database/cache-aside-redis-postgresql/terraform/tests/infra.tftest.hcl
-        evidence_commit: b3313d8f94bf5de234d803d6ea1f1b0fba416573
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: database/cache-aside-redis-postgresql/bicep/tests/validate.py
@@ -8490,8 +8499,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 11 mock plans with AzureRM 5.16.0
         test_path: governance/azure-sandbox/terraform/tests/sandbox.tftest.hcl
-        evidence_commit: 8e13f070e0a789c290231561c0c419c34d74d2ab
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: governance/azure-sandbox/bicep/tests/validate.py
@@ -8524,8 +8534,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 3 mock plans with AzureRM 4.58.0 and AzAPI 1.15.0
         test_path: database/write-through-redis-sql/terraform/tests/infra.tftest.hcl
-        evidence_commit: fb0da4991e73ceed8d132c5412b10a55fa1bd891
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: database/write-through-redis-sql/bicep/tests/validate.py
@@ -8558,8 +8569,9 @@ entries:
     verification:
       terraform:
         status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed 5 mock plans with AzureRM 4.81.0
         test_path: web/moodle-netapp-files/terraform/tests/moodle.tftest.hcl
-        evidence_commit: dd5f1b667ee3671582dee66d7895c5274eeacd2a
+        evidence_commit: 985e0cafdc89b218fc645efb152234dd9f1fba3b
       bicep:
         status: offline_passed
         test_path: web/moodle-netapp-files/bicep/tests/validate.py

@@ -4,11 +4,11 @@
   "command": "terraform plan -input=false -lock=false -refresh=false -json -var-file=example.tfvars -out=example.tfplan",
   "conversion_check": "terraform show -json example.tfplan (in a temporary directory)",
   "scope": "Variable declarations and example values only. Resource/provider configuration and Azure deployment are excluded.",
-  "checked": 106,
-  "passed": 106,
+  "checked": 119,
+  "passed": 119,
   "roots": [
     {
-      "root": "_template",
+      "root": "_template/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -24,7 +24,7 @@
       "input_sha256": "b696e525b682014537aac0e9fa7c12c433496ed713086b1e0ed116827ef1e783"
     },
     {
-      "root": "ai-ml/ai-document-intelligence",
+      "root": "ai-ml/ai-document-intelligence/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -41,7 +41,7 @@
       "input_sha256": "12a6b99d6fdd90dd60ee7fe414853b5ab4b471c5ef2bd339b4c9fd3d8067058d"
     },
     {
-      "root": "ai-ml/ai-foundry-llm-fine-tuning",
+      "root": "ai-ml/ai-foundry-llm-fine-tuning/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -58,7 +58,7 @@
       "input_sha256": "8762466c9ddca83ab25573a64b2361f9ad5836b3af1b893aca1bbcf1ffa0d671"
     },
     {
-      "root": "ai-ml/ai-search-semantic",
+      "root": "ai-ml/ai-search-semantic/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -78,7 +78,7 @@
       "input_sha256": "c6d4acd417f81e0a62c86cbcbe75e72a12dd3325f6e5226e1a8a172033dff712"
     },
     {
-      "root": "ai-ml/aks-azure-ai-foundry",
+      "root": "ai-ml/aks-azure-ai-foundry/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -103,7 +103,7 @@
       "input_sha256": "2f391f0d158415307c536cf4dafd8124aa6f63efe9696b818b4088dddfa465b8"
     },
     {
-      "root": "ai-ml/aml-batch-inference",
+      "root": "ai-ml/aml-batch-inference/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -123,7 +123,7 @@
       "input_sha256": "09f0affdc674ba74f49ef12ea2332922619c112763fb3c61cbca6e05eba505bc"
     },
     {
-      "root": "ai-ml/azure-ai-foundry-agent-baseline",
+      "root": "ai-ml/azure-ai-foundry-agent-baseline/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -145,7 +145,7 @@
       "input_sha256": "1327f2a682f8a14e5f27af06c251b1c8cf5a5b5645d122e179b4da9c48330a99"
     },
     {
-      "root": "ai-ml/azure-ai-foundry-rag",
+      "root": "ai-ml/azure-ai-foundry-rag/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -169,7 +169,7 @@
       "input_sha256": "fafd768f1f3b76ae305d138413b47f1773b18a65265243b288b958fad61e5ce4"
     },
     {
-      "root": "ai-ml/azure-bot-service",
+      "root": "ai-ml/azure-bot-service/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -186,10 +186,10 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "9537a60e1cc21a1a19c0d9da6025d5717563cb17cf497cf125d7ec693b89ccc2"
+      "input_sha256": "e43ee209b6ddc294b10ccb61509d57e298793bdecd233a0d525ae05f5c16a0a3"
     },
     {
-      "root": "ai-ml/azure-openai-chat-baseline",
+      "root": "ai-ml/azure-openai-chat-baseline/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -224,7 +224,7 @@
       "input_sha256": "373b923f7fe8eb9109070ad94213b206c4cdc30030f370e73cc32715a41c755c"
     },
     {
-      "root": "ai-ml/basic-foundry-chat",
+      "root": "ai-ml/basic-foundry-chat/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -237,7 +237,7 @@
       "input_sha256": "0bd7776c27dcd457308232d8708729c02398257a67f79e654645fcc6161047dd"
     },
     {
-      "root": "ai-ml/cognitive-services",
+      "root": "ai-ml/cognitive-services/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -255,7 +255,7 @@
       "input_sha256": "f7c5327eb51812fa0116a5f161789e0fc34d97f8917ead86beae4e14a8d47ace"
     },
     {
-      "root": "ai-ml/mlops-v2",
+      "root": "ai-ml/mlops-v2/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -279,7 +279,7 @@
       "input_sha256": "6c5af0fceb3510b908315793c21e3e989d0d4b5ed17c396d9208543414e9d281"
     },
     {
-      "root": "ai-ml/openai-apim-gateway",
+      "root": "ai-ml/openai-apim-gateway/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -297,7 +297,7 @@
       "input_sha256": "12b5f54c3f84a77ad044568cecd72bdc329dd0d6e1df547217876901eb3da06c"
     },
     {
-      "root": "ai-ml/openai-batch",
+      "root": "ai-ml/openai-batch/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -315,7 +315,7 @@
       "input_sha256": "9b8c06ddb0ec19c84be3b4b1238a7fa6f467b87d4b3fcfaea2a2dd78dfe68a8a"
     },
     {
-      "root": "compute/aks-baseline",
+      "root": "compute/aks-baseline/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -361,7 +361,7 @@
       "input_sha256": "33f084261ac23891c72ba185df24da57e467b75eaff85a5b7f287fa105be17d3"
     },
     {
-      "root": "compute/aks-microservices-service-mesh",
+      "root": "compute/aks-microservices-service-mesh/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -370,6 +370,7 @@
         "enable_auto_scaling",
         "enable_ingress_gateway",
         "environment",
+        "istio_revisions",
         "location",
         "log_retention_days",
         "node_max_count",
@@ -388,10 +389,10 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "b41b688b982e390614cb30ad53928d207292a9520593cd8775bf6376d33e9b40"
+      "input_sha256": "51b517b7c965f61433333265c5027dac4e773f66299be69f4a80e39c21aa776e"
     },
     {
-      "root": "compute/aks-secure-baseline-pci",
+      "root": "compute/aks-secure-baseline-pci/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -419,7 +420,7 @@
       "input_sha256": "7126c33ccdaac3011e1936fb3772843e9541d81da31c328a29a226f5e4268e19"
     },
     {
-      "root": "compute/azure-container-apps-jobs",
+      "root": "compute/azure-container-apps-jobs/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -432,7 +433,7 @@
       "input_sha256": "35da4d6ea1fb6d62407f39668fb0855ea3d975b2758c7f55d8bdd59ed0bab0ea"
     },
     {
-      "root": "compute/azure-virtual-desktop",
+      "root": "compute/azure-virtual-desktop/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -460,7 +461,7 @@
       "input_sha256": "5e26f2c8c8495419f8d567066e6041f1c951bccca8fc5183230e694285de8ac5"
     },
     {
-      "root": "compute/batch-processing-azure-batch",
+      "root": "compute/batch-processing-azure-batch/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -500,7 +501,7 @@
       "input_sha256": "15f21069cb7aade16ab109519ee7b76a395b84f391625216a8eb8337ecfb8ab3"
     },
     {
-      "root": "compute/container-apps-microservices",
+      "root": "compute/container-apps-microservices/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -524,7 +525,7 @@
       "input_sha256": "55e262bc05eb954e6db4c34c90ffc633df044907290a28a85317bd0f5ac2234d"
     },
     {
-      "root": "compute/functions-durable",
+      "root": "compute/functions-durable/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -541,7 +542,7 @@
       "input_sha256": "ebbfbead093fb2600af9f9491dfd698a6588f5339976d6bbef17e0eed55d0ec2"
     },
     {
-      "root": "compute/functions-flex-consumption",
+      "root": "compute/functions-flex-consumption/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -559,7 +560,7 @@
       "input_sha256": "d10401a69b588946ed8a2e3150dd10efe5b90cd07b76f7a5efd19e12de6380e7"
     },
     {
-      "root": "compute/quantum-classical-integration",
+      "root": "compute/quantum-classical-integration/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -576,7 +577,7 @@
       "input_sha256": "22cdf73b50364488d79fb46a27292927b1aca233f2ad9d79a40f0ee386054201"
     },
     {
-      "root": "compute/service-fabric-managed",
+      "root": "compute/service-fabric-managed/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -596,7 +597,7 @@
       "input_sha256": "81803fed42ac61fa6683f98e6dd6f554c07a169723abd476add05b116644cff9"
     },
     {
-      "root": "data/cosmos-db-multi-region",
+      "root": "data/cosmos-db-multi-region/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -620,7 +621,7 @@
       "input_sha256": "5bdbd2d2085790f5206ec98c1ff48c2473fc5b52d30a91fe19465cf00d3e1e7f"
     },
     {
-      "root": "data/cosmos-db-serverless",
+      "root": "data/cosmos-db-serverless/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -637,7 +638,7 @@
       "input_sha256": "7301acbd906f7911469aaa6831738daf30259bafcf4d58cab92e1c2fff6b3a0b"
     },
     {
-      "root": "data/data-lake-with-azure-data-lake-storage",
+      "root": "data/data-lake-with-azure-data-lake-storage/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -658,7 +659,7 @@
       "input_sha256": "ee66dc712bb4d6425b6a5c420c088ca6f17e7435ee7baa415b57da6863c32c23"
     },
     {
-      "root": "data/databricks-unity-catalog",
+      "root": "data/databricks-unity-catalog/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -679,7 +680,7 @@
       "input_sha256": "9f60dba1d83d15de53478e3875c8bf248240fb9b7e9d6d65019beb0e7ec933ae"
     },
     {
-      "root": "data/event-hubs-capture",
+      "root": "data/event-hubs-capture/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -698,7 +699,7 @@
       "input_sha256": "559d0926a91f5217fcef3e49e54aecac07b08871238fdb900fedc6777853ddb8"
     },
     {
-      "root": "data/microsoft-fabric-analytics",
+      "root": "data/microsoft-fabric-analytics/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -713,7 +714,7 @@
       "input_sha256": "7e1c14ac25406d6dc7e28417f6c622e36e1fd6d62d4dfb55084deae0361fda88"
     },
     {
-      "root": "data/real-time-analytics-stream-analytics",
+      "root": "data/real-time-analytics-stream-analytics/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -752,7 +753,7 @@
       "input_sha256": "ddc5495b9666c3cb2664656d22326efbfc46fee71ef06a43ee486d6cd5c7bdf5"
     },
     {
-      "root": "data/synapse-analytics-end-to-end",
+      "root": "data/synapse-analytics-end-to-end/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -776,7 +777,7 @@
       "input_sha256": "c9d04c3ba5dae7271259b88aef4726df9b1c6a896781cae466c533ddf739ab85"
     },
     {
-      "root": "database/cache-aside-redis-postgresql",
+      "root": "database/cache-aside-redis-postgresql/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -792,7 +793,7 @@
       "input_sha256": "c0c3916c560c4b23b7ecd53e8dfc0a7deb7865fce53c5974ee09691c4bc5b551"
     },
     {
-      "root": "database/event-driven-redis-cosmos",
+      "root": "database/event-driven-redis-cosmos/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -806,7 +807,7 @@
       "input_sha256": "dd4d9c2978653bf856c1b206dd33b871d95204ea6adb20e9a977b6c2a2c2f60d"
     },
     {
-      "root": "database/mariadb",
+      "root": "database/mariadb/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -829,7 +830,7 @@
       "input_sha256": "732b8feb6e534ae33b8cceff6784f9a635926efc4797e278e590a66c2145429c"
     },
     {
-      "root": "database/sql-database-security-module",
+      "root": "database/sql-database-security-module/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -852,7 +853,7 @@
       "input_sha256": "f5f59db8a4e15431632caedaaeebb333ea17432b6e0407df9b527335edd01669"
     },
     {
-      "root": "database/sql-ledger",
+      "root": "database/sql-ledger/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -872,7 +873,7 @@
       "input_sha256": "36f055b54e0fa47ae7504ffd469200b28fb65dce822699f622a33c3d093703d9"
     },
     {
-      "root": "database/write-through-redis-sql",
+      "root": "database/write-through-redis-sql/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -888,7 +889,25 @@
       "input_sha256": "52866ee69ea00b8d234a4ab98c4738d51797544b502b868b0384fc8d7911fce6"
     },
     {
-      "root": "devops/acr-premium",
+      "root": "devops/acr-premium/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "cost_center",
+        "data_classification",
+        "environment",
+        "geo_replication_locations",
+        "location",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "66a90d735aeb3a29324951501922d487329bed7486d8c2a11fd2ae7db7242d64"
+    },
+    {
+      "root": "devops/acr-premium/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -906,7 +925,24 @@
       "input_sha256": "a2800b21d0058c3319ca600b9f0de01efdab0f6659e630e4892ac2d0ba900e3b"
     },
     {
-      "root": "devops/azure-dev-box",
+      "root": "devops/azure-dev-box/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "cost_center",
+        "data_classification",
+        "environment",
+        "location",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "fafa114c2b9ff6674aafae8b266b850b465f64125dbf1db7f48c84e591cf971a"
+    },
+    {
+      "root": "devops/azure-dev-box/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -923,7 +959,7 @@
       "input_sha256": "b650106ebab4660b7bf4f8fa29b7e90cc0f36ffc2d769193a973670ce2b54b0b"
     },
     {
-      "root": "devops/chaos-studio",
+      "root": "devops/chaos-studio/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -939,7 +975,40 @@
       "input_sha256": "c9da64725a05146d271ac70c8447de98d4476dcbe3b136442c44cd2721dab318"
     },
     {
-      "root": "devops/cicd-pipeline-azure-devops",
+      "root": "devops/cicd-pipeline-azure-devops/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "allowed_ip_addresses",
+        "app_service_sku",
+        "backup_retention_days",
+        "cost_center",
+        "deployment_slot_name",
+        "enable_app_service_logs",
+        "enable_auto_scaling",
+        "enable_deployment_slots",
+        "enable_key_vault",
+        "enable_monitoring",
+        "enable_sql_threat_detection",
+        "environment",
+        "location",
+        "log_retention_days",
+        "max_instances",
+        "min_instances",
+        "project_name",
+        "sql_admin_username",
+        "sql_database_sku",
+        "tags"
+      ],
+      "runtime_inputs": [
+        "sql_admin_password"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "13b1cb50176503c22fe142565a08c69da2e9453c9ee10fd816400982fe976709"
+    },
+    {
+      "root": "devops/cicd-pipeline-azure-devops/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -972,7 +1041,23 @@
       "input_sha256": "7c6234e34bf4eac9f2ae9a6f178d2332ea9eeb1debd54171f97c85a5aed5d3e2"
     },
     {
-      "root": "devops/deployment-environments",
+      "root": "devops/deployment-environments/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "cost_center",
+        "environment",
+        "location",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "fef54e5f46dce71bcd9febd1dae78e3b1986ce19acf319ef423967c30c6b7846"
+    },
+    {
+      "root": "devops/deployment-environments/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -988,7 +1073,7 @@
       "input_sha256": "c250d61f7d8238a0ec9957de2046db93621d2ef1dd5d0b9da1e6a8355a4bb966"
     },
     {
-      "root": "devops/grafana-prometheus",
+      "root": "devops/grafana-prometheus/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1008,7 +1093,7 @@
       "input_sha256": "841caf530f89f8443411a080605ee8aa422fcee3d43af65a2da82a207a496638"
     },
     {
-      "root": "devops/image-builder",
+      "root": "devops/image-builder/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1025,7 +1110,7 @@
       "input_sha256": "1cdd13df4b5465f0db64d85b632e897f1dda5031a3e5b9f6d2860cd49f6879eb"
     },
     {
-      "root": "devops/lab-services",
+      "root": "devops/lab-services/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1043,7 +1128,27 @@
       "input_sha256": "a87c2904f53534ea13023568c5f169aff7db182680e1d7fa19c377fd9950a0d9"
     },
     {
-      "root": "devops/monitor-alerts-action-groups",
+      "root": "devops/monitor-alerts-action-groups/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "alert_email_address",
+        "cost_center",
+        "data_classification",
+        "environment",
+        "location",
+        "log_analytics_sku",
+        "log_retention_days",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "23944f0d8b1b8ac325ab5032e3c474a1907ff34892d05473bed73da58fccc8bf"
+    },
+    {
+      "root": "devops/monitor-alerts-action-groups/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1063,7 +1168,7 @@
       "input_sha256": "e9b10cc58c5a17ce0471c7d3b9f5597714d4f014d0aad362b6768db21d711cb9"
     },
     {
-      "root": "devops/monitor-workbooks",
+      "root": "devops/monitor-workbooks/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1080,7 +1185,27 @@
       "input_sha256": "32a085423067edaa0c2716845434930f1caa11ddd57156164745743ebb158412"
     },
     {
-      "root": "devops/service-health-alerts",
+      "root": "devops/service-health-alerts/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "alert_email_address",
+        "cost_center",
+        "data_classification",
+        "environment",
+        "location",
+        "monitored_regions",
+        "monitored_services",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "ec5b510ecbb98ea8fb1ed1d1a526864d55ade84afe2ac3d1c64158a5de81203f"
+    },
+    {
+      "root": "devops/service-health-alerts/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1100,7 +1225,7 @@
       "input_sha256": "74e0f3884f7e7f19f19b99f0c3ddba958b12c511f4a573e68312d2d4fbb38c7a"
     },
     {
-      "root": "disaster-recovery/site-recovery",
+      "root": "disaster-recovery/site-recovery/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1117,7 +1242,24 @@
       "input_sha256": "1833401329592146673db9a5cfe7a051ea29dab80a3e62579df997bd8a32bfff"
     },
     {
-      "root": "governance/azure-advisor",
+      "root": "governance/azure-advisor/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "alert_email",
+        "cost_center",
+        "environment",
+        "location",
+        "owner",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "078259ddad24b91ec22fe3155e6b65f4373a0f810a99b38d70633c9bdba36413"
+    },
+    {
+      "root": "governance/azure-advisor/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1134,7 +1276,7 @@
       "input_sha256": "7ef7a9c76a419f94a07a3e2969d15df79e7222eee985ee6794c3102dd725dd07"
     },
     {
-      "root": "governance/azure-blueprints",
+      "root": "governance/azure-blueprints/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1150,7 +1292,7 @@
       "input_sha256": "2bc95a4d1eaaae9ea49be6fe01ab4c90c465dd5df26ef7fbc5077fef15948950"
     },
     {
-      "root": "governance/azure-lighthouse",
+      "root": "governance/azure-lighthouse/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1168,7 +1310,22 @@
       "input_sha256": "1a1a5db99a055702e817719fcce21069751845ed4848992f7f8fd86cd2b60c5e"
     },
     {
-      "root": "governance/azure-sandbox",
+      "root": "governance/azure-sandbox/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "location",
+        "modules",
+        "network_slot",
+        "prefix"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "a9f1474e05ef46466834ba2710b77763c3ede143f3b6a64fa87bacc0a41b51e8"
+    },
+    {
+      "root": "governance/azure-sandbox/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1183,7 +1340,7 @@
       "input_sha256": "363e451d29ecdae95431c99a462a9982fb39d08ee91d021d0ea2b2c013439f35"
     },
     {
-      "root": "governance/cost-management",
+      "root": "governance/cost-management/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1202,7 +1359,7 @@
       "input_sha256": "6a21e61bf2e742a47b855a83d0084bac0337a405f84408387080f87b2661cd66"
     },
     {
-      "root": "governance/management-groups",
+      "root": "governance/management-groups/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1218,7 +1375,7 @@
       "input_sha256": "98a82d26d780fde3ac9e7e61d30793df258ba070fb46faf78d93a05f11041b0e"
     },
     {
-      "root": "governance/policy-exemptions",
+      "root": "governance/policy-exemptions/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1234,7 +1391,7 @@
       "input_sha256": "89dc3826c0eba394fcd6bdcfc2936ad786fb0e774988b21419f99cc2adb9bd93"
     },
     {
-      "root": "governance/resource-graph",
+      "root": "governance/resource-graph/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1250,7 +1407,7 @@
       "input_sha256": "d6578c001f2c8f846c16ef84fbc9b66bdc9ef072daf30d00b128696b89dd6c6b"
     },
     {
-      "root": "hybrid/arc-kubernetes",
+      "root": "hybrid/arc-kubernetes/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1266,7 +1423,7 @@
       "input_sha256": "93aa5bae791ed97ed9e842baaf58fdea13c270407db4eef348b8d5a611b48853"
     },
     {
-      "root": "hybrid/arc-sql-server",
+      "root": "hybrid/arc-sql-server/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1282,7 +1439,7 @@
       "input_sha256": "1fe2e004b325a0e08fd9f0edf6b4b6bce33187a6335f240aedcbb82575a2ad88"
     },
     {
-      "root": "hybrid/azure-migrate",
+      "root": "hybrid/azure-migrate/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1298,7 +1455,7 @@
       "input_sha256": "0673117e558f366252ef787a8b2d5a5c04b1c0761693fef6ce653a26930b30d2"
     },
     {
-      "root": "industry/azure-arc",
+      "root": "industry/azure-arc/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1327,7 +1484,7 @@
       "input_sha256": "d8d0c67a6fd606f090f934029a1ead82477de8e616761888088d9557290b3472"
     },
     {
-      "root": "industry/azure-maps",
+      "root": "industry/azure-maps/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1345,7 +1502,7 @@
       "input_sha256": "99f19682879de1815409b5eb4e6794a180ab121aeed89e0d2d68b1f80a3ed35b"
     },
     {
-      "root": "industry/azure-orbital",
+      "root": "industry/azure-orbital/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1364,7 +1521,52 @@
       "input_sha256": "1d5d344f19f9a1add5d8a01e068d930ce2be461008c2ffd3a0ae66c380c770b3"
     },
     {
-      "root": "industry/gaming-backend",
+      "root": "industry/gaming-backend/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "aks_game_max_count",
+        "aks_game_min_count",
+        "aks_game_vm_size",
+        "aks_system_vm_size",
+        "apim_publisher_email",
+        "apim_publisher_name",
+        "apim_sku_name",
+        "cosmos_additional_regions",
+        "cosmos_consistency_level",
+        "cost_center",
+        "enable_api_management",
+        "enable_front_door",
+        "enable_web_pubsub",
+        "environment",
+        "eventhub_capacity",
+        "eventhub_message_retention",
+        "eventhub_partition_count",
+        "eventhub_sku",
+        "key_vault_sku",
+        "location",
+        "log_retention_days",
+        "owner",
+        "project_name",
+        "redis_capacity",
+        "redis_family",
+        "redis_sku_name",
+        "storage_replication_type",
+        "subnet_aks_prefix",
+        "subnet_apim_prefix",
+        "subnet_data_prefix",
+        "tags",
+        "vnet_address_space",
+        "web_pubsub_capacity",
+        "web_pubsub_sku"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "5f032b82bc0e15c34001b9a9d9b537a3a48b9f4bb61fae1b7c2bb52c18ab5e2a"
+    },
+    {
+      "root": "industry/gaming-backend/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1409,7 +1611,7 @@
       "input_sha256": "a8bc7c7787b5cb56dda999b27dc705ce9c9155dd63a810a384013a842d355042"
     },
     {
-      "root": "industry/iot-central",
+      "root": "industry/iot-central/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1429,7 +1631,7 @@
       "input_sha256": "506311c645b5b2dad1755026bcdaea5d177d8d07d17be936022d7acd7b0d22b7"
     },
     {
-      "root": "industry/iot-hub-architecture",
+      "root": "industry/iot-hub-architecture/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1455,7 +1657,7 @@
       "input_sha256": "faa81ef1753c50c4eb2272d03bdde8fe4b93529781302d74b1397bb09ce5d383"
     },
     {
-      "root": "industry/iot-hub-dps",
+      "root": "industry/iot-hub-dps/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1472,7 +1674,48 @@
       "input_sha256": "25d174bf1588a87cb5253aedf06f6d430a69642be6a40112a045f37c6abbf981"
     },
     {
-      "root": "industry/sap-on-azure",
+      "root": "industry/sap-on-azure/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "admin_username",
+        "anf_pool_size_tib",
+        "anf_service_level",
+        "app_server_count",
+        "app_vm_size",
+        "ascs_vm_size",
+        "enable_anf",
+        "enable_bastion",
+        "enable_ha",
+        "environment",
+        "hana_backup_disk_size_gb",
+        "hana_data_disk_size_gb",
+        "hana_log_disk_size_gb",
+        "hana_os_disk_size_gb",
+        "hana_shared_disk_size_gb",
+        "hana_vm_size",
+        "location",
+        "log_retention_days",
+        "project_name",
+        "sap_ascs_instance_num",
+        "sap_sid",
+        "subnet_anf_prefix",
+        "subnet_app_prefix",
+        "subnet_bastion_prefix",
+        "subnet_db_prefix",
+        "subnet_mgmt_prefix",
+        "tags",
+        "vnet_address_space"
+      ],
+      "runtime_inputs": [
+        "admin_ssh_public_key"
+      ],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "7ae93e9ae0855b3688d6d08541afdef9eb8750f4e56ce1e9a23e4e79120c9d87"
+    },
+    {
+      "root": "industry/sap-on-azure/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1513,7 +1756,7 @@
       "input_sha256": "c6827ecac7339bdd7e261b1c1dd587d060149ed3483a734d570ffa5de90fa45b"
     },
     {
-      "root": "integration/api-gateway-application-gateway",
+      "root": "integration/api-gateway-application-gateway/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1542,7 +1785,7 @@
       "input_sha256": "45566caa4bf61db4f2ad34a0c5b05963e848acbcb95ba014b53c25b6315954f0"
     },
     {
-      "root": "integration/apim-consumption",
+      "root": "integration/apim-consumption/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1561,7 +1804,7 @@
       "input_sha256": "d1605741812bff48de009cffbf2c4e8d7cf751ddab7786377bd3a045f123386a"
     },
     {
-      "root": "integration/apim-developer-portal",
+      "root": "integration/apim-developer-portal/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1584,7 +1827,7 @@
       "input_sha256": "9cad727701bb948070056094f56e6fd517f78abf77d331906be0e7e377204e81"
     },
     {
-      "root": "integration/event-driven-architecture",
+      "root": "integration/event-driven-architecture/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1607,7 +1850,7 @@
       "input_sha256": "4e5b0e7308959f11bbacdc304978d2135991a562783c04a4be238c25261f1a69"
     },
     {
-      "root": "integration/event-hubs-functions-performance",
+      "root": "integration/event-hubs-functions-performance/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1640,7 +1883,7 @@
       "input_sha256": "2cda83795c7907177574f4133c1846661e2c189903cedcdaeb6ff6ede297c16f"
     },
     {
-      "root": "integration/logic-apps-standard",
+      "root": "integration/logic-apps-standard/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1659,7 +1902,7 @@
       "input_sha256": "2b50e871254eb94a1d565f831f9fbe9af95805ba1bc5e032d95ac701b849ab6c"
     },
     {
-      "root": "integration/serverless-api",
+      "root": "integration/serverless-api/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1691,7 +1934,7 @@
       "input_sha256": "9dc691c6e631d594759625b8ca31e2485e037bf3bb354494ba96360955ef7ab4"
     },
     {
-      "root": "integration/service-bus-dlq",
+      "root": "integration/service-bus-dlq/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1709,7 +1952,7 @@
       "input_sha256": "95100f198d4b817cc01575ca166c105860a0217b83e8272d12050f6ee38215a9"
     },
     {
-      "root": "networking/agic-aks",
+      "root": "networking/agic-aks/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1727,7 +1970,7 @@
       "input_sha256": "2cc4e6520ba96f04e16cf0c0734915b020356063ad8b2051c100777b032ccd23"
     },
     {
-      "root": "networking/azure-bastion",
+      "root": "networking/azure-bastion/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1748,7 +1991,7 @@
       "input_sha256": "f7b672c2aa9f55efb1b1e04f1ea480096bb8476cb0c871bd4b506e6f684d1ff6"
     },
     {
-      "root": "networking/firewall-premium",
+      "root": "networking/firewall-premium/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1765,7 +2008,7 @@
       "input_sha256": "377793d9a4064adf1c18a8e99f7e46c5da443ed4c8ce6f1a089b09c628bad745"
     },
     {
-      "root": "networking/hub-spoke-topology",
+      "root": "networking/hub-spoke-topology/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1793,7 +2036,7 @@
       "input_sha256": "7207ededce7abe09d9f6e234c18aaf4730e0a22fe660d00326e568383f3cd22b"
     },
     {
-      "root": "networking/ipv6-dual-stack",
+      "root": "networking/ipv6-dual-stack/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1811,7 +2054,7 @@
       "input_sha256": "7246f2d32d87093310a066a110c7362f9e36198809de4a9a9e5d77daeac0537b"
     },
     {
-      "root": "networking/network-security-module",
+      "root": "networking/network-security-module/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1828,7 +2071,7 @@
       "input_sha256": "216558d198ccb0213253b65d2aecae4f69aaa96025af7f1639341fcbe3716873"
     },
     {
-      "root": "networking/network-watcher",
+      "root": "networking/network-watcher/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1845,7 +2088,7 @@
       "input_sha256": "1d9cb8bb112d9ec105138be92fc6d23aa9c44bcc0579882307cf8653f1df361a"
     },
     {
-      "root": "networking/private-dns-zones",
+      "root": "networking/private-dns-zones/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1865,7 +2108,7 @@
       "input_sha256": "036cf1b92eba0da5f6b4eea491ccb0a57cf71b8568164e9b752968c6711f752c"
     },
     {
-      "root": "networking/private-endpoint-hub",
+      "root": "networking/private-endpoint-hub/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1889,7 +2132,7 @@
       "input_sha256": "af7946a607a65c77aac2c2b4044c5966cc85711eb58551f1445199090208ab62"
     },
     {
-      "root": "networking/private-link-service",
+      "root": "networking/private-link-service/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1906,7 +2149,7 @@
       "input_sha256": "fc871f07680d8d482813898ff1d8480e047ed6e0dc17977872f43bb59a842358"
     },
     {
-      "root": "networking/secure-hybrid-network",
+      "root": "networking/secure-hybrid-network/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1943,10 +2186,10 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "b07cb41840c4dcc34c5c5027c8165d4bd6789c1e39a5d0bfc3dffde85aaffb41"
+      "input_sha256": "0f2de62b3e0b2ec530ad71b017df07afad97e427d8dd0b030602e5acc856ae52"
     },
     {
-      "root": "networking/traffic-manager",
+      "root": "networking/traffic-manager/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1966,7 +2209,7 @@
       "input_sha256": "3acd10fcda86e91dfc8c14c806b389b7bc3c29f3eb9ff55ca820d22a8baea2fe"
     },
     {
-      "root": "security/defender-for-iot",
+      "root": "security/defender-for-iot/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -1983,7 +2226,27 @@
       "input_sha256": "02b680f9403d41e59b5cfa56185cae0d237885e83d460fda562fc417e4dd5a39"
     },
     {
-      "root": "security/managed-identity-federation",
+      "root": "security/managed-identity-federation/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "aks_oidc_issuer_url",
+        "cost_center",
+        "data_classification",
+        "environment",
+        "location",
+        "owner",
+        "service_account_name",
+        "service_account_namespace",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "0125819eb9a31fd75d3a8fc48ddfef26c8f518384b580f292bdd9895757fa199"
+    },
+    {
+      "root": "security/managed-identity-federation/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2003,7 +2266,40 @@
       "input_sha256": "cc5d0df72e2b0433b06406232984670ad383080391cf221f777250a6be3f8b3c"
     },
     {
-      "root": "security/zero-trust-network-firewall",
+      "root": "security/zero-trust-network-firewall/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "bastion_sku",
+        "bastion_subnet_prefix",
+        "cost_center",
+        "enable_bastion",
+        "enable_ddos_protection",
+        "enable_dns_proxy",
+        "enable_idps",
+        "enable_tls_inspection",
+        "environment",
+        "firewall_availability_zones",
+        "firewall_mgmt_subnet_prefix",
+        "firewall_sku_tier",
+        "firewall_subnet_prefix",
+        "hub_vnet_address_space",
+        "idps_mode",
+        "location",
+        "log_retention_days",
+        "management_subnet_prefix",
+        "owner",
+        "project_name",
+        "tags",
+        "workload_subnet_prefix"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "80a22e1bfd3a09423d3709832d906dc8e898a66fe56fd248963cddf8e264a3f6"
+    },
+    {
+      "root": "security/zero-trust-network-firewall/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2036,7 +2332,29 @@
       "input_sha256": "78455827b3b665c665d334fc2c8ffbd85f4f3162fdceb6115faecff9b9849480"
     },
     {
-      "root": "storage/azure-netapp-files",
+      "root": "storage/azure-netapp-files/AVM_Terraform",
+      "status": "passed",
+      "diagnostics": [],
+      "inputs": [
+        "address_space",
+        "cost_center",
+        "data_classification",
+        "environment",
+        "location",
+        "netapp_subnet_prefix",
+        "owner",
+        "pool_size_tib",
+        "service_level",
+        "volume_size_gb",
+        "workload"
+      ],
+      "runtime_inputs": [],
+      "unknown": [],
+      "missing": [],
+      "input_sha256": "4a5111f033f84904a9f44d425e087d98fbce2b943c737a4f685ce85032d4bc16"
+    },
+    {
+      "root": "storage/azure-netapp-files/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2058,7 +2376,7 @@
       "input_sha256": "d84a1531f4cef5e3dc7fe57c3e24d068297ab7934a8e6665c9c97dbfad0e8f0d"
     },
     {
-      "root": "storage/storage-lifecycle-mgmt",
+      "root": "storage/storage-lifecycle-mgmt/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2075,7 +2393,7 @@
       "input_sha256": "cf6d60703be2990a2534d985ee8730f630f5fb9bc692c57318ab72ed6439aeb2"
     },
     {
-      "root": "web/app-service-autoscale",
+      "root": "web/app-service-autoscale/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2095,7 +2413,7 @@
       "input_sha256": "5b9ccd103a4151191abe8f8044ea62b0ac78c1fff7593c2206c2cc5d0dceedb1"
     },
     {
-      "root": "web/app-service-landing-zone",
+      "root": "web/app-service-landing-zone/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2107,7 +2425,7 @@
       "input_sha256": "2a71835e5b17378b51e9d3e02242f19c8e7154c4a93e71763bf38eeab3636cb0"
     },
     {
-      "root": "web/azure-web-pubsub",
+      "root": "web/azure-web-pubsub/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2126,7 +2444,7 @@
       "input_sha256": "88613f197725ca8e8c6e78fa750b27cc93bc5aa7d4d219ca47376abaa70b5935"
     },
     {
-      "root": "web/basic-web-application",
+      "root": "web/basic-web-application/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2155,7 +2473,7 @@
       "input_sha256": "9d75bb71546ee09d93393b59c26cbd72e555683a063295a376d4b66182faa861"
     },
     {
-      "root": "web/moodle-netapp-files",
+      "root": "web/moodle-netapp-files/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2183,7 +2501,7 @@
       "input_sha256": "df8e8d1b164596d9d915870e974f2ad463792133f05cc5b04635b735b0b7ac7b"
     },
     {
-      "root": "web/multi-region-web-app",
+      "root": "web/multi-region-web-app/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2215,7 +2533,7 @@
       "input_sha256": "4077d0013545cdf4e0d601d38d58b14b57dcbb143a0d5892362fe9cc4dc8eb16"
     },
     {
-      "root": "web/static-web-apps-hybrid",
+      "root": "web/static-web-apps-hybrid/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2233,7 +2551,7 @@
       "input_sha256": "e11ad4b8d459a6dd6ccaa30bfb0d917aeccf001aeb6592aa8fee380ee1a823e7"
     },
     {
-      "root": "web/static-website",
+      "root": "web/static-website/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2253,7 +2571,7 @@
       "input_sha256": "dd3468c979ed92cd90a280fade9e6cd91edf1c0a49760ac722096e0a8d335ff1"
     },
     {
-      "root": "web/wordpress-aks",
+      "root": "web/wordpress-aks/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2273,7 +2591,7 @@
       "input_sha256": "fa2a9943eba8ec2e9086d62a7b198c3b088d7b091edd742a188a9bfb1cf476fa"
     },
     {
-      "root": "web/wordpress-app-service",
+      "root": "web/wordpress-app-service/terraform",
       "status": "passed",
       "diagnostics": [],
       "inputs": [
@@ -2293,7 +2611,7 @@
     }
   ],
   "credential_scan": {
-    "terraform_files": 1807,
+    "terraform_files": 3231,
     "findings": [],
     "scope": "Literal credential-shaped provider arguments and nonempty secret-shaped input defaults."
   }
