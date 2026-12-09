@@ -8,6 +8,8 @@ It implements the single-gateway, single-OpenAI-account usage and optional audit
 
 The opt-in [external Entra authentication variant](EXTERNAL_AUTH.md) adds a separate route for an application in a designated tenant. APIM validates its token and uses a managed identity for inference.
 
+The [optional model routing variant](MODEL_ROUTING.md) stages a second regional deployment and selects it for one APIM subscription. The public chat URL stays the same during promotion and rollback.
+
 ## Deployed behavior
 
 | Setting | Enabled behavior |

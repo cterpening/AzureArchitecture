@@ -308,6 +308,50 @@ resource entraChat 'Microsoft.ApiManagement/service/apis/operations@2024-05-01' 
   dependsOn: [entraPolicy]
 }
 
+@sealed()
+type modelRoutingConfig = {
+  @minLength(1)
+  modelName: string
+  @minLength(1)
+  modelVersion: string
+  @minValue(1)
+  capacityTpmThousands: int
+  canarySubscriptionId: applicationGuid
+  useCandidate: bool?
+}
+
+@description('Optional same-account candidate deployment and APIM subscription route. Omit useCandidate to stage it on primary traffic.')
+param modelRouting modelRoutingConfig?
+
+var routingPolicyText = loadTextContent('../model-routing-policy.xml')
+var routingPolicyActivation = replace(routingPolicyText, '__CANARY_ENABLED__', (modelRouting.?useCandidate ?? false) ? 'true' : 'false')
+
+resource modelRoutingPolicy 'Microsoft.ApiManagement/service/apis/operations/policies@2024-05-01' = if (modelRouting != null) {
+  parent: chat
+  name: 'policy'
+  properties: {
+    format: 'rawxml'
+    value: replace(routingPolicyActivation, '__CANARY_SUBSCRIPTION__', uriComponent(toLower(modelRouting.?canarySubscriptionId ?? '')))
+  }
+}
+
+resource candidateDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-05-01' = if (modelRouting != null) {
+  parent: openAiAccount
+  name: 'chat-candidate'
+  sku: {
+    name: 'Standard'
+    capacity: modelRouting!.capacityTpmThousands
+  }
+  properties: {
+    model: {
+      format: 'OpenAI'
+      name: modelRouting!.modelName
+      version: modelRouting!.modelVersion
+    }
+  }
+  dependsOn: [modelRoutingPolicy, gpt4Deployment]
+}
+
 // Diagnostic settings
 // ---------------------------------------------------------------------------
 

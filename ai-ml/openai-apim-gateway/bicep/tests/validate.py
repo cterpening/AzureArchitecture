@@ -53,6 +53,8 @@ def check(resources, enabled, content, limit):
         return [r for r in resources if r["type"] == type_name]
 
     apim = "Microsoft.ApiManagement/service"
+    assert not of_type(apim + "/apis/operations/policies")
+    assert len(of_type("Microsoft.CognitiveServices/accounts/deployments")) == 1
     api, = of_type(apim + "/apis")
     assert api["properties"]["path"] == "openai" and api["properties"]["subscriptionRequired"]
     assert "Microsoft.CognitiveServices/accounts" in api["properties"]["serviceUrl"] and "'/openai'" in api["properties"]["serviceUrl"]
@@ -130,6 +132,28 @@ def check_external(resources, tenant, audience, client):
     assert inbound[-1].attrib == {"resource": "https://cognitiveservices.azure.com", "ignore-error": "false"}
 
 
+def check_routing(resources, config, enabled):
+    deployments = {r["name"].split("/")[-1]: r for r in resources
+                   if r["type"] == "Microsoft.CognitiveServices/accounts/deployments"}
+    assert set(deployments) == {"gpt-4o", "chat-candidate"}
+    candidate = deployments["chat-candidate"]
+    assert candidate["sku"] == {"name": "Standard", "capacity": config["capacityTpmThousands"]}
+    assert candidate["properties"]["model"] == {
+        "format": "OpenAI", "name": config["modelName"], "version": config["modelVersion"]}
+    assert candidate["id"].rsplit("/", 1)[0] == deployments["gpt-4o"]["id"].rsplit("/", 1)[0]
+    policy, = [r for r in resources if r["type"] == "Microsoft.ApiManagement/service/apis/operations/policies"]
+    assert policy["name"].endswith("/azure-openai/chatcompletions_create/policy")
+    expected = (ROOT / "model-routing-policy.xml").read_text().replace("__CANARY_ENABLED__", str(enabled).lower())
+    expected = expected.replace("__CANARY_SUBSCRIPTION__", config["canarySubscriptionId"])
+    assert policy["properties"]["value"] == expected
+    inbound = ET.fromstring(policy["properties"]["value"]).find("inbound")
+    assert [p.tag for p in inbound] == ["base", "choose"]
+    reject, canary = inbound.find("choose").findall("when")
+    assert reject.find("return-response/set-status").get("code") == "404"
+    assert canary.find("rewrite-uri").get("template") == "/deployments/chat-candidate/chat/completions"
+    assert canary.find("set-query-parameter").attrib == {"name": "api-version", "exists-action": "override"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bicep", default="bicep")
@@ -138,7 +162,7 @@ def main():
         temp = Path(temp)
         directory = temp / "bicep"
         directory.mkdir()
-        for name in ["gateway-policy.xml", "entra-policy.xml", "http-log-settings.json"]:
+        for name in ["gateway-policy.xml", "entra-policy.xml", "model-routing-policy.xml", "http-log-settings.json"]:
             shutil.copyfile(ROOT / name, temp / name)
         shutil.copytree(ROOT / "queries", temp / "queries")
         shutil.copyfile(ROOT / "bicep/main.bicep", directory / "main.bicep")
@@ -149,6 +173,7 @@ def main():
         assert "namedValueKey" in decl["apiPolicy"]["dependsOn"]
         assert "apimInferenceRole" in decl["entraPolicy"]["dependsOn"]
         assert "entraPolicy" in decl["entraChat"]["dependsOn"]
+        assert {"modelRoutingPolicy", "gpt4Deployment"} <= set(decl["candidateDeployment"]["dependsOn"])
         sample = {k:v["value"] for k, v in json.loads((ROOT / "bicep/parameters.example.json").read_text())["parameters"].items()}
         check(evaluate(binary, directory, "sample", sample), True, False, 10000)
         check(evaluate(binary, directory, "content", {**sample, "captureMessageContent": True, "tokenLimitPerMinute": 2500}), True, True, 2500)
@@ -156,6 +181,13 @@ def main():
         config = {key: f"00000000-0000-0000-0000-0000000000{v}" for key, v in [("tenantId", 11), ("audience", 22), ("clientId", 33)]}
         resources = evaluate(binary, directory, "external", {**sample, "externalEntra": config, "tokenLimitPerMinute": 1800})
         check_external(resources, config["tenantId"], config["audience"], config["clientId"])
+        routing = {"modelName": "gpt-5.1", "modelVersion": "2025-11-13", "capacityTpmThousands": 10,
+                   "canarySubscriptionId": "00000000-0000-0000-0000-000000000044"}
+        check_routing(evaluate(binary, directory, "staged", {**sample, "modelRouting": routing}), routing, False)
+        combined = evaluate(binary, directory, "combined", {**sample, "modelRouting": {**routing, "useCandidate": True},
+                            "externalEntra": config, "tokenLimitPerMinute": 1800})
+        check_routing(combined, routing, True)
+        check_external(combined, config["tenantId"], config["audience"], config["clientId"])
         xml = (ROOT / "gateway-policy.xml").read_text().replace("__TOKEN_LIMIT__", "10000")
         try:
             policy_contract(xml.replace("&amp;&amp;", "&&"), 10000)
@@ -163,7 +195,7 @@ def main():
             pass
         else:
             raise AssertionError("Invalid XML escaped the policy check")
-    print("Bicep compiled; four ARM snapshots, shared policy assertions and malformed XML negative control passed.")
+    print("Bicep compiled; six ARM snapshots, shared policy assertions and malformed XML negative control passed.")
 
 
 if __name__ == "__main__":

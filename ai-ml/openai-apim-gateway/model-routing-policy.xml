@@ -1,0 +1,19 @@
+<policies>
+  <inbound>
+    <base />
+    <choose>
+      <when condition='@(context.Request.MatchedParameters["deployment-id"] != "gpt-4o")'>
+        <return-response><set-status code="404" reason="Unknown public deployment" /></return-response>
+      </when>
+      <when condition='@(__CANARY_ENABLED__ &amp;&amp; context.Subscription.Id.ToLowerInvariant() == "__CANARY_SUBSCRIPTION__")'>
+        <rewrite-uri template="/deployments/chat-candidate/chat/completions" copy-unmatched-params="true" />
+        <set-query-parameter name="api-version" exists-action="override">
+          <value>@(context.Request.OriginalUrl.Query.GetValueOrDefault("api-version", ""))</value>
+        </set-query-parameter>
+      </when>
+    </choose>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

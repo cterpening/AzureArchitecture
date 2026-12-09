@@ -32,6 +32,7 @@ run "token_metadata_without_message_content" {
 
   assert {
     condition = (
+      length(azurerm_cognitive_deployment.candidate) == 0 && length(azurerm_api_management_api_operation_policy.model_routing) == 0 &&
       length(azurerm_api_management_api.entra) == 0 && length(azurerm_role_assignment.apim_inference) == 0 &&
       azurerm_api_management_api.openai.path == "openai" && azurerm_api_management_api.openai.subscription_required &&
       azurerm_api_management_api.openai.service_url == "https://lab.openai.azure.com/openai" &&
@@ -101,6 +102,67 @@ run "reject_ambiguous_tenant" {
     }
   }
   expect_failures = [var.external_entra]
+}
+
+
+run "stage_without_switching_traffic" {
+  command = plan
+  variables {
+    model_routing = {
+      model_name             = "gpt-4o"
+      model_version          = "2024-11-20"
+      capacity_tpm_thousands = 5
+      canary_subscription_id = "00000000-0000-0000-0000-000000000044"
+    }
+  }
+  assert {
+    condition = (
+      azurerm_cognitive_deployment.candidate[0].name == "chat-candidate" &&
+      azurerm_cognitive_deployment.candidate[0].cognitive_account_id == azurerm_cognitive_account.openai.id &&
+      azurerm_cognitive_deployment.candidate[0].scale[0].type == "Standard" &&
+      azurerm_cognitive_deployment.candidate[0].scale[0].capacity == 5 &&
+      azurerm_api_management_api_operation_policy.model_routing[0].operation_id == azurerm_api_management_api_operation.chat.operation_id &&
+      azurerm_api_management_api_operation_policy.model_routing[0].xml_content == replace(replace(file("model-routing-policy.xml"),
+      "__CANARY_ENABLED__", "false"), "__CANARY_SUBSCRIPTION__", var.model_routing.canary_subscription_id)
+    )
+    error_message = "Stage a regional deployment on the same account while all public traffic stays on the original alias."
+  }
+}
+
+run "send_only_selected_subscription_to_candidate" {
+  command = plan
+  variables {
+    model_routing = {
+      model_name             = "gpt-5.1"
+      model_version          = "2025-11-13"
+      capacity_tpm_thousands = 10
+      canary_subscription_id = "00000000-0000-0000-0000-000000000044"
+      use_candidate          = true
+    }
+  }
+  assert {
+    condition = (
+      azurerm_cognitive_deployment.candidate[0].model[0].name == var.model_routing.model_name &&
+      azurerm_cognitive_deployment.candidate[0].model[0].version == var.model_routing.model_version &&
+      azurerm_cognitive_deployment.gpt4.name == "gpt-4o" && azurerm_api_management_api.openai.subscription_required &&
+      azurerm_api_management_api_operation_policy.model_routing[0].xml_content == replace(replace(file("model-routing-policy.xml"),
+      "__CANARY_ENABLED__", "true"), "__CANARY_SUBSCRIPTION__", var.model_routing.canary_subscription_id)
+    )
+    error_message = "Keep the original deployment and choose the configured alternate model via the authenticated subscription."
+  }
+}
+
+run "reject_invalid_candidate_capacity" {
+  command = plan
+  variables {
+    model_routing = {
+      model_name             = "gpt-4o"
+      model_version          = "2024-11-20"
+      capacity_tpm_thousands = 0
+      canary_subscription_id = "00000000-0000-0000-0000-000000000044"
+    }
+  }
+  expect_failures = [var.model_routing]
 }
 
 run "approved_bounded_content_audit" {

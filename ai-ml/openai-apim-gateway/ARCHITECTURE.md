@@ -26,6 +26,17 @@ flowchart LR
 
 The external route binds the tenant, audience, client ID, app-only token type and application role before forwarding. The gateway replaces inbound credentials with an inference token for its own identity. Keep policy editing and the API's app role assignments restricted to their respective owners. [Setup, local checks and adoption](EXTERNAL_AUTH.md)
 
+## Per-subscription deployment routing
+
+```mermaid
+flowchart LR
+    Clients["Chat clients using the primary public alias"] -->|Subscription key| Gate["APIM authenticates and checks the alias"]
+    Gate -->|Default and staged traffic| Primary["gpt-4o deployment"]
+    Gate -->|Selected subscription when enabled| Candidate["chat-candidate deployment"]
+```
+
+The operation policy inherits the API-level limits and backend authentication. It checks the requested deployment ID, identifies the canary from the authenticated APIM subscription and preserves the API version during the candidate rewrite. Both deployments occupy one Regional Standard model account. The optional external-tenant API retains its fixed primary route. [Rollout and rollback](MODEL_ROUTING.md)
+
 ## Collection and attribution
 
 The APIM diagnostic export delivers resource-specific gateway request logs and language-model usage records to one Log Analytics workspace. The API-level Azure Monitor logger samples 100 percent of requests. General HTTP body capture is zero on the frontend and the backend. No general HTTP headers are selected. The query-string subscription key is masked and full client IP logging is disabled for this API diagnostic. The default LLM diagnostic activates token metadata and omits prompt/completion capture settings. In an existing tenant, inspect inherited policies and independently managed loggers for any additional collection.
