@@ -3,7 +3,6 @@
 # ---------------------------------------------------------------------------
 
 resource "azurerm_log_analytics_workspace" "main" {
-  count               = var.enable_monitoring ? 1 : 0
   name                = "log-${var.workload}-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
@@ -23,15 +22,17 @@ resource "azurerm_user_assigned_identity" "main" {
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-sentinel"
-  target_resource_id         = azurerm_sentinel_log_analytics_workspace_onboarding.main.id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+  target_resource_id         = "${azurerm_log_analytics_workspace.main.id}/providers/Microsoft.SecurityInsights/settings/SentinelHealth"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
 
   enabled_log {
     category_group = "allLogs"
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
+  depends_on = [azurerm_sentinel_log_analytics_workspace_onboarding.main]
+}
+
+moved {
+  from = azurerm_log_analytics_workspace.main[0]
+  to   = azurerm_log_analytics_workspace.main
 }

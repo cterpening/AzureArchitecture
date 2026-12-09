@@ -6,6 +6,9 @@ param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 param dataClassification string = 'Confidential'
 
+@description('Export Sentinel health and audit events to its workspace.')
+param enableMonitoring bool = true
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -41,4 +44,24 @@ resource sentinel 'Microsoft.OperationsManagement/solutions@2015-11-01-preview' 
     product: 'OMSGallery/SecurityInsights'
     promotionCode: ''
   }
+}
+
+resource healthSettings 'Microsoft.SecurityInsights/settings@2023-09-01-preview' existing = {
+  scope: logAnalytics
+  name: 'SentinelHealth'
+}
+
+resource healthDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableMonitoring) {
+  scope: healthSettings
+  name: 'diag-azure-sentinel'
+  properties: {
+    workspaceId: logAnalytics.id
+    logs: [
+      {
+        categoryGroup: 'allLogs'
+        enabled: true
+      }
+    ]
+  }
+  dependsOn: [sentinel]
 }

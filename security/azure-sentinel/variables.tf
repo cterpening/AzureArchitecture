@@ -23,7 +23,7 @@ variable "cost_center" {
 }
 
 variable "enable_monitoring" {
-  description = "Enable Log Analytics workspace, diagnostics, and monitoring resources (CAF optional)."
+  description = "Export Sentinel health and audit events and create the optional monitoring identity. Sentinel always requires its workspace."
   type        = bool
   default     = true
 }

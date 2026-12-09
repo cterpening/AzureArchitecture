@@ -20,6 +20,11 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
+data "azurerm_monitor_diagnostic_categories" "workload" {
+  count       = var.enable_monitoring ? 1 : 0
+  resource_id = azurerm_attestation_provider.main.id
+}
+
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-attestation"
@@ -30,8 +35,11 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
     category_group = "allLogs"
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  dynamic "metric" {
+    for_each = contains(data.azurerm_monitor_diagnostic_categories.workload[0].metrics, "AllMetrics") ? ["AllMetrics"] : []
+    content {
+      category = metric.value
+      enabled  = true
+    }
   }
 }

@@ -1,4 +1,10 @@
 {
+  "compute/azure-kubernetes-fleet": {
+    "resources": "azurerm_kubernetes_fleet_manager",
+    "requires": "(?s)\\A(?!.*\\bhub_profile\\s*\\{)",
+    "reason": "This fleet has no hub cluster. The documented Kubernetes and hub agent log categories require a hub. Management operations appear in the subscription activity log.",
+    "source": "https://learn.microsoft.com/azure/kubernetes-fleet/concepts-choosing-fleet"
+  },
   "compute/service-fabric-managed": {
     "resources": "azurerm_service_fabric_managed_cluster",
     "reason": "Service Fabric cluster events and performance counters require node-level collection. Azure Monitor does not collect cluster resource logs or platform metrics.",

@@ -13,14 +13,22 @@ resource "azurerm_log_analytics_workspace" "main" {
   tags                = local.tags
 }
 
+data "azurerm_monitor_diagnostic_categories" "workload" {
+  count       = var.enable_monitoring ? 1 : 0
+  resource_id = azurerm_orbital_spacecraft.main.id
+}
+
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-azure-orbital"
   target_resource_id         = azurerm_orbital_spacecraft.main.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
-  enabled_log {
-    category_group = "allLogs"
+  dynamic "enabled_log" {
+    for_each = toset(data.azurerm_monitor_diagnostic_categories.workload[0].log_category_types)
+    content {
+      category = enabled_log.value
+    }
   }
 
   metric {

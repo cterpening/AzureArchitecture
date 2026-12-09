@@ -25,6 +25,9 @@ param owner string = 'Platform-Team'
 @description('Cost center tag value')
 param costCenter string = 'Engineering'
 
+@description('Export platform metrics only when this fleet advertises AllMetrics in its diagnostic categories.')
+param exportFleetMetrics bool = false
+
 var fleetName = 'fleet-${projectName}-${environment}-${resourceSuffix}'
 var logAnalyticsName = 'log-${projectName}-${environment}-${resourceSuffix}'
 
@@ -75,12 +78,12 @@ resource diagnosticSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
         enabled: true
       }
     ]
-    metrics: [
+    metrics: exportFleetMetrics ? [
       {
         category: 'AllMetrics'
         enabled: true
       }
-    ]
+    ] : []
   }
 }
 

@@ -20,6 +20,11 @@ resource "azurerm_user_assigned_identity" "main" {
   tags                = local.common_tags
 }
 
+data "azurerm_monitor_diagnostic_categories" "workload" {
+  count       = var.enable_monitoring ? 1 : 0
+  resource_id = azurerm_kubernetes_fleet_manager.main.id
+}
+
 resource "azurerm_monitor_diagnostic_setting" "main" {
   count                      = var.enable_monitoring ? 1 : 0
   name                       = "diag-aks-fleet-manager"
@@ -27,11 +32,21 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
 
   enabled_log {
-    category_group = "allLogs"
+    category = "kube-audit"
   }
 
-  metric {
-    category = "AllMetrics"
-    enabled  = true
+  dynamic "enabled_log" {
+    for_each = setsubtract(toset(data.azurerm_monitor_diagnostic_categories.workload[0].log_category_types), ["kube-audit"])
+    content {
+      category = enabled_log.value
+    }
+  }
+
+  dynamic "metric" {
+    for_each = contains(data.azurerm_monitor_diagnostic_categories.workload[0].metrics, "AllMetrics") ? ["AllMetrics"] : []
+    content {
+      category = metric.value
+      enabled  = true
+    }
   }
 }

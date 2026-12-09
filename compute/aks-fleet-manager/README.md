@@ -10,7 +10,7 @@ Deploys an **Azure Kubernetes Fleet Manager** hub cluster used to orchestrate up
 Resource Group
 ├── AKS Fleet Manager (hub cluster with DNS prefix)
 │   └── Fleet Members (0..n enrolled AKS clusters)
-└── Log Analytics Workspace (hub audit & metrics)
+└── Log Analytics Workspace (hub control-plane logs and any advertised metric export)
 ```
 
 ## CAF Compliance
