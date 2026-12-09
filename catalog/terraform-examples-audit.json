@@ -1507,6 +1507,7 @@
         "apim_rate_limit_period",
         "apim_sku",
         "apim_subscription_required",
+        "configure_api_backend",
         "cors_allowed_origins",
         "cosmos_container_name",
         "cosmos_database_name",
@@ -1516,6 +1517,7 @@
         "environment",
         "function_app_always_on",
         "function_app_plan_sku",
+        "function_key_revision",
         "location",
         "log_retention_days",
         "resource_prefix",
@@ -1524,7 +1526,7 @@
       "runtime_inputs": [],
       "unknown": [],
       "missing": [],
-      "input_sha256": "a98ab585915af7c6989f9a48a46bc8752bc63a8eaf865ee97fe03c9adb7d59e7"
+      "input_sha256": "9dc691c6e631d594759625b8ca31e2485e037bf3bb354494ba96360955ef7ab4"
     },
     {
       "root": "integration/service-bus-dlq",

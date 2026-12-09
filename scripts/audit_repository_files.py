@@ -97,7 +97,7 @@ def audit(root):
                 json.loads(path.read_text(encoding="utf-8-sig"))
             elif ext in {".yaml", ".yml"}:
                 list(yaml.safe_load_all(path.read_text(encoding="utf-8-sig")))
-            elif ext in {".svg", ".drawio", ".csproj"}:
+            elif ext in {".svg", ".drawio", ".csproj", ".xml"}:
                 tree = ET.parse(path)
                 if ext in {".svg", ".drawio"}:
                     links = [value for element in tree.iter() for key, value in element.attrib.items()

@@ -1,7 +1,7 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "5c5f6c84396a01fb5da33a968b2d77d43b539faf",
-  "checkedUtc": "2026-12-08T20:58:26+00:00",
+  "checkoutCommit": "50e821ba5d8ce520a565175f36eb3393b8b4b857",
+  "checkedUtc": "2026-12-09T00:30:52+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
     "files": 305,
@@ -12,20 +12,20 @@
     "legacyCompileFailures": 7,
     "checkedJsonSamples": 35,
     "legacyJsonSamples": 1,
-    "suitesPassed": 12,
-    "suites": 12,
-    "compilerWarningsAcrossInvocations": 138,
+    "suitesPassed": 13,
+    "suites": 13,
+    "compilerWarningsAcrossInvocations": 135,
     "warningsByCode": {
       "BCP037": 1,
       "BCP053": 1,
       "BCP081": 5,
       "BCP187": 1,
-      "BCP318": 28,
+      "BCP318": 27,
       "BCP334": 16,
       "adminusername-should-not-be-literal": 5,
       "no-hardcoded-env-urls": 10,
       "no-unnecessary-dependson": 2,
-      "no-unused-params": 57,
+      "no-unused-params": 55,
       "no-unused-vars": 8,
       "prefer-unquoted-property-names": 1,
       "use-resource-symbol-reference": 1,
@@ -46,6 +46,10 @@
     },
     {
       "path": "database/sql-database-security-module/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "integration/serverless-api/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -1823,10 +1827,7 @@
       "path": "integration/serverless-api/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "BCP318": 1,
-        "no-unused-params": 2
-      },
+      "warnings": {},
       "samples": {
         "parameters.example.json": "passed"
       },

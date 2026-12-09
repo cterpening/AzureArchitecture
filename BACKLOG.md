@@ -149,7 +149,8 @@ Patterns still needing assessment (prioritised by likely usage):
 
 ### App Service runtimes and provider compatibility
 
-- [ ] Choose the hosting plan for the [Serverless API](integration/serverless-api/README.md#hosting-and-runtime-support) before migrating beyond .NET 8. Flex Consumption supports .NET 10 on Linux. The current classic Consumption deployment requires a migration and cutover.
+- [x] Upgraded the [Serverless API](integration/serverless-api/README.md#hosting-and-runtime-support) to .NET 11 isolated and Linux Flex Consumption. The starter includes a side-by-side migration procedure for existing classic deployments.
+- [ ] Review the remaining [component lifecycle findings](catalog/component-lifecycle-review.md), starting with unavailable services and runtimes past end of support.
 - [ ] Confirm the [36 unresolved Azure Monitor category settings](catalog/diagnostic-category-review.md) against service-specific documentation or authorized deployment evidence.
 
 

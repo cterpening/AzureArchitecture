@@ -10,18 +10,19 @@ Run these Bash commands from this Bicep directory. An initial deployment with AP
 
 ```bash
 cp parameters.example.json parameters.json
-group=svrlessapi-rg
+group=svrlessapi-flex-staging-rg
+prefix=svrlessflex
 region=eastus
 az group create --name "$group" --location "$region"
 
 app=$(az deployment group create --resource-group "$group" --name serverless-host \
-  --template-file main.bicep --parameters @parameters.json location="$region" configureApiBackend=false \
+  --template-file main.bicep --parameters @parameters.json location="$region" resourcePrefix="$prefix" configureApiBackend=false \
   --query properties.outputs.functionAppName.value --output tsv)
 
 (cd ../examples && func azure functionapp publish "$app")
 
 az deployment group create --resource-group "$group" --name serverless-api \
-  --template-file main.bicep --parameters @parameters.json location="$region" configureApiBackend=true
+  --template-file main.bicep --parameters @parameters.json location="$region" resourcePrefix="$prefix" configureApiBackend=true
 ```
 
 If the host key is temporarily unavailable, check that the deployed host can access its storage account, allow time for RBAC propagation and repeat the last deployment. APIM keeps the default function host key in a secret named value. Redeploy the API configuration after rotating that key. The backend forwards it using `x-functions-key`. Key values stay out of template outputs.
@@ -43,7 +44,7 @@ The gateway exposes `GET /api/health`, `GET` and `POST /api/items`, and `GET`, `
 | `apimSku`, `apimSubscriptionRequired` | `Developer_1`, `true` | APIM SKU and client subscription requirement. |
 | `enableCosmosDb` | `false` | Provisions the account, database and container independently of telemetry. |
 
-For existing Y1 or Elastic Premium deployments, replace the old SKU parameter with `FC1`. The new plan and Function app have Flex-specific names and a new system-assigned principal. Use incremental deployment, publish and test the replacement, then cut over the API backend. Verify custom DNS, permissions and downstream consumers before retiring the old host and plan. Incremental deployment skips conditionally disabled resources from earlier deployments. Review or remove those separately if needed. [Flex Consumption migration guidance](https://learn.microsoft.com/azure/azure-functions/migration/migrate-plan-consumption-to-flex)
+For an existing Y1 or Elastic Premium deployment, stage FC1 in a **new resource group with a distinct prefix**. An incremental deployment can update a same-named live gateway or vault. This template manages the dedicated vault's access policies and reapplies its Function principal's grant. Reusing a vault can remove existing grants. Publish and test the separate app, verify its new identity, keys and downstream access, then switch traffic with the old gateway and app available for rollback. [Starter cutover procedure](../README.md#migrating-an-existing-classic-app) · [Microsoft migration guide](https://learn.microsoft.com/en-us/azure/azure-functions/migration/migrate-plan-consumption-to-flex)
 
 The host identity receives Storage Blob Data Owner on the dedicated storage account. The private `function-releases` container holds published packages. Flex deployment and host storage use managed identity. The template uses the deployment storage account's blob endpoint. The host's account-name shortcut targets public Azure and requires explicit service URI settings in sovereign clouds. [Identity-based host storage](https://learn.microsoft.com/azure/azure-functions/functions-reference#connecting-to-host-storage-with-an-identity)
 

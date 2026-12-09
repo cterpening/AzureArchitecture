@@ -14,6 +14,8 @@ Updated December 8, 2026. The application and its tests target **.NET 11**, usin
 
 The Terraform entry point and its example inputs are in this directory. Bicep deploys at resource-group scope. Both require an APIM publisher name and email. Check Flex availability in the target region and review the plan or Bicep what-if before deploying. The two implementations are alternative owners for a stack. [Terraform configuration](main.tf) · [Terraform input example](terraform.tfvars.example) · [Bicep instructions](bicep/README.md)
 
+AzureRM 4.58 requires an explicit subscription ID for a real plan or apply. With Azure CLI authentication, select the intended subscription, then set `$env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)` in PowerShell or `export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)` in Bash. The credential-free mock tests run separately. [AzureRM v4 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/4.0-upgrade-guide)
+
 The templates also accept `10.0` for a separately built .NET 10 application. Keep the default `11.0` for the example shipped here. Its project and test targets determine the framework used at build time.
 
 ## Migrating an existing classic app

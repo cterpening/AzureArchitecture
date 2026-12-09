@@ -5337,40 +5337,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0b06d67dfe663222c932382ca11637b018ce787752fb45232a239f533f791ede",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 35
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 35
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db.tf",
-          "line": 35
-        }
-      ],
+      "input_sha256": "32a2e1e6594a7257a608e10a8db74bf649ace7eac9748770c3d1ba94f48c2bd7",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "4.58.0",
         "hashicorp/random": "3.9.1"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
