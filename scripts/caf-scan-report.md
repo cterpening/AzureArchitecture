@@ -2,17 +2,17 @@
 
 **Generated:** 2026-12-09
 
-**Patterns scanned:** 276
+**Patterns scanned:** 278
 
-276 / 276 starters passed the applicable source checks.
+278 / 278 starters passed the applicable source checks.
 
 This scan checks each starter's root Terraform module for tag keys, a managed identity declaration and a diagnostic setting. Resource-level tag coverage, target eligibility and operational telemetry require separate verification.
 
 | Check | Declared | Reviewed exceptions | Missing |
 |---|---:|---:|---:|
-| All six CAF tag keys | 276 | 0 | 0 |
-| Managed identity | 275 | 1 | 0 |
-| Diagnostic setting | 243 | 33 | 0 |
+| All six CAF tag keys | 278 | 0 | 0 |
+| Managed identity | 277 | 1 | 0 |
+| Diagnostic setting | 246 | 32 | 0 |
 
 ## Per-pattern results
 
@@ -119,6 +119,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `database/sql-hyperscale` | Declared | Declared | Declared |
 | `database/sql-ledger` | Declared | Declared | Declared |
 | `database/sql-managed-instance` | Declared | Declared | Declared |
+| `database/write-through-redis-sql` | Declared | Declared | Declared |
 | `devops/acr-premium` | Declared | Declared | Declared |
 | `devops/acr-tasks` | Declared | Declared | Declared |
 | `devops/app-configuration-feature-flags` | Declared | Declared | Declared |
@@ -155,6 +156,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `governance/azure-blueprints` | Declared | Declared | Reviewed exception |
 | `governance/azure-lighthouse` | Declared | Declared | Reviewed exception |
 | `governance/azure-policy-initiatives` | Declared | Declared | Reviewed exception |
+| `governance/azure-sandbox` | Declared | Declared | Declared |
 | `governance/azure-tags-governance` | Declared | Declared | Reviewed exception |
 | `governance/cost-management` | Declared | Declared | Reviewed exception |
 | `governance/enterprise-scale-landing-zone` | Declared | Declared | Declared |
@@ -170,7 +172,7 @@ This scan checks each starter's root Terraform module for tag keys, a managed id
 | `hybrid/arc-enabled-sql` | Declared | Declared | Declared |
 | `hybrid/arc-kubernetes` | Declared | Declared | Reviewed exception |
 | `hybrid/arc-sql-server` | Declared | Declared | Reviewed exception |
-| `hybrid/azure-migrate` | Declared | Declared | Reviewed exception |
+| `hybrid/azure-migrate` | Declared | Declared | Declared |
 | `hybrid/azure-stack-hci` | Declared | Declared | Declared |
 | `hybrid/azure-vmware-solution` | Declared | Declared | Declared |
 | `industry/azure-arc` | Declared | Declared | Declared |
@@ -321,11 +323,10 @@ These decisions concern the primary workload in each starter. See Microsoft's [r
 - `hybrid/arc-data-services` — Microsoft.AzureArcData/dataControllers has no listed resource log or exportable metric. Arc data services has a separate log upload integration. [Microsoft Learn](https://learn.microsoft.com/azure/azure-arc/data/upload-logs)
 - `hybrid/arc-kubernetes` — The ARM deployment returns connection information and has an empty resources array. The starter does not register a connected cluster.
 - `hybrid/arc-sql-server` — The ARM deployment returns instance metadata and has an empty resources array. Arc SQL Server registration is external.
-- `hybrid/azure-migrate` — The primary workload is a Migrate project. The indexes do not list Microsoft.Migrate/migrateProjects. This exception covers the project only.
 - `networking/azure-firewall-manager` — The starter creates a firewall policy. Azure Firewall traffic logs are emitted by a separately deployed firewall.
 - `networking/azure-private-dns-resolver` — DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/dns/dns-security-policy)
 - `networking/azure-route-server` — Route Server exposes BGP route and peer metrics through Azure Monitor. The virtual hub metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/route-server/monitor-route-server)
-- `networking/dns-private-resolver` — DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/dns/dns-security-policy)
+- `networking/dns-private-resolver` — DNS query logging requires a resolver policy. The split-DNS option adds public and private records and a zone link. Private-zone capacity and query-volume metrics have no diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/en-us/azure/dns/monitor-dns-reference)
 - `networking/network-watcher` — The starter declares a flow-log resource for the regional watcher. The listed connection-monitor metrics apply to a separate child resource. [Microsoft Learn](https://learn.microsoft.com/azure/network-watcher/vnet-flow-logs-overview)
 - `networking/private-dns-zones` — The Private DNS zone has no listed resource logs and its platform metrics do not support diagnostic-settings export. [Microsoft Learn](https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privatednszones-metrics)
 - `networking/virtual-wan-hub-spoke` — This topology provisions the WAN, hub and spoke connections. Virtual WAN diagnostic logging applies to gateway or firewall resources outside this starter. [Microsoft Learn](https://learn.microsoft.com/azure/virtual-wan/monitor-virtual-wan)

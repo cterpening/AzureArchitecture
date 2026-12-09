@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     shutil.copy(Path(__file__).resolve().parents[1] / "main.bicep", work)
     params = work / "case.bicepparam"
-    params.write_text("using './main.bicep'\nparam additionalProjectTags = { Portfolio: 'Migration', Environment: 'other' }\n", encoding="utf-8")
+    params.write_text("using './main.bicep'\nparam enableUtilityBlobLogs = true\nparam additionalProjectTags = { Portfolio: 'Migration', Environment: 'other' }\n", encoding="utf-8")
     subprocess.run([cli, "snapshot", str(params), "--mode", "overwrite", "--resource-group", "rg-migrate",
                     "--location", "eastus2", "--subscription-id", "00000000-0000-0000-0000-000000000001"], check=True)
     snapshot = json.loads((work / "case.snapshot.json").read_text(encoding="utf-8-sig"))
@@ -24,4 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     tags = resources["microsoft.resources/tags"]
     assert tags["id"].lower() == project["id"].lower() + "/providers/microsoft.resources/tags/default"
     assert tags["properties"]["tags"]["Portfolio"] == "Migration" and tags["properties"]["tags"]["Environment"] == "dev"
-    print("Verified project, utility storage and project-scoped tags.")
+    diagnostic = resources["microsoft.insights/diagnosticsettings"]
+    assert diagnostic["id"].startswith(resources["microsoft.storage/storageaccounts"]["id"] + "/blobServices/default/")
+    assert {log["category"] for log in diagnostic["properties"]["logs"] if log["enabled"]} == {"StorageRead", "StorageWrite", "StorageDelete"}
+    print("Verified utility storage, project-scoped tags and Blob service logs.")

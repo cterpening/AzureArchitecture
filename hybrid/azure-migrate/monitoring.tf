@@ -15,3 +15,17 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 # Project diagnostics require a supported Azure Migrate resource and category in the target subscription.
+
+resource "azurerm_monitor_diagnostic_setting" "utility_blob" {
+  count                      = var.enable_monitoring && var.enable_utility_blob_logs ? 1 : 0
+  name                       = "diag-migrate-utility-blob"
+  target_resource_id         = "${azurerm_storage_account.this.id}/blobServices/default"
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main[0].id
+
+  dynamic "enabled_log" {
+    for_each = toset(["StorageRead", "StorageWrite", "StorageDelete"])
+    content {
+      category = enabled_log.value
+    }
+  }
+}

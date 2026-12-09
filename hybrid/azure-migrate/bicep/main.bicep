@@ -16,6 +16,9 @@ param costCenter string = 'CC-MIG-001'
 @description('Additional tags to retain on the migration project')
 param additionalProjectTags object = {}
 
+@description('Export read, write and delete operations on the utility Blob service to Log Analytics.')
+param enableUtilityBlobLogs bool = false
+
 var migrateProjectName = 'migproject-${workload}-${environment}'
 var logWorkspaceName = 'log-${workload}-${environment}'
 var storageAccountName = 'stmig${environment}${take(uniqueString(workload), 6)}'
@@ -68,6 +71,23 @@ resource projectTags 'Microsoft.Resources/tags@2021-04-01' = {
   scope: migrateProject
   properties: {
     tags: union(additionalProjectTags, tags)
+  }
+}
+
+resource utilityBlobs 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' existing = {
+  parent: storageAccount
+  name: 'default'
+}
+
+resource utilityLogs 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (enableUtilityBlobLogs) {
+  name: 'diag-migrate-utility-blob'
+  scope: utilityBlobs
+  properties: {
+    workspaceId: logWorkspace.id
+    logs: [for category in ['StorageRead', 'StorageWrite', 'StorageDelete']: {
+      category: category
+      enabled: true
+    }]
   }
 }
 

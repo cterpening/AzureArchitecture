@@ -45,3 +45,9 @@ variable "additional_project_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_utility_blob_logs" {
+  description = "Send utility Blob read, write and delete events to Log Analytics when monitoring is enabled."
+  type        = bool
+  default     = false
+}

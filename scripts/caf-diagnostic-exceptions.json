@@ -81,11 +81,6 @@
     "resources": "azurerm_resource_group_template_deployment",
     "reason": "The ARM deployment returns instance metadata and has an empty resources array. Arc SQL Server registration is external."
   },
-  "hybrid/azure-migrate": {
-    "resources": "azurerm_resource_group_template_deployment azurerm_storage_account",
-    "arm_types": "Microsoft.Migrate/MigrateProjects",
-    "reason": "The primary workload is a Migrate project. The indexes do not list Microsoft.Migrate/migrateProjects. This exception covers the project only."
-  },
   "networking/azure-firewall-manager": {
     "resources": "azurerm_firewall_policy",
     "reason": "The starter creates a firewall policy. Azure Firewall traffic logs are emitted by a separately deployed firewall."
@@ -101,9 +96,9 @@
     "source": "https://learn.microsoft.com/azure/route-server/monitor-route-server"
   },
   "networking/dns-private-resolver": {
-    "resources": "azurerm_private_dns_resolver azurerm_private_dns_resolver_dns_forwarding_ruleset azurerm_private_dns_resolver_forwarding_rule azurerm_private_dns_resolver_inbound_endpoint azurerm_private_dns_resolver_outbound_endpoint azurerm_private_dns_resolver_virtual_network_link azurerm_subnet azurerm_virtual_network random_string",
-    "reason": "DNS query logging is configured on a DNS resolver policy. The resolver platform metrics have no diagnostic-settings export.",
-    "source": "https://learn.microsoft.com/azure/dns/dns-security-policy"
+    "resources": "azurerm_dns_cname_record azurerm_private_dns_a_record azurerm_private_dns_resolver azurerm_private_dns_resolver_dns_forwarding_ruleset azurerm_private_dns_resolver_forwarding_rule azurerm_private_dns_resolver_inbound_endpoint azurerm_private_dns_resolver_outbound_endpoint azurerm_private_dns_resolver_virtual_network_link azurerm_private_dns_zone azurerm_private_dns_zone_virtual_network_link azurerm_subnet azurerm_virtual_network random_string",
+    "reason": "DNS query logging requires a resolver policy. The split-DNS option adds public and private records and a zone link. Private-zone capacity and query-volume metrics have no diagnostic-settings export.",
+    "source": "https://learn.microsoft.com/en-us/azure/dns/monitor-dns-reference"
   },
   "networking/network-watcher": {
     "resources": "azurerm_network_security_group azurerm_network_watcher azurerm_network_watcher_flow_log azurerm_storage_account azurerm_virtual_network",
