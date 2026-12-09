@@ -100,7 +100,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No starter couples Silk virtual SAN storage with Azure GPU virtual machines for inference."
+        "assessment": "No starter serves inference reads from a Silk Echo clone of live production data on Azure IaaS.",
+        "next_step": "Prototype inference reads from a Silk Echo clone. With a licensed Silk environment, compare clone freshness, inference latency and source-database load."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -337,7 +338,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/call-center-openai-analytics",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located."
+        "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located.",
+        "next_step": "Use a synthetic two-speaker recording to test transcription, speaker attribution and extraction of an agreed call outcome. Verify the same recording through the deployed speech and model endpoints."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -888,7 +890,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located."
+        "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located.",
+        "next_step": "Train independent models for two synthetic entities. Register both versions, verify entity-to-model routing and define the fallback for a new entity."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -958,7 +961,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No next-order forecasting training and prediction application was located."
+        "assessment": "No next-order forecasting training and prediction application was located.",
+        "next_step": "Build a time-ordered customer/SKU fixture. Train on earlier orders and compare predicted quantities with a last-order baseline on held-out orders."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1004,7 +1008,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located."
+        "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located.",
+        "next_step": "Use a synthetic call to exercise a Content Understanding analyzer, index its output, and verify that a retrieved insight points back to the source passage."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2323,7 +2328,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located."
+        "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located.",
+        "next_step": "Document a Data Guard migration rehearsal for the selected Oracle release. Confirm standby synchronization, role reversal and application reconnect in an authorized Oracle environment."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2345,7 +2351,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Exadata or Oracle Database@Azure migration implementation was located."
+        "assessment": "No Exadata or Oracle Database@Azure migration implementation was located.",
+        "next_step": "Prepare a Zero Downtime Migration precheck for one source and an Exadata Database@Azure target. Record consistency and cutover checks for a restored test database."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2785,7 +2792,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located."
+        "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located.",
+        "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2930,7 +2938,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Microsoft365DSC tenant-configuration pipeline was located."
+        "assessment": "No Microsoft365DSC tenant-configuration pipeline was located.",
+        "next_step": "Select one Microsoft365DSC resource, test the exported configuration diff with a sanitized fixture, and exercise staging promotion and rollback in an approved test tenant."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2976,7 +2985,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located."
+        "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located.",
+        "next_step": "Install Moodle against MySQL and a shared moodledata directory. Run two web instances, upload a course file on one and retrieve it on the other before exercising the NetApp mount."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3046,7 +3056,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located."
+        "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located.",
+        "next_step": "Use a synthetic disk image to test collection, independent digest verification and append-only custody records. The evidence owner must verify retention and handoff for the actual case."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3208,7 +3219,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located."
+        "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located.",
+        "next_step": "Capture a supported desktop Outlook sign-in procedure for a test mailbox. Verify MFA, mail delivery and the outcome when the sign-in policy denies access."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3230,7 +3242,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-mobile",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located."
+        "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located.",
+        "next_step": "Use an approved test device and mailbox to verify Outlook mobile discovery, MFA and synchronization under the intended hybrid Exchange policy."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3252,7 +3265,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No hybrid messaging browser access and multifactor authentication integration was located."
+        "assessment": "No hybrid messaging browser access and multifactor authentication integration was located.",
+        "next_step": "Map the published webmail endpoint and identity path. Verify a permitted browser session and a denied session against a test Exchange mailbox."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3274,7 +3288,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located."
+        "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located.",
+        "next_step": "Stage a replica domain controller against a disposable forest. Verify private DNS, replication and authentication when the primary site is unavailable."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3500,7 +3515,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe application refactoring and workload migration implementation was located."
+        "assessment": "No mainframe application refactoring and workload migration implementation was located.",
+        "next_step": "Choose one representative transaction and record expected outputs. Refactor the application path and compare replayed transactions against the source before any cutover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3522,7 +3538,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No IBM z/OS online transaction processing migration implementation was located."
+        "assessment": "No IBM z/OS online transaction processing migration implementation was located.",
+        "next_step": "Capture a sanitized z/OS transaction trace, implement its commit and rollback behavior on the target, and reconcile account balances and terminal responses."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3544,7 +3561,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/integrate-ibm-message-queues-azure",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located."
+        "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located.",
+        "next_step": "Connect an IBM MQ test queue to the selected Azure messaging path. Verify correlation IDs, acknowledgments, duplicate delivery and recovery after a disconnect."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3566,7 +3584,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located."
+        "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located.",
+        "next_step": "Select one representative dataset and copybook for a licensed LIBER*IRIS trial. Verify encoding, numeric fields, record counts and resumable transfer."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3588,7 +3607,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe replication path using the article's RDRS integration was located."
+        "assessment": "No mainframe replication path using the article's RDRS integration was located.",
+        "next_step": "Define an RDRS source and Azure target for a test table. Check initial copy, ordered changes and restart from the saved replication position."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3610,7 +3630,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Qlik replication configuration for a mainframe or midrange source was located."
+        "assessment": "No Qlik replication configuration for a mainframe or midrange source was located.",
+        "next_step": "Configure one licensed Qlik Replicate task. Verify full load and change capture, including a source update and recovery after interrupting the target."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3632,7 +3653,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Precisely Connect mainframe replication configuration was located."
+        "assessment": "No Precisely Connect mainframe replication configuration was located.",
+        "next_step": "Set up a Precisely Connect test capture and apply path. Compare a transaction sequence at both ends and verify restart preserves the capture position."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3654,7 +3676,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Skytap AIX target or AIX migration configuration was located."
+        "assessment": "No Skytap AIX target or AIX migration configuration was located.",
+        "next_step": "Inventory one AIX logical partition and its storage dependencies. Restore a permitted test image into Skytap and verify the application starts and sees its data."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3676,7 +3699,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No IBM i target and migration workflow on Skytap was located."
+        "assessment": "No IBM i target and migration workflow on Skytap was located.",
+        "next_step": "Record the IBM i save set and prerequisites for a test partition. Rehearse native restore into Skytap and verify objects, authorities and a sample job."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3698,7 +3722,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe data modernization pipeline for the article's source systems was located."
+        "assessment": "No mainframe data modernization pipeline for the article's source systems was located.",
+        "next_step": "Choose a source file or table and define its target schema. Reconcile an initial load and one incremental update, including source encoding and numeric precision."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3720,7 +3745,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe archive offload, conversion and Azure access workflow was located."
+        "assessment": "No mainframe archive offload, conversion and Azure access workflow was located.",
+        "next_step": "Move a synthetic archive with a manifest, check hashes and retention metadata, then retrieve and decode a named record through the documented restore path."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3766,7 +3792,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located."
+        "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located.",
+        "next_step": "Choose a batch job with known inputs, outputs and restart points. Reproduce its results on the target and test interruption before the next checkpoint."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3788,7 +3815,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No IMS rehosting implementation with Raincode and IMSql was located."
+        "assessment": "No IMS rehosting implementation with Raincode and IMSql was located.",
+        "next_step": "Select an IMS database description, program and representative transactions for a licensed IMSql trial. Compare segment traversal, updates and return codes."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3810,7 +3838,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Siemens Teamcenter deployment was located."
+        "assessment": "No Siemens Teamcenter deployment was located.",
+        "next_step": "Choose a supported Teamcenter release and database. Validate a client sign-in and a product revision through the web, enterprise and resource tiers in a licensed environment."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3832,7 +3861,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Teamcenter product lifecycle management platform with Azure NetApp Files was located."
+        "assessment": "No Teamcenter product lifecycle management platform with Azure NetApp Files was located.",
+        "next_step": "Identify the Teamcenter file volume, access identity and supported mount settings. Verify a sample file check-in and retrieval across application nodes using NetApp storage."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3854,7 +3884,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located."
+        "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located.",
+        "next_step": "Replay a synthetic player session with stalls and recovery. Verify event aggregation, the threshold alert and its association with the affected session."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4024,7 +4055,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/unix-migration/migrate-aix-azure-linux",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No workload transfer and conversion from AIX to Linux on Azure was located."
+        "assessment": "No workload transfer and conversion from AIX to Linux on Azure was located.",
+        "next_step": "Pick a representative AIX application and document binary, runtime and filesystem dependencies. Rebuild or replace them on RHEL and compare outputs with a reference run."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4296,7 +4328,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No sandbox provisioning workflow with the article's isolation, access and lifecycle controls was located."
+        "assessment": "The shared and optional application networks and selectable sandbox workloads have no matching modular deployment in the repository.",
+        "next_step": "Implement the shared VNet and one optional workload module with explicit dependencies. Test minimal and expanded configurations and teardown in a dedicated resource group."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4799,7 +4832,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located."
+        "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located.",
+        "next_step": "Package a small model as an edge module and test a model-version change, disconnected inference and delivery of buffered telemetry after reconnection."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5741,7 +5775,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No SAS analytics installation and its compute or storage layout was located."
+        "assessment": "No SAS analytics installation and its compute or storage layout was located.",
+        "next_step": "Choose SAS Grid or Viya, the licensed release and a representative SAS job. Verify supported compute/storage placement and measure data throughput under that job."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6285,7 +6320,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-governance-visualizer-accelerator",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located."
+        "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located.",
+        "next_step": "Pin the upstream Visualizer release, define its scheduled read-only identity and exercise report generation against a test management-group scope."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6661,7 +6697,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located."
+        "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located.",
+        "next_step": "Map one agency-approved telemetry use case to its required export, destination and evidence of receipt. Have the control owner validate the result against the applicable TIC profile."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6894,7 +6931,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located."
+        "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located.",
+        "next_step": "Select a supported SD-WAN edge and topology. Exercise route advertisement, withdrawal and failover between a test branch and spoke."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7671,7 +7709,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located."
+        "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located.",
+        "next_step": "Select an entitled Raincode compiler/runtime and a small COBOL fixture. Build and execute it on the target, then compare outputs and return codes with the source."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7693,7 +7732,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No federation and access control topology between AWS and Azure directory services was located."
+        "assessment": "No federation and access control topology between AWS and Azure directory services was located.",
+        "next_step": "Configure federation to a sandbox AWS account. Verify the assigned Entra user receives the expected AWS role and an unassigned user is denied."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8070,7 +8110,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/migration/sync-mainframe-data-with-azure",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe dataset synchronization path with the article's source connectors was located."
+        "assessment": "No mainframe dataset synchronization path with the article's source connectors was located.",
+        "next_step": "Choose the source-of-truth and direction for one table. Replay inserts, updates and deletes across an interrupted synchronization and reconcile both sides."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8114,9 +8155,11 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No complete N-tier application deployment with Windows VMs, load-balanced application tiers and the article's database topology was located."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "networking/nat-gateway-secure-egress"
+        ],
+        "assessment": "The article describes a single private Windows VM. The starter already provides the NAT gateway and Bastion path. The workload VM, managed data disk and RDP restriction still require paired implementation evidence."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8323,7 +8366,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/adaptive-apps",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located."
+        "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located.",
+        "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8567,7 +8611,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No SharePoint farm application or associated farm availability deployment was located."
+        "assessment": "No SharePoint farm application or associated farm availability deployment was located.",
+        "next_step": "Select a supported SharePoint Server release, farm roles and SQL availability configuration. Verify a document round trip during a planned application-node or database failover."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8638,7 +8683,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located."
+        "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located.",
+        "next_step": "Use a sanitized fixed-width file and its record layout to test transfer, conversion, count reconciliation and restart after a partial copy."
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8747,7 +8793,8 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
-        "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants."
+        "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants.",
+        "next_step": "Inventory identity-bound dependencies for one disposable workload. Map owners and roles in the destination tenant and verify authorization and rollback with a canary."
       },
       "implementation": "planned",
       "terraform": "planned",

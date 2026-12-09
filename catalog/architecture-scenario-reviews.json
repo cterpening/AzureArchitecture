@@ -7,7 +7,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No starter couples Silk virtual SAN storage with Azure GPU virtual machines for inference."
+      "assessment": "No starter serves inference reads from a Silk Echo clone of live production data on Azure IaaS.",
+      "next_step": "Prototype inference reads from a Silk Echo clone. With a licensed Silk environment, compare clone freshness, inference latency and source-database load."
     },
     "aac-8baf9729-fadf-83d7-e449-50a1b98e8159": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
@@ -89,7 +90,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/call-center-openai-analytics",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located."
+      "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located.",
+      "next_step": "Use a synthetic two-speaker recording to test transcription, speaker attribution and extraction of an agreed call outcome. Verify the same recording through the deployed speech and model endpoints."
     },
     "aac-27e84411-8952-b723-928b-7643ffcc47b2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/search-blob-metadata",
@@ -243,7 +245,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located."
+      "assessment": "No reusable many-model training, model-selection and per-entity scoring workflow was located.",
+      "next_step": "Train independent models for two synthetic entities. Register both versions, verify entity-to-model routing and define the fallback for a new entity."
     },
     "aac-94301395-5747-6a38-235b-adacaf36ae53": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multi-modal-content-processing",
@@ -265,7 +268,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No next-order forecasting training and prediction application was located."
+      "assessment": "No next-order forecasting training and prediction application was located.",
+      "next_step": "Build a time-ordered customer/SKU fixture. Train on earlier orders and compare predicted quantities with a last-order baseline on held-out orders."
     },
     "aac-fd191850-4b7e-5d96-1989-dcc1871ca9c5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
@@ -279,7 +283,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located."
+      "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located.",
+      "next_step": "Use a synthetic call to exercise a Content Understanding analyzer, index its output, and verify that a retrieved insight points back to the source passage."
     },
     "aac-bb83b09d-45a0-06ca-2816-851910cce57a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-architecture",
@@ -423,13 +428,15 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located."
+      "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located.",
+      "next_step": "Document a Data Guard migration rehearsal for the selected Oracle release. Confirm standby synchronization, role reversal and application reconnect in an authorized Oracle environment."
     },
     "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Exadata or Oracle Database@Azure migration implementation was located."
+      "assessment": "No Exadata or Oracle Database@Azure migration implementation was located.",
+      "next_step": "Prepare a Zero Downtime Migration precheck for one source and an Exadata Database@Azure target. Record consistency and cutover checks for a restored test database."
     },
     "aac-0baf5435-35b3-cbbe-5bfb-781cdfefbaed": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
@@ -594,7 +601,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located."
+      "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located.",
+      "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend."
     },
     "aac-3cc9fba0-414b-043b-55ad-7c8785777c01": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric",
@@ -640,7 +648,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Microsoft365DSC tenant-configuration pipeline was located."
+      "assessment": "No Microsoft365DSC tenant-configuration pipeline was located.",
+      "next_step": "Select one Microsoft365DSC resource, test the exported configuration diff with a sanitized fixture, and exercise staging promotion and rollback in an approved test tenant."
     },
     "aac-deacbdaf-559a-d1b3-3d50-d3e4d411a282": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/enterprise-file-shares-disaster-recovery",
@@ -654,7 +663,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located."
+      "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located.",
+      "next_step": "Install Moodle against MySQL and a shared moodledata directory. Run two web instances, upload a course file on one and retrieve it on the other before exercising the NetApp mount."
     },
     "aac-abe01137-1818-bf97-2ad1-cbb5e308f020": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/oracle-azure-netapp-files",
@@ -676,7 +686,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located."
+      "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located.",
+      "next_step": "Use a synthetic disk image to test collection, independent digest verification and append-only custody records. The evidence owner must verify retention and handoff for the actual case."
     },
     "aac-bb4e04dc-fc84-e958-89a8-e144ed5564b0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
@@ -723,25 +734,29 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located."
+      "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located.",
+      "next_step": "Capture a supported desktop Outlook sign-in procedure for a test mailbox. Verify MFA, mail delivery and the outcome when the sign-in policy denies access."
     },
     "aac-58c417cd-4e44-0a38-c944-675cd702a47a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-mobile",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located."
+      "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located.",
+      "next_step": "Use an approved test device and mailbox to verify Outlook mobile discovery, MFA and synchronization under the intended hybrid Exchange policy."
     },
     "aac-8771e37c-9a59-cdc5-53ab-608c80c33683": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No hybrid messaging browser access and multifactor authentication integration was located."
+      "assessment": "No hybrid messaging browser access and multifactor authentication integration was located.",
+      "next_step": "Map the published webmail endpoint and identity path. Verify a permitted browser session and a denied session against a test Exchange mailbox."
     },
     "aac-c517c147-9591-b6d8-3451-35546330a9b3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located."
+      "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located.",
+      "next_step": "Stage a replica domain controller against a disposable forest. Verify private DNS, replication and authentication when the primary site is unavailable."
     },
     "aac-2442849c-9e87-56b2-dffd-5c8089e8132c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
@@ -827,67 +842,78 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe application refactoring and workload migration implementation was located."
+      "assessment": "No mainframe application refactoring and workload migration implementation was located.",
+      "next_step": "Choose one representative transaction and record expected outputs. Refactor the application path and compare replayed transactions against the source before any cutover."
     },
     "aac-5a5981a3-296d-f0cd-a651-ba93af56d35d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No IBM z/OS online transaction processing migration implementation was located."
+      "assessment": "No IBM z/OS online transaction processing migration implementation was located.",
+      "next_step": "Capture a sanitized z/OS transaction trace, implement its commit and rollback behavior on the target, and reconcile account balances and terminal responses."
     },
     "aac-600321a5-3245-b82b-1fe7-76f9406d83b2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/integrate-ibm-message-queues-azure",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located."
+      "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located.",
+      "next_step": "Connect an IBM MQ test queue to the selected Azure messaging path. Verify correlation IDs, acknowledgments, duplicate delivery and recovery after a disconnect."
     },
     "aac-636e321c-03c5-1916-e90b-fe3715fae4fb": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located."
+      "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located.",
+      "next_step": "Select one representative dataset and copybook for a licensed LIBER*IRIS trial. Verify encoding, numeric fields, record counts and resumable transfer."
     },
     "aac-1406b380-cc5b-7aab-e655-5a1d8f39cdc2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe replication path using the article's RDRS integration was located."
+      "assessment": "No mainframe replication path using the article's RDRS integration was located.",
+      "next_step": "Define an RDRS source and Azure target for a test table. Check initial copy, ordered changes and restart from the saved replication position."
     },
     "aac-056c56a2-548b-4d39-c1f3-9b80c9877ba7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Qlik replication configuration for a mainframe or midrange source was located."
+      "assessment": "No Qlik replication configuration for a mainframe or midrange source was located.",
+      "next_step": "Configure one licensed Qlik Replicate task. Verify full load and change capture, including a source update and recovery after interrupting the target."
     },
     "aac-4fac5538-80c5-d8ff-adde-ca8f58ae83c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Precisely Connect mainframe replication configuration was located."
+      "assessment": "No Precisely Connect mainframe replication configuration was located.",
+      "next_step": "Set up a Precisely Connect test capture and apply path. Compare a transaction sequence at both ends and verify restart preserves the capture position."
     },
     "aac-147e8985-1830-a3ab-0e74-34eb3eccaa20": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Skytap AIX target or AIX migration configuration was located."
+      "assessment": "No Skytap AIX target or AIX migration configuration was located.",
+      "next_step": "Inventory one AIX logical partition and its storage dependencies. Restore a permitted test image into Skytap and verify the application starts and sees its data."
     },
     "aac-69687474-c1aa-d3ce-62b8-2361e303cd77": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No IBM i target and migration workflow on Skytap was located."
+      "assessment": "No IBM i target and migration workflow on Skytap was located.",
+      "next_step": "Record the IBM i save set and prerequisites for a test partition. Rehearse native restore into Skytap and verify objects, authorities and a sample job."
     },
     "aac-c507fc69-d557-40ef-a757-fb543c867a03": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe data modernization pipeline for the article's source systems was located."
+      "assessment": "No mainframe data modernization pipeline for the article's source systems was located.",
+      "next_step": "Choose a source file or table and define its target schema. Reconcile an initial load and one incremental update, including source encoding and numeric precision."
     },
     "aac-c8f95200-9cef-a5a8-b488-2cfc412e01e4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe archive offload, conversion and Azure access workflow was located."
+      "assessment": "No mainframe archive offload, conversion and Azure access workflow was located.",
+      "next_step": "Move a synthetic archive with a manifest, check hashes and retention metadata, then retrieve and decode a named record through the documented restore path."
     },
     "aac-6cffd877-9931-84a4-349a-bef62ee795c6": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/process-batch-transactions",
@@ -901,31 +927,36 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located."
+      "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located.",
+      "next_step": "Choose a batch job with known inputs, outputs and restart points. Reproduce its results on the target and test interruption before the next checkpoint."
     },
     "aac-93776990-59ed-d2e5-bfab-b6977f6ab87c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No IMS rehosting implementation with Raincode and IMSql was located."
+      "assessment": "No IMS rehosting implementation with Raincode and IMSql was located.",
+      "next_step": "Select an IMS database description, program and representative transactions for a licensed IMSql trial. Compare segment traversal, updates and return codes."
     },
     "aac-63a9bea9-9e45-27cb-b7af-ec3e5c429eb0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Siemens Teamcenter deployment was located."
+      "assessment": "No Siemens Teamcenter deployment was located.",
+      "next_step": "Choose a supported Teamcenter release and database. Validate a client sign-in and a product revision through the web, enterprise and resource tiers in a licensed environment."
     },
     "aac-29a0e1ee-1e2a-9e03-db3f-904ce0b382de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Teamcenter product lifecycle management platform with Azure NetApp Files was located."
+      "assessment": "No Teamcenter product lifecycle management platform with Azure NetApp Files was located.",
+      "next_step": "Identify the Teamcenter file volume, access identity and supported mount settings. Verify a sample file check-in and retrieval across application nodes using NetApp storage."
     },
     "aac-83c5411a-92eb-23a8-b8fc-5b90196d83d7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/monitoring/monitoring-observable-systems-media",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located."
+      "assessment": "No media-stream observability implementation with the article's processing and telemetry flow was located.",
+      "next_step": "Replay a synthetic player session with stalls and recovery. Verify event aggregation, the threshold alert and its association with the affected session."
     },
     "aac-9859b5a4-0abf-dff7-c547-c9c115e57950": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/networking/split-brain-dns",
@@ -989,7 +1020,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/unix-migration/migrate-aix-azure-linux",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No workload transfer and conversion from AIX to Linux on Azure was located."
+      "assessment": "No workload transfer and conversion from AIX to Linux on Azure was located.",
+      "next_step": "Pick a representative AIX application and document binary, runtime and filesystem dependencies. Rebuild or replace them on RHEL and compare outputs with a reference run."
     },
     "aac-8f6e327d-b280-a35c-2588-87a19ac2a4ba": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-cicd-azure-pipelines",
@@ -1038,7 +1070,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No sandbox provisioning workflow with the article's isolation, access and lifecycle controls was located."
+      "assessment": "The shared and optional application networks and selectable sandbox workloads have no matching modular deployment in the repository.",
+      "next_step": "Implement the shared VNet and one optional workload module with explicit dependencies. Test minimal and expanded configurations and teardown in a dedicated resource group."
     },
     "aac-a7cf67b7-8d94-d7a2-97ef-1387e252109c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/compute/high-performance-computing",
@@ -1095,7 +1128,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located."
+      "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located.",
+      "next_step": "Package a small model as an edge module and test a model-version change, disconnected inference and delivery of buffered telemetry after reconnection."
     },
     "aac-ab3eff74-b7b9-d89d-0534-2492c0ddab8d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-content-delivery",
@@ -1149,7 +1183,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No SAS analytics installation and its compute or storage layout was located."
+      "assessment": "No SAS analytics installation and its compute or storage layout was located.",
+      "next_step": "Choose SAS Grid or Viya, the licensed release and a representative SAS job. Verify supported compute/storage placement and measure data throughput under that job."
     },
     "aac-20b348b1-4c2f-bd67-4467-5e0e57975431": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/testing/load-testing/load-testing-with-custom-plugins",
@@ -1254,7 +1289,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-governance-visualizer-accelerator",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located."
+      "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located.",
+      "next_step": "Pin the upstream Visualizer release, define its scheduled read-only identity and exercise report generation against a test management-group scope."
     },
     "aac-2da310dc-1543-c9c9-9863-4606afd20ba1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/subscription-vending",
@@ -1309,7 +1345,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located."
+      "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located.",
+      "next_step": "Map one agency-approved telemetry use case to its required export, destination and evidence of receipt. Have the control owner validate the result against the applicable TIC profile."
     },
     "aac-67d3ee06-3a31-f15d-050a-6dc615b3f54d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/cross-tenant-secure-access-private-endpoints",
@@ -1382,7 +1419,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located."
+      "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located.",
+      "next_step": "Select a supported SD-WAN edge and topology. Exercise route advertisement, withdrawal and failover between a test branch and spoke."
     },
     "aac-eaa3c9cf-b4ce-6f13-38c2-c46dbb89b32f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/pattern-implementations/network-secure-ingress",
@@ -1396,13 +1434,15 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located."
+      "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located.",
+      "next_step": "Select an entitled Raincode compiler/runtime and a small COBOL fixture. Build and execute it on the target, then compare outputs and return codes with the source."
     },
     "aac-a6b08461-26fb-d148-a749-9b61217af0f8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No federation and access control topology between AWS and Azure directory services was located."
+      "assessment": "No federation and access control topology between AWS and Azure directory services was located.",
+      "next_step": "Configure federation to a sandbox AWS account. Verify the assigned Entra user receives the expected AWS role and an unassigned user is denied."
     },
     "aac-c9d96e8f-7a82-4faa-639a-b1f6f0e0371f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-gpu/gpu-aks",
@@ -1483,7 +1523,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/migration/sync-mainframe-data-with-azure",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe dataset synchronization path with the article's source connectors was located."
+      "assessment": "No mainframe dataset synchronization path with the article's source connectors was located.",
+      "next_step": "Choose the source-of-truth and direction for one table. Replay inserts, updates and deletes across an interrupted synchronization and reconcile both sides."
     },
     "aac-8af3a0e6-6629-3044-4bdc-4f73a6f77861": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
@@ -1495,9 +1536,11 @@
     },
     "aac-678f3299-1ff9-8a31-a434-be16f33f90ef": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No complete N-tier application deployment with Windows VMs, load-balanced application tiers and the article's database topology was located."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "networking/nat-gateway-secure-egress"
+      ],
+      "assessment": "The article describes a single private Windows VM. The starter already provides the NAT gateway and Bastion path. The workload VM, managed data disk and RDP restriction still require paired implementation evidence."
     },
     "aac-90286914-6020-f118-a270-e33e36629c22": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/run-sap-bw4hana-with-linux-virtual-machines",
@@ -1545,7 +1588,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/adaptive-apps",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located."
+      "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located.",
+      "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns."
     },
     "aac-ef4aa2da-d397-8e1d-f4f4-e7c9f2d95bc4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-agents-at-scale",
@@ -1626,7 +1670,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No SharePoint farm application or associated farm availability deployment was located."
+      "assessment": "No SharePoint farm application or associated farm availability deployment was located.",
+      "next_step": "Select a supported SharePoint Server release, farm roles and SQL availability configuration. Verify a document round trip during a planned application-node or database failover."
     },
     "aac-3bc2d027-a2ca-cacf-0a0e-baacb39971ba": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
@@ -1649,7 +1694,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located."
+      "assessment": "No mainframe file replication into Azure with the required source-side transfer components was located.",
+      "next_step": "Use a sanitized fixed-width file and its record layout to test transfer, conversion, count reconciliation and restart after a partial copy."
     },
     "aac-9be1c4c1-531f-66f9-f45f-06c9190d8d7a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/map-threats-it-environment",
@@ -1685,7 +1731,8 @@
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
-      "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants."
+      "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants.",
+      "next_step": "Inventory identity-bound dependencies for one disposable workload. Map owners and roles in the destination tenant and verify authorization and rollback with a canary."
     },
     "aac-540f7a8b-c5b6-4620-d274-2e0dc166c9de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",

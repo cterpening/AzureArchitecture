@@ -221,6 +221,11 @@ class InventoryTests(unittest.TestCase):
         links = [line.split("](", 1)[1].split(")", 1)[0] for line in table.splitlines() if line.startswith("| [")]
         self.assertCountEqual(links, expected)
         self.assertIn(f"**{len(expected)} articles**", table)
+        for row in data["articles"]:
+            if row["url"] in expected:
+                action = row["scenario_review"]["next_step"]
+                self.assertTrue(action.strip())
+                self.assertIn(action, table)
 
 
 if __name__ == "__main__":

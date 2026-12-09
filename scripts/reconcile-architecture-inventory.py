@@ -386,12 +386,14 @@ def coverage_table(data):
                        key=lambda r: r["title"].casefold())
     lines.extend(["", "## Articles with no matching starter", "",
                   f"For these **{len(unmatched)} articles**, the repository review found no starter implementing "
-                  "the workflow described by Microsoft. Each row identifies the capability to build."])
+                  "the workflow described by Microsoft. Each row records a proposed implementation or acceptance check."])
     if unmatched:
-        lines.extend(["", "| Microsoft article | Missing workflow |", "| --- | --- |"])
+        lines.extend(["", "| Microsoft article | Missing workflow | Next implementation or acceptance check |", "| --- | --- | --- |"])
         for row in unmatched:
             title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
-            lines.append(f"| [{title}]({row['url']}) | {row['scenario_review']['assessment']} |")
+            review = row["scenario_review"]
+            next_step = review.get("next_step", "Review the article and specify a representative workload test.")
+            lines.append(f"| [{title}]({row['url']}) | {review['assessment']} | {next_step} |")
     comparisons = [r for r in assessed if r["scenario_review"]["outcome"] != "no_matching_starter_found"]
     if comparisons:
         lines.extend(["", "## Implementation comparisons", "",
