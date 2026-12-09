@@ -88,18 +88,19 @@ class CafTests(unittest.TestCase):
         file.write_text(file.read_text() + '\nresource "azurerm_key_vault" "new" {}\n')
         self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Missing")
 
-    def test_standard_nat_exception_expires_when_sku_changes(self):
+    def test_private_windows_workload_declares_bastion_diagnostics(self):
         name = "networking/nat-gateway-secure-egress"
-        exception = json.loads(caf.EXCEPTIONS.read_text())[name]
+        self.assertNotIn(name, json.loads(caf.EXCEPTIONS.read_text()))
         for source in (caf.ROOT / name).glob("*.tf"):
             self.put(Path(name) / source.name, source.read_text(encoding="utf-8-sig"))
         starter = self.root / name
-        self.assertEqual(caf.starter_checks(starter, exception)[2], "Reviewed exception")
-        config = starter / "nat-gateway-secure-egress.tf"
-        updated, changes = re.subn(r'(sku_name\s*=\s*)"Standard"', r'\1"StandardV2"', config.read_text())
-        self.assertEqual(changes, 1)
-        config.write_text(updated)
-        self.assertEqual(caf.starter_checks(starter, exception)[2], "Missing")
+        self.assertEqual(caf.starter_checks(starter, None)[2], "Declared")
+        config = starter / "monitoring.tf"
+        audit_block = r'(?ms)^resource "azurerm_monitor_diagnostic_setting" "windows_bastion" \{.*?^\}'
+        source, count = re.subn(audit_block, "", config.read_text())
+        self.assertEqual(count, 1)
+        config.write_text(source)
+        self.assertEqual(caf.starter_checks(starter, None)[2], "Missing")
 
     def test_known_diagnostic_categories(self):
         # These resource types have no diagnostic-settings metric exports.
