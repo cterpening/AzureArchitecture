@@ -1,4 +1,4 @@
-"""Preview or create a read-only ADLS data product shortcut in an existing Fabric lakehouse."""
+"""Preview or create a Files shortcut for an ADLS product or a NetApp object bucket."""
 import argparse
 import json
 from pathlib import Path
@@ -78,7 +78,41 @@ def matches(existing, expected):
             target.get("connectionId", "").lower() == desired["connectionId"])
 
 
+def matches_bucket(existing, expected):
+    actual = existing.get("target", {}).get("s3Compatible", {})
+    wanted = expected["target"]["s3Compatible"]
+    return (existing.get("name") == expected["name"] and existing.get("path") == expected["path"]
+            and not existing.get("transform") and actual.get("bucket") == wanted["bucket"]
+            and actual.get("subpath", "").rstrip("/") == wanted["subpath"].rstrip("/")
+            and actual.get("location", "").rstrip("/").lower() == wanted["location"]
+            and actual.get("connectionId", "").lower() == wanted["connectionId"])
+
+
+def reconcile_bucket(client, contract, lakehouse_id, connection_id, name, apply):
+    workspace_id, gateway_id = identifier(contract["workspaceId"]), identifier(contract["gatewayId"])
+    lakehouse_id, connection_id = identifier(lakehouse_id), identifier(connection_id)
+    endpoint, bucket = contract["endpoint"].lower(), contract["bucket"]
+    if not re.fullmatch(r"https://(?:[a-z0-9-]+\.)+[a-z0-9-]+", endpoint):
+        raise ContractError("Expected an HTTPS DNS endpoint without a path.")
+    if not re.fullmatch(r"[a-z][a-z0-9-]{1,61}[a-z0-9]", bucket) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", name):
+        raise ContractError("Invalid bucket or shortcut name.")
+    item = f"workspaces/{workspace_id}/items/{lakehouse_id}"
+    lakehouse = get(client, item)
+    if lakehouse.get("type") != "Lakehouse" or lakehouse.get("id", "").lower() != lakehouse_id:
+        raise ContractError("Select a lakehouse in the intended workspace.")
+    connection = get(client, "connections/" + connection_id)
+    if (connection.get("id", "").lower() != connection_id or connection.get("gatewayId", "").lower() != gateway_id
+            or connection.get("connectivityType") != "OnPremisesGateway"
+            or (connection.get("connectionDetails") or {}).get("path", "").rstrip("/").lower() != endpoint):
+        raise ContractError("Select the standard-mode gateway connection registered for this exact S3 endpoint.")
+    expected = {"name": name, "path": "Files", "target": {"s3Compatible": {
+        "location": endpoint, "bucket": bucket, "subpath": "/", "connectionId": connection_id}}}
+    return ensure_shortcut(client, item, expected, matches_bucket, f"{endpoint}/{bucket}", apply)
+
+
 def reconcile(client, contract, lakehouse_id, connection_id, name, apply=False):
+    if contract.get("kind") == "netappS3":
+        return reconcile_bucket(client, contract, lakehouse_id, connection_id, name, apply)
     workspace_id = identifier(contract["workspaceId"])
     principal_id = identifier(contract["identityPrincipalId"])
     account = contract["storageAccountName"]
@@ -102,22 +136,27 @@ def reconcile(client, contract, lakehouse_id, connection_id, name, apply=False):
 
     expected = {"path": "Files", "name": name, "target": {"adlsGen2": {
         "location": endpoint, "subpath": "/published", "connectionId": connection_id}}}
+    return ensure_shortcut(client, item, expected, matches, endpoint + "/published", apply)
+
+
+def ensure_shortcut(client, item, expected, same_target, destination, apply):
+    name = expected["name"]
     lookup = f"{item}/shortcuts/Files/{name}"
     found = get(client, lookup, allow_missing=True)
     if found is not None:
-        if not matches(found, expected):
+        if not same_target(found, expected):
             raise ContractError("Another shortcut already occupies that name. Review its owner and target.")
         return "Already configured"
     if not apply:
-        return f"Would create Files/{name} targeting {endpoint}/published"
+        return f"Would create Files/{name} targeting {destination}"
 
     status, response = client.request("POST", item + "/shortcuts?shortcutConflictPolicy=Abort", expected)
-    if status == 201 and matches(response, expected):
+    if status == 201 and same_target(response, expected):
         return "Created"
     # A competing publisher can win between the read and create. Re-read before reporting success.
     if status in (200, 201, 400, 409):
         found = get(client, lookup, allow_missing=True)
-        if found is not None and matches(found, expected):
+        if found is not None and same_target(found, expected):
             return "Already configured"
     raise ContractError(f"Shortcut creation returned HTTP {status} without confirming the expected target. "
                         "Check the connection and access, then rerun the preview.")
@@ -134,7 +173,7 @@ def main():
     try:
         contract = json.loads(args.contract.read_text(encoding="utf-8-sig"))
         if not isinstance(contract, dict) or not contract.get("tenantId"):
-            raise ContractError("Export the enabled federated product contract before running the client.")
+            raise ContractError("Export the enabled infrastructure shortcut contract before running the client.")
         token = cli_token(identifier(contract["tenantId"]))
         print(reconcile(FabricClient(token), contract, args.lakehouse_id, args.connection_id, args.name, args.apply))
     except (ValueError, KeyError, TypeError, URLError, OSError, subprocess.TimeoutExpired) as error:

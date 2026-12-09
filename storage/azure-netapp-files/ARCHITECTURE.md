@@ -67,3 +67,16 @@ This implementation uses NFSv3 for broad Linux client compatibility. Production 
 - ANF is zone-redundant within supported regions (preview).
 - Cross-region replication provides async DR with configurable RPO.
 - Snapshots every hour provide RTO of minutes for accidental deletion.
+
+## Object API and analytics
+
+```mermaid
+flowchart LR
+    App["NFS application"] -->|Writes source files| Folder["Published volume directory"]
+    Bucket["Read-only S3-compatible bucket"] -->|Non-root Unix UID/GID| Folder
+    Lake["Fabric Lakehouse Files shortcut"] --> Gateway["Existing Windows data gateway"]
+    Gateway -->|TLS and S3 credentials| Bucket
+    ANF["Azure NetApp Files service"] -->|Certificate retrieval and credential storage| Vault["Operator-owned Key Vault"]
+```
+
+The storage owner manages file permissions and the bucket. The Fabric team operates the gateway, connection and lakehouse shortcut. The same source files serve both paths. [Preview, validation and cleanup](OBJECT_ACCESS.md)

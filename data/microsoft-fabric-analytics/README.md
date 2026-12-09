@@ -36,6 +36,8 @@ az deployment group create --name fabric-product --resource-group <resource-grou
 az deployment group show --name fabric-product --resource-group <resource-group> --query properties.outputs.shortcutContract.value -o json | Set-Content -Encoding utf8 contract.json
 ```
 
+The same publisher accepts the NetApp starter’s S3-compatible bucket contract for an existing standard-mode Fabric gateway. [NetApp-to-Fabric integration](../../storage/azure-netapp-files/OBJECT_ACCESS.md)
+
 ## Publish and verify the shortcut
 
 From the authorized publisher subnet, upload a non-sensitive fixture as a member of the producer group. Use Microsoft Entra authentication (`az storage blob upload --auth-mode login --account-name <product-account> --container-name published --name access-check.txt --file <fixture>`). Allow time for new network rules and RBAC to propagate.

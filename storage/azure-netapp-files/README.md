@@ -4,6 +4,8 @@
 
 Enterprise-grade, high-performance NFS/SMB file storage hosted on dedicated NetApp hardware via Azure NetApp Files (ANF). Provides sub-millisecond latency at Standard, Premium, or Ultra service levels with protocol support for NFSv3, NFSv4.1, and SMB/CIFS.
 
+An optional [read-only Object REST API and Fabric shortcut](OBJECT_ACCESS.md) makes a populated directory available for analytics. Both infrastructure formats and the Fabric client have local tests.
+
 ## Source
 
 [Azure NetApp Files documentation](https://learn.microsoft.com/en-us/azure/azure-netapp-files/)

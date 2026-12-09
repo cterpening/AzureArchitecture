@@ -1,3 +1,8 @@
+import { BucketSettings } from './object-bucket.bicep'
+
+@description('Enable only after the target directory has been populated.')
+param objectBucket BucketSettings?
+
 @description('Azure region for all resources.')
 param location string = 'eastus2'
 
@@ -117,3 +122,22 @@ output netappAccountName string = netappAccount.name
 output capacityPoolName string = capacityPool.name
 output volumeName string = volume.name
 output vnetId string = vnet.id
+
+module publishBucket './object-bucket.bicep' = if (objectBucket != null) {
+  name: 'publish-netapp-bucket'
+  params: {
+    settings: objectBucket!
+    accountName: netappAccount.name
+    poolName: capacityPool.name
+    volumeName: volume.name
+  }
+}
+
+output objectShortcutContract object? = objectBucket == null ? null : {
+  kind: 'netappS3'
+  tenantId: tenant().tenantId
+  workspaceId: objectBucket!.fabricWorkspaceId
+  gatewayId: objectBucket!.fabricGatewayId
+  endpoint: 'https://${objectBucket!.fqdn}'
+  bucket: objectBucket!.name
+}
