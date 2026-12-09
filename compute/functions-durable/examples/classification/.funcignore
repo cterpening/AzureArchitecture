@@ -1,0 +1,7 @@
+.venv/
+.python_packages/
+__pycache__/
+tests/
+submit.py
+requirements-client.txt
+local.settings.json

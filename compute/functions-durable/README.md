@@ -126,3 +126,7 @@ main = df.Orchestrator.create(orchestrator_function)
 - Deploy fan-out/fan-in orchestrator, activity, and client functions
 - Add RBAC assignments for Function App identity to backend services
 - Configure scaling rules and slot deployments for production
+
+## Document classification
+
+With a trained classifier ID, Service Bus starts a Durable Functions instance for an immutable input blob. Activities submit PDF or TIFF files to Azure Document Intelligence and store validated page ranges, class labels, confidence and review routes in Cosmos DB. [Classification workflow and tests](examples/classification/README.md)

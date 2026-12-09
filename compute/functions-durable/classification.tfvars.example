@@ -1,0 +1,3 @@
+workload               = "docdemo123"
+environment            = "dev"
+document_classifier_id = "intake-v1"

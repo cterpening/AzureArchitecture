@@ -17,6 +17,24 @@ param costCenter string = 'CC-000'
 @description('Data classification tag value.')
 param dataClassification string = 'Internal'
 
+@description('Immutable trained classifier ID. Null preserves the original Functions host.')
+@minLength(2)
+@maxLength(64)
+param documentClassifierId string?
+
+var className = 'docs-${workload}-${environment}'
+var classifierId = documentClassifierId ?? ''
+var lettersAndDigits = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+var invalidClassifierChars = filter(range(0, length(classifierId)), i => !contains('${lettersAndDigits}._~-', substring(classifierId, i, 1)))
+var validClassifierId = contains(lettersAndDigits, first(classifierId)) && empty(invalidClassifierChars)
+var classificationSettings = documentClassifierId != null ? [
+  { name: 'CLASSIFIER_ID', value: validClassifierId ? classifierId : fail('Invalid trained classifier ID.') }
+  { name: 'CLASSIFIER_ENDPOINT', value: 'https://${className}.cognitiveservices.azure.com/' }
+  { name: 'DOCUMENT_BLOB_ENDPOINT', value: storageAccount.properties.primaryEndpoints.blob }
+  { name: 'MANIFEST_ENDPOINT', value: 'https://${className}.documents.azure.com:443/' }
+  { name: 'ClassifyBus__fullyQualifiedNamespace', value: '${className}.servicebus.windows.net' }
+] : []
+
 var storageAccountName = take(toLower(replace('st${workload}${environment}', '-', '')), 24)
 var appInsightsName = 'appi-${workload}-${environment}'
 var funcPlanName = 'plan-${workload}-${environment}'
@@ -96,7 +114,7 @@ resource funcApp 'Microsoft.Web/sites@2023-01-01' = {
     httpsOnly: true
     siteConfig: {
       linuxFxVersion: 'Python|3.11'
-      appSettings: [
+      appSettings: concat([
         {
           name: 'AzureWebJobsStorage'
           value: 'DefaultEndpointsProtocol=https;AccountName=${storageAccount.name};EndpointSuffix=${az.environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}'
@@ -121,8 +139,19 @@ resource funcApp 'Microsoft.Web/sites@2023-01-01' = {
           name: 'DURABLE_TASK_HUB_NAME'
           value: 'DurableFanOutHub'
         }
-      ]
+      ], classificationSettings)
     }
+  }
+}
+
+module classification 'classification.bicep' = if (documentClassifierId != null) {
+  name: 'document-classification'
+  params: {
+    name: className
+    location: location
+    tags: tags
+    storageName: storageAccount.name
+    principalId: funcApp.identity.principalId
   }
 }
 

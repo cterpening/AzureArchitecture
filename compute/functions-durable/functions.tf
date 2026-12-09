@@ -65,10 +65,16 @@ resource "azurerm_linux_function_app" "main" {
     }
   }
 
-  app_settings = {
+  app_settings = merge({
     "FUNCTIONS_EXTENSION_VERSION" = "~4"
     "FUNCTIONS_WORKER_RUNTIME"    = "python"
     "AzureWebJobsFeatureFlags"    = "EnableWorkerIndexing"
     "DURABLE_TASK_HUB_NAME"       = "DurableFanOutHub"
-  }
+    }, local.classify ? {
+    "CLASSIFIER_ID"                        = var.document_classifier_id
+    "CLASSIFIER_ENDPOINT"                  = azurerm_cognitive_account.classifier[0].endpoint
+    "DOCUMENT_BLOB_ENDPOINT"               = azurerm_storage_account.main.primary_blob_endpoint
+    "MANIFEST_ENDPOINT"                    = azurerm_cosmosdb_account.metadata[0].endpoint
+    "ClassifyBus__fullyQualifiedNamespace" = "${azurerm_servicebus_namespace.documents[0].name}.servicebus.windows.net"
+  } : {})
 }

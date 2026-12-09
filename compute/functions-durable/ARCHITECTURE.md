@@ -77,3 +77,7 @@ Storage Account (stdurfndev)
 | Storage | TLS 1.2+, LRS for task hub |
 | Telemetry | Workspace-based App Insights (no sampling by default) |
 | CAF tagging | All 6 mandatory tags applied |
+
+## Optional document processing flow
+
+With a trained classifier ID, Service Bus starts a Durable Functions instance for an immutable input blob. Activities submit PDF or TIFF files to Azure Document Intelligence and store validated page ranges, class labels, confidence and review routes in Cosmos DB. [Classification workflow and tests](examples/classification/README.md)
