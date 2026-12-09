@@ -1,20 +1,20 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "2813de53d0da8ca1be05808f0c68e9f640afedf4",
-  "checkedUtc": "2026-12-09T01:14:47+00:00",
+  "checkoutCommit": "e0c820a252b47d1708eda64a5b809868648817ee",
+  "checkedUtc": "2026-12-09T02:16:32+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 311,
-    "active": 304,
+    "files": 318,
+    "active": 311,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
     "legacyFragments": 7,
     "legacyCompileFailures": 7,
     "checkedJsonSamples": 35,
     "legacyJsonSamples": 1,
-    "suitesPassed": 22,
-    "suites": 22,
-    "compilerWarningsAcrossInvocations": 126,
+    "suitesPassed": 26,
+    "suites": 26,
+    "compilerWarningsAcrossInvocations": 105,
     "warningsByCode": {
       "BCP037": 1,
       "BCP053": 1,
@@ -25,8 +25,8 @@
       "adminusername-should-not-be-literal": 5,
       "no-hardcoded-env-urls": 10,
       "no-unnecessary-dependson": 2,
-      "no-unused-params": 54,
-      "no-unused-vars": 8,
+      "no-unused-params": 34,
+      "no-unused-vars": 7,
       "prefer-unquoted-property-names": 1,
       "use-resource-symbol-reference": 1
     }
@@ -36,7 +36,15 @@
   ],
   "suites": [
     {
+      "path": "ai-ml/azure-openai-chat-baseline/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "ai-ml/azure-video-indexer/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -53,6 +61,10 @@
     },
     {
       "path": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "disaster-recovery/backup-policy-vms/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -97,6 +109,10 @@
     },
     {
       "path": "networking/virtual-wan/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "reliability/health-endpoint-monitoring/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -259,13 +275,38 @@
       "path": "ai-ml/azure-openai-chat-baseline/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "no-unused-params": 20,
-        "no-unused-vars": 1
-      },
+      "warnings": {},
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/bicep/private-endpoint.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/bicep/workload-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/bicep/workload.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/bicep/workload.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -298,6 +339,13 @@
     },
     {
       "path": "ai-ml/cognitive-services/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/document-intelligence-pipeline/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1230,6 +1278,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/backup-policy-vms/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/backup-vault/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2124,6 +2179,13 @@
     },
     {
       "path": "reliability/deployment-stamps/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/health-endpoint-monitoring/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},

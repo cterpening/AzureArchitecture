@@ -1,5 +1,18 @@
 # Completed backlog work
 
+## December 8 follow-up on six starters and five review items
+
+| Work | Result |
+| --- | --- |
+| Bicep | Added VM backup, Document Intelligence and health monitoring. The Foundry chat starter now has a tested opt-in workload and retains its original resource-group sample. |
+| Terraform | Added SQL Database security and four-tier network security, including state adoption guidance and native tests. Cross-language checks compared all 22 network rules in two configurations. |
+| Azure Monitor | Three starters now discover and validate the explicit categories selected for each target. The upgrade notes explain how to retain an existing export. |
+| Azure OpenAI and March review | Verified regional successor availability on December 8 and tested the GPT-4o and GPT-5.1 request paths. The March 29 check and a production migration depend on then-current availability and workload measurements. |
+| Original sources | Resolved all 60 missing-origin records, including a documented custom module. Twelve historical link records cover eleven distinct unavailable URLs. |
+| December Architecture Center review | Reconciled one new and eight updated December articles through the 8th. The [quarterly record](../catalog/quarterly-architecture-center-review.md) lists their coverage and the quarter-close procedure. |
+
+See the [current repository audit](../catalog/repository-audit.md) and [remaining article worklist](../BACKLOG.md#architecture-implementation-worklist).
+
 ## December 2026 backlog review
 
 | Backlog item | Outcome |

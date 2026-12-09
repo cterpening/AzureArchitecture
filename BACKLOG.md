@@ -1,26 +1,18 @@
 # Azure Architecture backlog
 
-Updated December 8, 2026. The [completed backlog](_archive/BACKLOG_DONE.md) preserves earlier work. The [repository audit](catalog/repository-audit.md) records local verification and its limits.
-
-## Inputs to discuss
-
-| Item | Input needed to continue | Where the evidence is saved |
-| --- | --- | --- |
-| Azure OpenAI models | Choose the allowed processing region and deployment SKU, confirm quota and budget, and provide representative prompts or retrieval cases. These determine whether a successor can replace the regional GPT-4o defaults before the remaining offerings retire on April 14, 2027. | [Model candidates, dates and migration tests](ai-ml/MODEL_INVENTORY.md) |
-| Azure Monitor categories | Provide read-only category output or access to an existing classic Azure Red Hat OpenShift cluster, DevTest Lab and Azure Lab Services lab. The table gives the exact command and fields to capture. | [Three open resource types](catalog/diagnostic-category-review.md) |
-| External provenance | Supply original citations, earlier source exports or attributable design records for any of the 60 unverified origins or 12 historical URLs returning 404. Each row has its local evidence or candidate link. | [Starter provenance](catalog/starter-provenance-review.json) and [historical sources](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
-
-If you need to change the Windows Logic Apps Node host setting, supply a representative Standard workflow that exercises its inline JavaScript actions. Both starter hosts now use the documented deployed worker. Their current host setting and the workflow-specific compatibility check are recorded in the [Logic Apps Standard guide](integration/logic-apps-standard/README.md).
+Reviewed December 8, 2026. The six language gaps are implemented. All 269 catalogued starter folders now have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
 
 ## Architecture implementation worklist
 
-The catalog tracks all 505 English pages in the two official indexes. Of the 208 architecture scenarios, 28 have a confirmed starter relationship. The other 180 have individual records. For 123 there is related code that misses part of the architecture. For 57 the review found no matching starter. Those counts describe the remaining implementation work after testing the existing repo. Use the stable article IDs to select future implementation batches. [Article-by-article worklist](catalog/architecture-center-coverage.md) · [Comparison with existing starters](catalog/architecture-scenario-reviews.json)
+The private inventory tracks 505 English Architecture Center pages. Of 208 concrete scenarios, 28 have a confirmed starter relationship in both languages. The remaining **180** have individual records. **123** have related code with an identified implementation gap, and **57** have no matching starter. These articles remain available for future implementation batches. [Article-by-article coverage](catalog/architecture-center-coverage.md) · [Scenario reviews](catalog/architecture-scenario-reviews.json)
 
-The Foundry chat baseline also has a language-specific gap. Terraform provisions the workload. Its Bicep entry creates the resource group and can be extended once the deployment configuration is selected. Five other catalog folders have a missing language entry listed in the coverage table. [Chat Bicep scope](ai-ml/azure-openai-chat-baseline/bicep/README.md) · [Missing entry files](catalog/architecture-center-coverage.md#missing-catalogued-entry-files)
+## Decisions and dated rechecks
 
-## Dated follow-ups
+| Item | Completed December 8 | What remains |
+| --- | --- | --- |
+| Regional Azure OpenAI replacement and March review | Checked availability in East US and East US 2. Tested both the compatibility model and Microsoft's named GPT-5.1 successor locally under the existing regional Standard configuration. | Recheck the live offers on March 29, 2027. A production switch requires subscription quota, a cost ceiling and representative inference results before the remaining applicable GPT-4o offers retire on April 14. [Model review and tests](ai-ml/MODEL_INVENTORY.md) |
+| Azure Monitor | Updated classic Azure Red Hat OpenShift, DevTest Labs and Azure Lab Services to export only explicitly selected categories verified against the resource. Valid and rejected selections have local test coverage. | Before applying to an existing export, provide its current category selection. A live target is needed to confirm categories for a particular instance. [Diagnostic settings and adoption](catalog/diagnostic-category-review.md) |
+| Source attribution | Reviewed the previous 60 missing origins using introducing commits and original assessments. Each now has a documented source or an explicit custom origin. | Twelve historical source records still lack evidence proving an exact replacement. Preserve the original links and documented alternatives until Microsoft or the original author establishes continuity. [Source evidence](catalog/starter-provenance-review.json) · [Historical sources](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| December Architecture Center review | Reviewed the October–December changelog through December 8 and reconciled it with both English indexes. | Check articles published December 9–31 at quarter close. [Quarterly review](catalog/quarterly-architecture-center-review.md) |
 
-- At the end of December 2026, review changelog entries published after December 8 and reconcile the quarter. Repeat at each quarter close. [Quarterly review procedure](catalog/quarterly-architecture-center-review.md)
-- On March 29, 2027, recheck model retirement dates, regional availability and results from the replacement workload tests. [Model review](ai-ml/MODEL_INVENTORY.md)
-
-Starter-specific deployment prerequisites, adoption of existing Terraform state, billable cutovers and regional checks are recorded in the affected starter READMEs. [Validation log](STARTER_REFRESH_LOG.md)
+For a future change to the Windows Logic Apps Node setting, supply a representative Standard workflow that exercises inline JavaScript. Both configured hosts and the workflow-specific check are documented in the [Logic Apps Standard guide](integration/logic-apps-standard/README.md).
