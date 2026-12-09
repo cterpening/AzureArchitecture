@@ -1,0 +1,68 @@
+# Terraform provider compatibility review
+
+On December 9, 2026, **53 of 283 tracked Terraform roots passed validation** with the current provider releases. **46 roots also passed their mock suites**, six validated but failed during a mock plan, and the starter template has no plan suite. The other 230 roots failed native provider validation. These counts describe commit `6cb40fec`, before subsequent starter migrations.
+
+| AzureRM constraint at review | Roots | Candidate validation passed | Candidate validation failed |
+| --- | ---: | ---: | ---: |
+| Baseline resolves to 3.117.1 | 252 | 38 | 214 |
+| Baseline resolves to 4.58.0 | 31 | 15 | 16 |
+| Total, including the template and companion roots | 283 | 53 | 230 |
+
+The 46 successful suites ran 117 mocked plan cases. Eighteen roots supplied their own tests. Twenty-eight used the repository's default and monitoring-disabled workspace checks. None of the 46 used a targeted plan. The six other suites encountered six errors and skipped five later cases. Local testing covered provider schemas and mocked desired configuration. Live Azure API behavior, existing state upgrades and replacement decisions require a plan against the actual installation.
+
+## Providers tested
+
+The Terraform Registry served the releases below. Each native Windows AMD64 archive matched both its registry digest and its publisher's SHA-256 checksum file. The comparison used Terraform CLI 1.13.5, the same CLI as the repository baseline.
+
+| Provider | Roots using or declaring it | Candidate | Windows AMD64 archive SHA-256 |
+| --- | ---: | --- | --- |
+| AzureRM | 283 | [5.16.0](https://github.com/hashicorp/terraform-provider-azurerm/releases/tag/v5.16.0) | `00ce79448baa899f9468bbf1dbf213457f58343337a81e94d5050740ba479aa1` |
+| AzAPI | 14 | [2.14.0](https://github.com/Azure/terraform-provider-azapi/releases/tag/v2.14.0) | `1934365aac45ce429b9fd388e420a668516a199218c55266385c50b0bccd346d` |
+| AzureAD | 1 | [3.10.0](https://github.com/hashicorp/terraform-provider-azuread/releases/tag/v3.10.0) | `9087fe2842d4c9cbb10e58a679cf2ed1fe04528411cb460e6c44112205719a70` |
+| Random | 109 | [3.9.1](https://github.com/hashicorp/terraform-provider-random/releases/tag/v3.9.1) | `8c2b8c6a7ccdec16b73e2fb9f3700ea097f58c592571e4c5de60c93d2301732c` |
+
+## First migration blockers
+
+Counts are distinct roots emitting each diagnostic. A root can have several blockers, and fixing one can expose another.
+
+| Roots | Native diagnostic and first change to evaluate |
+| ---: | --- |
+| 152 | AzureRM rejects the diagnostic setting `metric` block. Emit `enabled_metric` for each enabled category and update assertions that read `.metric`. Eighty-one roots reported this as their only validation error. |
+| 55 | Key Vault requires `rbac_authorization_enabled`. Preserve each vault's authorization model when setting it. Forty-four roots also explicitly use the removed `enable_rbac_authorization` name. |
+| 42 | Storage child resources require `storage_account_id` and reject `storage_account_name`. Pass the actual parent ARM ID and review callers that use a child resource's ID. |
+| 16 | Event Hubs child resources require `namespace_id`. Check each resource's parent reference and remove obsolete name/group arguments. |
+| 14 | AKS requires an explicit `node_provisioning_profile`. Match the cluster's provisioning mode and review autoscaling, identity and OIDC settings when crossing the major versions. |
+| 12 | Private DNS links or records require `private_dns_zone_id`. Reference the actual zone ID. |
+| 11 | Cognitive deployments require the `sku` block and reject the former `scale` block. Preserve each deployment's capacity and deployment type. |
+| 3 | Managed Grafana requires a supported explicit major. Two starters request Grafana 10, which 5.16.0 rejects in favor of 12 or 13. Check dashboard and plug-in compatibility before changing the major. |
+
+HashiCorp documents the schema transitions in the [AzureRM 4 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/4.0-upgrade-guide.html.markdown) and the [AzureRM 5 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown).
+
+In a disposable copy of `data/stream-analytics`, replacing its single enabled `AllMetrics` block with `enabled_metric { category = "AllMetrics" }` cleared the validation error. Both monitoring cases then passed with the candidate versions.
+
+The six roots that first failed at mock-plan time exposed three distinct issues. Azure Video Indexer, Chaos Studio, Azure Sentinel and Static Web Apps API tests read the removed diagnostic metric attribute. Functions Flex Consumption reads the removed container `resource_manager_id` for its role assignment. The subscription-vending Terraform companion supplied AzAPI with a JSON-encoded string.
+
+## Isolated AzAPI and AzureAD comparison
+
+A second run kept AzureRM at the checked 3.117.1 or 4.58.0 version and Random at 3.9.1. It tested the 15 roots that use or declare AzAPI or AzureAD.
+
+- Of 14 AzAPI roots, seven failed validation and another three failed their mock plans. Nine failures involved string request bodies. The AKS cross-region starter also supplied the removed `enable_hcl_output_for_data_source` argument. AzAPI 2 expects native HCL objects for request bodies and returns objects for outputs. [AzAPI 2 upgrade guide](https://github.com/Azure/terraform-provider-azapi/blob/v2.14.0/docs/guides/2.0-upgrade-guide.md)
+- The three Redis database starters passed their isolated mock plans but still call `jsonencode` on request bodies containing computed principal IDs. Their mocks cannot prove those computed payloads can be sent successfully. The fourth passing root, `industry/azure-arc`, declares AzAPI without using an AzAPI resource.
+- AzureAD 3.10.0 passed both mock plans for the two group resources in `security/pim-conditional-access`. Updating a deployed directory requires checking tenant permissions and existing state. [AzureAD 3 upgrade guide](https://github.com/hashicorp/terraform-provider-azuread/blob/v3.10.0/docs/guides/3.0-upgrade-guide.md)
+
+## Reproduce the comparison
+
+Run these commands from the repository root with Git, Python 3.11+ and Terraform 1.13.5 available. The checker writes one JSON record per root, including the installed versions, source filename, line, diagnostic detail and mock summary.
+
+```powershell
+python -m pip install "python-hcl2>=7,<8"
+python scripts/compare-provider-versions.py --output provider-candidate.json
+```
+
+Use `--root governance/resource-graph` to repeat one root, or `--plugin-dir <mirror>` for a filesystem mirror. To reproduce the supporting-provider comparison, provide a mirror containing the four candidate versions and baseline AzureRM 3.117.1 and 4.58.0, then run the command below. The checker selects roots that declare or use the requested providers.
+
+```powershell
+python scripts/compare-provider-versions.py --plugin-dir <mirror> --candidate azure/azapi=2.14.0 --candidate hashicorp/azuread=3.10.0 --output supporting-providers.json
+```
+
+The checker reuses the tracked-root inventory and credential-free mock-suite rules from the baseline audit. It selects native providers once per distinct requirement set and places an exact Terraform provider override in a private copy of each root. The output keeps upgrade diagnostics separate from the baseline. [Terraform override semantics](https://developer.hashicorp.com/terraform/language/files/override) · [Baseline audit](terraform-audit.json)
