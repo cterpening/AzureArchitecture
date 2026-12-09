@@ -21,7 +21,7 @@ All 279 starters have a recorded decision for each language. 237 have a locally 
 
 Reviewed diagnostics, Key Vault authorization, Storage parent IDs, Event Hubs namespace IDs and AKS provisioning in 196 affected native Terraform roots. Of these, 190 now use AzureRM 5.16.0, four retain tested 4.x releases, and MariaDB and Lab Services retain their 3.x resource and diagnostic schemas. [Provider results and exceptions](catalog/terraform-provider-review.md)
 
-Next, finish the remaining private DNS parent-ID changes, then review outstanding Cognitive Services and Managed Grafana schema changes against the new comparison. Track the AzAPI 2 request-body migration separately. The per-root diagnostics identify where each change still applies. [Compatibility results](catalog/terraform-provider-compatibility.json)
+Next, finish the private DNS parent-ID changes in seven roots, then migrate the Cognitive Services deployment SKU in Retail Personalization and review the supported major for three Managed Grafana roots. Track the AzAPI 2 request-body migration separately. [Compatibility results](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 

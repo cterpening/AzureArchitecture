@@ -14,8 +14,8 @@ The private catalog registers **279 starter folders under 287 IDs**. Every folde
 
 | Check | Result |
 | --- | --- |
-| Terraform | **283 roots** passed formatting, backend-disabled initialization and provider schema validation. **676 mock-plan cases passed**. 275 roots passed full-graph plans, six AKS roots passed targeted replays, and one mission-critical starter uses explicitly targeted plans. The reusable template received static checks. Counts include standalone example roots. [Per-root results](terraform-audit.json) |
-| Current Terraform providers | Of 283 roots checked with the four current provider releases, 55 passed schema validation and 228 require migration work. Of the 55, 48 passed their mock suites, six failed during planning and the template has no suite. [Compatibility review](terraform-provider-review.md) · [Diagnostics by root](terraform-provider-compatibility.json) |
+| Native Terraform | **283 roots** passed formatting, backend-disabled initialization and provider schema validation. **678 mock-plan cases passed.** 275 roots passed full-graph suites. Five AKS roots passed targeted replays after the mock omitted their Azure-generated kubelet identity. The Istio and Mission Critical Baseline starters use targeted suites. The reusable template received static checks. Counts include standalone example roots. [Per-root results](terraform-audit.json) |
+| Candidate Terraform providers | All four candidate releases were tested together across 283 original roots. 236 passed schema validation, 228 passed their mock suites (518 cases), seven encountered mock-plan errors, and the template has no suite. The 47 remaining roots have native validation diagnostics. [Compatibility review](terraform-provider-review.md) · [Diagnostics by root](terraform-provider-compatibility.json) |
 | Terraform example inputs | **106/106** examples passed input-only plans against the actual variable declarations. The credential-pattern scan covered 1,807 tracked Terraform files and found zero matching literals. [Example results](terraform-examples-audit.json) |
 | CAF and diagnostics | **279/279** starters passed the applicable source checks and declare all six required tag keys. Managed identity applies to 278. The network security module has a resource-type-limited exception. 247 declare diagnostic settings and 32 have reviewed exceptions. The earlier service-specific review records the disposition of its original 36 settings. [CAF report](../scripts/caf-scan-report.md) · [Category evidence](diagnostic-category-review.md) |
 | Bicep | **377 active files** compiled with zero structural failures, including 278 starter entry points, 3 companion entry points and the guidance-only Azure Blueprints entry. 37 JSON parameter samples and 26 Bicep parameter files passed their checks. **59/59 suites passed**. The compiler recorded 77 warnings across active compilations. Seven historical split fragments still fail standalone compilation and account for 18 warnings. [Per-file results](bicep-audit.json) |
@@ -40,7 +40,7 @@ Use Python 3.10 or later, PowerShell 7, Terraform 1.13.5, Bicep CLI 0.49.2 and .
 ```powershell
 python -m pip install PyYAML requests markdown-it-py Pillow pytest python-hcl2==7.3.1
 python scripts/audit_repository_files.py --output files-local.json
-python scripts/audit-terraform.py --terraform terraform --jobs 4 --output terraform-local.json
+python scripts/audit-terraform.py --native-only --terraform terraform --jobs 4 --output terraform-local.json
 python scripts/audit-terraform-examples.py --terraform terraform --output examples-local.json
 bicep restore governance/sovereign-landing-zone/bicep/main.bicep
 bicep restore governance/enterprise-scale-landing-zone/examples/subscription-vending/bicep/main.bicep
