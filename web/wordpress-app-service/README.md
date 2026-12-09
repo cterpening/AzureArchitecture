@@ -40,10 +40,9 @@ terraform plan
 
 After reviewing the plan, use `terraform apply` to provision the resources.
 
-**Bicep.** Edit the checked-in sample for the same settings. Its secure parameter reads the bootstrap password at deployment time. Avoid saving expanded parameter files containing a real password. [Sample parameters](bicep/main.bicepparam)
+**Bicep.** Edit the sample's subscription ID, resource group and vault name. Its secure parameter references a separate Key Vault secret named `mysql-bootstrap-admin-password`. ARM resolves that reference during deployment. Enable the vault for template deployments and grant the deployment identity `Microsoft.KeyVault/vaults/deploy/action`. The web app's two runtime grants exclude this administrator secret. The template also accepts the secure parameter directly when you use another deployment pipeline. [Sample parameters](bicep/main.bicepparam) · [Key Vault deployment references](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/key-vault-parameter)
 
 ```powershell
-$env:MYSQL_ADMIN_PASSWORD = Read-Host 'MySQL bootstrap password' -MaskInput
 az deployment group what-if --resource-group rg-wordpress-dev --parameters bicep/main.bicepparam
 ```
 
