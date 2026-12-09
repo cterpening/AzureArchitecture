@@ -1,0 +1,58 @@
+# Write-through caching with Azure SQL Database and Azure Managed Redis
+
+A public App Service handles authenticated reads and forwards mutations to a private Azure Function. The Function commits the Azure SQL item and a durable cache intent, updates Azure Managed Redis synchronously, then acknowledges completion. A timer retries pending intents. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis) · [Consistency, replay and caller isolation](ARCHITECTURE.md)
+
+| Both infrastructure entries | Default |
+|---|---|
+| Data | Azure SQL Database S0 in an Entra-only logical server and Azure Managed Redis Balanced B3 with high availability, encrypted connections and key authentication disabled. |
+| Networking | VNet integration for both apps. The coordinator, SQL and Redis each have a private endpoint and linked private DNS zone. Their public data endpoints are disabled. |
+| Applications | One Linux S1 plan, a Python 3.12 web app, a Functions v4 app, system-assigned identities, a key-disabled host Storage account and Redis identity assignments. |
+| Monitoring | Workspace, Application Insights and diagnostic exports for both apps, SQL and Redis. Disable monitoring or Redis HA independently for a reduced-cost test. |
+
+## Preview and deploy
+
+Use one implementation in a dedicated, existing resource group. Select an available region, a globally unique lowercase prefix, an existing Entra group to administer SQL and a single-tenant v2 API app registration. Define and assign its `Cache.Items.ReadWrite` role to callers. The deployment identity needs resource creation and role-assignment permission. Replace the example identifiers. [Terraform](main.tf) · [Terraform inputs](terraform.tfvars.example) · [Bicep](bicep/main.bicep) · [Bicep inputs](bicep/parameters.bicepparam)
+
+1. With Terraform, set `ARM_SUBSCRIPTION_ID`, copy the example to `terraform.tfvars`, run `terraform init`, then `terraform plan`. With Bicep, copy the parameters to a sibling file and run `az deployment group what-if -g "$RESOURCE_GROUP" --parameters bicep/local.bicepparam`. Apply the selected implementation after reviewing the preview.
+2. Read the `service_names` and `principal_ids` Terraform outputs or `serviceNames` and `principalIds` Bicep outputs. Set `SQL_HOST`, `API_APP`, `WORKER_APP`, `API_OBJECT_ID` and `WORKER_OBJECT_ID`. From a network that can resolve and reach the private endpoints, sign in as a member of the configured SQL administrator group. Resolve the service principals’ client IDs and execute the bootstrap with an Entra-capable `sqlcmd`. Use your client’s supported Entra login mode for `-G`. The operator needs permission to look up these two service principals.
+3. Deploy the web package and the shared worker source. Core Tools must be able to reach the coordinator’s private SCM endpoint. Wait for Redis and host Storage role propagation. Run the following in Bash from the starter directory.
+
+```bash
+API_CLIENT_ID=$(az ad sp show --id "$API_OBJECT_ID" --query appId -o tsv)
+WORKER_CLIENT_ID=$(az ad sp show --id "$WORKER_OBJECT_ID" --query appId -o tsv)
+sqlcmd -G -S "tcp:$SQL_HOST,1433" -d catalog -b -i app/schema.sql
+sqlcmd -G -S "tcp:$SQL_HOST,1433" -d catalog -b -i app/grants.sql -v ApiClientId="$API_CLIENT_ID" WorkerClientId="$WORKER_CLIENT_ID"
+(cd app && zip ../web.zip api.py access.py services.py workflow.py requirements.txt)
+az webapp deploy -g "$RESOURCE_GROUP" -n "$API_APP" --type zip --src-path web.zip
+(cd app && func azure functionapp publish "$WORKER_APP" --python --build remote)
+```
+
+Obtain a v2 access token for your API application and assigned role. Preserve the UUID for retries of the same request. A 202 response means SQL committed and cache confirmation remains pending.
+
+```bash
+operation=$(python -c 'import uuid; print(uuid.uuid4())')
+item="https://$API_APP.azurewebsites.net/items/sample"
+curl --fail-with-body -X PUT -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $operation" -H 'Content-Type: application/json' -d '{"value":"demo"}' "$item"
+curl --fail-with-body -H "Authorization: Bearer $TOKEN" "$item?minimumRevision=1"
+```
+
+The SQL database, managed Redis, S1 plan and private endpoints incur charges while provisioned. Storage, monitoring and network usage can add costs. The default templates select East US 2. Confirm regional SKU availability, Redis capacity and your data residency before deployment. After draining pending intents and saving any required SQL data, use `terraform plan -destroy` with the original inputs or remove the dedicated Bicep resource group. [Azure SQL pricing](https://azure.microsoft.com/pricing/details/azure-sql-database/single/) · [Managed Redis pricing](https://azure.microsoft.com/pricing/details/managed-redis/) · [App Service pricing](https://azure.microsoft.com/pricing/details/app-service/linux/)
+
+## Local verification
+
+Run from the starter directory with Terraform 1.7+, a Bicep CLI supporting snapshots, Python and Docker Compose. The fixture uses a pinned Babelfish TDS/T-SQL compatibility image and real Redis, both exposed only on loopback. It creates and drops a unique test database. The same integration tests can target an existing local SQL Server by setting the TDS port and disposable SQL credentials with permission to create a test database. [Fixture](tests/compose.yaml) · [Tests](tests/test_workflow.py)
+
+```bash
+terraform init -backend=false && terraform validate && terraform test
+python bicep/tests/validate.py
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r app/requirements.txt
+export WT_TEST_SQL_USER=cachefixture WT_TEST_TDS_PORT=58433 WT_TEST_REDIS_PORT=58679
+export WT_TEST_SQL_PASSWORD=$(python -c 'import secrets; print(secrets.token_hex(20))')
+docker compose -p sql-cache-test -f tests/compose.yaml up -d --wait
+python -m unittest discover -s tests -v
+docker compose -p sql-cache-test -f tests/compose.yaml down -v
+```
+
+On December 9, 2026, three Terraform full mock plans and two evaluated Bicep snapshots plus an invalid administrator case passed. Ten Python tests covered signed tokens, forwarded identity, acknowledgement states, SQL rollback, Redis outage and recovery, idempotent retries, eviction, concurrent writes, lost acknowledgements and a racing read fill. Six used TDS and Redis together. Microsoft ScriptDom 180.154.0 parsed the schema, bootstrap and parameterized runtime SQL. Azure SQL engine behavior, Azure Functions hosting, private routing, live identity grants and cloud performance remain deployment checks.

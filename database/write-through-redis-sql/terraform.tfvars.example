@@ -1,0 +1,5 @@
+resource_group_name = "rg-write-through-dev"
+prefix = "wtcatalogdev"
+api_audience = "00000000-0000-0000-0000-000000000001"
+sql_admin_group_name = "sql-catalog-operators"
+sql_admin_group_id = "00000000-0000-0000-0000-000000000002"
