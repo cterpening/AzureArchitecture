@@ -660,7 +660,7 @@
       "candidate_paths": [
         "web/wordpress-app-service"
       ],
-      "assessment": "WordPress runs on App Service with private MySQL, DNS and Key Vault references. Front Door Premium with WAF, same-zone database standby and diagnostic export are optional. The starter uses App Service persistent files for media. Live database bootstrap, image startup and edge approval need a target environment.",
+      "assessment": "WordPress runs on App Service with private MySQL, DNS and Key Vault references. Front Door Premium with WAF, same-zone database standby and diagnostic export are optional. App Service persistent files hold media. The pinned image completed a local TLS database bootstrap. Managed identity, private DNS and edge approval need a target Azure environment.",
       "verified_implementation": {
         "catalog_id": "web-wordpress-app-service",
         "terraform": [
@@ -676,10 +676,10 @@
       },
       "verification": {
         "date": "2026-12-09",
-        "evidence_commit": "9355667892f3bed47109bd7235121d70a9fd3d07",
+        "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
         "terraform_test": "web/wordpress-app-service/tests/wordpress.tftest.hcl",
         "bicep_test": "web/wordpress-app-service/bicep/tests/validate.py",
-        "local_checks": "Three native Terraform plans and four Bicep/bootstrap tests. Verified the pinned image manifest and platform against the Microsoft Container Registry.",
+        "local_checks": "Three Terraform plans, four Bicep and database-bootstrap checks, and a local first-boot and restart test passed. The pinned image connected to MySQL 8.4 over TLS, verified the owner password and retained a post.",
         "sandbox_deployment": "not_verified"
       }
     },
@@ -703,10 +703,10 @@
       },
       "verification": {
         "date": "2026-12-09",
-        "evidence_commit": "a062873bbda5f4880cd90fd3f33912ec96e8f0b8",
+        "evidence_commit": "e8058a232c3c2c2a2a9908334e7708fbd9ca2fbe",
         "terraform_test": "web/wordpress-aks/tests/wordpress.tftest.hcl",
         "bicep_test": "web/wordpress-aks/bicep/tests/validate.py",
-        "local_checks": "Three Terraform mock plans, two Bicep snapshots, five Kubernetes workload tests and two PHP syntax checks passed. Strict local schemas covered the default and optional ingress and autoscaling manifests.",
+        "local_checks": "Three Terraform plans, two Bicep snapshots, five Kubernetes workload tests and two PHP syntax checks passed. A local first boot verified database TLS, owner authentication, repeatable installation and post persistence after restart.",
         "sandbox_deployment": "not_verified"
       }
     },
