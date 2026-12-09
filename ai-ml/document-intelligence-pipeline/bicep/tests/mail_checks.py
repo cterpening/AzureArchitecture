@@ -45,6 +45,7 @@ def check_mail(cli, work, snapshot):
         assert trigger["conditions"] and "trustedSender" in trigger["conditions"][0]["expression"]
         actions = definition["actions"]["Attachments"]["actions"]["Pdf"]["actions"]
         assert actions["Store"]["inputs"]["authentication"]["audience"] == "https://storage.azure.com/"
+        assert actions["Store"]["inputs"]["headers"]["x-ms-date"] == "@utcNow('r')"
         assert "pdf-inbox/" in actions["Store"]["inputs"]["uri"] and actions["Store"]["runAfter"] == {"Fetch":["Succeeded"]}
         grants = [r for r in result if r["type"] == "Microsoft.Authorization/roleAssignments"]
         assert len(grants) == 5

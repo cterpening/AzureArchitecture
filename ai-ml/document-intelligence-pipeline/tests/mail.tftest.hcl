@@ -77,6 +77,7 @@ run "active_mail_intake" {
   assert {
     condition = (
       jsondecode(azapi_resource.mail_intake[0].body).properties.state == "Enabled" &&
+      jsondecode(azapi_resource.mail_intake[0].body).properties.definition.actions.Attachments.actions.Pdf.actions.Store.inputs.headers["x-ms-date"] == "@utcNow('r')" &&
       jsondecode(azapi_resource.mail_intake[0].body).properties.parameters.trustedSender.value == "forms@example.org" &&
       endswith(jsondecode(azapi_resource.mail_intake[0].body).properties.parameters["$connections"].value.office365.connectionId, "/Microsoft.Web/connections/mail-test") &&
       azurerm_linux_function_app.forms[0].app_settings["DI_MODEL"] == "approved-model"

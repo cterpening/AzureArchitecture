@@ -111,6 +111,7 @@
                 "uri": "@concat(parameters('blobEndpoint'), 'pdf-inbox/', guid(), '.pdf')",
                 "headers": {
                   "Content-Type": "application/pdf",
+                  "x-ms-date": "@utcNow('r')",
                   "x-ms-version": "2023-11-03",
                   "x-ms-blob-type": "BlockBlob"
                 },
