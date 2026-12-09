@@ -2,7 +2,7 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 276 starter folders have both Terraform and Bicep entry points and are registered under 284 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 50 have a confirmed starter relationship and 157 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 277 starter folders have both Terraform and Bicep entry points and are registered under 285 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 207 architecture scenarios, 54 have a confirmed starter relationship and 153 have an identified implementation gap.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -359,6 +359,7 @@ The table includes all 269 registered starter folders. Some folders have multipl
 | Basic Microsoft Foundry hosted chat | ai-ml | Terraform and Bicep | `ai-ml/basic-foundry-chat/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat) |
 | Azure Quantum integration with a classical application | compute | Terraform and Bicep | `compute/quantum-classical-integration/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/quantum/quantum-computing-integration-with-classical-apps) |
 | Cache-aside with Azure Managed Redis and PostgreSQL | database | Terraform and Bicep | `database/cache-aside-redis-postgresql/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/cache-aside-azure-managed-redis-postgresql) |
+| Azure Sandbox | governance | Terraform and Bicep | `governance/azure-sandbox/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox) |
 
 ## Per-Solution Documentation Standard
 

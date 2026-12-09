@@ -211,6 +211,19 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(inventory.coverage_table(data), inventory.INDEX.with_name(
             "architecture-center-coverage.md").read_text(encoding="utf-8"))
 
+    def test_upstream_examples_are_pinned_and_list_only_open_scenarios(self):
+        data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
+        rows = [r for r in data["articles"] if r.get("scenario_review", {}).get("upstream_example")]
+        self.assertTrue(rows)
+        for row in rows:
+            url = row["scenario_review"]["upstream_example"]["url"]
+            self.assertRegex(url, r"^https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]{40}/.+$")
+        section = inventory.coverage_table(data).split("## Microsoft implementation examples for open scenarios\n")[1]
+        table = section.split("\n## ", 1)[0]
+        expected = [r["scenario_review"]["upstream_example"]["url"] for r in rows if r["implementation"] == "planned"]
+        actual = [line.rsplit("](", 1)[1].split(")", 1)[0] for line in table.splitlines() if line.startswith("| [")]
+        self.assertCountEqual(actual, expected)
+
     def test_no_matching_starter_list_contains_only_current_unmatched_articles(self):
         data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
         expected = {r["url"] for r in data["articles"] if r["kind"] == "architecture"

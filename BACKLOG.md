@@ -1,10 +1,10 @@
 # Azure Architecture backlog
 
-Reviewed December 9, 2026. All 276 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
+Reviewed December 9, 2026. All 277 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 50 have a confirmed starter relationship in both languages. **157 scenarios remain**. For **114**, the review identified related code and named the missing capability. For **43**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 207 concrete scenarios, 54 have a confirmed starter relationship in both languages. **153 scenarios remain**. For **114**, the review identified related code and named the missing capability. For **39**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
@@ -12,6 +12,8 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| Call recording analytics and conversation search | Approved recordings, retention and redaction rules, regional Content Understanding models and Search capacity. Check diarization, sentiment and citation timestamps on representative calls. [Worker and acceptance checks](ai-ml/basic-foundry-chat/conversation/README.md) |
+| Azure Sandbox and governance reporting | Reader group and SSH administrator for a private Bastion connection. For governance reporting, identify the Workloads management group, private GitHub environment and its approver. [Sandbox](governance/azure-sandbox/README.md) · [Visualizer](governance/management-groups/examples/visualizer/README.md) |
 | WordPress | An AKS cluster with workload identity, the Key Vault CSI driver and a Trident-backed Azure NetApp Files StorageClass for the AKS variant. Private MySQL connectivity and first-boot access for either hosting option. [AKS](web/wordpress-aks/README.md) · [App Service](web/wordpress-app-service/README.md) |
 | Grounded Word generation and model usage monitoring | A permitted Search corpus, a single-tenant API registration and a model deployment with regional quota to check generated briefs. Representative gateway traffic under two APIM subscriptions to verify token attribution in Log Analytics. [Word generation](ai-ml/azure-openai-chat-baseline/DOCUMENT_GENERATION.md) · [Usage monitoring](ai-ml/openai-apim-gateway/README.md) |
 | IPv6, Redis and carbon measurements | A target VNet to verify dual-stack routing, a private Cosmos DB and Redis deployment to observe identity propagation and change-feed recovery, and measured workload energy and emissions data to check the carbon score against the source. [IPv6](networking/ipv6-dual-stack/README.md) · [Redis](database/event-driven-redis-cosmos/README.md) · [Carbon measurements](compute/functions-flex-consumption/examples/carbon-intensity/README.md) |

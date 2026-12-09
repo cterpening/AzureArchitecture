@@ -92,6 +92,10 @@ The inventory now maps **45 of the 207 architecture scenarios** to code in both 
 
 Ten article mappings were added in this pass. Four cover the remaining December articles on Foundry chat, external gateway authentication, model routing and federated Fabric access. The others cover MongoDB Atlas mirroring, read-only NetApp data in Fabric, PostgreSQL cache-aside, direct Azure Quantum jobs, private blue-green AKS releases and a single private Windows VM. The Windows article uses Bastion and NAT and had been incorrectly assessed as a multitier design. Maximo has a tested OpenShift and storage readiness check and remains open for the licensed installation. These are private repository results. [Test evidence](../STARTER_REFRESH_LOG.md) · [December review](quarterly-architecture-center-review.md) · [Maximo readiness](../compute/azure-red-hat-openshift/MAXIMO.md)
 
+The December 9 provenance follow-up checked a second public copy of the MicrosoftDocs repository at its November 17 merge. None of the eleven unresolved URLs appeared in its 1,714 redirects or in the path-specific Git history for the corresponding Markdown and YAML files. The twelve catalog records retain their historical citations and candidate comparisons. The snapshot only establishes what is present in that revision's history. [November upstream redirect snapshot](https://github.com/bsstahl/microsoft-architecture-center/blob/292299f19860e38cc5dad9dd72bf907e91233cda/.openpublishing.redirection.json) · [Historical sources](architecture-center-coverage.md#historical-sources-with-no-verified-replacement)
+
+The private coverage report also links reviewed, revision-pinned Microsoft implementation examples to open scenarios. Each row names the specific file and its scope. The article keeps its existing coverage status until the local starter and its tests establish a match. [Upstream examples](architecture-center-coverage.md#microsoft-implementation-examples-for-open-scenarios)
+
 From the repository root, run the following with Python 3.10 or later.
 
 ```sh

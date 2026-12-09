@@ -420,6 +420,17 @@ def coverage_table(data):
                                f"[Bicep](../{verification['bicep_test']}) "
                                f"at `{verification['evidence_commit'][:8]}`.")
             lines.append(f"| [{title}]({row['url']}) | {label} {candidates} | {comparison} |")
+    examples = sorted((row for row in assessed if row["implementation"] == "planned"
+                       and row["scenario_review"].get("upstream_example")), key=lambda row: row["title"].casefold())
+    if examples:
+        lines.extend(["", "## Microsoft implementation examples for open scenarios", "",
+                      f"Microsoft's articles link to upstream examples for these **{len(examples)} open scenarios**. "
+                      "Each link pins a reviewed source file. Local implementation and testing are still required.", "",
+                      "| Microsoft article | Upstream code and scope |", "| --- | --- |"])
+        for row in examples:
+            example = row["scenario_review"]["upstream_example"]
+            title = row["title"].split(" - Azure Architecture Center")[0].replace("|", "\\|")
+            lines.append(f"| [{title}]({row['url']}) | [{example['scope']}]({example['url']}) |")
     reviewed = [row for row in data["catalog"] if "source_review" in row]
     if reviewed:
         lines.extend(["", "## Historical sources with no verified replacement", "",

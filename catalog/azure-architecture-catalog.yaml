@@ -5578,3 +5578,26 @@ entries:
         test_path: database/cache-aside-redis-postgresql/bicep/tests/validate.py
         evidence_commit: b3313d8f94bf5de234d803d6ea1f1b0fba416573
       sandbox_deployment: not_verified
+
+  - id: governance-azure-sandbox
+    name: "Azure Sandbox"
+    category: governance
+    path: governance/azure-sandbox
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox
+    status: in-progress
+    description: "A shared virtual network supports optional two-way peering and a private Ubuntu jump host reached through Standard Bastion. Optional access assignments are limited to four named resources. Directory services, databases, firewall and VPN modules remain extensions."
+    implementation:
+      type: terraform,bicep
+      terraform_path: governance/azure-sandbox/main.tf
+      bicep_path: governance/azure-sandbox/bicep/main.bicep
+    verification:
+      terraform:
+        status: offline_passed
+        test_path: governance/azure-sandbox/tests/sandbox.tftest.hcl
+        evidence_commit: 8e13f070e0a789c290231561c0c419c34d74d2ab
+      bicep:
+        status: offline_passed
+        test_path: governance/azure-sandbox/bicep/tests/validate.py
+        evidence_commit: 8e13f070e0a789c290231561c0c419c34d74d2ab
+      sandbox_deployment: not_verified

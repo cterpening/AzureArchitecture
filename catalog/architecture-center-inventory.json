@@ -13,11 +13,11 @@
     "toc_distinct_internal_urls": 505,
     "toc_distinct_external_urls": 6,
     "distinct_articles": 505,
-    "catalog_entries": 284,
-    "catalogued_folders": 276,
+    "catalog_entries": 285,
+    "catalogued_folders": 277,
     "uncatalogued_folders": 0,
-    "distinct_starter_folders": 276,
-    "active_folders_with_entry_points": 276,
+    "distinct_starter_folders": 277,
+    "active_folders_with_entry_points": 277,
     "by_kind": {
       "architecture": 207,
       "guidance": 296,
@@ -28,10 +28,10 @@
       "guidance": 17
     },
     "article_status": {
-      "catalog_mapped": 50,
+      "catalog_mapped": 54,
       "guidance_mapped": 7,
       "not_applicable": 291,
-      "planned": 157
+      "planned": 153
     },
     "catalog_status": {
       "custom": 152,
@@ -40,7 +40,7 @@
       "reviewed_guidance_reference": 3,
       "reviewed_redirect_variant": 4,
       "scope_mismatch": 6,
-      "source_matched": 36,
+      "source_matched": 37,
       "source_not_found": 12
     }
   },
@@ -359,7 +359,12 @@
         "candidate_paths": [
           "ai-ml/ai-document-intelligence"
         ],
-        "assessment": "The README cites this article and the code provisions storage and Document Intelligence. The ingestion orchestrator, custom training and model publishing workflow are absent."
+        "assessment": "The README cites this article and the code provisions storage and Document Intelligence. The ingestion orchestrator, custom training and model publishing workflow are absent.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/azureml-examples/blob/082b64a04320c373075cd7c6a60fadae42564743/sdk/python/foundation-models/system/finetune/Llama-notebooks/text-classification/emotion-detection-llama.ipynb",
+          "scope": "Azure ML notebook for fine-tuning a Llama text classifier.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -374,19 +379,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-basic-foundry-chat"
+      ],
       "id": "aac-940db469-6458-aabd-d1ae-07bdcafa3058",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/call-center-openai-analytics",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No contact-center audio transcription and analytics workflow with Azure OpenAI was located.",
-        "next_step": "Use a synthetic two-speaker recording to test transcription, speaker attribution and extraction of an agreed call outcome. Verify the same recording through the deployed speech and model endpoints."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "ai-ml/basic-foundry-chat"
+        ],
+        "assessment": "The worker uses Content Understanding’s call-center analyzer to generate diarized transcripts, summaries, sentiment, topics and entities from audio and writes reports to Blob with replay recovery. Contact-center ingestion, a SQL reporting warehouse and BI dashboards remain extensions.",
+        "verified_implementation": {
+          "catalog_id": "ai-ml-basic-foundry-chat",
+          "terraform": [
+            "ai-ml/basic-foundry-chat/conversation.tf"
+          ],
+          "bicep": [
+            "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
+          "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+          "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
+          "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/search-blob-metadata",
@@ -981,7 +1007,12 @@
         "candidate_paths": [
           "ai-ml/multimodal-vision-language"
         ],
-        "assessment": "This starter provisions model capacity and inference services. It does not supply the article's multimodal content processing pipeline."
+        "assessment": "This starter provisions model capacity and inference services. It does not supply the article's multimodal content processing pipeline.",
+        "upstream_example": {
+          "url": "https://github.com/microsoft/content-processing-solution-accelerator/blob/8204a917d8c118390cd0fd5e9066a9a75bd236a9/infra/main.bicep",
+          "scope": "Subscription deployment for the content-processing accelerator.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1005,7 +1036,12 @@
         "candidate_paths": [
           "ai-ml/azure-ai-foundry-agent-baseline"
         ],
-        "assessment": "The workspace and model deployments do not orchestrate multiple cooperating agents and their workflow."
+        "assessment": "The workspace and model deployments do not orchestrate multiple cooperating agents and their workflow.",
+        "upstream_example": {
+          "url": "https://github.com/microsoft/Multi-Agent-Custom-Automation-Engine-Solution-Accelerator/blob/d5d6cc834b5e7de7dc175a53c93d627c6875c04d/infra/avm/main.bicep",
+          "scope": "Bicep deployment for the multi-agent automation accelerator.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -1090,19 +1126,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-basic-foundry-chat"
+      ],
       "id": "aac-224ebd0f-aadf-8285-f9e2-7c8130c0cbc5",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No conversation ingestion, extraction and analytics workflow matching this design was located.",
-        "next_step": "Use a synthetic call to exercise a Content Understanding analyzer, index its output, and verify that a retrieved insight points back to the source passage."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "ai-ml/basic-foundry-chat"
+        ],
+        "assessment": "The worker turns call recordings into speaker- and time-attributed passages, embeds them and uses Azure AI Search hybrid retrieval to return citations to the recording. Enterprise source synchronization, the article’s chat interface and production retrieval quality remain open.",
+        "verified_implementation": {
+          "catalog_id": "ai-ml-basic-foundry-chat",
+          "terraform": [
+            "ai-ml/basic-foundry-chat/conversation.tf"
+          ],
+          "bicep": [
+            "ai-ml/basic-foundry-chat/bicep/conversation.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "df5a9ee77ba498f69d77c31e5326544e7de4e5f1",
+          "terraform_test": "ai-ml/basic-foundry-chat/tests/conversation.tftest.hcl",
+          "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
+          "local_checks": "Seven Terraform plans, five Bicep tests and five SDK/worker tests, including Azurite recovery. The Linux image ran the CLI and four offline SDK tests.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/analytics/analytics-get-started",
@@ -2285,7 +2342,12 @@
         "candidate_paths": [
           "database/cosmos-mongodb"
         ],
-        "assessment": "The starter provisions the Cosmos DB MongoDB API. The article uses MongoDB Atlas running on Azure."
+        "assessment": "The starter provisions the Cosmos DB MongoDB API. The article uses MongoDB Atlas running on Azure.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/mongodb-atlas-landing-zone-accelerator/blob/aa922127ea1035a13dcc4a6a4af4eb1a63c31ba4/main.privateendpoint.tf",
+          "scope": "Terraform for the Atlas private endpoint and its Azure connection.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2371,7 +2433,12 @@
         "candidate_paths": [
           "data/cosmos-db-serverless"
         ],
-        "assessment": "A Cosmos DB account and containers do not provide the transactionally written outbox and its publishing worker."
+        "assessment": "A Cosmos DB account and containers do not provide the transactionally written outbox and its publishing worker.",
+        "upstream_example": {
+          "url": "https://github.com/Azure-Samples/transactional-outbox-pattern/blob/a32e372df2fe4bd1b175df3b1cd30f21bc4ce7a7/Contacts.Infrastructure/Context/CosmosContainerContext.cs",
+          "scope": "Cosmos DB implementation of the transactional batch.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2835,7 +2902,12 @@
         "candidate_paths": [
           "security/azure-key-vault-advanced"
         ],
-        "assessment": "Vault infrastructure does not automate renewal with the article's nonintegrated certificate authority."
+        "assessment": "Vault infrastructure does not automate renewal with the article's nonintegrated certificate authority.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/certlc/blob/042b69a7a4602bfe24550999c5aa0ef2f40d7aee/.runbook/runbook_v3.ps1",
+          "scope": "PowerShell runbook for certificate lifecycle processing.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -2882,7 +2954,12 @@
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
         "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located.",
-        "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend."
+        "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/missionlz/blob/31545b31b8ba08c6acc35e2114f68864917c5e38/src/add-ons/arcgis-pro/modules/azure-virtual-desktop.bicep",
+          "scope": "Azure Virtual Desktop module in the ArcGIS Pro add-on.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -3096,7 +3173,12 @@
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
         "assessment": "No Moodle application or Moodle-specific NetApp Files integration was located.",
-        "next_step": "Install Moodle against MySQL and a shared moodledata directory. Run two web instances, upload a course file on one and retrieve it on the other before exercising the NetApp mount."
+        "next_step": "Install Moodle against MySQL and a shared moodledata directory. Run two web instances, upload a course file on one and retrieve it on the other before exercising the NetApp mount.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/Moodle/blob/4ebc7bc82fc9fc173580dacfca19d3fd439ca8b3/azuredeploy-large-ha.json",
+          "scope": "High-availability Moodle hosting template. Review the storage and runtime choices against the current article.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4431,19 +4513,43 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "governance-azure-sandbox"
+      ],
       "id": "aac-85c75c06-7903-2f80-b5f5-11d12e258623",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "The shared and optional application networks and selectable sandbox workloads have no matching modular deployment in the repository.",
-        "next_step": "Implement the shared VNet and one optional workload module with explicit dependencies. Test minimal and expanded configurations and teardown in a dedicated resource group."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "governance/azure-sandbox"
+        ],
+        "assessment": "A shared virtual network supports optional two-way peering and a private Ubuntu jump host reached through Standard Bastion. Optional access assignments are limited to four named resources. Directory services, databases, firewall and VPN modules remain extensions.",
+        "verified_implementation": {
+          "catalog_id": "governance-azure-sandbox",
+          "terraform": [
+            "governance/azure-sandbox/main.tf",
+            "governance/azure-sandbox/variables.tf"
+          ],
+          "bicep": [
+            "governance/azure-sandbox/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "8e13f070e0a789c290231561c0c419c34d74d2ab",
+          "terraform_test": "governance/azure-sandbox/tests/sandbox.tftest.hcl",
+          "bicep_test": "governance/azure-sandbox/bicep/tests/validate.py",
+          "local_checks": "Nine Terraform plans and eight Bicep scenarios checked private access, resource scopes, diagnostics and peering.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [
+        "governance-azure-sandbox"
+      ],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/choose-azure-container-service",
@@ -6067,7 +6173,12 @@
         "candidate_paths": [
           "devops/azure-load-testing-new"
         ],
-        "assessment": "The load testing resource does not include a JMeter test plan and custom plug-in packaging."
+        "assessment": "The load testing resource does not include a JMeter test plan and custom plug-in packaging.",
+        "upstream_example": {
+          "url": "https://github.com/Azure-Samples/load-testing-jmeter-plugins/blob/8486ac78a006333799dad386f2a6b44ff15af34c/src/main/java/com/microsoft/eventhubplugin/EventHubPlugin.java",
+          "scope": "Java source of the JMeter Event Hubs sampler.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6272,7 +6383,12 @@
         "candidate_paths": [
           "compute/azure-virtual-desktop"
         ],
-        "assessment": "The Azure-hosted session pool does not implement host pools on Azure Local."
+        "assessment": "The Azure-hosted session pool does not implement host pools on Azure Local.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/RDS-Templates/blob/1d60e227b53cca5f808554382c32347d8a455e62/ARM-wvd-templates/HCI/QuickDeploy/CreateHciHostpoolQuickDeployTemplate.json",
+          "scope": "ARM quickstart for creating an Azure Virtual Desktop host pool on Azure Local.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6423,19 +6539,41 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-management-groups"
+      ],
       "id": "aac-10efe0cf-21bc-ab51-3d6f-f473a3bc7f56",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-governance-visualizer-accelerator",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Azure Governance Visualizer installation and scheduled tenant inventory workflow was located.",
-        "next_step": "Pin the upstream Visualizer release, define its scheduled read-only identity and exercise report generation against a test management-group scope."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "governance/management-groups"
+        ],
+        "assessment": "The scheduled GitHub job uses a federated identity with Reader on Workloads and Azure Governance Visualizer to generate private Markdown and HTML hierarchy reports. Tenant-wide policy and RBAC analysis and the article’s protected App Service portal remain extensions.",
+        "verified_implementation": {
+          "catalog_id": "azure-management-groups",
+          "terraform": [
+            "governance/management-groups/visualizer.tf"
+          ],
+          "bicep": [
+            "governance/management-groups/bicep/visualizer-identity.bicep",
+            "governance/management-groups/bicep/visualizer-reader.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "6c454a45e68f14cedf6b92a3d4addaa7638b6da3",
+          "terraform_test": "governance/management-groups/tests/diagnostics.tftest.hcl",
+          "bicep_test": "governance/management-groups/bicep/tests/validate.py",
+          "local_checks": "Five Terraform plans, two evaluated Bicep snapshots, workflow lint and the pinned Visualizer release checked nested, empty and invalid hierarchy trees.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/landing-zones/azure-virtual-desktop/design-guide",
@@ -6480,7 +6618,12 @@
         "candidate_paths": [
           "governance/enterprise-scale-landing-zone"
         ],
-        "assessment": "Landing-zone policies and management groups do not implement automatic subscription vending and workload handoff."
+        "assessment": "Landing-zone policies and management groups do not implement automatic subscription vending and workload handoff.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/bicep-registry-modules/blob/aa56027bdbe7c59b02c34ceadba5220db164a8a5/avm/ptn/lz/sub-vending/main.bicep",
+          "scope": "Azure Verified Modules subscription-vending Bicep entry point.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6808,7 +6951,12 @@
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
         "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located.",
-        "next_step": "Map one agency-approved telemetry use case to its required export, destination and evidence of receipt. Have the control owner validate the result against the applicable TIC profile."
+        "next_step": "Map one agency-approved telemetry use case to its required export, destination and evidence of receipt. Have the control owner validate the result against the applicable TIC profile.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/trusted-internet-connection/blob/08581d34e924d7fbfd6b1e3471ae8d813cc06a36/Architecture/Azure-Firewall/Complete/azuredeploy.json",
+          "scope": "Azure Firewall deployment from the Trusted Internet Connection examples.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -6831,7 +6979,12 @@
         "candidate_paths": [
           "networking/private-endpoint-hub"
         ],
-        "assessment": "The private endpoint hub does not establish resource approval and DNS across two independent Entra tenants."
+        "assessment": "The private endpoint hub does not establish resource approval and DNS across two independent Entra tenants.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/Secure-Cross-Tenant-Azure-App-Access-with-Private-Endpoints/blob/1dea1924347be5341048b931b44f862ea184b6cb/deploy/consumer.bicep",
+          "scope": "Consumer-side private endpoint deployment for cross-tenant access.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7994,7 +8147,12 @@
         "candidate_paths": [
           "compute/azure-red-hat-openshift"
         ],
-        "assessment": "The starter creates a general public-ingress cluster. It does not implement the financial-services workload isolation and regulatory design."
+        "assessment": "The starter creates a general public-ingress cluster. It does not implement the financial-services workload isolation and regulatory design.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/ARO-Landing-Zone-Accelerator/blob/0a9bddd5785448604b3c47232ad969b06186a291/Scenarios/Secure-Baseline/bicep/04-ARO/main.bicep",
+          "scope": "OpenShift cluster deployment from the secure landing-zone accelerator.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8498,7 +8656,12 @@
         "outcome": "no_matching_starter_found",
         "candidate_paths": [],
         "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located.",
-        "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns."
+        "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns.",
+        "upstream_example": {
+          "url": "https://github.com/microsoft/adaptive-apps/blob/f92778f208002357817339a4b2fd40691a1e0a44/cli/ada/src/commands/catalog.rs",
+          "scope": "Rust implementation of the adaptive-apps CLI catalog commands.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -8546,7 +8709,12 @@
         "candidate_paths": [
           "ai-ml/ai-search-vector-rag"
         ],
-        "assessment": "Provisioning Azure AI Search does not supply the article's image and text processing skillset, indexer and source pipeline."
+        "assessment": "Provisioning Azure AI Search does not supply the article's image and text processing skillset, indexer and source pipeline.",
+        "upstream_example": {
+          "url": "https://github.com/Azure-Samples/azure-search-python-samples/blob/28f7bfa0a6b9e2e7bed19aeb7393fa5ddcadc7bf/image-serving-example/image_serving.ipynb",
+          "scope": "Python notebook for serving images with Azure AI Search.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -9308,7 +9476,12 @@
         "candidate_paths": [
           "integration/serverless-api"
         ],
-        "assessment": "The API gateway and CORS policy do not implement the SPA authorization flow, token handling and backend-for-frontend behavior."
+        "assessment": "The API gateway and CORS policy do not implement the SPA authorization flow, token handling and backend-for-frontend behavior.",
+        "upstream_example": {
+          "url": "https://github.com/Azure/no-token-in-the-browser-pattern/blob/abb0169fa23a02755c3cb1cc1f0efa037fd0bd34/src/api/proxy/all-operations.xml",
+          "scope": "API Management proxy policy for the server-side access-token pattern.",
+          "reviewed_on": "2026-12-09"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -11823,6 +11996,18 @@
         "bicep": "governance/azure-lighthouse/bicep/main.bicep"
       },
       "source_status": "custom"
+    },
+    {
+      "catalog_id": "governance-azure-sandbox",
+      "path": "governance/azure-sandbox",
+      "origin": "azure-architecture-center",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
+      "entry_points": {
+        "terraform": "governance/azure-sandbox/main.tf",
+        "bicep": "governance/azure-sandbox/bicep/main.bicep"
+      },
+      "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox",
+      "source_status": "source_matched"
     },
     {
       "catalog_id": "governance-cost-management",
