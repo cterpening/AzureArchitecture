@@ -88,3 +88,16 @@ variable "enable_legacy_nsg_flow_log" {
   type        = bool
   default     = false
 }
+
+variable "legacy_network_watcher" {
+  description = "Parent of an existing NSG flow log, read only when legacy logging is enabled. Omit to retain the original starter's watcher name and resource group."
+  type = object({
+    name                = string
+    resource_group_name = string
+  })
+  default = null
+  validation {
+    condition     = var.legacy_network_watcher == null ? true : (trimspace(var.legacy_network_watcher.name) != "" && trimspace(var.legacy_network_watcher.resource_group_name) != "")
+    error_message = "Supply both the existing watcher name and its resource group."
+  }
+}

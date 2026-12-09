@@ -140,11 +140,18 @@ resource "azurerm_bastion_host" "main" {
   }
 }
 
-resource "azurerm_network_watcher" "main" {
-  name                = "nw-${var.project_name}-${var.environment}-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  tags                = local.common_tags
+# The regional watcher can be shared by every workload in the subscription.
+removed {
+  from = azurerm_network_watcher.main
+  lifecycle {
+    destroy = false
+  }
+}
+
+data "azurerm_network_watcher" "legacy" {
+  count               = var.enable_legacy_nsg_flow_log ? 1 : 0
+  name                = var.legacy_network_watcher == null ? "nw-${var.project_name}-${var.environment}-${local.resource_suffix}" : var.legacy_network_watcher.name
+  resource_group_name = var.legacy_network_watcher == null ? azurerm_resource_group.main.name : var.legacy_network_watcher.resource_group_name
 }
 
 resource "azurerm_storage_account" "flow_logs" {
@@ -160,8 +167,8 @@ resource "azurerm_storage_account" "flow_logs" {
 resource "azurerm_network_watcher_flow_log" "workload" {
   count = var.enable_legacy_nsg_flow_log ? 1 : 0
 
-  network_watcher_name = azurerm_network_watcher.main.name
-  resource_group_name  = azurerm_resource_group.main.name
+  network_watcher_name = data.azurerm_network_watcher.legacy[0].name
+  resource_group_name  = data.azurerm_network_watcher.legacy[0].resource_group_name
   name                 = "fl-workload-${local.resource_suffix}"
 
   network_security_group_id = azurerm_network_security_group.workload.id
