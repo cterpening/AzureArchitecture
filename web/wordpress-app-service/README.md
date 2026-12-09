@@ -1,0 +1,82 @@
+# WordPress on Azure App Service
+
+Run WordPress on a private Linux App Service with Azure Database for MySQL Flexible Server. Both entry points target an existing resource group and use the same WordPress container settings. The private install is suitable for validation before publishing through Front Door. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service) · [Terraform](main.tf) · [Bicep](bicep/main.bicep)
+
+| Capability | Default and options |
+| --- | --- |
+| Application | Dedicated P1v3 Linux plan with one worker and persisted App Service content. The site starts disabled to allow database bootstrap. Set `site_enabled` / `siteEnabled` to start it. Keep one worker for first installation, then increase the worker count. |
+| Database | MySQL 8.4 on General Purpose Standard_D2ds_v4, a UTF-8 `wordpress` database and seven-day backups. Retention is configurable. The optional same-zone standby protects against an instance failure. |
+| Networking | A VNet with separate App Service integration and private endpoint subnets, private endpoints and linked DNS zones for App Service and MySQL. Both services disable their public network endpoints. Use non-overlapping private IPv4 space of /25 or larger. |
+| Publishing | Optional Premium Front Door with Private Link to the app, HTTPS forwarding and a prevention-mode WAF. Admin and login URLs are blocked at the edge unless the client connects from a listed administrative CIDR. Dynamic responses are uncached. |
+| Credentials | A dedicated database user for WordPress and a separate site owner. The web app uses its managed identity and Key Vault references for the two runtime secrets. Its role grants are scoped to those secrets. The MySQL bootstrap administrator stays out of application settings. |
+| Operations | Ownership, cost center, environment, data classification and deployment tool tags. Supply an existing Log Analytics workspace resource ID to export App Service HTTP requests and container console logs. |
+
+## Prepare the environment
+
+Use a dedicated resource group in a region supporting the selected MySQL compute, App Service plan and, if enabled, Front Door Private Link. Choose a globally unique 3–15 character prefix starting with a lowercase letter and containing only lowercase letters and digits. The operator needs rights to deploy resources, create secret-level role assignments, and approve private endpoint connections.
+
+Create or select a Key Vault using Azure RBAC in that resource group. The vault must be reachable by App Service and by the identity provisioning secrets. If the vault is network-restricted, arrange private connectivity, DNS and App Service routing before enabling the site. Create these two enabled secrets using Key Vault's secure entry form or a secret manager. Keep a separate MySQL administrator password in your secret manager.
+
+| Secret | Use |
+| --- | --- |
+| `wordpress-db-password` | Generate 32–128 random ASCII letters, digits, hyphens or underscores. The bootstrap script installs this value for `wpapp`. |
+| `wordpress-admin-password` | A separate strong password for the first WordPress owner. `admin_user` / `adminUser` and the admin email select that account. |
+
+Plan for private operator access to the VNet over peering, VPN or a connected host. Verify the app, SCM and MySQL hostnames resolve through the linked private DNS zones from that host. Existing enterprise DNS may need forwarding. Application settings for WordPress persist some choices on first boot. Decide whether to use Front Door before installation. [WordPress image settings](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_application_settings.md) · [Front Door integration](https://github.com/Azure/wordpress-linux-appservice/blob/main/WordPress/wordpress_afd_configuration.md)
+
+## Preview and provision
+
+Pick one entry point per environment. The following PowerShell 7 commands assume an authenticated deployment identity. Supplying passwords through the environment keeps them out of configuration files. Use a fresh terminal or clear the variables after the operation.
+
+**Terraform.** Copy and edit the sample, set the subscription ID and supply the bootstrap password. Terraform 1.11 or newer passes it through an ephemeral variable to AzureRM's write-only field. Increment `mysql_admin_password_version` when rotating it. [Sample inputs](terraform.tfvars.example)
+
+```powershell
+Copy-Item terraform.tfvars.example terraform.tfvars
+$env:ARM_SUBSCRIPTION_ID = az account show --query id -o tsv
+$env:TF_VAR_mysql_admin_password = Read-Host 'MySQL bootstrap password' -MaskInput
+terraform init
+terraform plan
+```
+
+After reviewing the plan, use `terraform apply` to provision the resources.
+
+**Bicep.** Edit the checked-in sample for the same settings. Its secure parameter reads the bootstrap password at deployment time. Avoid saving expanded parameter files containing a real password. [Sample parameters](bicep/main.bicepparam)
+
+```powershell
+$env:MYSQL_ADMIN_PASSWORD = Read-Host 'MySQL bootstrap password' -MaskInput
+az deployment group what-if --resource-group rg-wordpress-dev --parameters bicep/main.bicepparam
+```
+
+After review, use `az deployment group create` with the same group and parameter file. Record the MySQL and App Service hostnames from the outputs. Terraform returns a null edge hostname and Bicep returns an empty string when Front Door is disabled.
+
+## Initialize WordPress
+
+1. From the connected host, install an Oracle MySQL command-line client supporting `--ssl-mode=VERIFY_IDENTITY` and a trusted CA bundle for Azure MySQL. Use the server's standard hostname from the deployment output so that its certificate matches. Run the bootstrap script and enter the separate MySQL administrator and `wordpress-db-password` values when prompted. It creates or rotates `wpapp`, requires TLS, and grants privileges only on the `wordpress` database. [Bootstrap script](scripts/bootstrap_database.py) · [Azure MySQL TLS guidance](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/security-tls-how-to-connect)
+
+   ```powershell
+   python scripts/bootstrap_database.py --host mysql-<prefix>.mysql.database.azure.com --ssl-ca <trusted-ca-bundle-path>
+   ```
+2. Verify the two App Service Key Vault references resolved. Set `site_enabled = true` or `siteEnabled = true` and redeploy. Allow up to 15 minutes for first installation. Visit the private hostname from the connected host. Sign in, publish a test post and upload test media.
+3. For Front Door, set the edge option and a trusted administrative CIDR before first boot, verify the managed connection targets this profile and app, then approve it on the App Service **Private endpoint connections** page. Wait for propagation. Verify the edge hostname serves the post, HTTPS redirection works, access to the direct app hostname from the internet fails, and administrative paths are reachable only from your configured address. The WAF also restricts `/wp-admin/admin-ajax.php`; test public plugin features before allowing traffic. [Front Door to private App Service](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-enable-private-link-web-app)
+4. Restart the site and verify the post and uploaded media remain. Exercise a MySQL point-in-time restore to a separate server and validate the database before redirecting traffic. Database backups cover the database. Arrange and test separate backup of WordPress files and uploads. When rotating `wordpress-db-password`, update the database user with the bootstrap script and refresh the web app's Key Vault references in a maintenance window. Change an already-installed WordPress owner's password through WordPress.
+
+## Image and architecture coverage
+
+Both entry points use `mcr.microsoft.com/appsvc/wordpress-debian-php:8.4_20261119.5.tuxprod`. On December 9, 2026, the recommended PHP 8.4 Debian family was published under this dated build tag. Its Linux/amd64 manifest resolved to `sha256:5217f625eb8d3a4543c5583fd5945e8a01b76d9c22fb2668bf23d437f4258809` and exposed port 80. The floating `8.4` tag returned HTTP 404. Before changing `image_tag` / `imageTag`, check the registry manifest, back up files and database, and test themes and plugins against the new build. [Maintainer's image table](https://github.com/Azure/wordpress-linux-appservice) · [Published registry tags](https://mcr.microsoft.com/v2/appsvc/wordpress-debian-php/tags/list)
+
+The article's Blob Storage media offload and static caching are extensions. This starter serves uploaded files from persistent App Service storage. Customer domains, zone-redundant or cross-region failover, restore automation, application telemetry instrumentation, Redis, deployment slots, NSG rules and custom scaling policies also require separate configuration. The site, plan, MySQL, backups, private endpoints and DNS incur charges even during bootstrap. A standby, additional workers, diagnostic ingestion or a Premium Front Door profile add charges. For cleanup, use `terraform destroy` for Terraform resources or remove the dedicated Bicep resources after checking ownership. Preserve the bootstrap vault, its secrets and recovery copies if another service uses them.
+
+## Local verification
+
+From this starter directory, run the following with Terraform and the Bicep CLI on PATH. Native tests use a mocked AzureRM provider, a synthetic subscription and disposable credentials.
+
+```powershell
+terraform fmt -recursive -check
+terraform init -backend=false
+terraform validate
+terraform test
+bicep build bicep/main.bicep --stdout | Out-Null
+python tests/validate.py --bicep bicep -v
+```
+
+December 9, 2026: Terraform 1.13.5 and AzureRM 4.58.0 passed formatting, backend-disabled initialization, validation and all three mock plans. Bicep 0.49.2 compiled the template. Python 3.13.14 passed two deployment snapshot tests and two database bootstrap tests. The bootstrap tests checked SQL scope and credential transport using a mock client. A live WordPress installation, Azure Private Link approval, DNS propagation and database failover were not exercised. The local Docker Linux daemon was unavailable.

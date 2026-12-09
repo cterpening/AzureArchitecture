@@ -1,0 +1,8 @@
+resource_group_name  = "rg-wordpress-dev"
+name_prefix          = "wpsamplechange"
+bootstrap_vault_name = "kv-wp-change"
+admin_email          = "siteowner@example.com"
+owner                = "web-team"
+cost_center          = "engineering"
+# mysql_admin_password is supplied in memory with TF_VAR_mysql_admin_password.
+# Set site_enabled = true after the database user has been initialized.
