@@ -39,12 +39,9 @@ Azure Maps (G2 SKU) providing geospatial REST APIs for mapping, routing, geocodi
 | Timezone | Timezone lookup by location |
 | Weather | Current conditions, forecasts |
 
-## SKU Comparison
+## Pricing tier
 
-| SKU | Authentication | Creator | Cost |
-|---|---|---|---|
-| S0 | Subscription key only | ❌ | Per transaction |
-| G2 | RBAC + subscription key | ✅ | Per transaction |
+Both templates accept G2. Microsoft retired Gen1 S0 and S1 on September 15, 2026. Review legacy variable files before planning an existing account. [Microsoft tier guidance](https://learn.microsoft.com/en-us/azure/azure-maps/how-to-manage-pricing-tier)
 
 ## Prerequisites
 

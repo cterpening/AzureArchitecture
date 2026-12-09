@@ -1,5 +1,7 @@
 # Microsoft Entra External ID (B2C) — Customer Identity
 
+The B2C settings in this starter require an existing Azure AD B2C customer and tenant. New customers have been unable to purchase B2C since May 1, 2025. New customer-identity projects should use Microsoft Entra External ID and configure the issuer, user flows and application registrations for that tenant. [Microsoft B2C FAQ](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq)
+
 ## Summary
 
 Customer identity and access management (CIAM) pattern using Microsoft Entra External ID (Azure AD B2C). Provisions the relying party application infrastructure (App Service, Key Vault, Application Insights) that integrates with a B2C tenant for consumer authentication.

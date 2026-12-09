@@ -1,5 +1,7 @@
 # Azure IoT Central Application
 
+Existing applications only. Azure closed new IoT Central application creation on September 23, 2026. Existing applications can run through September 20, 2029. For a new solution, plan for IoT Hub device connectivity and provisioning, and select analytics and visualization separately. [Microsoft transition guide](https://learn.microsoft.com/en-us/azure/iot-central/core/iot-central-evolution)
+
 ## Summary
 
 Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in device management, dashboards, rules, and data export. Deploys an IoT Central application with system-assigned identity. No IoT Hub, Stream Analytics, or custom infrastructure required.

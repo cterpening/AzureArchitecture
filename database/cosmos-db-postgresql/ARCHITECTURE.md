@@ -1,5 +1,7 @@
 # Architecture — Azure Cosmos DB for PostgreSQL (Citus)
 
+Azure Cosmos DB for PostgreSQL is on a retirement path. Microsoft recommends Azure Database for PostgreSQL elastic clusters for new projects. This sample describes existing clusters. Validate Citus features, extensions, shard topology and recovery requirements when planning a migration. [Microsoft product guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction)
+
 ## Citus Cluster Architecture
 
 ```

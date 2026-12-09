@@ -3,7 +3,7 @@
 ## Pattern
 Governance scaffolding for repeatable compliant environment deployments.
 
-> ⚠️ **Deprecated**: Azure Blueprints retires November 2026. Migrate to Bicep/Terraform modules.
+> ⚠️ **Deprecated**: Azure Blueprints retires January 31, 2027. New definitions and versions closed July 31, 2026. [Microsoft phased retirement schedule](https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement)
 
 ## Blueprint Concepts
 

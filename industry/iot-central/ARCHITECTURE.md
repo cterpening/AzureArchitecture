@@ -1,5 +1,7 @@
 # Architecture: Azure IoT Central
 
+Existing applications only. Azure closed new IoT Central application creation on September 23, 2026. Existing applications can run through September 20, 2029. For a new solution, plan for IoT Hub device connectivity and provisioning, and select analytics and visualization separately. [Microsoft transition guide](https://learn.microsoft.com/en-us/azure/iot-central/core/iot-central-evolution)
+
 ## Design Decisions
 
 ### SaaS vs IaaS IoT

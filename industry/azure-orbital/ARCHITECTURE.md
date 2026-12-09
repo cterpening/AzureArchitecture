@@ -1,5 +1,7 @@
 # Architecture — Azure Orbital Ground Station
 
+Historical example. Azure Orbital Ground Station retired in 2024. The spacecraft resources below describe an existing design. Azure no longer offers this deployment path. [Microsoft retirement notice](https://azure.microsoft.com/en-us/updates?id=Azure-Orbital-Ground-Station-Retirement)
+
 ## Pattern #156
 
 ## Overview

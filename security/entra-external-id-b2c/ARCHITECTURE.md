@@ -1,5 +1,7 @@
 # Architecture — Microsoft Entra External ID (B2C)
 
+The B2C settings in this starter require an existing Azure AD B2C customer and tenant. New customers have been unable to purchase B2C since May 1, 2025. New customer-identity projects should use Microsoft Entra External ID and configure the issuer, user flows and application registrations for that tenant. [Microsoft B2C FAQ](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq)
+
 ## Design Decisions
 
 - **App Service MSI** accesses Key Vault for B2C client secret — no secrets in app settings

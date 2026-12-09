@@ -1,5 +1,7 @@
 # Azure Static Web Apps with Blob Storage + CDN
 
+Existing classic CDN deployments only. The default Microsoft CDN profile closed to new profiles and domain onboarding on August 15, 2025. For new deployments use Azure Front Door Standard or Premium. Inventory origins, routing rules, TLS certificates and custom domains before staging a replacement and moving DNS. [Microsoft comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+
 ## Overview
 
 Global delivery of static web applications using **Azure Static Web Apps** (managed hosting for React, Angular, Vue, Next.js, Blazor WASM) combined with **Azure Blob Storage** static website hosting for large media assets and a **CDN endpoint** for edge caching and HTTPS enforcement. Together they provide a zero-server-management, globally distributed frontend with sub-100ms asset delivery worldwide.

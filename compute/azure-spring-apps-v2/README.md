@@ -1,5 +1,7 @@
 # Azure Spring Apps Standard (v2) — Java Microservices Platform
 
+Azure Spring Apps is in retirement. Basic and Standard closed to new customers on March 17, 2025. Existing estates should plan migration before March 31, 2028. For a new application, evaluate Azure Container Apps or AKS and review Spring-specific dependencies. [Microsoft retirement and migration guidance](https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement)
+
 ## Overview
 Azure Spring Apps Standard (v2) is a fully managed service for running Spring Boot, Polyglot, and other Java-based microservices without managing Kubernetes or application servers. This pattern deploys a Spring Apps service with a Java 17 application, Key Vault integration, and Log Analytics.
 

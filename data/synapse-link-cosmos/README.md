@@ -1,5 +1,7 @@
 # Azure Synapse Link for Cosmos DB
 
+Existing Synapse Link projects only. Microsoft directs new Cosmos DB analytical workloads to Fabric mirroring. A migration requires a Fabric capacity, database eligibility review and validation of the downstream queries before retiring the analytical store. [Microsoft Synapse Link guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link)
+
 Pattern #260 — Deploy Azure Synapse Analytics workspace with a Cosmos DB account (analytical store enabled) for HTAP zero-ETL analytics.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdministratorLoginPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.

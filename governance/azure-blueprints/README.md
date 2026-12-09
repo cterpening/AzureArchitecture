@@ -1,10 +1,10 @@
 # Azure Blueprints
 
-Pattern #171 — Governance scaffolding with Azure Blueprints (deprecated, Nov 2026 retirement).
+Pattern #171 — Governance scaffolding with Azure Blueprints (historical Blueprint guidance).
 
 ## Overview
 
-Azure Blueprints enables repeatable deployment of compliant environments by bundling ARM templates, policies, and role assignments. **Note: Azure Blueprints is deprecated** and retires in November 2026. Microsoft recommends migrating to Bicep or Terraform for governance scaffolding.
+Azure Blueprints enables repeatable deployment of compliant environments by bundling ARM templates, policies, and role assignments. Microsoft blocked new Blueprint definitions and versions on July 31, 2026. Final retirement is January 31, 2027. This starter deploys governance scaffolding without creating a Blueprint definition. Use template specs for versioned templates and deployment stacks for managed resource groups of assets. [Microsoft phased retirement schedule](https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement)
 
 ## Migration Path
 

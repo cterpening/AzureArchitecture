@@ -29,9 +29,14 @@ variable "data_classification" {
 }
 
 variable "maps_sku" {
-  description = "Azure Maps SKU (S0 or G2)."
+  description = "Azure Maps Gen2 SKU."
   type        = string
   default     = "G2"
+
+  validation {
+    condition     = var.maps_sku == "G2"
+    error_message = "Azure Maps requires the Gen2 G2 SKU. Gen1 tiers retired in September 2026."
+  }
 }
 
 variable "enable_monitoring" {

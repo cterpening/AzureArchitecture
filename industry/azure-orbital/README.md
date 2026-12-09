@@ -1,5 +1,7 @@
 # Azure Orbital Ground Station
 
+Historical example. Azure Orbital Ground Station retired in 2024. The spacecraft resources below describe an existing design. Azure no longer offers this deployment path. [Microsoft retirement notice](https://azure.microsoft.com/en-us/updates?id=Azure-Orbital-Ground-Station-Retirement)
+
 ## Summary
 Azure Orbital enables communication with low-Earth-orbit (LEO) satellites using Microsoft's global ground station network. This pattern registers a spacecraft with TLE data and configures an S-band downlink contact profile.
 

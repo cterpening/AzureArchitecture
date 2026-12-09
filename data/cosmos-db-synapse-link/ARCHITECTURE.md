@@ -1,5 +1,7 @@
 # Architecture — Pattern #108: Azure Cosmos DB Synapse Link (HTAP)
 
+Existing Synapse Link projects only. Microsoft directs new Cosmos DB analytical workloads to Fabric mirroring. A migration requires a Fabric capacity, database eligibility review and validation of the downstream queries before retiring the analytical store. [Microsoft Synapse Link guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link)
+
 ## Design
 
 Hybrid Transactional/Analytical Processing (HTAP) via Synapse Link eliminates the need for a separate ETL pipeline. Cosmos DB maintains two internal column stores (row for OLTP, columnar for OLAP). Synapse Spark/SQL pools read the columnar store directly over a private channel with no RU consumption impact on the transactional workload.

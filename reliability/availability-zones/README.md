@@ -1,5 +1,7 @@
 # Availability Zones Pattern
 
+The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
+
 Pattern #243 — Deploy zone-redundant resources across Availability Zones 1, 2, and 3: Standard Load Balancer with zone-redundant public IP, zone-balanced VMSS, and Premium Redis Cache.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.

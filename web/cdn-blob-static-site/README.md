@@ -1,5 +1,7 @@
 # Azure CDN + Blob Static Site — Global Static Content Delivery
 
+Existing classic CDN deployments only. The default Microsoft CDN profile closed to new profiles and domain onboarding on August 15, 2025. For new deployments use Azure Front Door Standard or Premium. Inventory origins, routing rules, TLS certificates and custom domains before staging a replacement and moving DNS. [Microsoft comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+
 ## Overview
 Azure CDN with Blob Storage static website hosting provides a globally distributed, low-cost delivery platform for single-page applications, documentation sites, and media content. This pattern enforces HTTPS, deploys a CDN delivery rule for HTTP-to-HTTPS redirect, and wires Log Analytics diagnostics.
 

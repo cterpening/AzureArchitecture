@@ -1,5 +1,7 @@
 # Azure Cache for Redis
 
+The cache resource in this starter uses classic Azure Cache for Redis. New customers lost access to Basic, Standard and Premium creation on April 1, 2026. Eligible existing customers can continue during the retirement period through September 30, 2028. For new workloads, evaluate Azure Managed Redis and verify client, cluster, authentication and region compatibility. [Microsoft Redis lifecycle update](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-whats-new)
+
 ## Summary
 
 Implements the [Azure Cache for Redis](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview) caching pattern — in-memory data store for session state, query result caching, and pub/sub messaging, with an App Service consumer, Key Vault for connection string storage, and optional geo-replication and RDB backup for Premium SKU.

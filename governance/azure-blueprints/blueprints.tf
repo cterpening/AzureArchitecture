@@ -1,5 +1,5 @@
 # Azure Blueprints — Blueprint definition
-# Note: Azure Blueprints is deprecated (retirement Nov 2026); use Bicep/Terraform directly
+# Note: Azure Blueprints is deprecated (final retirement January 31, 2027); use Bicep/Terraform directly
 # azurerm_blueprint_definition and azurerm_blueprint_assignment require subscription scope
 # This pattern documents the concept using an ARM template deployment
 

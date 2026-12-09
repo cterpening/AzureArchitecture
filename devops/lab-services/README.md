@@ -1,5 +1,7 @@
 # Azure Lab Services
 
+Azure Lab Services is restricted to eligible existing subscriptions and retires June 28, 2027. Confirm prior subscription usage before using this sample. Choose a replacement based on lab scheduling, student identity and VM isolation requirements. [Microsoft retirement guide](https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide)
+
 Pattern #167 — On-demand lab environments for training and education using Azure Lab Services.
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.

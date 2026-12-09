@@ -1,5 +1,7 @@
 # Architecture — Azure Dev Box
 
+Microsoft Dev Box retires September 18, 2028. This starter creates Dev Center and project scaffolding. Check subscription eligibility before provisioning a Dev Box pool and use Microsoft's Windows 365 migration guidance for existing developer workstations. [Microsoft retirement guide](https://learn.microsoft.com/en-us/azure/dev-box/dev-box-windows-365-announcement)
+
 ## Pattern #164
 
 ## Overview

@@ -1,5 +1,7 @@
 # Architecture — Azure Lab Services
 
+Azure Lab Services is restricted to eligible existing subscriptions and retires June 28, 2027. Confirm prior subscription usage before using this sample. Choose a replacement based on lab scheduling, student identity and VM isolation requirements. [Microsoft retirement guide](https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide)
+
 ## Pattern
 Managed VM lab environments for education and training with auto-shutdown and quota controls.
 

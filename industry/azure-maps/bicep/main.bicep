@@ -17,8 +17,8 @@ param costCenter string = 'CC-000'
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
 
-@description('Azure Maps SKU (S0 or G2).')
-@allowed(['S0', 'G2'])
+@description('Azure Maps Gen2 SKU.')
+@allowed(['G2'])
 param mapsSku string = 'G2'
 
 var accountName = 'maps-${workload}-${environment}'

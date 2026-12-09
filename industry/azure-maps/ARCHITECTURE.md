@@ -3,7 +3,7 @@
 ## Design Decisions
 
 ### G2 SKU
-G2 is the current generation SKU supporting Azure AD RBAC authentication and Azure Maps Creator (indoor mapping). S0 is legacy and only supports subscription key auth. Use G2 for all new deployments.
+The starter provisions the Gen2 G2 SKU. Microsoft retired Gen1 S0 and S1 on September 15, 2026. [Azure Maps pricing tier guidance](https://learn.microsoft.com/en-us/azure/azure-maps/how-to-manage-pricing-tier)
 
 ### RBAC over Subscription Keys
 The system-assigned identity is granted `Azure Maps Data Reader` role to enable server-side API calls without subscription keys in application code.

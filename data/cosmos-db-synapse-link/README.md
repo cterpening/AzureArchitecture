@@ -1,5 +1,7 @@
 # Pattern #108 — Azure Cosmos DB Synapse Link (HTAP)
 
+Existing Synapse Link projects only. Microsoft directs new Cosmos DB analytical workloads to Fabric mirroring. A migration requires a Fabric capacity, database eligibility review and validation of the downstream queries before retiring the analytical store. [Microsoft Synapse Link guidance](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link)
+
 ## Overview
 
 Deploys **Azure Cosmos DB** with Synapse Link (analytical store) enabled, an **Azure Synapse Analytics** workspace backed by ADLS Gen2, and a telemetry container wired for zero-ETL analytics. Synapse Link lets Spark/SQL pools query Cosmos DB without impacting transactional throughput.
