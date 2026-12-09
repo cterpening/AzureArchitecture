@@ -30,6 +30,47 @@ type IngressTargets = {
 @description('Optional public application ingress DNS names after the workloads are serving HTTPS /health in both clusters.')
 param ingressTargets IngressTargets?
 
+@sealed()
+type ClusterVersions = { blue: string?, green: string? }
+
+@description('Optional cluster control plane and node-pool versions, blue for primary and green for secondary.')
+param clusterVersions ClusterVersions = {}
+
+@sealed()
+type ReleaseDns = {
+  @minLength(1)
+  zone: string
+  @minLength(1)
+  dnsResourceGroup: string
+  @minLength(1)
+  recordName: string
+  @minLength(1)
+  blueTarget: string
+  @minLength(1)
+  greenTarget: string
+  activeSlot: 'blue' | 'green'
+}
+
+@description('Optional release CNAME in an existing VNet-linked private DNS zone.')
+param releaseDns ReleaseDns?
+
+var releaseHosts = releaseDns == null ? [] : [releaseDns!.blueTarget, releaseDns!.greenTarget, '${releaseDns!.recordName}.${releaseDns!.zone}']
+var distinctReleaseHosts = length(union(releaseHosts, [])) == 3 && empty(filter(releaseHosts, host => host != toLower(host) || endsWith(host, '.')))
+
+module releaseAlias './release-dns.bicep' = if (releaseDns != null) {
+  name: 'aks-release-${uniqueString(resourceGroup().id, releaseDns!.zone, releaseDns!.recordName)}'
+  scope: resourceGroup(releaseDns!.dnsResourceGroup)
+  params: {
+    zoneName: releaseDns!.zone
+    recordName: releaseDns!.recordName
+    selectedTarget: distinctReleaseHosts
+      ? (releaseDns!.activeSlot == 'blue' ? releaseDns!.blueTarget : releaseDns!.greenTarget)
+      : fail('Use three different lowercase DNS names without trailing dots.')
+    tags: tags
+  }
+}
+
+var versions = [clusterVersions.?blue, clusterVersions.?green]
 var regions = [
   { role: 'primary', location: locationPrimary }
   { role: 'secondary', location: locationSecondary }
@@ -156,7 +197,7 @@ resource diagTm 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   }
 }
 
-resource clusters 'Microsoft.ContainerService/managedClusters@2025-07-01' = [for region in regions: if (deployClusters) {
+resource clusters 'Microsoft.ContainerService/managedClusters@2025-07-01' = [for (region, i) in regions: if (deployClusters) {
   name: 'aks-${workload}-${region.role}-${environment}'
   location: region.location
   tags: tags
@@ -167,10 +208,12 @@ resource clusters 'Microsoft.ContainerService/managedClusters@2025-07-01' = [for
     }
   }
   properties: {
+    ...(versions[i] != null ? { kubernetesVersion: versions[i] } : {})
     dnsPrefix: '${workload}-${region.role}'
     enableRBAC: true
     agentPoolProfiles: [
       {
+        ...(versions[i] != null ? { orchestratorVersion: versions[i] } : {})
         name: 'systempool'
         mode: 'System'
         count: systemNodeCount

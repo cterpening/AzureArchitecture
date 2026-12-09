@@ -25,6 +25,19 @@ Each cluster spreads nodes across all 3 availability zones in its region. This m
 - A single AZ failure within a region does NOT trigger a cross-region failover
 - Only a full regional failure triggers Traffic Manager to route to the secondary
 
+### Private blue-green release
+
+The primary cluster hosts blue and the secondary hosts green. Operators can pin their Kubernetes control-plane and system-pool versions independently. The optional release CNAME in a linked private DNS zone points to one of two internal ingress hostnames. Each cluster serves the stable hostname and its own target hostname. Before a switch, the release gate exercises both TLS names on the candidate and verifies the application release identifier. Rollback selects the retained cluster using the same check. The public Traffic Manager profile keeps its regional health probes and priorities. [Deployment and rollback runbook](BLUE_GREEN.md)
+
+```mermaid
+flowchart LR
+  client[Private client] --> alias[Stable private DNS alias]
+  alias -->|When blue is selected| blue[Primary ingress and blue AKS]
+  alias -->|When green is selected| green[Secondary ingress and green AKS]
+  runner[Release gate] -->|Verify health and release| blue
+  runner -->|Verify health and release| green
+```
+
 ## RTO / RPO Targets
 
 | Scenario | RTO | RPO | Notes |

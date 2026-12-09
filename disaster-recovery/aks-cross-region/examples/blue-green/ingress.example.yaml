@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: release-check
+spec:
+  ingressClassName: internal
+  tls:
+    - hosts:
+        - api.apps.example.test
+        - blue.apps.example.test
+      secretName: release-check-tls
+  rules:
+    - host: api.apps.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: release-check
+                port: { number: 80 }
+    - host: blue.apps.example.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: release-check
+                port: { number: 80 }

@@ -47,13 +47,15 @@ resource "azurerm_kubernetes_cluster" "primary" {
   location            = azurerm_resource_group.primary.location
   resource_group_name = azurerm_resource_group.primary.name
   dns_prefix          = "${var.workload}-primary"
+  kubernetes_version  = var.cluster_versions.blue
   tags                = local.tags
 
   default_node_pool {
-    name       = "systempool"
-    node_count = 3
-    vm_size    = "Standard_D4s_v3"
-    zones      = ["1", "2", "3"]
+    orchestrator_version = var.cluster_versions.blue
+    name                 = "systempool"
+    node_count           = 3
+    vm_size              = "Standard_D4s_v3"
+    zones                = ["1", "2", "3"]
   }
 
   identity {
@@ -67,13 +69,15 @@ resource "azurerm_kubernetes_cluster" "secondary" {
   location            = azurerm_resource_group.secondary.location
   resource_group_name = azurerm_resource_group.secondary.name
   dns_prefix          = "${var.workload}-secondary"
+  kubernetes_version  = var.cluster_versions.green
   tags                = local.tags
 
   default_node_pool {
-    name       = "systempool"
-    node_count = 3
-    vm_size    = "Standard_D4s_v3"
-    zones      = ["1", "2", "3"]
+    orchestrator_version = var.cluster_versions.green
+    name                 = "systempool"
+    node_count           = 3
+    vm_size              = "Standard_D4s_v3"
+    zones                = ["1", "2", "3"]
   }
 
   identity {

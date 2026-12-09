@@ -13,6 +13,7 @@ run "default_regions_and_roles" {
       azurerm_kubernetes_cluster.secondary.resource_group_name == azurerm_resource_group.secondary.name &&
       toset(keys(azurerm_role_assignment.kubelet_pull)) == toset(["primary", "secondary"]) &&
       length(azurerm_traffic_manager_external_endpoint.ingress) == 0 &&
+      length(azurerm_private_dns_cname_record.release) == 0 &&
       length(azurerm_log_analytics_workspace.main) == 1
     )
     error_message = "Expect two distinct regional groups and cluster identities, without empty ingress targets."

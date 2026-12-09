@@ -1,0 +1,7 @@
+{
+  "zone": "apps.example.test",
+  "dns_resource_group": "rg-private-dns",
+  "record_name": "api",
+  "blue_target": "blue.apps.example.test",
+  "green_target": "green.apps.example.test"
+}

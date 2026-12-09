@@ -24,6 +24,10 @@ Users → Traffic Manager (Priority routing, health probes)
 
 [AKS multi-region deployment](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region)
 
+[Blue-green deployment of AKS clusters](https://learn.microsoft.com/en-us/azure/architecture/guide/aks/blue-green-deployment-for-aks)
+
+The optional private blue-green variant adds independent cluster versions and a health-gated DNS switch between two application ingresses. See the [deployment and rollback runbook](BLUE_GREEN.md).
+
 ## Resources Deployed
 
 | Resource | Name Pattern | Notes |
@@ -72,11 +76,11 @@ terraform apply
 
 ## Bicep deployment and existing estates
 
-The resource-group-scoped Bicep template deploys the same foundation as earlier versions by default. Set `deployClusters=true` to add the two regional AKS clusters, three Linux system nodes per region, cluster diagnostics and registry pull grants. The checked-in Bicep parameter sample selects this billable configuration. Both clusters are in the target resource group, with separate regional compute and AKS-managed node resource groups. Choose two distinct regions with capacity for the selected size and zones. `systemNodeSize`, `systemNodeCount` and `systemPoolZones` configure both pools. AKS chooses the supported regional Kubernetes version when creating each cluster.
+The resource-group-scoped Bicep template deploys the same foundation as earlier versions by default. Set `deployClusters=true` to add the two regional AKS clusters, three Linux system nodes per region, cluster diagnostics and registry pull grants. The checked-in Bicep parameter sample selects this billable configuration. Both clusters are in the target resource group, with separate regional compute and AKS-managed node resource groups. Choose two distinct regions with capacity for the selected size and zones. `systemNodeSize`, `systemNodeCount` and `systemPoolZones` configure both pools. AKS chooses a supported regional Kubernetes version at creation when the optional per-cluster pins are omitted.
 
 Each kubelet receives pull access to the shared registry. Both templates select AcrPull for a legacy role-based registry and Container Registry Repository Reader for an ABAC-enabled registry. The deploying principal needs role assignment write access to the registry. Existing estates that already granted an equivalent role should reconcile that assignment before deploying. [AKS registry integration](https://learn.microsoft.com/azure/aks/cluster-container-registry-integration)
 
-Deploy the application and its HTTPS `/health` endpoint in each cluster first. Then supply `ingressTargets` (Bicep) or `ingress_targets` (Terraform) as an object with the two public application hostnames in `primary` and `secondary`. Traffic Manager probes those endpoints and answers DNS queries by priority. Point the application's DNS name to the Traffic Manager name and configure TLS on both ingress endpoints. The starter does not deploy application workloads, replicate persistent application data or create the Azure Front Door edge shown in the reference architecture. [AKS multi-region architecture](https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks-multi-region) and [Traffic Manager endpoint monitoring](https://learn.microsoft.com/azure/traffic-manager/traffic-manager-monitoring)
+Deploy the application and its HTTPS `/health` endpoint in each cluster first. Then supply `ingressTargets` (Bicep) or `ingress_targets` (Terraform) as an object with the two public application hostnames in `primary` and `secondary`. Traffic Manager probes those endpoints and answers DNS queries by priority. Point the application's DNS name to the Traffic Manager name and configure TLS on both ingress endpoints. Deploy workloads separately using your application pipeline or the optional blue-green overlays. Persistent data replication and an Azure Front Door edge require additional infrastructure. [AKS multi-region architecture](https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks-multi-region) and [Traffic Manager endpoint monitoring](https://learn.microsoft.com/azure/traffic-manager/traffic-manager-monitoring)
 
 ## Terraform resource group migration
 
