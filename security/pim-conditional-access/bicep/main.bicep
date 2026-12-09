@@ -58,9 +58,9 @@ resource requireEnvTagPolicy 'Microsoft.Authorization/policyDefinitions@2021-06-
   name: 'require-environment-tag-${resourceSuffix}'
   properties: {
     policyType: 'Custom'
-    mode: 'All'
+    mode: 'Indexed'
     displayName: 'Require Environment tag on resources'
-    description: 'Enforces the presence of an Environment tag on all resources'
+    description: 'Requires an Environment tag on resources that support tags and location'
     metadata: {
       category: 'Tags'
       version: '1.0.0'
@@ -77,12 +77,12 @@ resource requireEnvTagPolicy 'Microsoft.Authorization/policyDefinitions@2021-06-
   }
 }
 
-resource requireEnvTagAssignment 'Microsoft.Authorization/policyAssignments@2022-06-01' = {
-  name: 'require-env-tag-${resourceSuffix}'
-  properties: {
+module requireEnvTagAssignment 'modules/tag-assignment.bicep' = {
+  name: 'assign-environment-tag-${resourceSuffix}'
+  scope: rg
+  params: {
+    assignmentName: 'require-env-tag-${resourceSuffix}'
     policyDefinitionId: requireEnvTagPolicy.id
-    description: 'Deny resources without Environment tag'
-    displayName: 'Require Environment tag'
   }
 }
 

@@ -21,7 +21,7 @@ resource "azurerm_resource_group" "main" {
 resource "azuread_group" "privileged_admins" {
   display_name     = "grp-${var.project_name}-privileged-admins"
   security_enabled = true
-  description      = "Members are eligible for Contributor via PIM"
+  description      = "Privileged access group for separately approved PIM eligibility"
 }
 
 resource "azuread_group" "readonly_users" {
@@ -39,9 +39,9 @@ resource "azurerm_role_assignment" "readonly_reader" {
 resource "azurerm_policy_definition" "require_environment_tag" {
   name         = "require-environment-tag-${local.resource_suffix}"
   policy_type  = "Custom"
-  mode         = "All"
+  mode         = "Indexed"
   display_name = "Require Environment tag on resources"
-  description  = "Enforces the presence of an Environment tag on all resources"
+  description  = "Requires an Environment tag on resources that support tags and location"
 
   metadata = jsonencode({
     category = "Tags"

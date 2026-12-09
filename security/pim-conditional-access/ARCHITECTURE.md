@@ -1,11 +1,11 @@
 # Architecture — PIM + Conditional Access
 
+The templates provision the Azure foundations listed in the [README](README.md). The activation flow below describes an optional tenant configuration that requires an authorized PIM rollout.
 ## Design Decisions
 
-- **Just-in-time access** — privileged role is Eligible (not Active) by default; only activated when needed
-- **Security groups for RBAC** — manage group membership rather than direct user assignments
-- **Azure Policy** — preventive control that complements detective controls (logs, alerts)
-- **Activity logs to Log Analytics** — full audit trail for privileged operations
+- Terraform supplies two groups and grants Reader to the read-only group. Privileged access requires a separate eligibility assignment.
+- An Indexed Azure Policy definition checks the Environment tag on eligible resources inside the starter resource group.
+- Terraform can export four subscription activity-log categories to Log Analytics. Tenant sign-in and PIM audit data require separate configuration.
 
 ## Zero Trust Access Model
 
@@ -26,7 +26,7 @@ Contributor active for limited time
 Back to Eligible (no standing privilege)
 ```
 
-## Conditional Access Controls (Portal-Required)
+## Conditional Access design examples for a separately licensed tenant rollout
 
 | Policy | Condition | Effect |
 |---|---|---|
@@ -35,12 +35,12 @@ Back to Eligible (no standing privilege)
 | Require compliant device | Admin access | Block |
 | Sign-in risk | High risk | Require password reset |
 
-## Least Privilege Assignments
+## Intended role assignments
 
 | Group | Role | Scope | Type |
 |---|---|---|---|
-| privileged-admins | Contributor | Resource Group | Eligible (PIM) |
-| readonly-users | Reader | Resource Group | Active (permanent) |
+| privileged-admins | Contributor | Resource Group | Optional PIM eligibility assigned separately |
+| readonly-users | Reader | Resource Group | Permanent Terraform grant |
 
 ## CAF Tags Applied
 

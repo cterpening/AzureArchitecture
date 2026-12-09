@@ -4,6 +4,8 @@
 **Pattern:** `security/pim-conditional-access/`
 **Source:** https://learn.microsoft.com/en-us/azure/architecture/
 
+The scores and proposed remediations below capture the October assessment. The December 9 implementation uses AzureAD 3.10.x and an Indexed Deny assignment on the starter resource group. Current template capabilities, tenant licensing and migration steps are in the [deployment guide](../README.md).
+
 ---
 
 ## Overall Compliance

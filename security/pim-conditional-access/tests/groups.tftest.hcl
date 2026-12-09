@@ -8,7 +8,13 @@ mock_provider "azurerm" {
   mock_resource "azurerm_resource_group" {
     override_during = plan
     defaults = {
-      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-directory-test"
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-pim-conditional-access-dev"
+    }
+  }
+  mock_resource "azurerm_policy_definition" {
+    override_during = plan
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/providers/Microsoft.Authorization/policyDefinitions/require-environment-tag-test42"
     }
   }
 }
@@ -28,6 +34,19 @@ variables {
 
 run "directory_groups_and_reader" {
   command = plan
+  assert {
+    condition = (
+      azurerm_resource_group_policy_assignment.environment_tag.resource_group_id == "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-pim-conditional-access-dev" &&
+      azurerm_resource_group_policy_assignment.environment_tag.name == "require-env-tag-test42" &&
+      azurerm_resource_group_policy_assignment.environment_tag.policy_definition_id == azurerm_policy_definition.require_environment_tag.id &&
+      azurerm_policy_definition.require_environment_tag.mode == "Indexed" &&
+      jsondecode(azurerm_policy_definition.require_environment_tag.policy_rule) == {
+        if   = { field = "tags['Environment']", exists = "false" }
+        then = { effect = "Deny" }
+      }
+    )
+    error_message = "Deny missing Environment tags only on indexed resources inside this starter's resource group."
+  }
   assert {
     condition = (
       azuread_group.privileged_admins.security_enabled &&
