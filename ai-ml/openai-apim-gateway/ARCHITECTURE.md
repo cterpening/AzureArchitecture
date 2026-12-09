@@ -2,6 +2,16 @@
 
 A client authenticates to the `azure-openai` API using its own APIM subscription key. The gateway matches the explicit chat operation, applies per-subscription request and token limits, and forwards the deployment path, API version and request body to Azure OpenAI. APIM replaces the backend `api-key` with the versionless Key Vault named value. The model account’s network access remains public in these templates. Direct calls with model credentials bypass the gateway's attribution and limits. [Shared gateway policy](gateway-policy.xml)
 
+```mermaid
+flowchart LR
+    C[Client application] -->|Chat request and APIM subscription key| G[API Management]
+    V[Key Vault] -->|Managed identity refreshes named value| G
+    G -->|Chat request and backend API key| O[Azure OpenAI deployment]
+    G -->|Gateway requests and LLM usage| W[Log Analytics workspace]
+    O -->|Account audit logs and metrics| W
+    W -->|Saved usage and health queries| A[Gateway operator]
+```
+
 The two limits measure different things. The request counter increments for successful responses. The token policy estimates prompt tokens for admission, uses backend usage when available and can return 429. Regional quota and backend throttling still apply. APIM rate limiting is distributed and is unsuitable as an exact accounting mechanism. [Token policy semantics](https://learn.microsoft.com/en-us/azure/api-management/llm-token-limit-policy)
 
 ## Collection and attribution

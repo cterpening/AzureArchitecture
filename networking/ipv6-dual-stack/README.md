@@ -10,12 +10,14 @@ This starter implements the peering, dual-stack address allocation, subnet secur
 | --- | --- | --- |
 | Network | Two VNets, one private workload subnet in each, and two directional peerings with VNet access | Same |
 | Subnet policy | One NSG per subnet permits new TCP/22 connections from the opposite subnet using separate IPv4 and IPv6 rules. A lower-priority rule denies other incoming connections. | Same |
-| Monitoring | One Log Analytics workspace, 30-day retention, VNet protection alerts, and NSG event and rule-counter logs on both sides | Same. Turning off monitoring removes the workspace and its four diagnostic settings. |
+| Monitoring | One Log Analytics workspace, 30-day retention, VNet protection alerts, and NSG event and rule-counter logs on both sides | Same. Managed VM boot diagnostics also capture probe output when workspace monitoring is disabled. |
 | Endpoints | Subnets are ready for private workloads | Two Debian 13 Gen2 VMs, two Standard SSD OS disks and two NICs. Each NIC has primary IPv4 and secondary IPv6. Both VMs have managed boot diagnostics and a system-assigned identity with no role grants. |
 
 Both implementations tag supported resources with `Environment`, `Workload`, `ManagedBy`, `Owner`, `CostCenter` and `DataClassification`. Override the example ownership and classification for your organization. The VNet and NSG diagnostics provide resource logs. Packet flows and end-to-end reachability require separate evidence. [Azure network diagnostics reference](https://learn.microsoft.com/en-us/azure/virtual-network/monitor-virtual-network-reference)
 
 For the traffic path and how to interpret packet-probe results, see the [architecture notes](ARCHITECTURE.md).
+
+On a fresh deployment, disabling monitoring omits the Log Analytics workspace and its four diagnostic settings. On an existing Terraform deployment, the same change plans their removal. Review retention requirements before approving workspace deletion. In an existing Bicep deployment, incremental mode leaves those resources active. To stop export, remove the starter’s diagnostic settings from both VNets and both NSGs, then retain or remove the workspace according to your retention policy.
 
 ## Address plan
 
