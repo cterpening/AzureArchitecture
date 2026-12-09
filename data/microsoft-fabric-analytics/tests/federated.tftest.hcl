@@ -1,0 +1,108 @@
+mock_provider "azurerm" {
+  mock_data "azurerm_client_config" {
+    defaults = {
+      tenant_id = "00000000-0000-0000-0000-000000000001"
+    }
+  }
+}
+mock_provider "random" {}
+mock_provider "azapi" {}
+
+override_resource {
+  target          = azapi_resource.product
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/meshproductexample"
+  }
+}
+override_resource {
+  target          = azapi_resource.published
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/rg-test/providers/Microsoft.Storage/storageAccounts/meshproductexample/blobServices/default/containers/published"
+  }
+}
+variables {
+  project_name    = "meshdemo"
+  resource_suffix = "sample"
+}
+
+run "default_supporting_infrastructure" {
+  command = plan
+  assert {
+    condition     = length(azapi_resource.capacity) == 0 && length(azapi_resource.product) == 0 && length(azurerm_role_assignment.workspace_reader) == 0 && output.shortcut_contract == null && length(azurerm_log_analytics_workspace.main) == 1
+    error_message = "Default deployments should retain baseline infrastructure and monitoring."
+  }
+}
+
+run "governed_product_and_optional_capacity" {
+  command = plan
+  variables {
+    enable_monitoring = false
+    fabric_capacity = {
+      name              = "fabricmeshdemo"
+      sku               = "F4"
+      administrator_upn = "owner@example.org"
+    }
+    federated_product = {
+      storage_account_name  = "meshproductexample"
+      workspace_id          = "00000000-0000-0000-0000-000000000011"
+      identity_principal_id = "00000000-0000-0000-0000-000000000022"
+      producer_group_id     = "00000000-0000-0000-0000-000000000033"
+      publisher_subnet_id   = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/rg-publisher/providers/Microsoft.Network/virtualNetworks/publisher/subnets/ingestion"
+    }
+  }
+  assert {
+    condition = (
+      jsondecode(azapi_resource.product[0].body).properties.networkAcls.defaultAction == "Deny" &&
+      jsondecode(azapi_resource.product[0].body).properties.networkAcls.bypass == "None" &&
+      jsondecode(azapi_resource.product[0].body).properties.networkAcls.virtualNetworkRules == [{ id = var.federated_product.publisher_subnet_id, action = "Allow" }] &&
+      jsondecode(azapi_resource.product[0].body).properties.networkAcls.resourceAccessRules == [{ tenantId = "00000000-0000-0000-0000-000000000001", resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/Fabric/providers/Microsoft.Fabric/workspaces/${var.federated_product.workspace_id}" }] &&
+      !jsondecode(azapi_resource.product[0].body).properties.allowSharedKeyAccess &&
+      !jsondecode(azapi_resource.product[0].body).properties.allowBlobPublicAccess
+    )
+    error_message = "Allow only the approved Fabric workspace and publisher subnet, with Entra authentication."
+  }
+  assert {
+    condition = (
+      azapi_resource.published[0].name == "published" && azapi_resource.published[0].parent_id == "${azapi_resource.product[0].id}/blobServices/default" &&
+      azurerm_role_assignment.workspace_delegator[0].scope == azapi_resource.product[0].id && azurerm_role_assignment.workspace_delegator[0].role_definition_name == "Storage Blob Delegator" &&
+      azurerm_role_assignment.workspace_reader[0].scope == azapi_resource.published[0].id && azurerm_role_assignment.workspace_reader[0].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.workspace_delegator[0].principal_id == var.federated_product.identity_principal_id && azurerm_role_assignment.workspace_reader[0].principal_id == var.federated_product.identity_principal_id &&
+      azurerm_role_assignment.publisher[0].scope == azapi_resource.published[0].id && azurerm_role_assignment.publisher[0].role_definition_name == "Storage Blob Data Contributor" &&
+      azurerm_role_assignment.publisher[0].principal_type == "Group" && azurerm_role_assignment.publisher[0].principal_id == var.federated_product.producer_group_id &&
+      output.shortcut_contract.workspaceId == var.federated_product.workspace_id && output.shortcut_contract.storageAccountName == var.federated_product.storage_account_name &&
+      jsondecode(azapi_resource.capacity[0].body).sku.name == "F4" && jsondecode(azapi_resource.capacity[0].body).properties.administration.members == ["owner@example.org"] && length(azurerm_log_analytics_workspace.main) == 0
+    )
+    error_message = "Provider scopes, published output, F capacity or access boundaries have changed."
+  }
+}
+
+run "reject_invalid_capacity_name" {
+  command = plan
+  variables {
+    fabric_capacity = { name = "fabric-invalid", sku = "F2", administrator_upn = "owner@example.org" }
+  }
+  expect_failures = [var.fabric_capacity]
+}
+
+run "product_auditing_on_existing_capacity" {
+  command = plan
+  variables {
+    federated_product = {
+      storage_account_name  = "meshproductexample"
+      workspace_id          = "00000000-0000-0000-0000-000000000011"
+      identity_principal_id = "00000000-0000-0000-0000-000000000022"
+      producer_group_id     = "00000000-0000-0000-0000-000000000033"
+      publisher_subnet_id   = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/rg-publisher/providers/Microsoft.Network/virtualNetworks/publisher/subnets/ingestion"
+    }
+  }
+  assert {
+    condition = (
+      length(azapi_resource.capacity) == 0 &&
+      azurerm_monitor_diagnostic_setting.product[0].target_resource_id == "${azapi_resource.product[0].id}/blobServices/default" &&
+      toset(azurerm_monitor_diagnostic_setting.product[0].enabled_log[*].category) == toset(["StorageRead", "StorageWrite", "StorageDelete"])
+    )
+    error_message = "Publish on the existing capacity with blob-service diagnostics."
+  }
+}

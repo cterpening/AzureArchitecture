@@ -21,12 +21,27 @@ param logRetentionDays int = 30
 @description('Fabric capacity SKU (F2, F4, F8, F16, F32, F64, F128, F256, F512, F1024, F2048)')
 param fabricCapacitySku string = 'F2'
 param fabricAdminEmail string = 'admin@example.com'
+@description('Create a new paid capacity. Set false when the consumer workspace already has an F capacity.')
+param deployFabricCapacity bool = true
+@description('Existing valid name to preserve when adopting a capacity with this deployment.')
+param capacityNameOverride string = ''
+
+type productConfig = {
+  storageAccountName: string
+  workspaceId: string
+  identityPrincipalId: string
+  producerGroupId: string
+  publisherSubnetId: string
+}
+
+@description('Optional governed ADLS product and authorized Fabric workspace in this tenant.')
+param federatedProduct productConfig?
 
 var suffix = resourceSuffix != '' ? resourceSuffix : uniqueString(resourceGroup().id)
 var shortSuffix = take(suffix, 6)
-var fabricName = 'fabric-${projectName}-${environment}-${shortSuffix}'
+var fabricName = empty(capacityNameOverride) ? toLower('fabric${projectName}${environment}${shortSuffix}') : capacityNameOverride
 var storageName = 'st${projectName}${shortSuffix}'
-var kvName = 'kv-${projectName}-${environment}-${shortSuffix}'
+var kvName = replace('${take('kv-${projectName}-${environment}', 17)}-${shortSuffix}', '--', '-')
 var logName = 'log-${projectName}-${environment}-${shortSuffix}'
 var idName = 'id-${projectName}-${environment}-${shortSuffix}'
 
@@ -100,7 +115,7 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 }
 
 // Microsoft Fabric Capacity
-resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = {
+resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = if (deployFabricCapacity) {
   name: fabricName
   location: location
   tags: commonTags
@@ -115,8 +130,28 @@ resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = {
   }
 }
 
-output fabricCapacityId string = fabricCapacity.id
-output fabricCapacityName string = fabricCapacity.name
+module product 'federated-product.bicep' = if (federatedProduct != null) {
+  name: 'product-${uniqueString(resourceGroup().id, federatedProduct!.storageAccountName)}'
+  params: {
+    storageAccountName: federatedProduct!.storageAccountName
+    workspaceId: federatedProduct!.workspaceId
+    identityPrincipalId: federatedProduct!.identityPrincipalId
+    producerGroupId: federatedProduct!.producerGroupId
+    publisherSubnetId: federatedProduct!.publisherSubnetId
+    workspaceResourceId: logAnalytics.id
+    location: location
+    tags: commonTags
+  }
+}
+
+output shortcutContract object = federatedProduct != null ? {
+  tenantId: tenant().tenantId
+  workspaceId: federatedProduct!.workspaceId
+  identityPrincipalId: federatedProduct!.identityPrincipalId
+  storageAccountName: federatedProduct!.storageAccountName
+} : {}
+output fabricCapacityId string = deployFabricCapacity ? fabricCapacity.id : ''
+output fabricCapacityName string = deployFabricCapacity ? fabricCapacity.name : ''
 output storageAccountName string = storage.name
 output keyVaultUri string = keyVault.properties.vaultUri
 output identityClientId string = identity.properties.clientId

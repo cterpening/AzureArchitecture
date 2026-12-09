@@ -1,53 +1,75 @@
-# Microsoft Fabric Analytics Platform
+# Microsoft Fabric analytics and federated data access
 
-> **Source**: [Azure Architecture Center — Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start)
-> **Category**: Data
-> **CAF Aligned**: ✅ | **Terraform**: ✅ (partial) | **Bicep**: ✅
+**Category** `data`. **Local status** Terraform, Bicep and the Fabric REST client have offline test coverage. The starter supports a producer-owned ADLS Gen2 data product read through a consuming domain’s Fabric lakehouse. The producer controls the data, network exceptions and Azure roles. The consuming domain controls the workspace, connection, shortcut and downstream readers. [Microsoft’s federated access architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access) · [Topology and ownership](ARCHITECTURE.md)
 
-## Overview
+| Setting | Terraform | Bicep |
+| --- | --- | --- |
+| Original resources | Resource group, ADLS companion with `raw` and `curated` filesystems, user-assigned identity with companion storage access, optional Log Analytics and storage diagnostics. | Existing group, ADLS companion account, Key Vault, user-assigned identity and Log Analytics. |
+| Fabric capacity | Reuse an existing F capacity by default. Set `fabric_capacity` (name, SKU, administrator UPN) to create a paid capacity. | Creates F2 by default. Supply a real `fabricAdminEmail` or set `deployFabricCapacity=false` to reuse a paid F capacity. |
+| Governed product | `federated_product` in the [Terraform example](terraform.tfvars.example) | `federatedProduct` in the [Bicep example](bicep/federated-example.bicepparam) |
+| With the product enabled | Both formats add a separate firewall-restricted account, its private `published` container, the approved workspace resource-instance rule, one publisher subnet rule and three scoped Azure RBAC grants. | The product's read/write/delete logs go to Log Analytics. Terraform can omit monitoring with `enable_monitoring=false`. |
 
-Deploys a **Microsoft Fabric Analytics** platform — Fabric capacity (F2–F2048), ADLS Gen2 OneLake companion storage, Log Analytics, and managed identity.
+Choose **one** infrastructure entry point for each deployment. The original companion account serves different clients and keeps its own network configuration. Upload data approved for sharing to the separately provisioned product account. [Terraform resources](federated-product.tf) · [Bicep entry](bicep/main.bicep) · [Bicep product module](bicep/federated-product.bicep)
 
-> **Note on Terraform**: The `hashicorp/azurerm` provider (v3.x) does not yet include `azurerm_fabric_capacity`. The Terraform module provisions supporting infrastructure (ADLS Gen2, Log Analytics, managed identity). The Fabric capacity itself is provisioned via `bicep/main.bicep` using `Microsoft.Fabric/capacities@2023-11-01`.
+## Prepare the participating teams
 
-## Resources Deployed
+1. In the same Microsoft Entra tenant, select a consumer domain workspace assigned to a **purchased Fabric F capacity**. Create its Fabric-managed workspace identity and grant that identity Contributor in its own workspace as required by trusted workspace access. Record the workspace GUID and the identity’s **service principal object ID**. The separate user-assigned identity produced by the Azure baseline is for companion infrastructure. Create a lakehouse in the consumer workspace and record its item GUID. If you need a new capacity, deploy the baseline first, assign a workspace to it in Fabric, create the identity and return to deploy the product. [Trusted workspace prerequisites](https://learn.microsoft.com/en-us/fabric/security/security-trusted-workspace-access) · [Fabric workspace identity](https://learn.microsoft.com/en-us/fabric/security/workspace-identity)
+2. The producer selects a unique storage account name, a security group for the publishing engineers and their existing subnet. Enable the appropriate `Microsoft.Storage` service endpoint on the publisher subnet or use `Microsoft.Storage.Global` for supported cross-region access. Give the Azure deployer rights to create the resources and role assignments and join the subnet to the storage network rule. Record the product owner, approved consumer workspace, data classification and support contact in your access agreement. [Storage network security](https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security)
+3. Grant consumers only the lakehouse/item and OneLake permissions required to read the published shortcut. Keep production administration, engineering and consumption groups separate. Workspace members with write roles have broad data access. Select a dedicated consumption workspace if analysts need workspace-wide Viewer access. Domain assignment organizes ownership. Authorization depends on workspace and item grants, source identity and downstream access. [OneLake shortcut security](https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcut-security) · [Workspace roles](https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces)
 
-- Microsoft Fabric Capacity (Bicep only — F2 default)
-- ADLS Gen2 storage (raw + curated containers) — OneLake companion
-- Log Analytics Workspace
-- User-assigned Managed Identity
-- Key Vault (Bicep)
+## Preview and deploy the Azure resources
 
-## CAF Compliance
+Use lower-case alphanumeric project and suffix values. Replace every example GUID, subnet and storage name. Select the correct tenant and subscription. The examples below assume PowerShell 7 started in this folder. With Terraform, copy the editable sample outside source control and keep the same state and variable file for subsequent changes.
 
-- **Naming**: `fabric-`, `st`, `log-`, `id-`, `kv-`
-- **Tags**: 6 mandatory (DataClassification=Confidential)
-- **Identity**: Storage Blob Data Contributor
-
-## Deployment
-
-```bash
-# Supporting infrastructure (Terraform)
-cd data/microsoft-fabric-analytics
-terraform init && terraform apply
-
-# Fabric capacity + Key Vault (Bicep)
-az group create --name rg-fabric-dev --location eastus
-az deployment group create \
-  --resource-group rg-fabric-dev \
-  --template-file bicep/main.bicep \
-  --parameters projectName=fabric environment=dev \
-               fabricAdminEmail=admin@yourorg.com
+```powershell
+terraform init
+terraform plan -var-file=<your-product.tfvars> -out=product.tfplan
+terraform apply product.tfplan
+terraform output -json shortcut_contract | Set-Content -Encoding utf8 contract.json
 ```
 
-## References
+For Bicep, copy the sample beside the template, edit it, and target a dedicated resource group. Bicep's default capacity name now uses lowercase letters and digits, as required by the capacity API. If an earlier customized deployment created a capacity, set `capacityNameOverride` to its actual name before previewing to avoid provisioning another. Existing workspaces must be assigned to the intended capacity in Fabric. [ARM capacity naming and SKUs](https://learn.microsoft.com/en-us/rest/api/microsoftfabric/fabric-capacities/create-or-update?view=rest-microsoftfabric-2023-11-01)
 
-- [Microsoft Fabric documentation](https://learn.microsoft.com/en-us/fabric/)
-- [Fabric capacity planning](https://learn.microsoft.com/en-us/fabric/admin/capacity-planning)
+```powershell
+az deployment group what-if --resource-group <resource-group> --parameters bicep/product.local.bicepparam
+az deployment group create --name fabric-product --resource-group <resource-group> --parameters bicep/product.local.bicepparam
+az deployment group show --name fabric-product --resource-group <resource-group> --query properties.outputs.shortcutContract.value -o json | Set-Content -Encoding utf8 contract.json
+```
 
----
-*Made with IBM Bob — Azure Architecture Accelerator*
+## Publish and verify the shortcut
 
-## Terraform monitoring upgrade
+From the authorized publisher subnet, upload a non-sensitive fixture as a member of the producer group. Use Microsoft Entra authentication (`az storage blob upload --auth-mode login --account-name <product-account> --container-name published --name access-check.txt --file <fixture>`). Allow time for new network rules and RBAC to propagate.
 
-Terraform exports account transaction metrics and enables read, write and delete logs on the storage service endpoints used by this starter. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+In Fabric, configure an ADLS Gen2 connection for the account root `https://<product-account>.dfs.core.windows.net` with **Workspace identity** authentication for the approved workspace. When prompted to test a specific path, use `published`. Record the connection GUID and give the shortcut operator permission to use that connection. The operator also needs workspace read, item read/write and API consent for the relevant workspace, item, connection and OneLake operations. Use an Azure CLI login for the same tenant with the required Fabric permissions. [ADLS connection setup](https://learn.microsoft.com/en-us/fabric/data-factory/connector-azure-data-lake-storage-gen2) · [Fabric connection API](https://learn.microsoft.com/en-us/rest/api/fabric/core/connections/get-connection) · [Create shortcut API](https://learn.microsoft.com/en-us/rest/api/fabric/core/onelake-shortcuts/create-shortcut)
+
+```powershell
+python examples/publish_shortcut.py contract.json --lakehouse-id <lakehouse-guid> --connection-id <connection-guid>
+python examples/publish_shortcut.py contract.json --lakehouse-id <lakehouse-guid> --connection-id <connection-guid> --apply
+```
+
+The default command reads the workspace, lakehouse, connection and existing shortcut. It checks the actual workspace principal against the Azure contract and requires a connection reporting the expected account root and credential type. The apply command creates `Files/published_product` with conflict policy `Abort`. Repeated calls accept an identical target and refuse a differing connection, transform or source. Rerun preview after a timeout, permission change or HTTP 429. This example uses the public Azure Fabric API and DFS hostnames. [Client source](examples/publish_shortcut.py)
+
+Use an approved consumer identity to open the fixture through `Files/published_product/access-check.txt` in the destination lakehouse. In a dedicated trial, check that a write through that shortcut is denied and a user without the destination item/data permissions cannot read it. With a separately approved control container and fixture, check that the workspace identity cannot read the control data. Record the engine, effective identity, grants and results. This example exposes files. SQL, semantic-model and other consumption paths need separate permission tests. [Architecture and live validation](ARCHITECTURE.md)
+
+## Local checks
+
+Run these from this folder, using Terraform 1.13.5, Bicep CLI 0.49.2 and Python 3.10 or later. The client and its loopback tests use the Python standard library. The tests run without Fabric credentials.
+
+```powershell
+terraform init -backend=false
+terraform fmt -check -recursive
+terraform validate
+terraform test
+python bicep/tests/validate.py --bicep bicep
+python -m unittest discover -s tests -p test_shortcut.py -v
+```
+
+Four Terraform mock plans cover the baseline, governed product, existing/new capacity, diagnostics and invalid capacity names. Two Bicep parameter builds and snapshots cover the baseline and the governed product. A negative control detects a widened storage firewall exception. Six HTTP client tests cover preview, publish/replay, concurrent creation, target drift, permission denial and identity/connection checks. Actual Azure RBAC, endpoint propagation, paid capacity and Fabric authorization require a tenant. [Terraform tests](tests/federated.tftest.hcl) · [Bicep tests](bicep/tests/validate.py) · [HTTP tests](tests/test_shortcut.py)
+
+## Cost, adoption and cleanup
+
+Budget for provisioned F capacity, storage, transactions, network access and log ingestion and retention. The optional product adds one LRS storage account. Reusing a paid capacity avoids provisioning a second capacity and still consumes capacity units. Capacity and LRS placement are availability and residency decisions for each environment. [Capacity planning](https://learn.microsoft.com/en-us/fabric/admin/capacity-planning)
+
+Terraform's existing resources keep their addresses. Check the plan for resource-name collisions and existing RBAC assignments before adoption. Import pre-existing resources you intend to manage. For removal, notify consumers, remove the shortcut from the lakehouse, remove unused connections and product grants, and verify that access is revoked. Preserve required source data and logs before approving a Terraform destroy plan or deleting a dedicated Azure group. In incremental Bicep deployments, omitting the product or setting `deployFabricCapacity=false` retains existing Azure resources and grants. Remove those individually after reviewing their exact IDs. Azure and Fabric have separate lifecycles. Reassign any dependent Fabric workspaces before retiring capacity.
+
+The original Terraform diagnostic settings still project account metrics and blob logs to Log Analytics. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)

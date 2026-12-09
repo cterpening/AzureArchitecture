@@ -1,11 +1,13 @@
 # CAF Assessment — Microsoft Fabric Analytics
 
-**Last assessed:** 2026-10-02
+**Historical baseline assessed:** 2026-10-02
 **Pattern:** `data/microsoft-fabric-analytics/`
 **Source:** https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/
 **Origin:** azure-architecture-center
 
 ## Overall Compliance
+
+The tables below retain the October baseline. On December 9, 2026, local tests verified optional Terraform capacity provisioning, the Bicep capacity name correction, and a separate product account with a workspace-specific firewall rule, container-scoped access and blob-service audit logs. The original companion account keeps its previous network policy. Production tenant access reviews, budget controls, resilience and private endpoint selection still require environment evidence. [Current behavior and test instructions](../README.md)
 
 | Pillar | Status | Score |
 |---|---|---|
@@ -15,7 +17,7 @@
 | Operational Excellence | ✅ Compliant | 4/5 |
 | Performance Efficiency | ❌ Gaps | 1/4 |
 
-**Overall:** ⚠️ Partial — 9/21 checks passed (~55%)
+**Historical total:** ⚠️ Partial — 9/21 checks passed (43%).
 
 ---
 

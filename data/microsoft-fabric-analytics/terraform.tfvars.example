@@ -1,0 +1,12 @@
+project_name    = "meshdemo"
+environment     = "dev"
+resource_suffix = "sample"
+
+# Replace these example identifiers before a live preview. Use an existing F capacity.
+federated_product = {
+  storage_account_name  = "meshproductexample"
+  workspace_id          = "00000000-0000-0000-0000-000000000011"
+  identity_principal_id = "00000000-0000-0000-0000-000000000022"
+  producer_group_id     = "00000000-0000-0000-0000-000000000033"
+  publisher_subnet_id   = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/rg-publisher/providers/Microsoft.Network/virtualNetworks/publisher/subnets/ingestion"
+}
