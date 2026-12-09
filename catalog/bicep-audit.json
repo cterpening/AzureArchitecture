@@ -1,35 +1,34 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "50e821ba5d8ce520a565175f36eb3393b8b4b857",
-  "checkedUtc": "2026-12-09T00:30:52+00:00",
+  "checkoutCommit": "2813de53d0da8ca1be05808f0c68e9f640afedf4",
+  "checkedUtc": "2026-12-09T01:14:47+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 305,
-    "active": 298,
+    "files": 311,
+    "active": 304,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
     "legacyFragments": 7,
     "legacyCompileFailures": 7,
     "checkedJsonSamples": 35,
     "legacyJsonSamples": 1,
-    "suitesPassed": 13,
-    "suites": 13,
-    "compilerWarningsAcrossInvocations": 135,
+    "suitesPassed": 22,
+    "suites": 22,
+    "compilerWarningsAcrossInvocations": 126,
     "warningsByCode": {
       "BCP037": 1,
       "BCP053": 1,
       "BCP081": 5,
       "BCP187": 1,
-      "BCP318": 27,
+      "BCP318": 21,
       "BCP334": 16,
       "adminusername-should-not-be-literal": 5,
       "no-hardcoded-env-urls": 10,
       "no-unnecessary-dependson": 2,
-      "no-unused-params": 55,
+      "no-unused-params": 54,
       "no-unused-vars": 8,
       "prefer-unquoted-property-names": 1,
-      "use-resource-symbol-reference": 1,
-      "use-secure-value-for-secure-inputs": 2
+      "use-resource-symbol-reference": 1
     }
   },
   "legacyJsonSamples": [
@@ -45,11 +44,35 @@
       "status": "passed"
     },
     {
+      "path": "compute/functions-flex-consumption/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "database/sql-database-security-module/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "integration/apim-event-grid-fanout/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "integration/event-driven-architecture/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "integration/event-hubs-functions-performance/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "integration/serverless-api/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/expressroute-vpn-coexist/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -73,7 +96,19 @@
       "status": "passed"
     },
     {
+      "path": "networking/virtual-wan/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "storage/azure-file-sync/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
       "path": "web/app-service-landing-zone/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "web/azure-front-door-cdn/bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -1181,6 +1216,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/aks-cross-region/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/aks-cross-region/bicep/registry-pull.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/backup-vault/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1699,9 +1748,7 @@
       "path": "integration/apim-event-grid-fanout/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "use-secure-value-for-secure-inputs": 2
-      },
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1759,9 +1806,7 @@
       "path": "integration/event-driven-architecture/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "BCP318": 1
-      },
+      "warnings": {},
       "samples": {
         "parameters.example.json": "passed"
       },
@@ -1785,9 +1830,7 @@
       "path": "integration/event-hubs-functions-performance/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "BCP318": 5
-      },
+      "warnings": {},
       "samples": {
         "parameters.json": "passed"
       },
@@ -1927,6 +1970,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/expressroute-vpn-coexist/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/expressroute-vpn-failover/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2044,6 +2094,13 @@
     },
     {
       "path": "networking/virtual-wan-hub-spoke/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2294,8 +2351,22 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "storage/azure-file-sync/bicep/endpoint-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/azure-file-sync/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-file-sync/bicep/main.bicepparam",
+      "kind": "parameter-file",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2390,9 +2461,7 @@
       "path": "web/azure-front-door-cdn/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {
-        "no-unused-params": 1
-      },
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
