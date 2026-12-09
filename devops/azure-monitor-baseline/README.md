@@ -100,3 +100,7 @@ az deployment group create \
 - Configure smart detection rules on the Application Insights instance.
 - Integrate with Azure Monitor Workbooks for a unified observability dashboard.
 - Add webhook or Logic App receivers to the action group for automated remediation.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py devops/azure-monitor-baseline/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/insights/action-group 0.8.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/insights/action-group/0.8.0/avm/res/insights/action-group).

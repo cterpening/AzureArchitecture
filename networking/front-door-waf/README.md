@@ -89,3 +89,7 @@ az deployment group create \
 ## Runtime upgrade
 
 Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on Node.js 24 before switching traffic.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/front-door-waf/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/front-door-web-application-firewall-policy 0.3.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/front-door-web-application-firewall-policy/0.3.3/avm/res/network/front-door-web-application-firewall-policy).

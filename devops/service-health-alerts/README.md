@@ -121,3 +121,7 @@ az deployment group create \
 - Integrate with Azure Monitor Workbooks for health dashboard visualization
 
 Terraform keeps the Log Analytics workspace in both monitoring-flag configurations. The primary resource type has no Azure Monitor resource-log or metric categories for a diagnostic setting. Review any proposed removal of the old diagnostic setting when upgrading existing state. [Azure Monitor supported resources](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py devops/service-health-alerts/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/insights/activity-log-alert 0.4.2](https://github.com/Azure/bicep-registry-modules/tree/avm/res/insights/activity-log-alert/0.4.2/avm/res/insights/activity-log-alert).

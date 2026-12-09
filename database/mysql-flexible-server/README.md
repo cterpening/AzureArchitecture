@@ -98,3 +98,9 @@ az deployment group create \
 - Integrate Azure Key Vault for admin password generation and rotation.
 - Attach delegated subnet for complete private network isolation.
 - Configure Microsoft Defender for Cloud for Advanced Threat Protection on Open-Source Databases.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-dbformysql-flexibleserver 0.1.9](https://registry.terraform.io/modules/Azure/avm-res-dbformysql-flexibleserver/azurerm/0.1.9). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

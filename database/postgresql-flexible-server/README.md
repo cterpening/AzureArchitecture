@@ -159,3 +159,9 @@ Storage: $0.115/GB/month. Zone-redundant HA doubles compute cost (standby replic
 2. Enable Azure Defender for PostgreSQL for threat detection (unusual queries, brute-force).
 3. Set up geo-redundant backup and test point-in-time restore.
 4. Add read replica in secondary region for global read scaling.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-dbforpostgresql-flexibleserver 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-dbforpostgresql-flexibleserver/azurerm/0.3.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

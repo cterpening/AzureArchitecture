@@ -85,3 +85,7 @@ python bicep/tests/validate.py --bicep bicep
 ```
 
 On December 9, 2026, 12 Python tests, two Terraform mock plans and two Bicep snapshots passed locally with Python 3.12.13, Terraform 1.13.5, AzureRM 4.58.0, AzAPI 1.15.0 and Bicep 0.49.2. The infrastructure checks cover revision `8fcd0ec9`. The Python checks include token failure handling added in `4d7ac04f`. The application and test dependencies passed compatibility checks. Verify real Entra tokens and refresh, private DNS, Redis script permissions, change-feed checkpointing, diagnostics, quota, recovery and alert delivery in the target environment. This validation used no Azure deployment.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py database/event-driven-redis-cosmos/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cache/redis-enterprise 0.6.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cache/redis-enterprise/0.6.0/avm/res/cache/redis-enterprise).

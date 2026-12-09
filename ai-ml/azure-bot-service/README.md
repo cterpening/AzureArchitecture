@@ -100,3 +100,9 @@ terraform apply -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-
 - Bot messaging endpoint is a placeholder — update to real backend URL
 - Channel configurations (Teams, Slack) not included — add post-deploy
 - Bot backend code not included — deploy separately (Functions or App Service)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-botservice-botservice 0.7.0](https://registry.terraform.io/modules/Azure/avm-res-botservice-botservice/azurerm/0.7.0). The global Bot Service registration uses the bot kind and disables module usage telemetry. Enabling usage telemetry would require a regional deployment.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

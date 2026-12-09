@@ -1,0 +1,59 @@
+{
+  "Microsoft.EventGrid/topics": {
+    "settings": {
+      "properties.minimumTlsVersionAllowed": "1.2"
+    },
+    "note": "The module explicitly requires TLS 1.2 for publishers when the original starter leaves the minimum unspecified."
+  },
+  "Microsoft.Databricks/workspaces": {
+    "settings": {
+      "properties.parameters.enableNoPublicIp": {
+        "value": true
+      },
+      "properties.parameters.prepareEncryption": {
+        "value": false
+      },
+      "properties.parameters.requireInfrastructureEncryption": {
+        "value": false
+      },
+      "properties.parameters.storageAccountSkuName": {
+        "value": "Standard_GRS"
+      },
+      "properties.parameters.vnetAddressPrefix": {
+        "value": "10.139"
+      },
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.requiredNsgRules": "AllRules"
+    },
+    "note": "For settings omitted by the original workspace, the variant enables secure cluster connectivity without public compute IPs, uses Standard_GRS for managed storage, and selects the 10.139 managed VNet prefix. The workspace front end remains public. An explicit networking or encryption setting in the original takes precedence."
+  },
+  "Microsoft.Web/sites": {
+    "settings": {
+      "properties.clientAffinityEnabled": true,
+      "properties.clientAffinityPartitioningEnabled": false,
+      "properties.clientAffinityProxyEnabled": false,
+      "properties.clientCertEnabled": false,
+      "properties.clientCertMode": "Required",
+      "properties.enabled": true,
+      "properties.hyperV": false,
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.redundancyMode": "None",
+      "properties.scmSiteAlsoStopped": false,
+      "properties.storageAccountRequired": false
+    },
+    "note": "For a site without a private endpoint or an explicit access setting, the module selects Enabled for the site endpoint. Set publicNetworkAccess to Disabled when adding a private endpoint. Client certificates stay optional to configure, with Required mode if mutual TLS is enabled."
+  },
+  "Microsoft.Web/serverfarms": {
+    "settings": {
+      "properties.elasticScaleEnabled": false,
+      "properties.isCustomMode": false,
+      "properties.maximumElasticWorkerCount": 1,
+      "properties.perSiteScaling": false,
+      "properties.targetWorkerCount": 0,
+      "properties.targetWorkerSizeId": 0,
+      "properties.zoneRedundant": false,
+      "sku.capacity": 1
+    },
+    "note": "When the original plan omits capacity or zone redundancy, this variant selects one instance and leaves zone redundancy disabled."
+  }
+}

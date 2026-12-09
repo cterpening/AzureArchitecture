@@ -113,3 +113,9 @@ Application Insights provides:
 The default EP1 host uses .NET 10 isolated. With AzureRM 4, set `ARM_SUBSCRIPTION_ID` for Terraform. An existing `dotnet` input now selects the isolated worker. Port any in-process code and bindings, publish the new worker to a separate host with a dedicated Event Hubs consumer group, then verify checkpointing and downstream effects before switching the production consumer. Keep the old worker available for rollback. Node, Python and Java callers must select a supported version of their own runtime. [Isolated worker migration](https://learn.microsoft.com/en-us/azure/azure-functions/migrate-dotnet-to-isolated-model)
 
 The previous Linux Consumption option supplied no hosting plan. Select Premium or Dedicated here, or use the [Flex Consumption starter](../../compute/functions-flex-consumption/README.md) as a separate deployment. Preserve the old consumer group and checkpoints until cutover.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 4 mock plans run locally. The workload uses [avm-res-eventhub-namespace 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-eventhub-namespace/azurerm/0.2.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

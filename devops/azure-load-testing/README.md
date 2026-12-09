@@ -63,3 +63,7 @@ az deployment group create \
 | `load_test_id` | Azure resource ID of the load test |
 | `storage_account_name` | Storage account for JMX scripts |
 | `log_analytics_workspace_id` | Workspace resource ID |
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py devops/azure-load-testing/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/load-test-service/load-test 0.4.4](https://github.com/Azure/bicep-registry-modules/tree/avm/res/load-test-service/load-test/0.4.4/avm/res/load-test-service/load-test).

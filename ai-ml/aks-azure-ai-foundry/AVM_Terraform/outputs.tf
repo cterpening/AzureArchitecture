@@ -1,0 +1,9 @@
+output "resource_group_name" { value = azurerm_resource_group.main.name }
+output "aks_cluster_id" { value = azurerm_kubernetes_cluster.main.id }
+output "aks_cluster_name" { value = azurerm_kubernetes_cluster.main.name }
+output "aks_oidc_issuer_url" { value = azurerm_kubernetes_cluster.main.oidc_issuer_url }
+output "acr_login_server" { value = azurerm_container_registry.main.login_server }
+output "openai_endpoint" { value = module.cognitive_openai.endpoint }
+output "key_vault_uri" { value = azurerm_key_vault.main.vault_uri }
+output "log_analytics_workspace_id" { value = one(azurerm_log_analytics_workspace.main[*].id) }
+output "managed_identity_principal_id" { value = azurerm_user_assigned_identity.aks.principal_id }

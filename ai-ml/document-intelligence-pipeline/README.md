@@ -27,3 +27,13 @@ az deployment group what-if --resource-group <resource-group> --template-file bi
 The deployment principal needs permission to assign roles at storage scope. Set `vaultOfficerObjectId` and `vaultOfficerType` only to grant a specific operator the Key Vault Secrets Officer role. Bicep uses deterministic names based on the resource group, project and environment. An existing Terraform-managed deployment has its own resource names and state. Review the preview before using another deployment tool in the same environment.
 
 Local snapshot tests cover service placement, private containers, both identity grants, diagnostic destinations, model opt-in and monitoring opt-out. Data ingestion, document analysis and live model inference require a deployed workload and a representative document.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-cognitiveservices-account 0.14.0](https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0), [avm-res-search-searchservice 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-search-searchservice/azurerm/0.4.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/document-intelligence-pipeline/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).

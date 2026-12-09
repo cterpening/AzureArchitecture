@@ -158,3 +158,9 @@ Azure stopped accepting new NSG flow logs in June 2025. Terraform defaults legac
 ## Terraform monitoring upgrade
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 8 mock plans run locally. The workload uses [avm-res-network-natgateway 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-network-natgateway/azurerm/0.4.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

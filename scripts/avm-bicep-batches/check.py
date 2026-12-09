@@ -13,6 +13,7 @@ FIXTURES = {
     "owner": "test-team", "costCenter": "CC-100", "environment": "dev", "projectName": "avmtest",
     "prefix": "avmtest", "location": "eastus2", "apiAudience": "api://00000000-0000-0000-0000-000000000002",
     "deployingPrincipalId": "00000000-0000-0000-0000-000000000003", "clusterCertThumbprint": "1" * 40,
+    "resourceSuffix": "avmtest",
 }
 
 
@@ -90,6 +91,16 @@ def contract(resource):
             result["sku"].setdefault("tier", "Standard")
         props.setdefault("securitySettings", {})
         props.setdefault("publicNetworkAccess", "Enabled")
+        soft_delete = props["securitySettings"].get("softDeleteSettings")
+        if soft_delete is not None:
+            soft_delete.setdefault("enhancedSecurityState", "Enabled")
+            soft_delete.setdefault("softDeleteRetentionPeriodInDays", 14)
+    elif kind == "microsoft.machinelearningservices/workspaces":
+        result.setdefault("kind", "Default")
+        result.setdefault("sku", {"name": "Basic", "tier": "Basic"})
+        props.setdefault("friendlyName", result["name"])
+        props.setdefault("hbiWorkspace", False)
+        props.setdefault("publicNetworkAccess", "Enabled")
     elif kind == "microsoft.digitaltwins/digitaltwinsinstances":
         props.setdefault("publicNetworkAccess", "Enabled")
     elif kind == "microsoft.maps/accounts" and result["sku"]["name"] == "G2":
@@ -103,7 +114,23 @@ def contract(resource):
         props.setdefault("allowConfigFileUpdates", True)
         if not props.get("repositoryUrl"):
             props.setdefault("provider", "None")
+    elif kind == "microsoft.eventgrid/topics":
+        result.setdefault("kind", "Azure")
+        props.setdefault("disableLocalAuth", False)
     return normalize(result)
+
+
+def expected_resource(resource, reviewed):
+    value = contract(resource)
+    settings = reviewed.get(resource["type"].casefold(), {}).get("settings", {})
+    for path, explicit_value in settings.items():
+        node = value
+        *parents, key = path.split(".")
+        for parent in parents:
+            node = node.setdefault(parent, {})
+        # An explicitly configured value in the original always takes priority.
+        node.setdefault(key, explicit_value)
+    return value
 
 
 def cases(template, base):
@@ -150,7 +177,7 @@ def check(path, cli):
         if not telemetry or telemetry.get("defaultValue") is not False or parameters != base["parameters"]:
             raise ValueError("Inputs or AVM telemetry defaults differ")
         source = (path / "main.bicep").read_text(encoding="utf-8-sig")
-        calls = re.findall(r"^module \w+ 'br/public:avm/[^']+:\d+\.\d+\.\d+'", source, re.M)
+        calls = re.findall(r"^module \w+ '(br/public:avm/[^']+:\d+\.\d+\.\d+)'", source, re.M)
         if not calls:
             raise ValueError("No pinned public AVM module call found")
         declarations = variant["resources"]
@@ -160,11 +187,18 @@ def check(path, cli):
         if len(modules) < len(calls) or any(r["properties"]["parameters"].get("enableTelemetry", {}).get("value")
                                            != "[parameters('enableAvmTelemetry')]" for r in modules):
             raise ValueError("AVM telemetry switch is disconnected")
+        registry = read(Path(__file__).resolve().parents[2] / "catalog/avm-source-snapshot.json")["modules"]
+        entries = {f"{m['source']}:{m['release']}": m for m in registry if m["language"] == "Bicep" and m.get("release")}
+        kinds = {entries[call]["arm"].casefold() for call in calls if entries[call].get("arm")}
+        profiles = read(Path(__file__).with_name("reviewed-settings.json"))
+        reviewed = {k.casefold(): v for k, v in profiles.items() if k.casefold() in kinds}
+        for options in reviewed.values():
+            print(options["note"])
         for label, values in cases(base, original):
             reference = snapshot(cli, base_arm, values, label)
             settings = dict(values, enableAvmTelemetry=True) if label == "custom" else values
             candidate = snapshot(cli, variant_arm, settings, label)
-            left = {r["id"]: contract(r) for r in reference["predictedResources"]}
+            left = {r["id"]: expected_resource(r, reviewed) for r in reference["predictedResources"]}
             right = {r["id"]: contract(r) for r in candidate["predictedResources"]}
             if left.keys() != right.keys():
                 raise ValueError(f"{label}: resource identity differences {left.keys() ^ right.keys()}")

@@ -280,3 +280,7 @@ Private DNS Zones and ZRS managed disks each gained runnable Terraform and Bicep
 ## 2026-12-09 | AI services, recovery, integration and networking | AVM
 
 Added 40 Terraform variants and 14 Bicep variants. The catalog lists 43 locally verified Terraform variants and 17 locally verified Bicep variants after this batch. Each starter README links its exact module release and local test commands. Terraform 1.13.5 initialized the pinned modules, validated the configurations and passed the checked-in mock plans. Bicep 0.49.2 compiled the originals and published modules, then compared the resource graphs and outputs under default and custom inputs. The code and tests ship in the same commit. Azure deployment and public site publication remain pending. [Per-starter assessment](catalog/avm-assessment.md)
+
+## 2026-12-09 | Databases, AI, compute and integration | AVM
+
+Added 48 Terraform and 48 Bicep implementations. Terraform 1.13.5 validated each configuration and passed its mock plans, including the relevant monitoring opt-outs. Bicep 0.49.2 compiled and compared the deployed resource graphs under default and custom inputs. The starter READMEs record pinned releases, reproduction commands and module settings that differ from the originals. These checks ran locally. The catalog and tests ship with this commit. The Azure environment and public site were untouched. [Per-language verification](catalog/avm-assessment.md)

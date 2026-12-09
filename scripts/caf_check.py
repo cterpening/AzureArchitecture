@@ -36,15 +36,20 @@ MODULE_TOKENS = re.compile(
 # Each pin's workload declares the identity from the indicated input, or
 # creates the identity as its primary resource. A changed pin requires review.
 AVM_IDENTITIES = {
-    ("cognitiveservices-account", "0.14.0"): "managed_identities",
-    ("containerregistry-registry", "0.9.0"): "managed_identities",
-    ("datafactory-factory", "0.3.0"): "managed_identities",
-    ("dataprotection-backupvault", "1.2.0"): "managed_identities",
-    ("devcenter-devcenter", "0.2.0"): "dev_center_identity",
-    ("managedidentity-userassignedidentity", "0.6.0"): "primary",
-    ("recoveryservices-vault", "1.4.0"): "managed_identities",
-    ("search-searchservice", "0.4.0"): "managed_identities",
-    ("servicebus-namespace", "0.5.0"): "managed_identities",
+    ("Azure/avm-res-batch-batchaccount/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-res-cognitiveservices-account/azurerm", "0.14.0"): "managed_identities",
+    ("Azure/avm-res-containerregistry-registry/azurerm", "0.9.0"): "managed_identities",
+    ("Azure/avm-res-datafactory-factory/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-res-dataprotection-backupvault/azurerm", "1.2.0"): "managed_identities",
+    ("Azure/avm-res-devcenter-devcenter/azurerm", "0.2.0"): "dev_center_identity",
+    ("Azure/avm-res-kusto-cluster/azurerm", "0.3.0"): "managed_identities",
+    ("Azure/avm-res-machinelearningservices-workspace/azurerm", "0.10.0"): "managed_identities",
+    ("Azure/avm-res-managedidentity-userassignedidentity/azurerm", "0.6.0"): "primary",
+    ("Azure/avm-res-purview-account/azure", "0.1.0"): "managed_identities",
+    ("Azure/avm-res-recoveryservices-vault/azurerm", "1.4.0"): "managed_identities",
+    ("Azure/avm-res-search-searchservice/azurerm", "0.4.0"): "managed_identities",
+    ("Azure/avm-res-servicebus-namespace/azurerm", "0.5.0"): "managed_identities",
+    ("Azure/avm-res-synapse-workspace/azurerm", "0.2.0"): "managed_identities",
 }
 LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
 METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
@@ -103,10 +108,8 @@ def module_declarations(content):
             elif depth == 1 and (token[3] or token[4]):
                 identity_input = token[3] or token[4]
         pins[module[1]] = attributes
-        source = re.fullmatch(r"Azure/avm-res-([\w-]+)/azurerm", attributes.get("source", ""))
-        if source:
-            reviewed = AVM_IDENTITIES.get((source[1], attributes.get("version")))
-            has_identity |= bool(reviewed and reviewed in (identity_input, "primary"))
+        reviewed = AVM_IDENTITIES.get((attributes.get("source"), attributes.get("version")))
+        has_identity |= bool(reviewed and reviewed in (identity_input, "primary"))
     return pins, has_identity
 
 

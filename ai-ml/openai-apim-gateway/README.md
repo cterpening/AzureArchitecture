@@ -79,3 +79,13 @@ Before applying against an existing APIM, inventory its operations, named values
 APIM's diagnostic table destination changes from the legacy `AzureDiagnostics` table to resource-specific tables. Older records remain in their original table. Review dependent dashboards and queries at cutover. Account key rotation still requires updating the Key Vault secret and allowing APIM's named-value cache to refresh.
 
 Terraform plans removal of its monitoring resources when monitoring is disabled, including the workspace that holds the history. Export or retain required evidence before approving that change. In Bicep incremental mode, a false resource condition omits future deployment and leaves existing resources in place. To turn off an existing audit, first redeploy with monitoring enabled and `captureMessageContent=false`, then verify the API diagnostic's `largeLanguageModel` settings. To stop this starter’s exports, remove its API diagnostic and service diagnostic settings explicitly, preserving any required history and shared loggers. For complete teardown, review `terraform plan -destroy` before `terraform destroy`, or delete a dedicated Bicep resource group after verifying its contents.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-cognitiveservices-account 0.14.0](https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/openai-apim-gateway/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).

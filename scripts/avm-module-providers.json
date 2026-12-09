@@ -1,10 +1,36 @@
 {
+  "Azure/avm-res-app-managedenvironment/azurerm": {
+    "0.2.1": [
+      "azapi",
+      "azurerm",
+      "modtm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-batch-batchaccount/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-botservice-botservice/azurerm": {
+    "0.7.0": [
+      "azapi"
+    ]
+  },
   "Azure/avm-res-cognitiveservices-account/azurerm": {
     "0.14.0": [
       "azapi",
       "azurerm",
       "random",
       "time"
+    ]
+  },
+  "Azure/avm-res-communication-emailservice/azurerm": {
+    "0.4.0": [
+      "azapi",
+      "random"
     ]
   },
   "Azure/avm-res-compute-disk/azurerm": {
@@ -42,14 +68,61 @@
       "time"
     ]
   },
+  "Azure/avm-res-dbformysql-flexibleserver/azurerm": {
+    "0.1.9": [
+      "azapi",
+      "azurerm",
+      "time"
+    ]
+  },
+  "Azure/avm-res-dbforpostgresql-flexibleserver/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
   "Azure/avm-res-devcenter-devcenter/azurerm": {
     "0.2.0": [
       "azapi",
       "azurerm"
     ]
   },
+  "Azure/avm-res-documentdb-databaseaccount/azurerm": {
+    "0.13.0": [
+      "azapi",
+      "azurerm",
+      "time"
+    ]
+  },
   "Azure/avm-res-eventgrid-topic/azurerm": {
     "0.2.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-eventhub-namespace/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-kusto-cluster/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-logic-workflow/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-machinelearningservices-workspace/azurerm": {
+    "0.10.0": [
       "azapi",
       "azurerm",
       "random"
@@ -66,11 +139,24 @@
       "azapi"
     ]
   },
+  "Azure/avm-res-network-bastionhost/azurerm": {
+    "0.10.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
   "Azure/avm-res-network-ddosprotectionplan/azurerm": {
     "0.4.0": [
       "azapi",
       "random",
       "time"
+    ]
+  },
+  "Azure/avm-res-network-natgateway/azurerm": {
+    "0.4.0": [
+      "azapi",
+      "random"
     ]
   },
   "Azure/avm-res-network-privatednszone/azurerm": {
@@ -98,6 +184,12 @@
       "random"
     ]
   },
+  "Azure/avm-res-purview-account/azure": {
+    "0.1.0": [
+      "azapi",
+      "random"
+    ]
+  },
   "Azure/avm-res-recoveryservices-vault/azurerm": {
     "1.4.0": [
       "azapi",
@@ -114,6 +206,19 @@
     "0.5.0": [
       "azapi",
       "azurerm"
+    ]
+  },
+  "Azure/avm-res-signalrservice-webpubsub/azure": {
+    "0.2.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-synapse-workspace/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm",
+      "time"
     ]
   },
   "Azure/avm-res-web-staticsite/azurerm": {

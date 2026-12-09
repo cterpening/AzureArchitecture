@@ -42,3 +42,7 @@ terraform init && terraform validate && terraform plan
 - Enable IP geolocation enrichment in Traffic Analytics settings
 
 Azure Monitor lists diagnostics for Network Watcher connection monitors. The regional Network Watcher uses the flow log and Traffic Analytics for traffic data. An initial upgrade plan may remove the old watcher-level diagnostic setting. [Azure Monitor resource reference](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/network-watcher/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/network-watcher 0.5.1](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/network-watcher/0.5.1/avm/res/network/network-watcher).

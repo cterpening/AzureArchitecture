@@ -8,6 +8,8 @@ The [Architecture Center coverage table](catalog/architecture-center-coverage.md
 
 The [local repository audit](catalog/repository-audit.md) records Terraform, Bicep, application and file checks, their results, and the commands to repeat them.
 
+The [Azure Verified Modules assessment](catalog/avm-assessment.md) lists the Terraform and Bicep variants available for each starter, their tested releases and the remaining coverage gaps. Each variant links to local verification instructions in the starter README.
+
 ## Repository Goals
 
 - Faithfully implement published Azure Architecture Center reference architectures (marked `origin: azure-architecture-center`)

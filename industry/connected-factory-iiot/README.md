@@ -89,3 +89,7 @@ After deployment, register DTDL (Digital Twins Definition Language) models to re
 - Digital Twins: ~$0.20 per 1M operations
 - Event Hubs Standard (1 TU): ~$10/month
 - Storage Standard LRS: ~$0.018/GB/month
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py industry/connected-factory-iiot/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/digital-twins/digital-twins-instance 0.5.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/digital-twins/digital-twins-instance/0.5.0/avm/res/digital-twins/digital-twins-instance).
