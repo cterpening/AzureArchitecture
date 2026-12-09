@@ -6,6 +6,8 @@ Implements the [Azure Landing Zone (Enterprise Scale)](https://learn.microsoft.c
 
 ## Source
 
+An optional [subscription vending companion](examples/subscription-vending/README.md) turns an approved application request into a new EA subscription or a governed existing subscription. It includes management group placement, cost alerts, tags and application-team access.
+
 - **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>
 - **Article URL**: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture>
 - **Article Title**: Azure landing zone conceptual architecture

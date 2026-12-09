@@ -1,0 +1,16 @@
+{
+  "requestId": "app-prod",
+  "status": "approved",
+  "approvalRef": "CHG-002",
+  "mode": "create",
+  "alias": "app-prod",
+  "displayName": "Application production",
+  "managementGroup": "mg-contoso-workloads",
+  "location": "eastus",
+  "billingScope": "/providers/Microsoft.Billing/billingAccounts/1234567/enrollmentAccounts/123456",
+  "appGroupId": "00000000-0000-4000-8000-000000000002",
+  "costCenter": "CC-001",
+  "budgetAmount": 1500,
+  "budgetStart": "2026-12-01",
+  "budgetEmail": "costs@example.org"
+}

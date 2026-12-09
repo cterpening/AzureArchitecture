@@ -1,0 +1,16 @@
+{
+  "requestId": "app-test",
+  "status": "approved",
+  "approvalRef": "CHG-001",
+  "mode": "adopt",
+  "alias": "app-test",
+  "displayName": "Application test",
+  "managementGroup": "mg-contoso-workloads",
+  "location": "eastus",
+  "subscriptionId": "00000000-0000-4000-8000-000000000001",
+  "appGroupId": "00000000-0000-4000-8000-000000000002",
+  "costCenter": "CC-001",
+  "budgetAmount": 500,
+  "budgetStart": "2026-12-01",
+  "budgetEmail": "costs@example.org"
+}

@@ -1,0 +1,4 @@
+{
+  "managementGroups": ["mg-contoso-workloads"],
+  "billingScopes": ["/providers/Microsoft.Billing/billingAccounts/1234567/enrollmentAccounts/123456"]
+}

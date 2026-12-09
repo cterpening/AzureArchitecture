@@ -1,0 +1,81 @@
+name: Subscription vending
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'governance/enterprise-scale-landing-zone/examples/subscription-vending/approved/*.json'
+  push:
+    branches: [main]
+    paths:
+      - 'governance/enterprise-scale-landing-zone/examples/subscription-vending/approved/*.json'
+
+permissions:
+  contents: read
+
+env:
+  STARTER: governance/enterprise-scale-landing-zone/examples/subscription-vending
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    outputs:
+      requests: ${{ steps.catalog.outputs.requests }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: catalog
+        name: Check approval, allowed destinations and existing bindings
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          ids=$(python3 "$STARTER/request.py" --catalog "$STARTER/approved" --policy "$STARTER/platform-policy.json" --changed-since "$BASE")
+          echo "requests=$ids" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: review
+    if: github.event_name == 'push' && needs.review.outputs.requests != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        request: ${{ fromJSON(needs.review.outputs.requests) }}
+    concurrency:
+      group: vend-${{ matrix.request }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: subscription-vending
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Prepare approved parameters
+        env:
+          REQUEST_ID: ${{ matrix.request }}
+        run: |
+          python3 "$STARTER/request.py" --catalog "$STARTER/approved" --policy "$STARTER/platform-policy.json" --request "$REQUEST_ID" --format bicep > "$RUNNER_TEMP/parameters.json"
+
+      - uses: azure/login@eec3c95657c1536435858eda1f3ff5437fee8474 # v2.3.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Deploy landing zone and report handoff scope
+        env:
+          REQUEST_ID: ${{ matrix.request }}
+        run: |
+          set -euo pipefail
+          params="$RUNNER_TEMP/parameters.json"
+          mg=$(jq -r '.parameters.request.value.managementGroup' "$params")
+          region=$(jq -r '.parameters.request.value.location' "$params")
+          az deployment mg create --management-group-id "$mg" --location "$region" --name "request-$REQUEST_ID" --template-file "$STARTER/bicep/main.bicep" --parameters "@$params" --query properties.outputs --output json
