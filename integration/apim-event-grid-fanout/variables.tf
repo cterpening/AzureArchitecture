@@ -42,3 +42,19 @@ variable "workload" {
   type    = string
   default = "apim-eg-fanout"
 }
+
+variable "webhook_urls" {
+  description = "Optional HTTPS destinations keyed by handler-1 or handler-2. Keys are public subscription identifiers."
+  type        = map(string)
+  sensitive   = true
+  nullable    = false
+  default     = {}
+
+  validation {
+    condition = alltrue([
+      for slot, url in var.webhook_urls :
+      contains(["handler-1", "handler-2"], slot) && can(regex("(?i)^https://[^/?#@[:space:]]+([/?][^#[:space:]]*)?$", url))
+    ])
+    error_message = "Use handler-1 or handler-2 with a complete HTTPS webhook URL, without user information, whitespace or a fragment."
+  }
+}

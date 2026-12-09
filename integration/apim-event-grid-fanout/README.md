@@ -1,19 +1,46 @@
-# Multi-region APIM + Event Grid (Fanout)
+# API Management and Event Grid webhook fanout
 
-Pattern #248 — Deploy an API Management gateway that publishes events to an Event Grid topic, which fans out to multiple webhook subscribers.
+This single-region starter provisions a Developer-tier API Management gateway and a custom Event Grid topic. A fresh deployment creates zero webhook subscriptions. Supply one or two HTTPS handlers to receive events published to the topic. Terraform optionally creates a Log Analytics workspace and gateway diagnostic setting.
 
-## Resources
+## Webhook inputs
 
-| Resource | Purpose |
-|---|---|
-| `azurerm_resource_group` | Container for all resources |
-| `azurerm_api_management` | APIM Developer SKU with MSI |
-| `azurerm_eventgrid_topic` | Custom Event Grid topic |
-| `azurerm_eventgrid_event_subscription` × 2 | Webhook subscribers (fanout) |
+| Stable slot | Terraform key in `webhook_urls` | Bicep secure parameter | Azure subscription name |
+|---|---|---|---|
+| First | `handler-1` | `handler1WebhookUrl` | `sub-handler-1-<environment>` |
+| Second | `handler-2` | `handler2WebhookUrl` | `sub-handler-2-<environment>` |
 
-## Notes
+Provision each handler before creating its subscription. Use an HTTPS webhook with a publicly trusted certificate that Azure Event Grid can reach. For Event Grid schema, the initial POST carries a `Microsoft.EventGrid.SubscriptionValidationEvent`. For synchronous validation, respond within 30 seconds with HTTP 200 and `{"validationResponse":"<received validationCode>"}`. For manual validation, return HTTP 200 and open the event's `validationUrl` within 10 minutes. Event delivery starts after validation succeeds. [Microsoft webhook validation](https://learn.microsoft.com/en-us/azure/event-grid/end-point-validation-event-grid-events-schema)
 
-- APIM publishes events to Event Grid via the `EventGrid` policy (send-event action)
-- Event Grid fans out to all subscriptions simultaneously
-- Replace webhook URLs with actual Function/Logic App/Service Bus endpoints
-- Developer SKU used for validation — use Premium for production multi-region APIM
+For Terraform, inject `TF_VAR_webhook_urls` from a secret store as a JSON object mapping the selected keys to their URLs. For example, a secret store entry for that environment variable can map only `handler-2` to the real callback URL. The values are sensitive. The public slot names identify instances in plans and state. Protect the backend and any saved plan, both of which can contain the original URLs. [Terraform sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
+
+For Bicep, omit unused parameters. For enabled handlers, pass an ARM parameter file referencing a Key Vault secret. The following entry belongs under `parameters` in the deployment parameter file. Supply the real vault ID and secret name. The vault and deployment principal need ARM template secret-reference access. [Use Key Vault secrets in deployments](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/key-vault-parameter)
+
+```json
+{
+  "handler2WebhookUrl": {
+    "reference": {
+      "keyVault": { "id": "/subscriptions/<subscription-id>/resourceGroups/<group>/providers/Microsoft.KeyVault/vaults/<vault>" },
+      "secretName": "event-grid-handler-two"
+    }
+  }
+}
+```
+
+## Existing subscriptions
+
+Before the first Terraform plan after upgrading, supply the actual URL for **each existing slot you intend to keep**, including any query string. The `moved` blocks adopt the old `sub1` and `sub2` state entries at `webhook["handler-1"]` and `webhook["handler-2"]` respectively. The Azure names and topic scope are preserved. Omitting an existing slot plans its destruction. Review the plan before applying. Bicep incremental deployment keeps existing subscriptions omitted from a later deployment. Explicitly retire a handler when you intend to stop delivery. [ARM incremental deployment](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deployment-modes)
+
+## Publishing
+
+The gateway and topic are independently provisioned. To publish from an APIM operation, configure an API, an operation policy that sends valid events to the topic, authentication, and topic publishing permission. For example, a managed-identity publisher needs the EventGrid Data Sender role at the topic or an appropriate parent scope. The starter creates the gateway identity and leaves the API, publishing policy and role assignment to the application owner. An independently authorized publisher can also publish directly to the topic. [APIM send-request policy](https://learn.microsoft.com/en-us/azure/api-management/send-request-policy) · [Event Grid publisher authentication](https://learn.microsoft.com/en-us/azure/event-grid/authenticate-with-microsoft-entra-id)
+
+## Local validation
+
+From this directory, run the Terraform mock plans and Bicep contract tests. The Bicep tests use synthetic destinations and evaluate the compiled subscription conditions and URL expressions. Actual Event Grid validation requires your deployed handler.
+
+```bash
+terraform init -backend=false
+terraform validate
+terraform test
+python bicep/tests/validate.py --bicep bicep
+```

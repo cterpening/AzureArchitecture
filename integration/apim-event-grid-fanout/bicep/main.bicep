@@ -16,6 +16,27 @@ param costCenter string = 'CC-001'
 @description('Data classification tag value')
 param dataClassification string = 'Internal'
 
+@description('Optional HTTPS endpoint for the first handler. Omit to skip this subscription.')
+@secure()
+param handler1WebhookUrl string = ''
+
+@description('Optional HTTPS endpoint for the second handler. Omit to skip this subscription.')
+@secure()
+param handler2WebhookUrl string = ''
+
+func authority(url string) string => first(split(first(split(skip(url, 8), '/')), '?'))
+
+func validWebhookUrl(url string) bool => !contains([
+  startsWith(toLower(url), 'https://')
+  !empty(authority(url))
+  !contains(authority(url), '@')
+  !contains(url, '#')
+  !contains(url, ' ')
+  !contains(url, '\t')
+  !contains(url, '\r')
+  !contains(url, '\n')
+], false)
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -57,38 +78,30 @@ resource eventGridTopic 'Microsoft.EventGrid/topics@2022-06-15' = {
   }
 }
 
-resource sub1 'Microsoft.EventGrid/topics/eventSubscriptions@2022-06-15' = {
+resource sub1 'Microsoft.EventGrid/topics/eventSubscriptions@2022-06-15' = if (!empty(handler1WebhookUrl)) {
   parent: eventGridTopic
   name: 'sub-handler-1-${environment}'
   properties: {
+    eventDeliverySchema: 'EventGridSchema'
     destination: {
       endpointType: 'WebHook'
       properties: {
-        endpointUrl: 'https://handler1.example.com/api/events'
+        endpointUrl: validWebhookUrl(handler1WebhookUrl) ? handler1WebhookUrl : fail('Supply a complete HTTPS webhook URL without user information, whitespace or a fragment.')
       }
-    }
-    filter: {
-      includedEventTypes: [
-        'All'
-      ]
     }
   }
 }
 
-resource sub2 'Microsoft.EventGrid/topics/eventSubscriptions@2022-06-15' = {
+resource sub2 'Microsoft.EventGrid/topics/eventSubscriptions@2022-06-15' = if (!empty(handler2WebhookUrl)) {
   parent: eventGridTopic
   name: 'sub-handler-2-${environment}'
   properties: {
+    eventDeliverySchema: 'EventGridSchema'
     destination: {
       endpointType: 'WebHook'
       properties: {
-        endpointUrl: 'https://handler2.example.com/api/events'
+        endpointUrl: validWebhookUrl(handler2WebhookUrl) ? handler2WebhookUrl : fail('Supply a complete HTTPS webhook URL without user information, whitespace or a fragment.')
       }
-    }
-    filter: {
-      includedEventTypes: [
-        'All'
-      ]
     }
   }
 }

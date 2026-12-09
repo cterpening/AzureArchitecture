@@ -33,20 +33,23 @@ resource "azurerm_eventgrid_topic" "main" {
   }
 }
 
-resource "azurerm_eventgrid_event_subscription" "sub1" {
-  name  = "sub-handler-1-${var.environment}"
-  scope = azurerm_eventgrid_topic.main.id
+# Only slot names become resource addresses. The provider receives the sensitive URL.
+resource "azurerm_eventgrid_event_subscription" "webhook" {
+  for_each = nonsensitive(toset(keys(var.webhook_urls)))
+  name     = "sub-${each.key}-${var.environment}"
+  scope    = azurerm_eventgrid_topic.main.id
 
   webhook_endpoint {
-    url = "https://handler1.example.com/api/events"
+    url = var.webhook_urls[each.key]
   }
 }
 
-resource "azurerm_eventgrid_event_subscription" "sub2" {
-  name  = "sub-handler-2-${var.environment}"
-  scope = azurerm_eventgrid_topic.main.id
+moved {
+  from = azurerm_eventgrid_event_subscription.sub1
+  to   = azurerm_eventgrid_event_subscription.webhook["handler-1"]
+}
 
-  webhook_endpoint {
-    url = "https://handler2.example.com/api/events"
-  }
+moved {
+  from = azurerm_eventgrid_event_subscription.sub2
+  to   = azurerm_eventgrid_event_subscription.webhook["handler-2"]
 }

@@ -1,6 +1,6 @@
 # CAF Assessment — APIM Event Grid Fanout
 
-**Last assessed:** 2026-10-02
+**Last assessed:** 2026-10-02 (scores). Webhook inputs and Terraform bindings reviewed 2026-12-08.
 **Pattern:** `integration/apim-event-grid-fanout/`
 **Source:** https://learn.microsoft.com/en-us/azure/event-grid/overview
 
@@ -16,17 +16,18 @@
 | Operational Excellence | ⚠️ Partial 2/7 | ✅ 6/7 |
 | Performance Efficiency | ⚠️ Partial 3/5 | ✅ 5/5 |
 
-**Sandbox score:** ~45% — broken Terraform references and hardcoded placeholders prevent functional deployment
-**Production score (hardening applied):** ~78% — stable once references are fixed, webhooks parameterized, and Standard tier adopted
+**Original sandbox score:** ~45% at the October assessment. The December review covers secure webhook inputs and local template validation.
+**Original production estimate with hardening:** ~78% at the October assessment.
 
 ---
 
 ## What the feature flags do and why
 
-| Flag | Default | What it enables | Why it's off by default |
-|---|---|---|---|
-| `var.tags` | `{}` | Merge additional tags onto all resources | Caller-supplied |
-| `var.environment` | `"sandbox"` | Environment naming prefix | Environment-specific |
+| Input | Default | Behavior |
+|---|---|---|
+| `webhook_urls` | `{}` | Terraform creates one subscription per supplied handler slot. |
+| `enable_monitoring` | `true` | Terraform creates an APIM diagnostic setting and workspace. |
+| `environment` | `dev` | Sets the environment tag and resource name suffix. |
 
 ---
 
@@ -37,9 +38,8 @@
 - SystemAssigned Managed Identity enabled on APIM and Event Grid topic
 
 ### ❌ Gaps
-- Broken Terraform references (`.main` vs `.this`) will cause deployment failures (`terraform plan`/`apply`).
 - Developer SKU lacks SLA and multi-region/AZ support.
-- Webhook subscriptions use placeholder endpoints without retry/dead-letter configurations.
+- Webhook subscriptions are opt-in and use Event Grid’s default retry policy. An explicit dead-letter destination remains an operator decision.
 
 ---
 
@@ -51,7 +51,7 @@
 - TLS enforced across API Management endpoints
 
 ### ❌ Gaps
-- Hardcoded `example.com` placeholder URLs expose security and routing ambiguity.
+- Callback URLs can contain access tokens. Restrict access to Terraform plans and state and inject the URLs from a secret store.
 - No private endpoints configured for Event Grid topic or APIM gateway.
 - Missing Key Vault for storing webhook validation tokens or subscription keys.
 
@@ -76,8 +76,6 @@
 - Event Grid topic and subscription decoupling facilitates independent microservice operations
 
 ### ❌ Gaps
-- Diagnostic setting targets `.main` while APIM is named `.this` (broken reference).
-- Log Analytics Workspace references `.main` Resource Group which does not exist (broken reference).
 - No monitoring alerts configured for Event Grid delivery failures or dead-letter events.
 
 ---
@@ -98,8 +96,8 @@
 
 | Priority | Gap | Fix | Status |
 |---|---|---|---|
-| Critical | Broken Terraform references | Fix `.main` → `.this` references in diagnostic settings and LAW resource group bindings | [ ] |
-| High | Hardcoded webhook endpoints | Replace `example.com` webhook URLs with configurable variables or real endpoints with dead-lettering | [ ] |
+| Critical | Terraform monitoring references | Both resources resolve during the local provider validation and mock plans. | [x] |
+| High | Configurable webhook endpoints | Endpoints are operator-supplied HTTPS inputs. Unused handler slots create no subscriptions. | [x] |
 | High | No budget alert | Add `azurerm_consumption_budget_resource_group` | [ ] |
 | Medium | Developer SKU SLA limitation | Upgrade APIM to Standard_v2 or Premium SKU for production SLA and scaling | [ ] |
 
@@ -110,5 +108,6 @@
 | Rev | Date | Author | Score (sandbox / prod) | Changes |
 |---|---|---|---|---|
 | A | 2026-10-02 | IBM Bob | ~45% / ~78% | Initial 5-pillar CAF assessment. |
+| B | 2026-12-08 | Repository validation | Scores retained | Rechecked webhook configuration and Terraform references locally. |
 
 _Add a new row each time the assessment is updated. Do not edit previous rows._

@@ -1,38 +1,12 @@
-# Architecture — Multi-region APIM + Event Grid Fanout
+# API Management and Event Grid fanout
 
-## Overview
+The starter creates a single-region Developer API Management gateway and an Event Grid custom topic. Both get a system-assigned managed identity. The topic delivers an Event Grid schema event to each configured webhook subscription. Each subscription uses a stable handler slot and independently validates its HTTPS destination.
 
-This pattern combines Azure API Management as the API gateway with Azure Event Grid to deliver event-driven API fanout. When an API receives a request, APIM publishes an event to Event Grid, which simultaneously delivers it to all registered subscribers — enabling decoupled, scalable event routing across microservices.
+| Component | Responsibility |
+|---|---|
+| API Management | Provides the gateway. The application owner supplies APIs, operations and publishing policies. |
+| Publisher | Authenticates to the custom topic and sends a valid event. This can be APIM configured by its owner or another authorized application. |
+| Event Grid topic | Accepts events and delivers them to each subscribed handler using Event Grid's delivery and retry behavior. |
+| Optional webhook handlers | Implement endpoint validation and process delivered events. Either slot can be provisioned independently. |
 
-## Architecture Diagram
-
-```
-                 Client Request
-                       │
-                       ▼
-        ┌──────────────────────────────┐
-        │  Azure API Management        │
-        │  apim-apim-eg-fanout-dev     │
-        │  Publisher policy sends      │
-        │  events to Event Grid        │
-        └──────────────┬───────────────┘
-                       │ publishes event
-                       ▼
-        ┌──────────────────────────────┐
-        │  Event Grid Topic            │
-        │  egt-apim-eg-fanout-dev      │
-        └─────────┬────────────────────┘
-                  │ fanout
-         ┌────────┴────────┐
-         ▼                 ▼
-  Handler 1          Handler 2
-  (Function/         (Logic App/
-   Service Bus)       Webhook)
-```
-
-## Fanout Pattern Benefits
-
-- **Decoupling**: API publisher doesn't know about consumers
-- **Scalability**: Add/remove subscribers without changing APIM
-- **Reliability**: Event Grid retries failed deliveries (exponential backoff)
-- **Filter**: Each subscriber can filter by event type or subject
+To make the gateway a publisher, grant its identity the necessary topic permission and configure the API operation to send events. A gateway with its own system-assigned identity alone does not publish requests. [Setup, migration and local tests](README.md) · [Microsoft Event Grid delivery and retry](https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry)
