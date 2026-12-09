@@ -1,0 +1,68 @@
+# Modular Azure Sandbox
+
+Start with one shared virtual network. Add a peered application network, a shared Azure Bastion host and a private Ubuntu jump box as the experiment grows. The module switches are validated by both infrastructure entry points. This starter implements the network and Linux management portion of Microsoft’s Azure Sandbox. The article also describes AD DS, Azure Firewall, private endpoints, registries, storage, SQL/MySQL and VPN. Those components, domain membership and image-level developer tools are separate work. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/azure-sandbox/azure-sandbox) · [Terraform](main.tf) · [Bicep](bicep/main.bicep)
+
+| Configuration | Resources and access |
+| --- | --- |
+| Shared, default | Shared VNet, reserved /26 Bastion subnet, and optional Log Analytics workspace with shared-network diagnostics. |
+| Application network | Second VNet, two peering directions, private workload subnet and NSG denying unsolicited inbound traffic. |
+| Management | Standard Bastion with native-client support and a static public IP in the shared VNet. The workload subnet admits TCP 22 only from its dedicated Bastion subnet. Requires the application network. |
+| Linux jump box | One Ubuntu Server 24.04 LTS VM in the application subnet with a private NIC, SSH key authentication, Trusted Launch, managed boot diagnostics, and a system-assigned identity. Requires the management configuration. The optional Entra operator group gets Reader on the VM, its NIC, the peered application VNet and Bastion. |
+
+The controls appear in Terraform’s [variables](variables.tf) and Bicep’s `modules` parameter. In both, the reserved subnet is separate from the application subnet. The application subnet disables default outbound access. No public IP is attached to the VM. This version supplies no Internet egress for guest package installation. An organization that needs it should provide approved egress, patch sources and associated policy before installing software. Standard Bastion and the optional workspace can incur charges even when the VM is deallocated.
+
+## Preview and stage
+
+Use one Azure public-cloud subscription, an approved region and a dedicated lab group. Confirm the chosen addresses do not overlap on-premises or peered networks. Network slot 0 yields `10.1.0.0/16` shared and `10.2.0.0/16` application. Use an integer slot from 0 through 63 to select a different pair. `enable_monitoring` (`enableMonitoring` in Bicep) defaults to true. It sends `VMProtectionAlerts` to the workspace, and `BastionAuditLogs` when Bastion is enabled. Private Link to Azure Monitor and guest telemetry require additional configuration. [VNet diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-virtualnetworks-logs) · [Bastion diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-bastionhosts-logs)
+
+Terraform 1.7 or later and AzureRM 4.58.0 create a resource group named `rg-<prefix>`. Set `ARM_SUBSCRIPTION_ID`, select the appropriate Azure CLI subscription and use the local state or remote backend your organization requires. The shipped [Terraform sample](terraform.tfvars.example) enables the peered network.
+
+```sh
+terraform init
+terraform plan -var-file=terraform.tfvars.example
+```
+
+Bicep deploys into an existing dedicated group. Edit a sibling copy of the [Bicep sample](bicep/network-only.bicepparam) and preview it from this directory.
+
+```sh
+az deployment group what-if -g <resource-group> -p bicep/network-only.bicepparam
+```
+
+To enable the full lab, supply the Terraform inputs below in a local tfvars file. Use the complete public key from an OpenSSH RSA key pair of at least 2048 bits. For Bicep use `applicationNetwork`, `bastion`, `linuxJumpbox`, `sshPublicKey` and optionally `operatorGroupId`. Keep the private key with the operator or their credential agent. The test fixture is suitable only for local unit tests. The deployment identity needs resource-creation permissions and permission to assign the four Reader roles if a group is supplied. Operators also need a corresponding guest SSH credential. Group membership alone does not grant Linux login. [Bastion peered-network requirements](https://learn.microsoft.com/en-us/azure/bastion/vnet-peering) · [Native client prerequisites](https://learn.microsoft.com/en-us/azure/bastion/native-client)
+
+```hcl
+modules = {
+  application_network = true
+  bastion             = true
+  linux_jumpbox       = true
+  ssh_public_key      = "replace with the complete ssh-rsa public key"
+}
+```
+
+After reviewing your plan, use `terraform apply -var-file=<local-file>` or `az deployment group create -g <resource-group> -p bicep/local.bicepparam`. Check regional support for Standard Bastion, Trusted Launch, the chosen VM size and the Canonical image before applying. Choose the `linux_admin_username` / `linuxAdminUsername` that owns the key or retain `sandboxops`.
+
+## Verify management and clean up
+
+Use the `bastion_name` and `linux_vm_id` Terraform outputs or the `bastionName` and `linuxVmId` Bicep outputs. From a machine with Azure CLI's Bastion extension and the operator’s private key, connect with:
+
+```sh
+az network bastion ssh --resource-group <resource-group> --name <bastion-name> --target-resource-id <linux-vm-id> --auth-type ssh-key --username sandboxops --ssh-key <private-key-path>
+```
+
+Verify the guest hostname and that the NIC has a private IP only. Check that both peerings report `Connected`, the source and destination NSGs permit the chosen path, and the session appears in the workspace’s Bastion audit logs after ingestion. The supplied SSH key must match the guest account. Actual login, permissions, routes, diagnostic ingestion and image availability require a live environment.
+
+The VM, disk, public IPv4, Bastion, peer traffic and monitoring can generate charges. Deallocating the VM reduces compute charges; the disk and Bastion remain billable. Preserve any required data and verify that the group contains only lab resources. Preview teardown with `terraform plan -destroy -var-file=<local-file>` and then use `terraform destroy -var-file=<local-file>`. Deselecting Bicep module flags on an incremental deployment leaves existing resources in place. For a dedicated disposable Bicep lab, delete the entire resource group after confirming its membership and backup requirements. Preserve any external operator identity and SSH key according to your retention policy.
+
+## Local validation
+
+From this directory run:
+
+```sh
+terraform fmt -check -recursive
+terraform init -backend=false
+terraform validate
+terraform test
+python bicep/tests/validate.py --bicep bicep
+```
+
+The Terraform mock plans exercise shared-only, peered, management and full configurations and invalid selections. The Bicep suite compiles the template and parameter sample, evaluates the same four configurations and rejects invalid dependencies and credentials. It checks actual peering endpoints, the restricted ingress rule, private VM placement and the resource scope of each operator role. These tests run against local tooling with no Azure login.
