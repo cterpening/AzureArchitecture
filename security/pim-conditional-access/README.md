@@ -41,7 +41,11 @@ Zero-trust identity governance pattern using Azure AD PIM for just-in-time privi
 
 - Azure AD Premium P2 (for PIM)
 - Azure subscription
-- Terraform >= 1.0, AzureRM ~> 3.0, AzureAD ~> 2.0
+- Terraform >= 1.3, AzureRM 3.x and AzureAD 3.10.x. The native mock suite uses Terraform 1.13.5.
+
+## Provider upgrade
+
+When upgrading from AzureAD 2.x, retain both group object IDs and the existing state. Run `terraform init -upgrade` and inspect the group and role assignment plan before applying. The local tests exercise the two named security groups and the resource-group Reader grant. PIM eligibility and tenant Conditional Access still require directory administration. [AzureAD 3.10 group reference](https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/group)
 
 ## Usage
 
