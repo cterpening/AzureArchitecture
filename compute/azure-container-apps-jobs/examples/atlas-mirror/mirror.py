@@ -123,6 +123,9 @@ class Mirror:
         self.owner = uuid4().hex
 
     def initialize(self):
+        topology = self.source.database.client.admin.command("hello")
+        if topology.get("msg") == "isdbgrid" or not topology.get("setName"):
+            raise ValueError("Connect to a replica set. The mirror requires a collection-wide unique ObjectId.")
         if self.states.find_one({"_id": self.target}) is not None:
             return
         if next(iter(self.container.list_blobs(name_starts_with=self.prefix)), None):

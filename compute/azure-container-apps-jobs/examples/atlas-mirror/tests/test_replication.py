@@ -40,6 +40,21 @@ class ReplicationTests(unittest.TestCase):
         self.addCleanup(self.client.drop_database, self.source.database.name)
         self.addCleanup(self.container.delete_container)
 
+    def test_unsupported_topology_cannot_create_or_resume_a_checkpoint(self):
+        states = self.source.database[STATE_COLLECTION]
+        for previous_run in (False, True):
+            if previous_run:
+                self.mirror.initialize()
+            before = states.find_one({"_id": self.mirror.target})
+            for reply in ({"msg": "isdbgrid"}, {"ok": 1}):
+                with self.subTest(previous_run=previous_run, reply=reply):
+                    with patch.object(type(self.client.admin), "command", return_value=reply) as command:
+                        with self.assertRaisesRegex(ValueError, "replica set"):
+                            self.mirror.run()
+                        command.assert_called_once_with("hello")
+                    self.assertEqual(states.find_one({"_id": self.mirror.target}), before)
+                    self.assertEqual(list(self.container.list_blobs()), [])
+
     def files(self):
         files = [p.name for p in self.container.list_blobs() if p.name.endswith(".parquet")]
         self.assertEqual(files, [self.mirror.prefix + f"{i:020d}.parquet" for i in range(1, len(files) + 1)])
