@@ -10,7 +10,7 @@ The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers O
 
 ## Terraform provider upgrades
 
-Azure Sandbox and Resource Graph now run on AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. The Data Factory ETL and basic web application starters both tested their diagnostic settings on AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
+Azure Sandbox, Resource Graph and Stream Analytics now use AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. Data Factory ETL, the basic web application and Stream Analytics have tested their diagnostic settings on AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
 
 The December 9 comparison tested all 283 roots against the four current provider releases. Of these, 228 failed schema validation, six validated and failed a mock plan, 48 passed their mock suites and one reusable template passed static checks. Each root has its own result and native diagnostics. [Provider compatibility results](catalog/terraform-provider-compatibility.json)
 

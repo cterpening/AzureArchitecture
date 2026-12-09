@@ -254,3 +254,11 @@ All 283 checked-in Terraform roots passed formatting, initialization and schema 
 The private article inventory covers 505 English pages, including 72 of 206 architecture scenarios with verified starter relationships and 134 open scenarios. The [active backlog](BACKLOG.md) links each open article to a concrete next check and records the inputs needed for live acceptance. GitHub Actions was disabled. These results and the updated reports ship in the same private commit. No Azure deployment or public release took place.
 
 The Terraform audit and provider comparison now handle long Windows paths during temporary directory cleanup. The subscription-vending root reproduced the 268-character path and passed its baseline suite. A deliberately invalid configuration returned its original validation error even when cleanup was forced to fail. Three added tests also cover bounded retry and a persistent cleanup error. A fresh run of all 283 roots using the corrected checker produced the same 676 passing mock cases, the same six partial AKS results and a complete aggregate report. [Audit regressions](scripts/tests/test_terraform_audit_cleanup.py)
+
+## 2026-12-09 | Stream Analytics diagnostic metrics
+
+The Stream Analytics starter pins AzureRM 5.16.0 and uses `enabled_metric` to export `AllMetrics`. Its two mock plans check the default log and metric categories and the monitoring opt-out. The README covers upgrades from deployed 3.x configurations. [Starter and upgrade notes](data/stream-analytics/README.md) · [Monitoring tests](data/stream-analytics/tests/monitoring.tftest.hcl)
+
+With Terraform 1.13.5, the single-root `scripts/audit-terraform.py` run passed formatting, backend-disabled initialization, validation and both mock plans. Running `scripts/compare-provider-versions.py --root data/stream-analytics --candidate hashicorp/azurerm=4.58.0` also passed validation and both plans. Changing the metric category in a disposable copy failed the default assertion on 5.16.0, and the opt-out case still passed.
+
+Bicep CLI 0.49.2 compiled `data/stream-analytics/bicep/main.bicep` without warnings. The compiled template contained one streaming job with three streaming units. These checks ran locally and ship with the change. A plan against an existing Azure deployment remains open.
