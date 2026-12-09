@@ -1,0 +1,8 @@
+# Replace the example name and SKU with approved values available to the subscription.
+project_name         = "quantumapp"
+location             = "eastus"
+storage_account_name = "quantumjobexample"
+provider_sku         = "pay-as-you-go-cred"
+# Set the Entra group object ID to enable the workspace-scoped job submitter role.
+submitter_group_id = ""
+enable_monitoring  = true
