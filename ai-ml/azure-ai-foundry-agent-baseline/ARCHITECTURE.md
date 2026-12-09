@@ -33,7 +33,7 @@ Modern AI applications increasingly require multi-agent orchestration where spec
               │  │  (reasoning) │  │  (fast/cheap)│             │
               │  └──────────────┘  └──────────────┘             │
               │  ┌──────────────────────────────────┐           │
-              │  │  text-embedding-ada-002           │           │
+              │  │  text-embedding-3-large           │           │
               │  │  (vector embeddings)              │           │
               │  └──────────────────────────────────┘           │
               └──────────────────────────────────────────────────┘
@@ -83,7 +83,7 @@ Modern AI applications increasingly require multi-agent orchestration where spec
 
 ### AD-003: Multi-Model Deployment Strategy
 
-**Decision**: Deploy GPT-4o (reasoning), GPT-4o-mini (cost-optimised fast tasks), and text-embedding-ada-002 (embeddings) by default.
+**Decision**: Deploy GPT-4o (reasoning), GPT-4o-mini (cost-optimised fast tasks), and text-embedding-3-large (embeddings) by default.
 
 **Rationale**: Agents need different models for different sub-tasks. Routing to mini models for simple classification/routing decisions reduces token costs significantly. Embeddings are required for the RAG pipeline.
 

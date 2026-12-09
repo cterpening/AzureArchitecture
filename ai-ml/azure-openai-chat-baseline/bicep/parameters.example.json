@@ -23,19 +23,19 @@
       "value": "S0"
     },
     "gptModelName": {
-      "value": "gpt-4"
+      "value": "gpt-4o"
     },
     "gptModelVersion": {
-      "value": "0613"
+      "value": "2024-11-20"
     },
     "gptDeploymentCapacity": {
       "value": 10
     },
     "embeddingModelName": {
-      "value": "text-embedding-ada-002"
+      "value": "text-embedding-3-large"
     },
     "embeddingModelVersion": {
-      "value": "2"
+      "value": "1"
     },
     "embeddingDeploymentCapacity": {
       "value": 10
@@ -71,7 +71,9 @@
       "value": []
     },
     "allowedOrigins": {
-      "value": ["*"]
+      "value": [
+        "*"
+      ]
     },
     "enableContentSafety": {
       "value": false

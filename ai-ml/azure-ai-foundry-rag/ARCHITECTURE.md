@@ -3,7 +3,7 @@
 ## Status
 Implemented — Updated 2025
 
-> ℹ️ **Model Updates**: This pattern uses `gpt-4o` for generation. For embeddings, `text-embedding-3-large` is now recommended over `text-embedding-ada-002` — it delivers higher retrieval accuracy at lower cost. Update the `openai_deployments` variable to switch embedding models.
+> See the [current model inventory](../MODEL_INVENTORY.md) for model support, dimensions and deployment eligibility.
 >
 > **Inference SDK**: Use `azure-ai-inference` (Azure AI Inference SDK) for production RAG orchestration. Install: `pip install azure-ai-inference`. Legacy `openai` SDK clients continue to work via the OpenAI-compatible endpoint.
 
@@ -41,7 +41,7 @@ Retrieval-Augmented Generation (RAG) augments large language model responses wit
   │  Index Schema:                                                      │
   │  ┌────────────────┐  ┌─────────────────────┐  ┌────────────────┐  │
   │  │  Keyword field │  │  Vector field        │  │  Metadata     │  │
-  │  │  content (BM25)│  │  contentVector (1536)│  │  title/source │  │
+  │  │  content (BM25)│  │  contentVector (3072)│  │  title/source │  │
   │  └────────────────┘  └─────────────────────┘  └────────────────┘  │
   │                                                                     │
   │  Search modes:                                                      │
@@ -71,9 +71,9 @@ Retrieval-Augmented Generation (RAG) augments large language model responses wit
 
 ### AD-003: Ada-002 for Embeddings
 
-**Decision**: Use `text-embedding-ada-002` (1536 dimensions) for all document and query embeddings.
+**Decision**: Use `text-embedding-3-large` (3072 dimensions) for all document and query embeddings.
 
-**Rationale**: Ada-002 is the recommended embedding model for Azure AI Search integration. It provides a good accuracy/cost trade-off. The 1536-dimension vectors are natively supported by AI Search HNSW indexes.
+The index dimension must match the output dimension used for both ingestion and query embeddings. Rebuild an existing index alongside its replacement before moving traffic.
 
 **Consequences**: All indexed content must be re-embedded if switching to a newer embedding model (e.g., `text-embedding-3-large`). Plan re-indexing capacity during model upgrades.
 

@@ -18,7 +18,7 @@ This pattern deploys a production-ready **Azure AI Foundry Agent Service** basel
 │  │  Azure AI Foundry   │       │     Azure OpenAI             │    │
 │  │  Hub (AI Hub)       │──────▶│  • gpt-4o                    │    │
 │  │                     │       │  • gpt-4o-mini               │    │
-│  │  AI Project         │       │  • text-embedding-ada-002    │    │
+│  │  AI Project         │       │  • text-embedding-3-large    │    │
 │  └──────────┬──────────┘       └──────────────────────────────┘    │
 │             │                                                        │
 │             │                  ┌──────────────────────────────┐    │
@@ -65,7 +65,7 @@ This pattern deploys a production-ready **Azure AI Foundry Agent Service** basel
 ## Prerequisites
 
 - Azure subscription with AI Foundry quotas in target region
-- OpenAI model quota (GPT-4o, GPT-4o-mini, text-embedding-ada-002)
+- OpenAI model quota (GPT-4o, GPT-4o-mini, text-embedding-3-large)
 - `az` CLI ≥ 2.50 and `terraform` ≥ 1.0
 
 ## Deployment — Terraform
@@ -113,9 +113,9 @@ az deployment group create \
 
 | Deployment | Model | Version | TPM Capacity |
 |------------|-------|---------|-------------|
-| `gpt-4o` | GPT-4o | 2024-05-13 | 10K |
-| `gpt-4o-mini` | GPT-4o-mini | 2024-07-18 | 20K |
-| `text-embedding-ada-002` | Ada-002 | 2 | 30K |
+| `gpt-4o` | GPT-4o | 2024-11-20 | 10K |
+| `gpt-4o-mini` | GPT-4o-mini (eligible existing deployments only) | 2024-07-18 | 20K |
+| `text-embedding-3-large` | Embedding 3 Large | 1 | 30K |
 
 ## Security Considerations
 

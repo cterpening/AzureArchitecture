@@ -33,7 +33,7 @@ This pattern deploys a production-ready **Retrieval-Augmented Generation (RAG)**
 │  ┌──────────▼────────────────────────────────────────────────────┐     │
 │  │              Azure OpenAI                                      │     │
 │  │  • gpt-4o (generation / chat completion)                       │     │
-│  │  • text-embedding-ada-002 (document + query embeddings)        │     │
+│  │  • text-embedding-3-large (document + query embeddings)        │     │
 │  └───────────────────────────────────────────────────────────────┘     │
 │                                                                         │
 │  ┌──────────────────┐  ┌──────────────┐  ┌─────────────────────────┐  │
@@ -84,7 +84,7 @@ Query:
 ## Prerequisites
 
 - Azure subscription with OpenAI access in target region
-- OpenAI quota for GPT-4o and text-embedding-ada-002
+- OpenAI quota for GPT-4o and text-embedding-3-large
 - `terraform` ≥ 1.0 or `az` CLI ≥ 2.50
 
 ## Deployment — Terraform
@@ -138,7 +138,7 @@ After deployment, create the search index schema:
     {
       "name": "contentVector",
       "type": "Collection(Edm.Single)",
-      "dimensions": 1536,
+      "dimensions": 3072,
       "vectorSearchProfile": "hnsw-profile"
     }
   ],

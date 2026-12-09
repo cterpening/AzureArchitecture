@@ -27,3 +27,7 @@ Tracks every model revision in this pattern. When models are updated, a new entr
 ---
 
 _Next revision (Rev C) due when MODEL_INVENTORY.md review flags new recommended versions._
+
+## Rev C — December 8, 2026
+
+The starter retains `gpt-4o` `2024-11-20` under its existing deployment contract. Microsoft lists the remaining applicable offerings for retirement on April 14, 2027. Evaluate its named successor against the required region and SKU before switching traffic. The embedding model remains `text-embedding-3-large` version `1`. Preserve vector dimensions or rebuild the search index before changing the embedding model. [Regional options and retirement evidence](../MODEL_INVENTORY.md)

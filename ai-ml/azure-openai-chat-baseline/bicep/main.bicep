@@ -21,7 +21,7 @@ param tags object = {}
 @allowed(['S0'])
 param openaiSkuName string = 'S0'
 
-@description('GPT model name — use gpt-4o or gpt-4o-mini for new deployments')
+@description('GPT model name — select a model supported in your region and deployment SKU')
 param gptModelName string = 'gpt-4o'
 
 @description('GPT model version — 2024-11-20 for gpt-4o')

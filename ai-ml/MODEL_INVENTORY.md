@@ -1,68 +1,24 @@
-# Azure OpenAI Model Inventory
+# Azure OpenAI model inventory
 
-**Last reviewed:** 2026-09-29  
-**Next review due:** 2027-03-29 (6-month cadence)  
-**Reference:** [Azure OpenAI models](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models)  
-**Retirement notices:** [Azure OpenAI retirements](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements)
+Reviewed December 8, 2026 (Rev C). Recheck on March 29, 2027, ahead of the April retirements. The [component review](../catalog/component-lifecycle-review.md#azure-openai-model-pins) lists every active chat pin by file. The dates below apply to Azure public cloud base-model inference. Fine-tuned deployments and sovereign clouds have separate schedules. [Microsoft model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
 
----
+| Model and version | Checked-in use | Support and next action |
+|---|---|---|
+| `gpt-4o` `2024-11-20` | Eleven starters, including the retail personalization example | Legacy. Remaining applicable deployments retire April 14, 2027. Microsoft names `gpt-5.1` `2025-11-13` as the replacement. Some regional Standard offers have already retired. |
+| `gpt-4o-mini` `2024-07-18` | Agent baseline compatibility default. The new-deployment input sample omits it. | Deprecated. New deployments require prior subscription eligibility. Remaining applicable deployments retire April 14, 2027. Microsoft lists no automatic successor. Evaluate a current small model, such as `gpt-5.4-mini` `2026-03-17`, on representative prompts. |
+| `text-embedding-3-large` `1` | Seven starters | GA, retirement currently listed for February 9, 2028. The schedule names no successor. The default output is 3,072 dimensions. A change of embedding model or dimensions requires re-embedding and an index migration. |
 
-## Models Currently Used in This Repo
+## Choosing the next deployment
 
-| Model | Version | Used In | Status | Recommended Replacement |
-|---|---|---|---|---|
-| `gpt-4` | (unversioned) | `ai-search-vector-rag`, `openai-apim-gateway`, `azure-openai-chat-baseline` | ⚠️ **Legacy** — `gpt-4` 0613 retired Nov 2025 | `gpt-4o` `2024-11-20` |
-| `gpt-4o` | `2024-05-13` | `azure-ai-foundry-rag`, `azure-ai-foundry-agent-baseline`, `aks-azure-ai-foundry` | ⚠️ **Check** — `2024-05-13` retires Dec 2025; `2024-11-20` is current | `gpt-4o` `2024-11-20` |
-| `gpt-4o` | (unversioned) | `ai-content-safety`, `openai-assistants`, `multimodal-vision-language` | ✅ OK — uses latest by default; pin to `2024-11-20` for stability | Pin to `2024-11-20` |
-| `gpt-4o-mini` | `2024-07-18` | `azure-ai-foundry-agent-baseline` | ✅ Current | — |
-| `text-embedding-ada-002` | `2` | `azure-openai-embeddings`, `ai-search-vector-rag`, `azure-ai-foundry-rag`, `azure-ai-foundry-agent-baseline`, `aks-azure-ai-foundry`, `azure-openai-chat-baseline` | ⚠️ **Legacy** — superseded by `text-embedding-3-*` | `text-embedding-3-large` |
-| `text-embedding-3-large` | (latest) | `openai-assistants`, `azure-openai-chat-baseline` (bicep) | ✅ Current | — |
+The starters use regional Standard capacity. A different model, region or Global/Data Zone SKU can change processing geography, cost and quota. Confirm the approved region/SKU and workload requirements before updating this default across the repository. Maintain the current model and deployment name during the transition. Deploy a second model with a different deployment name, test prompt compatibility, retrieval quality, safety behavior, latency and cost, then switch the client and retain the existing deployment for rollback. [Azure model availability by deployment type and region](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard)
 
----
+The catalog now includes newer GA options in the GPT-5 family. For workloads using Chat Completions, check supported request parameters and token limits before choosing a reasoning model. The dated version and regional SKU must be explicitly verified for a destination subscription. Preserve embedding dimensions across document ingestion and queries. [Microsoft reasoning model guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning)
 
-## Recommended Models (as of review date)
+## Review procedure
 
-### Chat / Reasoning
+Check the retirement schedule and regional matrices, inspect the actual model deployment in each Terraform and Bicep entry point, and compare the example parameter files and application deployment names. Record workload-specific changes and any deliberate retention in each starter's `MODEL_HISTORY.md`. For a replacement, measure the application against both deployments before switching callers.
 
-| Use Case | Recommended Model | Version | Notes |
-|---|---|---|---|
-| General chat, RAG, agents | `gpt-4o` | `2024-11-20` | Flagship multimodal; best price/performance |
-| Cost-sensitive / high-volume | `gpt-4o-mini` | `2024-07-18` | 15× cheaper than gpt-4o, good for simple tasks |
-| Complex reasoning / coding | `o3-mini` | latest | o-series reasoning model; higher latency |
-| Batch / offline workloads | `gpt-4o` (batch API) | `2024-11-20` | 50% cost reduction via Batch API |
-
-### Embeddings
-
-| Use Case | Recommended Model | Version | Notes |
-|---|---|---|---|
-| General vector search / RAG | `text-embedding-3-large` | `1` | Best quality; 3072 dims (reducible) |
-| Cost-sensitive / high-volume | `text-embedding-3-small` | `1` | 5× cheaper, 1536 dims, still beats ada-002 |
-| Legacy (do not use for new) | `text-embedding-ada-002` | `2` | Retired path; still works but superseded |
-
-### Other
-
-| Use Case | Recommended Model | Version | Notes |
-|---|---|---|---|
-| Image generation | `dall-e-3` | `3.0` | Current DALL-E generation |
-| Speech-to-text | `whisper` | `001` | Audio transcription |
-
----
-
-## Known Retirement Dates
-
-| Model | Version | Retirement Date | Notes |
-|---|---|---|---|
-| `gpt-4` | `0314` | Retired | Replaced by gpt-4 0613 then gpt-4o |
-| `gpt-4` | `0613` | Nov 2025 | Update any hardcoded `gpt-4` without version |
-| `gpt-4-32k` | all | Nov 2025 | Use `gpt-4o` instead |
-| `gpt-35-turbo` | `0301` | Retired | — |
-| `gpt-35-turbo` | `0613` | Feb 2025 | Replaced by `gpt-4o-mini` |
-| `gpt-4o` | `2024-05-13` | Dec 2025 | Upgrade to `2024-11-20` |
-| `text-embedding-ada-002` | `2` | No announced date yet | Still available; migration recommended |
-
----
-
-## Patterns Needing Model Updates
+## Prior review
 
 ### Rev B — completed 2026-09-29
 
@@ -79,27 +35,3 @@
 - [x] `ai-content-safety` — pinned `gpt-4o` to `2024-11-20`
 - [x] `openai-assistants` — already current; MODEL_HISTORY.md added
 - [x] `multimodal-vision-language` — already current; MODEL_HISTORY.md added
-
-### Rev C — items to watch at next review (due 2027-03-29)
-- [ ] Check if `gpt-4o 2024-11-20` has a newer stable version
-- [ ] Check if `gpt-4o-mini 2024-07-18` has a newer stable version
-- [ ] Check if `text-embedding-3-large` version `1` has been superseded
-- [ ] Check for any newly released model families (o3, o4, etc.) worth adopting
-
----
-
-## Review Process
-
-At each 6-month review:
-
-1. Check [Azure OpenAI model retirements](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/model-retirements) for any newly announced retirements
-2. Check [Azure OpenAI models](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models) for new model families and recommended versions
-3. Update the **Recommended Models** table above
-4. Update the **Known Retirement Dates** table
-5. Work through the **Patterns Needing Model Updates** checklist — for each:
-   - Update `main.tf` model name/version
-   - Update `bicep/main.bicep` model name/version
-   - Mark the checkbox done
-   - Commit with message: `fix: update model versions in <pattern> per MODEL_INVENTORY review`
-6. Update **Last reviewed** and **Next review due** dates at the top of this file
-7. Commit this file with message: `docs: model inventory review YYYY-MM-DD`

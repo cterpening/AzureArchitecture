@@ -121,29 +121,7 @@
 
 ### Azure OpenAI Service
 
-**Model Deployments:**
-```
-GPT-4 Deployment
-├── Model: gpt-4
-├── Version: 0613 or latest
-├── Capacity: 10-50 TPM (Tokens Per Minute)
-├── Use Case: Complex reasoning, analysis
-└── Cost: Higher per token
-
-GPT-3.5-turbo Deployment
-├── Model: gpt-35-turbo
-├── Version: 0613 or latest
-├── Capacity: 30-120 TPM
-├── Use Case: General chat, quick responses
-└── Cost: Lower per token
-
-Text Embedding Deployment
-├── Model: text-embedding-ada-002
-├── Version: 2
-├── Capacity: 30-120 TPM
-├── Use Case: Document and query embeddings
-└── Cost: Very low per token
-```
+The Terraform entry point creates `gpt-4o` version `2024-11-20` and `text-embedding-3-large` version `1` using regional Standard capacity. The shipped Python sample uses the chat deployment and text search. A vector ingestion/query pipeline must use the same embedding model and dimensions as its index. [Current model inventory](../MODEL_INVENTORY.md)
 
 **Configuration:**
 - **Temperature**: 0.7 (balanced creativity/consistency)
@@ -174,7 +152,7 @@ Text Embedding Deployment
       "name": "contentVector",
       "type": "Collection(Edm.Single)",
       "searchable": true,
-      "dimensions": 1536,
+      "dimensions": 3072,
       "vectorSearchConfiguration": "vector-config"
     },
     {
@@ -238,14 +216,14 @@ Text Embedding Deployment
       "content": "Assistant response",
       "timestamp": "2024-01-01T00:00:05Z",
       "tokens": 50,
-      "model": "gpt-4",
+      "model": "gpt-4o",
       "sources": ["doc-1", "doc-2"]
     }
   ],
   "metadata": {
     "totalTokens": 1500,
     "messageCount": 20,
-    "model": "gpt-4"
+    "model": "gpt-4o"
   },
   "ttl": 2592000
 }
@@ -391,7 +369,7 @@ User Query: "What is the refund policy?"
    │
    ▼
 1. Generate Query Embedding
-   └─► OpenAI text-embedding-ada-002
+   └─► OpenAI text-embedding-3-large
    
 2. Vector Search
    ├─► Search by embedding similarity
@@ -451,7 +429,7 @@ User Question:
       "confidence": 0.95
     }
   ],
-  "model": "gpt-4",
+  "model": "gpt-4o",
   "tokens": {
     "prompt": 500,
     "completion": 150,

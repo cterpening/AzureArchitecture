@@ -8,7 +8,7 @@ import logging
 from functools import lru_cache
 from flask import Flask, request, jsonify, render_template
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
-from openai import AzureOpenAI
+from openai import AzureOpenAI, OpenAI
 from azure.search.documents import SearchClient
 from azure.cosmos import CosmosClient
 from datetime import datetime, timezone
@@ -24,7 +24,7 @@ app = Flask(__name__)
 # Configuration from environment variables
 AZURE_OPENAI_ENDPOINT = os.getenv('AZURE_OPENAI_ENDPOINT')
 AZURE_OPENAI_DEPLOYMENT_NAME = os.getenv('AZURE_OPENAI_DEPLOYMENT_NAME')
-AZURE_OPENAI_API_VERSION = os.getenv('AZURE_OPENAI_API_VERSION', '2024-02-15-preview')
+AZURE_OPENAI_API_VERSION = os.getenv('AZURE_OPENAI_API_VERSION', 'v1')
 AZURE_SEARCH_ENDPOINT = os.getenv('AZURE_SEARCH_ENDPOINT')
 AZURE_SEARCH_INDEX_NAME = os.getenv('AZURE_SEARCH_INDEX_NAME', 'documents')
 COSMOS_DB_ENDPOINT = os.getenv('COSMOS_DB_ENDPOINT')
@@ -39,6 +39,16 @@ credential = DefaultAzureCredential()
 
 @lru_cache(maxsize=1)
 def get_openai_client():
+    if not AZURE_OPENAI_ENDPOINT:
+        raise ValueError("Set AZURE_OPENAI_ENDPOINT to the Azure OpenAI resource endpoint.")
+    if AZURE_OPENAI_API_VERSION == "v1":
+        endpoint = AZURE_OPENAI_ENDPOINT.rstrip("/")
+        if not endpoint.endswith("/openai/v1"):
+            endpoint += "/openai/v1"
+        return OpenAI(
+            base_url=endpoint + "/",
+            api_key=get_bearer_token_provider(credential, "https://ai.azure.com/.default"),
+        )
     return AzureOpenAI(
         azure_endpoint=AZURE_OPENAI_ENDPOINT,
         api_version=AZURE_OPENAI_API_VERSION,

@@ -156,7 +156,7 @@ Send a chat message and receive a response.
 |----------|-------------|----------|
 | `AZURE_OPENAI_ENDPOINT` | Azure OpenAI endpoint URL | Yes |
 | `AZURE_OPENAI_DEPLOYMENT_NAME` | GPT model deployment name | Yes |
-| `AZURE_OPENAI_API_VERSION` | API version | No (default: 2024-02-15-preview) |
+| `AZURE_OPENAI_API_VERSION` | Defaults to the Azure v1 endpoint. An explicitly configured dated version selects the versioned Azure client for an existing deployment. | No |
 | `AZURE_SEARCH_ENDPOINT` | Cognitive Search endpoint | Yes |
 | `AZURE_SEARCH_INDEX_NAME` | Search index name | No (default: documents) |
 | `COSMOS_DB_ENDPOINT` | Cosmos DB endpoint | Yes |

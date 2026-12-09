@@ -14,8 +14,8 @@ aks_subnet_prefix  = "10.30.1.0/24"
 pod_subnet_prefix  = "10.30.2.0/24"
 
 openai_deployments = [
-  { name = "gpt-4o", model = "gpt-4o", version = "2024-05-13", capacity = 10 },
-  { name = "text-embedding-ada-002", model = "text-embedding-ada-002", version = "2", capacity = 30 }
+  { name = "gpt-4o", model = "gpt-4o", version = "2024-11-20", capacity = 10 },
+  { name = "text-embedding-3-large", model = "text-embedding-3-large", version = "1", capacity = 30 }
 ]
 
 log_retention_days = 30

@@ -14,7 +14,7 @@ tags = {
 }
 
 # Azure OpenAI Configuration
-# Use gpt-4o (latest) or gpt-4o-mini (cost-optimized) for new deployments.
+# These dated defaults identify an existing regional deployment. Check availability and the model inventory before creating a new one.
 # Legacy versions (gpt-4 0613, gpt-35-turbo 0301) are deprecated — do not use for new workloads.
 openai_sku_name               = "S0"
 gpt_model_name                = "gpt-4o"

@@ -10,8 +10,8 @@ ai_search_sku      = "standard"
 semantic_search_sku = "free"
 
 openai_deployments = [
-  { name = "gpt-4o", model = "gpt-4o", version = "2024-05-13", capacity = 10 },
-  { name = "text-embedding-ada-002", model = "text-embedding-ada-002", version = "2", capacity = 30 }
+  { name = "gpt-4o", model = "gpt-4o", version = "2024-11-20", capacity = 10 },
+  { name = "text-embedding-3-large", model = "text-embedding-3-large", version = "1", capacity = 30 }
 ]
 
 deploy_function_app = true

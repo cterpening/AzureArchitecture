@@ -2,7 +2,7 @@
 
 ## Summary
 
-Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) pattern — Azure AI Search with semantic ranking and vector search capabilities, paired with Azure OpenAI embeddings (text-embedding-ada-002) and GPT-4 completion for Retrieval-Augmented Generation (RAG).
+Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) pattern — Azure AI Search with semantic ranking and vector search capabilities, paired with Azure OpenAI embeddings (text-embedding-3-large) and GPT-4o completion for Retrieval-Augmented Generation (RAG).
 
 ## Source
 
@@ -21,7 +21,7 @@ Implements the [Azure AI Search Semantic + Vector RAG](https://learn.microsoft.c
 ## Architecture Overview
 
 - **Azure AI Search** (Standard) — semantic ranking enabled, system-assigned MI for indexer access
-- **Azure OpenAI** — `text-embedding-ada-002` (vector embeddings) + `gpt-4` (RAG completion)
+- **Azure OpenAI** — `text-embedding-3-large` (vector embeddings) + `gpt-4o` (RAG completion)
 - **Storage Account** — `documents` container for document corpus (blob indexer source)
 - **Key Vault** — stores OpenAI API key and Search admin key
 - **RBAC** — Search MI has `Storage Blob Data Reader` on document corpus
@@ -55,9 +55,9 @@ terraform apply -var="project_name=myrag" -var="environment=dev"
 ## RAG Pipeline (Post-Deployment)
 
 1. Upload documents to Storage `documents` container
-2. Create AI Search index with vector field (1536 dimensions for ada-002)
+2. Create AI Search index with vector field (3072 dimensions for the default output of text-embedding-3-large)
 3. Create blob indexer with skillset (chunking + embedding)
-4. Query: embed user question → vector search → retrieve chunks → GPT-4 completion
+4. Query: embed user question → vector search → retrieve chunks → GPT-4o completion
 
 ## Cost Considerations
 

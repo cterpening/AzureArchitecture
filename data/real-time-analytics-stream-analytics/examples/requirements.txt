@@ -1,5 +1,5 @@
 # Azure Event Hubs SDK for Python
-azure-eventhub==5.11.5
+azure-eventhub==5.15.1
 
 # Optional: For enhanced functionality
 azure-identity>=1.16.1

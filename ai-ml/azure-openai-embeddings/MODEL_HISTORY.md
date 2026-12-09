@@ -19,3 +19,7 @@ Tracks every model revision in this pattern. Do not edit previous entries.
 | `text-embedding-3-large` | `text-embedding-3-large` | `1` | Replaced ada-002 v2 | ada-002 superseded; text-embedding-3-large has better quality at comparable cost |
 
 **Reference:** `ai-ml/MODEL_INVENTORY.md` — Review 2026-09-29
+
+## Rev C — December 8, 2026
+
+The embedding model remains `text-embedding-3-large` version `1`. Preserve vector dimensions or rebuild the search index before changing the embedding model. [Regional options and retirement evidence](../MODEL_INVENTORY.md)

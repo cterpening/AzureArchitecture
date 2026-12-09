@@ -42,7 +42,7 @@ resource "azurerm_linux_web_app" "main" {
   app_settings = {
     # Azure OpenAI Configuration
     "AZURE_OPENAI_ENDPOINT"             = azurerm_cognitive_account.openai.endpoint
-    "AZURE_OPENAI_API_VERSION"          = "2024-02-15-preview"
+    "AZURE_OPENAI_API_VERSION"          = "v1"
     "AZURE_OPENAI_DEPLOYMENT_NAME"      = azurerm_cognitive_deployment.gpt4.name
     "AZURE_OPENAI_EMBEDDING_DEPLOYMENT" = azurerm_cognitive_deployment.embedding.name
 

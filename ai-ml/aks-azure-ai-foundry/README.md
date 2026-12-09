@@ -40,7 +40,7 @@ Clients → AKS Ingress
 ### Core Components
 
 - **AKS + OIDC Workload Identity**: Pods obtain short-lived tokens to call Azure OpenAI without API keys
-- **Azure OpenAI**: Managed gpt-4o and text-embedding-ada-002 deployments
+- **Azure OpenAI**: Managed gpt-4o and text-embedding-3-large deployments
 - **GPU Node Pool** (optional): For self-hosted ONNX/TensorRT model inference
 - **ACR Premium**: Custom inference container images
 - **Key Vault**: Secondary secrets (feature flags, connection strings)

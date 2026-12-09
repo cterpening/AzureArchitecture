@@ -1,5 +1,8 @@
 from pathlib import Path
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
 import sys
+from threading import Thread
 import unittest
 from unittest.mock import patch
 
@@ -8,6 +11,44 @@ import app as chat
 
 
 class ChatTests(unittest.TestCase):
+    def test_sdk_sends_authenticated_chat_to_v1_and_explicit_dated_endpoint(self):
+        received = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                received.append((self.path, self.headers["Authorization"], data["model"]))
+                answer = {"id": "local", "object": "chat.completion", "created": 1,
+                          "model": data["model"], "choices": [{"index": 0, "finish_reason": "stop",
+                          "message": {"role": "assistant", "content": "ok"}}]}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps(answer).encode())
+
+            def log_message(self, *args):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Handler) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                for version, expected in [("v1", "/openai/v1/chat/completions"),
+                        ("2024-10-21", "/openai/deployments/example/chat/completions?api-version=2024-10-21")]:
+                    with self.subTest(version=version), patch.object(chat, "AZURE_OPENAI_API_VERSION", version), \
+                            patch.object(chat, "AZURE_OPENAI_ENDPOINT", f"http://127.0.0.1:{server.server_port}/"), \
+                            patch.object(chat, "get_bearer_token_provider", return_value=lambda: "local-fixture"):
+                        chat.get_openai_client.cache_clear()
+                        with chat.get_openai_client() as client:
+                            result = client.chat.completions.create(model="example",
+                                      messages=[{"role": "user", "content": "test"}])
+                        self.assertEqual(result.choices[0].message.content, "ok")
+                        self.assertEqual(received[-1], (expected, "Bearer local-fixture", "example"))
+            finally:
+                chat.get_openai_client.cache_clear()
+                server.shutdown()
+                worker.join()
+
     def test_health_and_invalid_request_without_cloud(self):
         client = chat.app.test_client()
         self.assertEqual(client.get("/health").status_code, 200)

@@ -21,3 +21,7 @@ Tracks every model revision in this pattern. Do not edit previous entries.
 | `text-embedding-3-large` | `text-embedding-3-large` (via var) | `1` (default) | Replaced ada-002 default | ada-002 superseded; 3-large is current recommended |
 
 **Reference:** `ai-ml/MODEL_INVENTORY.md` — Review 2026-09-29
+
+## Rev C — December 8, 2026
+
+The starter retains `gpt-4o` `2024-11-20` under its existing deployment contract. Microsoft lists the remaining applicable offerings for retirement on April 14, 2027. Evaluate its named successor against the required region and SKU before switching traffic. The embedding model remains `text-embedding-3-large` version `1`. Preserve vector dimensions or rebuild the search index before changing the embedding model. [Regional options and retirement evidence](../MODEL_INVENTORY.md)

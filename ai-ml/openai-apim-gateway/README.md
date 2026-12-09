@@ -32,7 +32,7 @@ Implements the [Azure OpenAI with API Management](https://learn.microsoft.com/en
 | Resource | CAF Name Pattern | Notes |
 |---|---|---|
 | Resource Group | `rg-<project>-<env>-<suffix>` | |
-| Azure OpenAI | `oai-<project>-<env>-<suffix>` | GPT-4 0613, S0 |
+| Azure OpenAI | `oai-<project>-<env>-<suffix>` | gpt-4o 2024-11-20, S0 account |
 | API Management | `apim-<project>-<env>-<suffix>` | Developer_1 SKU |
 | Key Vault | `kv-<project>-<suffix>` | Stores OpenAI key |
 | Application Insights | `appi-<project>-<env>-<suffix>` | |

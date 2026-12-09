@@ -50,7 +50,7 @@ variable "openai_sku_name" {
 }
 
 variable "gpt_model_name" {
-  description = "GPT model name (use gpt-4o or gpt-4o-mini for new deployments)"
+  description = "GPT model name (select a model supported in your region and deployment SKU)"
   type        = string
   default     = "gpt-4o"
 }

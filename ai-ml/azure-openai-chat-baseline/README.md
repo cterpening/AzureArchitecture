@@ -1,5 +1,7 @@
 # Azure OpenAI Chat Baseline Architecture
 
+Terraform provisions the model deployments. The Bicep entry creates a resource group. The model parameters in the Bicep sample document the intended workload and do not create a billable model. [Deployment scope](bicep/README.md) · [Current model review](../MODEL_INVENTORY.md)
+
 ## Summary
 This implementation provides a baseline architecture for building enterprise-grade chat applications using Azure OpenAI Service. It demonstrates best practices for deploying a secure, scalable, and production-ready conversational AI solution with retrieval-augmented generation (RAG) capabilities.
 
@@ -51,7 +53,7 @@ This solution implements an end-to-end chat application using Azure OpenAI Servi
 
 ### Azure OpenAI Service
 - **Purpose**: Provides GPT models for chat completions
-- **Models**: GPT-4, GPT-3.5-turbo, text-embedding-ada-002
+- **Models**: gpt-4o (2024-11-20) and text-embedding-3-large (1)
 - **Deployments**: Separate deployments for chat and embeddings
 - **Configuration**: Token limits, temperature, top-p settings
 - **Access**: Managed identity authentication
@@ -99,9 +101,9 @@ This solution implements an end-to-end chat application using Azure OpenAI Servi
 - `enable_vnet_integration`: Enable VNet integration
 
 ### Model Deployments
-Configure which OpenAI models to deploy (use current GA model names — legacy names are deprecated):
+Configure which OpenAI models to deploy (use retained regional deployment names; check the model inventory for new projects):
 ```hcl
-# Recommended current models
+# Existing regional deployment defaults
 gpt_model_name          = "gpt-4o"           # replaces gpt-4 0613
 gpt_model_version       = "2024-11-20"
 embedding_model_name    = "text-embedding-3-large"  # replaces text-embedding-ada-002
@@ -214,7 +216,7 @@ embedding_model_version = "1"
 
 ## Next Steps
 1. Apply for Azure OpenAI Service access if not already approved
-2. Deploy infrastructure using Terraform or Bicep
+2. Deploy the workload using Terraform. The Bicep entry point creates its resource group only.
 3. Configure OpenAI model deployments
 4. Create and populate Cognitive Search indexes
 5. Deploy the example chat application
