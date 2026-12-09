@@ -15,7 +15,10 @@ The controls appear in Terraform’s [variables](variables.tf) and Bicep’s `mo
 
 Use one Azure public-cloud subscription, an approved region and a dedicated lab group. Confirm the chosen addresses do not overlap on-premises or peered networks. Network slot 0 yields `10.1.0.0/16` shared and `10.2.0.0/16` application. Use an integer slot from 0 through 63 to select a different pair. `enable_monitoring` (`enableMonitoring` in Bicep) defaults to true. It sends `VMProtectionAlerts` to the workspace, and `BastionAuditLogs` when Bastion is enabled. Private Link to Azure Monitor and guest telemetry require additional configuration. [VNet diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-virtualnetworks-logs) · [Bastion diagnostic category](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-logs/microsoft-network-bastionhosts-logs)
 
-Terraform 1.7 or later and AzureRM 4.58.0 create a resource group named `rg-<prefix>`. Set `ARM_SUBSCRIPTION_ID`, select the appropriate Azure CLI subscription and use the local state or remote backend your organization requires. The shipped [Terraform sample](terraform.tfvars.example) enables the peered network.
+Terraform 1.7 or later and AzureRM 5.16.0 create a resource group named `rg-<prefix>`. Set `ARM_SUBSCRIPTION_ID`, select the appropriate Azure CLI subscription and use the local state or remote backend your organization requires. The shipped [Terraform sample](terraform.tfvars.example) enables the peered network.
+
+AzureRM 5 leaves resource provider registration to the subscription owner. Ensure `Microsoft.Network` is registered for the shared network. The VM option also uses `Microsoft.Compute`, and audit logging uses `Microsoft.OperationalInsights` and `Microsoft.Insights`. Bastion reader assignments require role assignment permission at the configured scopes. When upgrading an existing sandbox, save the current state, run `terraform init -upgrade` and inspect the plan for replacement, role or routing changes before applying. All eleven local mock cases use 5.16.0. [AzureRM 5 migration guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown)
+
 
 ```sh
 terraform init

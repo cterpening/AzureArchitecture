@@ -3,11 +3,12 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "= 4.58.0"
+      version = "= 5.16.0"
     }
   }
 }
 provider "azurerm" {
+  resource_provider_registrations = "none"
   features {}
 }
 locals {
