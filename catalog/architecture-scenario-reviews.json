@@ -650,14 +650,14 @@
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
       "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located.",
-      "next_step": "Document a Data Guard migration rehearsal for the selected Oracle release. Confirm standby synchronization, role reversal and application reconnect in an authorized Oracle environment."
+      "next_step": "Use the Oracle migration rehearsal to collect two standby lag observations and a synthetic receipt. On a licensed test pair verify role reversal, application reconnect and recovery."
     },
     "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
       "outcome": "no_matching_starter_found",
       "candidate_paths": [],
       "assessment": "No Exadata or Oracle Database@Azure migration implementation was located.",
-      "next_step": "Prepare a Zero Downtime Migration precheck for one source and an Exadata Database@Azure target. Record consistency and cutover checks for a restored test database."
+      "next_step": "Run the release-specific ZDM evaluation from the Oracle migration rehearsal. On an authorized Exadata target repeat the application transaction and compare schema, totals and interruption time against the restored test source."
     },
     "aac-0baf5435-35b3-cbbe-5bfb-781cdfefbaed": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",

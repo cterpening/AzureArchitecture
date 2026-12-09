@@ -14,6 +14,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| Oracle on a VM and Exadata Database@Azure | Use a licensed restored source and an authorized standby or Exadata target. The guide includes read-only checks, ZDM evaluation and the evidence needed to verify switchover, application reconnect and recovery. [Oracle migration rehearsal](catalog/oracle-migration-rehearsal.md) |
 | Arc data services | Select a prepared Arc-enabled cluster and its registered custom location. Compare the installed data extension with the Kubernetes profile, then confirm readiness and delivery of any requested telemetry. [Direct controller](hybrid/arc-data-services/README.md) |
 | Moodle | Supply a private gallery image and ingress, the approved NFS subnet and a test database. Validate boot-time mount enforcement, shared course files and coordinated recovery across MySQL and NetApp Files. [Two-node Moodle and acceptance checks](web/moodle-netapp-files/README.md) |
 | SQL write-through and media playback | Use an authorized SQL and Managed Redis target to verify service identities, network isolation and recovery under load. For media alerts, supply a Fabric workspace, Event Hubs connection, notification recipient and representative latency targets. [Write-through caching](database/write-through-redis-sql/README.md) · [Media observability](data/fabric-real-time-analytics/MEDIA_OBSERVABILITY.md) |
