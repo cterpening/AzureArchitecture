@@ -28,10 +28,10 @@
       "guidance": 16
     },
     "article_status": {
-      "catalog_mapped": 32,
+      "catalog_mapped": 33,
       "guidance_mapped": 7,
       "not_applicable": 290,
-      "planned": 176
+      "planned": 175
     },
     "catalog_status": {
       "custom": 152,
@@ -722,18 +722,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-azure-openai-chat-baseline"
+      ],
       "id": "aac-314199a8-09aa-7f96-f12d-726e9a51742c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/generate-documents-from-your-data",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No grounded document-generation application with the article's data retrieval and generation workflow was located."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "ai-ml/azure-openai-chat-baseline"
+        ],
+        "assessment": "An authorized caller can generate a private Word brief from indexed passages. The application checks each quoted source, saves the file to Blob Storage and supports replay. External source synchronization, Foundry IQ retrieval and conversational editing remain outside this starter.",
+        "verified_implementation": {
+          "catalog_id": "ai-ml-azure-openai-chat-baseline",
+          "terraform": [
+            "ai-ml/azure-openai-chat-baseline/app-service.tf",
+            "ai-ml/azure-openai-chat-baseline/storage.tf"
+          ],
+          "bicep": [
+            "ai-ml/azure-openai-chat-baseline/bicep/workload.bicep",
+            "ai-ml/azure-openai-chat-baseline/bicep/workload-access.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "da2e66597f841692a48337bb46c021762b41e271",
+          "terraform_test": "ai-ml/azure-openai-chat-baseline/tests/model-selection.tftest.hcl",
+          "bicep_test": "ai-ml/azure-openai-chat-baseline/bicep/tests/validate.py",
+          "local_checks": "Four Terraform mock plans, four Bicep cases and nine Python application tests passed, including real Search, OpenAI and Blob SDK calls against local HTTP services. A generated document opened and rendered in Word.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
