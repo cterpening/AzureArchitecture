@@ -1,0 +1,17 @@
+# Replace the example IDs, SSH key and image digest with approved values.
+resource_group_name = "rg-site"
+name_prefix = "moodleproof"
+web_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/web"
+web_subnet_cidr = "10.11.1.0/24"
+mysql_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/mysql"
+netapp_subnet_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/anf"
+mysql_private_dns_zone_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/privateDnsZones/learning.mysql.database.azure.com"
+gateway_backend_pool_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/applicationGateways/gateway/backendAddressPools/moodle"
+gallery_image_version_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Compute/galleries/learning/images/moodle/versions/1.0.0"
+identity_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.ManagedIdentity/userAssignedIdentities/moodleweb"
+identity_client_id = "00000000-0000-0000-0000-000000000042"
+admin_ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCrHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0d"
+wwwroot = "https://learn.example.org"
+app_image_id = "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+database_secret_uri = "https://example.vault.azure.net/secrets/moodle-db"
+# Supply mysql_admin_password using TF_VAR_mysql_admin_password in a secure session.

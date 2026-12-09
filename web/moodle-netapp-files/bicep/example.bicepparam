@@ -1,0 +1,17 @@
+using './main.bicep'
+
+param namePrefix = 'moodleproof'
+param webSubnetId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/web'
+param webSubnetCidr = '10.11.1.0/24'
+param mysqlSubnetId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/mysql'
+param netappSubnetId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/virtualNetworks/learning/subnets/anf'
+param mysqlPrivateDnsZoneId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/privateDnsZones/learning.mysql.database.azure.com'
+param gatewayBackendPoolId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Network/applicationGateways/gateway/backendAddressPools/moodle'
+param galleryImageVersionId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.Compute/galleries/learning/images/moodle/versions/1.0.0'
+param identityId = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.ManagedIdentity/userAssignedIdentities/moodleweb'
+param identityClientId = '00000000-0000-0000-0000-000000000042'
+param adminSshPublicKey = 'ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCrHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0d'
+param wwwroot = 'https://learn.example.org'
+param appImageId = 'sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+param databaseSecretUri = 'https://example.vault.azure.net/secrets/moodle-db'
+param mysqlAdminPassword = az.getSecret('00000000-0000-0000-0000-000000000001', 'rg-site', 'example', 'mysql-bootstrap-password')
