@@ -52,11 +52,30 @@
     },
     "aac-1391e258-4196-73f1-4696-18054d301cce": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
-        "ai-ml/azure-openai-chat-baseline"
+        "ai-ml/basic-foundry-chat"
       ],
-      "assessment": "The starter includes chat application code and OpenAI resources, but its production baseline and project model differ from the introductory Foundry design."
+      "assessment": "A single-region Foundry project hosts a released agent that handles Responses requests and grounds answers with Azure AI Search. An optional Entra-authenticated App Service UI isolates conversations per user. External web search, advanced retrieval and production release verification are outside this starter.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-basic-foundry-chat",
+        "terraform": [
+          "ai-ml/basic-foundry-chat/main.tf",
+          "ai-ml/basic-foundry-chat/resources.tf",
+          "ai-ml/basic-foundry-chat/ui.tf"
+        ],
+        "bicep": [
+          "ai-ml/basic-foundry-chat/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-09",
+        "evidence_commit": "06af8710d70ab426dcca307c145b701f9a5b8cec",
+        "terraform_test": "ai-ml/basic-foundry-chat/tests/chat.tftest.hcl",
+        "bicep_test": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
+        "local_checks": "Three Terraform cases, three Bicep checks and seven Python application tests passed. Both Linux images built and served local requests; the hosted Responses server and actual SDKs were exercised without cloud credentials.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-8b6077cd-3ce3-6a05-a570-1abed8d9a1dd": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/build-deploy-custom-models",
