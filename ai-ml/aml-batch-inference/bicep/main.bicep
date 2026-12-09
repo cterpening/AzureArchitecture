@@ -14,6 +14,9 @@ param environment string = 'dev'
 @description('Azure region')
 param location string = resourceGroup().location
 
+@description('Create scoped, identity-based stores for the order forecasting jobs.')
+param enableOrderForecast bool = false
+
 @description('VM SKU for batch compute cluster')
 param computeVmSize string = 'Standard_DS3_v2'
 
@@ -183,6 +186,15 @@ resource amlDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
         enabled: true
       }
     ]
+  }
+}
+
+module forecastStores './forecast-stores.bicep' = if (enableOrderForecast) {
+  name: 'order-forecast-stores'
+  params: {
+    workspaceName: amlWorkspace.name
+    storageName: storage.name
+    computePrincipalId: batchCluster.identity.principalId
   }
 }
 

@@ -1,0 +1,13 @@
+store,sku,date,quantity
+north,blue,2026-01-01,2
+north,blue,2026-01-02,4
+north,blue,2026-01-03,6
+north,blue,2026-01-04,8
+north,blue,2026-01-05,10
+north,blue,2026-01-06,12
+south,blue,2026-01-01,25
+south,blue,2026-01-02,25
+south,blue,2026-01-03,25
+south,blue,2026-01-04,25
+south,blue,2026-01-05,25
+south,blue,2026-01-06,25

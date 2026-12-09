@@ -1,0 +1,26 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+display_name: score-next-order
+experiment_name: order-forecast
+code: .
+compute: azureml:cpu-batch-amlbatch
+environment:
+  image: mcr.microsoft.com/azureml/curated/sklearn-1.5@sha256:27a81b7a71fccc912422036ed60d9817e0b468d0436d3b28defb56376840af10
+identity:
+  type: managed
+command: >-
+  python forecast.py score --models "${{inputs.models}}" --requests "${{inputs.requests}}"
+  --out "${{outputs.predictions}}"
+inputs:
+  models:
+    type: custom_model
+    path: azureml:order-family:1
+    mode: download
+  requests:
+    type: uri_file
+    path: azureml://datastores/ordersource/paths/demo/requests.csv
+    mode: download
+outputs:
+  predictions:
+    type: uri_folder
+    mode: upload
+    path: azureml://datastores/orderresults/paths/${{name}}/predictions/

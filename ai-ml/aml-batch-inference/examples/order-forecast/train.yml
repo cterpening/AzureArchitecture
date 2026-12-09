@@ -1,0 +1,27 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+display_name: train-order-forecasts
+experiment_name: order-forecast
+code: .
+compute: azureml:cpu-batch-amlbatch
+environment:
+  image: mcr.microsoft.com/azureml/curated/sklearn-1.5@sha256:27a81b7a71fccc912422036ed60d9817e0b468d0436d3b28defb56376840af10
+identity:
+  type: managed
+command: >-
+  python forecast.py train --orders "${{inputs.orders}}" --cutoff ${{inputs.cutoff}}
+  --workers 2 --models "${{outputs.models}}" --evaluation "${{outputs.evaluation}}"
+inputs:
+  orders:
+    type: uri_file
+    path: azureml://datastores/ordersource/paths/demo/orders.csv
+    mode: download
+  cutoff: '2026-01-05'
+outputs:
+  models:
+    type: custom_model
+    mode: upload
+    path: azureml://datastores/orderresults/paths/${{name}}/models/
+  evaluation:
+    type: uri_folder
+    mode: upload
+    path: azureml://datastores/orderresults/paths/${{name}}/evaluation/

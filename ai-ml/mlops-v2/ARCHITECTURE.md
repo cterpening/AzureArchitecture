@@ -54,7 +54,7 @@ Reference: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/mach
 
 ## Compute Cluster Naming Constraint
 
-AML compute cluster names are limited to 16 characters. The name pattern `cc-{project_name}-{env}` avoids the random suffix (which would push past the limit). The `project_name` variable is validated to ≤10 characters, giving a worst case of `cc-` (3) + 10 + `-` (1) + `staging` (7) = 21 — too long for `staging`. In practice, use short environment names (`dev`, `prd`, `stg`).
+Azure ML allows 3–32 characters for AmlCompute cluster names. The starter’s `cc-{project_name}-{env}` format uses up to 21 characters with the documented staging environment. Compute instances have a separate 3–24 character limit. [Azure resource naming rules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules#microsoftmachinelearningservices)
 
 ## Observability
 

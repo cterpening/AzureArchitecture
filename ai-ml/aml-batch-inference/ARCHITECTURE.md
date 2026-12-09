@@ -27,3 +27,7 @@ Default is `Dedicated` priority. For cost-insensitive batch workloads with flexi
 ## Deviations from Reference Architecture
 - Batch endpoint resource not provisioned via Terraform (AML batch endpoints require the workspace to exist first and are typically created via SDK/CLI post-deployment)
 - Private endpoint not included for simplified dev deployment
+
+## Per-entity order forecasts
+
+The optional [training and scoring workflow](examples/order-forecast/README.md) gives the compute identity read access to source orders and write access to a separate results container. Two credential-free Azure ML datastores expose those paths. Named training outputs can be registered as individual entity models or scored through the versioned family model.

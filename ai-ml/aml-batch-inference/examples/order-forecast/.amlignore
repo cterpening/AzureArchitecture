@@ -1,0 +1,10 @@
+run/
+outputs/
+.venv/
+__pycache__/
+*.csv
+test_*.py
+README.md
+*.yml
+requirements.txt
+register.py

@@ -8,6 +8,8 @@
 
 Deploys an **Azure Machine Learning batch inference** platform for offline (asynchronous) model scoring at scale. This pattern provisions the AML workspace, a scale-to-zero CPU compute cluster for batch endpoints, ADLS Gen2 storage for input/output data, a Container Registry for model images, Key Vault, and Application Insights for monitoring.
 
+The [order forecasting example](examples/order-forecast/README.md) trains independent store/SKU models, compares them against a last-order baseline, registers versioned models and routes batch requests. It runs locally or on the starter’s Azure ML cluster.
+
 ## Architecture
 
 ```

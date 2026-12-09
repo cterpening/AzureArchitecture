@@ -1,0 +1,48 @@
+mock_provider "azurerm" {
+  mock_data "azurerm_client_config" {
+    defaults = { tenant_id = "00000000-0000-0000-0000-000000000003" }
+  }
+}
+mock_provider "random" {}
+
+variables {
+  project_name = "test"
+}
+
+run "default_workspace" {
+  command = plan
+  assert {
+    condition     = length(azurerm_machine_learning_datastore_datalake_gen2.forecast) == 0 && length(azurerm_role_assignment.forecast_compute) == 0
+    error_message = "The baseline must not allocate order forecasting storage or grant compute access."
+  }
+}
+
+run "forecast_stores" {
+  command = plan
+  variables {
+    enable_order_forecast = true
+  }
+  assert {
+    condition = (
+      azurerm_machine_learning_datastore_datalake_gen2.forecast["ordersource"].name == "ordersource" &&
+      azurerm_machine_learning_datastore_datalake_gen2.forecast["orderresults"].name == "orderresults" &&
+      azurerm_role_assignment.forecast_compute["ordersource"].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.forecast_compute["orderresults"].role_definition_name == "Storage Blob Data Contributor" &&
+      alltrue([for c in azurerm_storage_container.forecast : c.container_access_type == "private"]) &&
+      azurerm_machine_learning_compute_cluster.batch.identity[0].type == "SystemAssigned"
+    )
+    error_message = "The compute identity needs read-only inputs and separate writable model and score storage."
+  }
+}
+
+run "without_optional_monitoring" {
+  command = plan
+  variables {
+    enable_order_forecast = true
+    enable_monitoring     = false
+  }
+  assert {
+    condition     = length(azurerm_machine_learning_datastore_datalake_gen2.forecast) == 2 && length(azurerm_monitor_diagnostic_setting.aml) == 0
+    error_message = "The jobs and stores must work without the optional diagnostic export."
+  }
+}
