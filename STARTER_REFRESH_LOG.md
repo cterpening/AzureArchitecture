@@ -234,3 +234,13 @@ The Moodle follow-up at `dd5f1b66` passed five Terraform plans and four Bicep ca
 ## 2026-12-09 | Azure Sandbox provider upgrade | Refreshed
 
 The sandbox now pins AzureRM 5.16.0. Terraform 1.13.5 passed formatting, backend-disabled initialization, validation and all eleven existing mock plans with the official provider binary. The [sandbox guide](governance/azure-sandbox/README.md) records provider registration and existing-state review. The actual subscription and state were outside this check.
+
+## 2026-12-09 | Databricks stream processing and Delta ETL | Refreshed
+
+Two [article mappings](catalog/architecture-center-coverage.md#implementation-comparisons) now use the tested Spark workflow at `55330da3`. Four Terraform plans, four Bicep cases and three Jobs registration tests passed. Four local streaming runs recovered checkpoints and processed 16 raw events into three distinct trips. Two repeated Cosmos emulator publications retained three documents. Stale and out-of-window inputs and an allowed late counterpart were exercised. The Delta starter now accepts an explicit application data identity in place of grants to an internal workspace encryption identity. Review the [Delta starter identity migration](data/databricks-delta-lake/README.md) and [hosted job instructions](data/databricks-delta-lake/taxi-stream/README.md) before adoption. No cloud job ran.
+
+## 2026-12-09 | Provider migrations and AKS mock replay | Refreshed
+
+The Resource Graph shared query passes its two native mock plans with AzureRM 3.117.1, 4.58.0 and 5.16.0. Its existing Bicep compiled and two snapshots verified the KQL and naming. The Entra starter passed two full mock plans with AzureAD 3.10.0 and its existing AzureRM 3.117.1 provider. The Data Factory diagnostic setting passed two plans on both AzureRM 4.58.0 and 5.16.0. The existing 4.x production constraint stays in place for that starter. Verify real state and provider registrations before upgrading an existing installation. [Provider assessment](catalog/terraform-provider-review.md)
+
+Terraform CLI 1.17.3 was verified against HashiCorp’s published Windows checksum and used to repeat the six AKS mock failures with the same AzureRM provider. Formatting, initialization, schema validation and all twelve targeted plans passed. The full plans still failed on the empty Azure-generated identity or AKS-related nested collections. The primary audit uses Terraform 1.13.5 for comparison with earlier checks.

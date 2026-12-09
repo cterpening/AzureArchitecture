@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 70,
+      "catalog_mapped": 72,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 136
+      "planned": 134
     },
     "catalog_status": {
       "custom": 152,
@@ -8503,21 +8503,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-databricks-modern-analytics"
+      ],
       "id": "aac-42385d9e-bf16-c83f-4cc4-bc7819b7c72a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-databricks",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/databricks-modern-analytics"
         ],
-        "assessment": "The workspace and data lake are present. The candidate does not ship the streaming Databricks processing and serving path.",
-        "next_step": "Run a structured-streaming transformation with a durable checkpoint. Compare output for on-time, late and replayed events before publishing to the serving table."
+        "assessment": "Two Event Hubs streams feed a checkpointed Spark ride/fare join with a neighborhood lookup and idempotent Cosmos serving. The local test covers late and replayed records. Fabric mirroring, managed credentials, hosted job execution and throughput require a target workspace.",
+        "verified_implementation": {
+          "catalog_id": "data-databricks-modern-analytics",
+          "terraform": [
+            "data/databricks-modern-analytics/taxi-stream.tf"
+          ],
+          "bicep": [
+            "data/databricks-modern-analytics/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
+          "terraform_test": "data/databricks-modern-analytics/tests/taxi-job.tftest.hcl",
+          "bicep_test": "data/databricks-modern-analytics/bicep/tests/validate.py",
+          "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-stream-analytics",
@@ -9315,21 +9334,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-databricks-delta-lake"
+      ],
       "id": "aac-3bc2d027-a2ca-cacf-0a0e-baacb39971ba",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/databricks-delta-lake"
         ],
-        "assessment": "The lake storage and Databricks workspace are present. A verified streaming ingest-to-transform ETL workload was not located.",
-        "next_step": "Connect the event source to a versioned Databricks ETL job. Verify schema handling, checkpoint restart and output consistency on replay."
+        "assessment": "An opt-in Databricks Jobs registration runs raw bronze ingestion, curated silver trips and gold fare aggregates. Volume or Event Hubs inputs share a checkpointed Delta pipeline. Production orchestration, source access and Unity Catalog grants need workspace testing.",
+        "verified_implementation": {
+          "catalog_id": "data-databricks-delta-lake",
+          "terraform": [
+            "data/databricks-delta-lake/taxi-stream.tf"
+          ],
+          "bicep": [
+            "data/databricks-delta-lake/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "55330da37fdc4d7fc752a04b33da6125900bb982",
+          "terraform_test": "data/databricks-delta-lake/tests/taxi-job.tftest.hcl",
+          "bicep_test": "data/databricks-delta-lake/bicep/tests/validate.py",
+          "local_checks": "Each starter passed two Terraform plans and two Bicep cases. Three Jobs registration tests and four real Spark/Delta checkpoint runs covered 16 raw inputs, three unique trips, late/replayed input and a stable gold output. Two publication passes left three items in the Cosmos emulator.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/iot-azure-data-explorer",

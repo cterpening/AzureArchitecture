@@ -27,6 +27,12 @@ The initial December 8, 2026 review covered 269 starter folders. The December 9 
 | Synapse Link for Cosmos DB, Cosmos DB for PostgreSQL, Dev Box | Both Synapse Link starters document existing-project use and the Fabric mirroring alternative. PostgreSQL elastic clusters are the current guidance for new projects. Dev Box eligibility is subscription-specific and retirement is September 18, 2028. [Synapse Link](../data/cosmos-db-synapse-link/README.md) · [Cosmos DB for PostgreSQL](../database/cosmos-db-postgresql/README.md) · [Dev Box](../devops/azure-dev-box/README.md) |
 | Azure Maps and Blueprints | Both Maps entry points accept Gen2 only. Blueprints provides governance scaffolding and documents the phased retirement ending January 31, 2027. [Azure Maps](../industry/azure-maps/README.md) · [Blueprints](../governance/azure-blueprints/README.md) |
 
+## Terraform CLI and providers
+
+The baseline tests use Terraform 1.13.5. Terraform 1.17.3 repeated the six partial AKS tests against AzureRM 3.117.1. All six validated and the twelve targeted cases passed. The full mocks still returned empty Azure-generated nested properties. The [provider review](terraform-provider-review.md) records the second sweep against the current AzureRM, AzAPI, AzureAD and Random releases.
+
+Azure Sandbox and Resource Graph pin AzureRM 5.16.0. Each starter documents the subscription registration settings and existing-state review. Entra group management now uses AzureAD 3.10.x with tests for the two security groups and the Reader grant. [Sandbox](../governance/azure-sandbox/README.md) · [Resource Graph](../governance/resource-graph/README.md) · [Entra groups](../security/pim-conditional-access/README.md)
+
 ## ARM schema changes
 
 Azure Arc-enabled PostgreSQL retired in July 2025 and indirectly connected Arc SQL Managed Instance retired in September 2025. The Arc starter uses direct connectivity, the `2026-01-01` data controller API and the installed extension’s actual Kubernetes profile. [Arc starter](../hybrid/arc-data-services/README.md) · [PostgreSQL retirement](https://learn.microsoft.com/en-us/azure/azure-arc/data/what-is-azure-arc-enabled-postgresql) · [SQL connectivity](https://learn.microsoft.com/en-us/azure/azure-arc/data/connectivity)

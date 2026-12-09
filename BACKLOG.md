@@ -4,9 +4,13 @@ Reviewed December 9, 2026. All 279 catalogued starter folders have Terraform and
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 70 have a confirmed starter relationship in both languages. **136 scenarios remain**. For **101**, the review identified related code and named the missing capability. For **35**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The private inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 72 have a confirmed starter relationship in both languages. **134 scenarios remain**. For **99**, the review identified related code and named the missing capability. For **35**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
+
+## Terraform provider upgrades
+
+Azure Sandbox and Resource Graph now run on AzureRM 5.16.0. The Entra group starter runs on AzureAD 3.10.0. The Data Factory and Synapse starter's diagnostics pass with both AzureRM 4.58.0 and 5.16.0. The next local migration work is to update legacy diagnostic metric blocks, Key Vault authorization settings, storage parent IDs and AzAPI request bodies. Existing installations need a plan against their own state to identify replacements or access changes. [All-root provider comparison and reproduction steps](catalog/terraform-provider-review.md)
 
 ## Azure checks saved for a target environment
 
@@ -14,6 +18,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
+| Databricks streaming and ETL | Supply approved Unity Catalog and Event Hubs identities, workspace job permissions and the Cosmos target. Verify managed ingestion, scheduling and downstream mirroring at the required volume. [Spark and Delta workload](data/databricks-delta-lake/taxi-stream/README.md) |
 | Oracle on a VM and Exadata Database@Azure | Use a licensed restored source and an authorized standby or Exadata target. The guide includes read-only checks, ZDM evaluation and the evidence needed to verify switchover, application reconnect and recovery. [Oracle migration rehearsal](catalog/oracle-migration-rehearsal.md) |
 | Arc data services | Select a prepared Arc-enabled cluster and its registered custom location. Compare the installed data extension with the Kubernetes profile, then confirm readiness and delivery of any requested telemetry. [Direct controller](hybrid/arc-data-services/README.md) |
 | Moodle | Supply a private gallery image and ingress, the approved NFS subnet and a test database. Validate boot-time mount enforcement, shared course files and coordinated recovery across MySQL and NetApp Files. [Two-node Moodle and acceptance checks](web/moodle-netapp-files/README.md) |
