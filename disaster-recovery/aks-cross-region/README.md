@@ -4,7 +4,7 @@
 
 ## Overview
 
-Cross-region disaster recovery for AKS workloads using an active-passive topology: a primary AKS cluster serving traffic in `eastus` and a secondary cluster in `westus2`. Azure Container Registry Premium with geo-replication ensures images are available in both regions. Azure Traffic Manager (Priority routing) provides DNS-level failover.
+Cross-region disaster recovery for AKS workloads using an active-passive topology: a primary AKS cluster in `eastus2` (Terraform) or `eastus` (Bicep) and a secondary cluster in `westus2`. Azure Container Registry Premium with geo-replication ensures images are available in both regions. Azure Traffic Manager provides DNS-level failover after both application ingress hostnames are configured.
 
 ## Architecture
 
@@ -28,8 +28,8 @@ Users → Traffic Manager (Priority routing, health probes)
 
 | Resource | Name Pattern | Notes |
 |----------|-------------|-------|
-| Resource Group (Primary) | `rg-aks-dr-primary-dev` | eastus |
-| Resource Group (Secondary) | `rg-aks-dr-secondary-dev` | westus2 |
+| Resource Group (Primary) | `rg-aks-cross-region-dev` | Terraform primary region (default eastus2) |
+| Resource Group (Secondary) | `rg-aks-cross-region-secondary-dev` | Terraform secondary region (default westus2) |
 | Container Registry | `acraksdradev` | Premium, geo-replicated to secondary |
 | User-Assigned Identity | `uid-aks-dr-dev` | Shared across clusters |
 | AKS (Primary) | `aks-aks-dr-primary-dev` | 3-node, zone-redundant |
@@ -56,7 +56,7 @@ terraform apply
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `location` | `eastus` | Primary Azure region |
+| `location` | `eastus2` | Primary Azure region |
 | `location_secondary` | `westus2` | Secondary Azure region |
 | `environment` | `dev` | Environment tag |
 | `workload` | `aks-dr` | Workload name |
@@ -66,6 +66,22 @@ terraform apply
 ## Notes
 
 - ACR Premium required for geo-replication; each replica pulls from the nearest ACR endpoint
-- Traffic Manager Priority routing: primary cluster gets priority 1 (active), secondary gets priority 2 (standby)
+- When regional application ingress hostnames are supplied, Traffic Manager assigns priority 1 to the primary endpoint and 2 to the secondary.
 - RTO depends on pod startup time in secondary cluster — consider pre-warming pods to reduce RTO
 - For zero-RPO, pair with Cosmos DB multi-region writes or Azure SQL active geo-replication
+
+## Bicep deployment and existing estates
+
+The resource-group-scoped Bicep template deploys the same foundation as earlier versions by default. Set `deployClusters=true` to add the two regional AKS clusters, three Linux system nodes per region, cluster diagnostics and registry pull grants. The checked-in Bicep parameter sample selects this billable configuration. Both clusters are in the target resource group, with separate regional compute and AKS-managed node resource groups. Choose two distinct regions with capacity for the selected size and zones. `systemNodeSize`, `systemNodeCount` and `systemPoolZones` configure both pools. AKS chooses the supported regional Kubernetes version when creating each cluster.
+
+Each kubelet receives pull access to the shared registry. Both templates select AcrPull for a legacy role-based registry and Container Registry Repository Reader for an ABAC-enabled registry. The deploying principal needs role assignment write access to the registry. Existing estates that already granted an equivalent role should reconcile that assignment before deploying. [AKS registry integration](https://learn.microsoft.com/azure/aks/cluster-container-registry-integration)
+
+Deploy the application and its HTTPS `/health` endpoint in each cluster first. Then supply `ingressTargets` (Bicep) or `ingress_targets` (Terraform) as an object with the two public application hostnames in `primary` and `secondary`. Traffic Manager probes those endpoints and answers DNS queries by priority. Point the application's DNS name to the Traffic Manager name and configure TLS on both ingress endpoints. The starter does not deploy application workloads, replicate persistent application data or create the Azure Front Door edge shown in the reference architecture. [AKS multi-region architecture](https://learn.microsoft.com/azure/architecture/reference-architectures/containers/aks-multi-region) and [Traffic Manager endpoint monitoring](https://learn.microsoft.com/azure/traffic-manager/traffic-manager-monitoring)
+
+## Terraform resource group migration
+
+Earlier versions of this starter assigned both regional resource groups the same subscription-wide name. The primary name and Terraform addresses are preserved. The default secondary name is now `rg-aks-cross-region-secondary-<environment>`. Set `secondary_resource_group_name` when an existing estate already uses a distinct secondary group name, and import that group at `azurerm_resource_group.secondary` if needed.
+
+Before upgrading a partially applied stack, back up the state and compare the Azure IDs reported by `terraform state show azurerm_resource_group.primary` and `terraform state show azurerm_resource_group.secondary`. If both addresses track the same Azure group, keep the primary address and detach the duplicate secondary state entry using `terraform state rm azurerm_resource_group.secondary`. This state operation leaves the Azure group intact. Review the next plan for creation of the distinct secondary group. Moving a cluster out of the original group through Terraform can require replacement. Migrate its application and data before that replacement and verify the primary group is retained.
+
+The normal Terraform suite tests both region names, explicit overrides, opt-out and Traffic Manager priorities. `python tests/check_registry_access.py --terraform <executable> --plugin-dir <offline-provider-mirror>` checks both registry authorization modes and both kubelet principals against synthetic ARM responses.

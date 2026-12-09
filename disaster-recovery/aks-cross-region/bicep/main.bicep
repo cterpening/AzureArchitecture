@@ -7,6 +7,34 @@ param workload string = 'aks-dr'
 param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 
+@description('Create both AKS clusters, their system node pools, registry access and cluster diagnostics. Existing foundation deployments opt in explicitly.')
+param deployClusters bool = false
+
+@description('System pool size per region. The default matches the three-zone Terraform deployment.')
+@minValue(1)
+@maxValue(100)
+param systemNodeCount int = 3
+
+param systemNodeSize string = 'Standard_D4s_v3'
+
+@description('Availability zones supported by the selected VM size in both regions. Use an empty array for a regional pool.')
+param systemPoolZones string[] = ['1', '2', '3']
+
+type IngressTargets = {
+  @minLength(1)
+  primary: string
+  @minLength(1)
+  secondary: string
+}
+
+@description('Optional public application ingress DNS names after the workloads are serving HTTPS /health in both clusters.')
+param ingressTargets IngressTargets?
+
+var regions = [
+  { role: 'primary', location: locationPrimary }
+  { role: 'secondary', location: locationSecondary }
+]
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -127,6 +155,79 @@ resource diagTm 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
     ]
   }
 }
+
+resource clusters 'Microsoft.ContainerService/managedClusters@2025-07-01' = [for region in regions: if (deployClusters) {
+  name: 'aks-${workload}-${region.role}-${environment}'
+  location: region.location
+  tags: tags
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${uid.id}': {}
+    }
+  }
+  properties: {
+    dnsPrefix: '${workload}-${region.role}'
+    enableRBAC: true
+    agentPoolProfiles: [
+      {
+        name: 'systempool'
+        mode: 'System'
+        count: systemNodeCount
+        vmSize: systemNodeSize
+        osType: 'Linux'
+        osSKU: 'AzureLinux3'
+        type: 'VirtualMachineScaleSets'
+        availabilityZones: systemPoolZones
+      }
+    ]
+    networkProfile: {
+      networkPlugin: 'azure'
+      networkPluginMode: 'overlay'
+      loadBalancerSku: 'standard'
+      outboundType: 'loadBalancer'
+    }
+  }
+}]
+
+// Read the registry's configured authorization mode without changing its existing permissions.
+resource registryAuthorization 'Microsoft.ContainerRegistry/registries@2025-11-01' existing = {
+  name: acr.name
+}
+
+module registryPull './registry-pull.bicep' = [for (region, i) in regions: if (deployClusters) {
+  name: 'aks-pull-${region.role}-${uniqueString(acr.id, clusters[i].id)}'
+  params: {
+    registryName: acr.name
+    useAbac: registryAuthorization.properties.?roleAssignmentMode == 'AbacRepositoryPermissions'
+    kubeletPrincipalId: clusters[i]!.properties.identityProfile.kubeletidentity.objectId
+  }
+}]
+
+resource clusterDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = [for (region, i) in regions: if (deployClusters) {
+  name: 'diag-aks-${region.role}'
+  scope: clusters[i]
+  properties: {
+    workspaceId: law.id
+    logs: [
+      { category: 'kube-apiserver', enabled: true }
+      { category: 'kube-controller-manager', enabled: true }
+    ]
+    metrics: [
+      { category: 'AllMetrics', enabled: true }
+    ]
+  }
+}]
+
+resource routes 'Microsoft.Network/trafficManagerProfiles/externalEndpoints@2022-04-01' = [for (region, i) in regions: if (deployClusters && ingressTargets != null) {
+  parent: tm
+  name: region.role
+  properties: {
+    priority: i + 1
+    target: region.role == 'primary' ? ingressTargets!.primary : ingressTargets!.secondary
+    endpointStatus: 'Enabled'
+  }
+}]
 
 output acrLoginServer string = acr.properties.loginServer
 output tmFqdn string = tm.properties.dnsConfig.fqdn

@@ -1,0 +1,10 @@
+data "azapi_resource" "registry_access" {
+  resource_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.ContainerRegistry/registries/testregistry"
+}
+
+data "azapi_resource" "cluster_access" {
+  for_each = {
+    primary   = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.ContainerService/managedClusters/primary"
+    secondary = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.ContainerService/managedClusters/secondary"
+  }
+}

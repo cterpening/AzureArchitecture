@@ -42,3 +42,20 @@ variable "workload" {
   type    = string
   default = "aks-dr"
 }
+
+variable "secondary_resource_group_name" {
+  description = "Existing estate override for the distinct secondary resource group name."
+  type        = string
+  default     = null
+}
+
+variable "ingress_targets" {
+  description = "Public ingress hostnames serving the application's HTTPS /health route in both regions."
+  type        = object({ primary = string, secondary = string })
+  default     = null
+
+  validation {
+    condition     = var.ingress_targets == null ? true : alltrue([for hostname in values(var.ingress_targets) : length(trimspace(hostname)) > 0])
+    error_message = "Supply both regional ingress hostnames, or omit ingress_targets."
+  }
+}

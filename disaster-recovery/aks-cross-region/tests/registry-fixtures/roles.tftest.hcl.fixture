@@ -1,0 +1,58 @@
+mock_provider "azurerm" {}
+mock_provider "azapi" {}
+
+run "LegacyRegistryPermissions" {
+  command = plan
+
+  override_data {
+    target = data.azapi_resource.registry_access
+    values = { output = "{\"properties\":{\"roleAssignmentMode\":\"LegacyRegistryPermissions\"}}" }
+  }
+
+  override_data {
+    target = data.azapi_resource.cluster_access["primary"]
+    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000001\"}}}}" }
+  }
+
+  override_data {
+    target = data.azapi_resource.cluster_access["secondary"]
+    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000002\"}}}}" }
+  }
+
+  assert {
+    condition = (
+      azurerm_role_assignment.kubelet_pull["primary"].principal_id == "00000000-0000-0000-0000-000000000001" &&
+      azurerm_role_assignment.kubelet_pull["secondary"].principal_id == "00000000-0000-0000-0000-000000000002" &&
+      alltrue([for assignment in azurerm_role_assignment.kubelet_pull : assignment.role_definition_name == "AcrPull"])
+    )
+    error_message = "Grant the registry-mode-compatible role to the two separate kubelet identities."
+  }
+}
+
+run "AbacRepositoryPermissions" {
+  command = plan
+
+  override_data {
+    target = data.azapi_resource.registry_access
+    values = { output = "{\"properties\":{\"roleAssignmentMode\":\"AbacRepositoryPermissions\"}}" }
+  }
+
+  override_data {
+    target = data.azapi_resource.cluster_access["primary"]
+    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000001\"}}}}" }
+  }
+
+  override_data {
+    target = data.azapi_resource.cluster_access["secondary"]
+    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000002\"}}}}" }
+  }
+
+  assert {
+    condition = (
+      azurerm_role_assignment.kubelet_pull["primary"].principal_id == "00000000-0000-0000-0000-000000000001" &&
+      azurerm_role_assignment.kubelet_pull["secondary"].principal_id == "00000000-0000-0000-0000-000000000002" &&
+      alltrue([for assignment in azurerm_role_assignment.kubelet_pull : assignment.role_definition_name == "Container Registry Repository Reader"])
+    )
+    error_message = "Grant the registry-mode-compatible role to the two separate kubelet identities."
+  }
+}
