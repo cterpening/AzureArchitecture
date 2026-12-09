@@ -1,6 +1,8 @@
 # Document intelligence ingestion infrastructure
 
-The Terraform and Bicep starters provision separate private `documents` and `results` blob containers, Document Intelligence, Azure OpenAI, Azure AI Search, and a purge-protected Key Vault. The search and Document Intelligence service identities receive Storage Blob Data Reader on the storage account. Optional diagnostics export logs and metrics from Search, Document Intelligence and OpenAI to Log Analytics. An ingestion workload must still call the services, persist its results and populate the search index. It needs its own authentication and data-plane permissions.
+The Terraform and Bicep starters provision separate private `documents` and `results` blob containers, Document Intelligence, Azure OpenAI, Azure AI Search, and a purge-protected Key Vault. The search and Document Intelligence service identities receive Storage Blob Data Reader on the storage account. Optional diagnostics export logs and metrics from Search, Document Intelligence and OpenAI to Log Analytics. For the baseline, an ingestion workload must still call the services, persist its results and populate the search index. It needs its own authentication and data-plane permissions.
+
+The [optional emailed-PDF workflow](PDF_MAIL.md) supplies Outlook intake, per-page Document Intelligence processing and a Cosmos DB index.
 
 ## Terraform
 

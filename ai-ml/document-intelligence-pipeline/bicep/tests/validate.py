@@ -6,13 +6,15 @@ import shutil
 import subprocess
 import tempfile
 
+from mail_checks import check_mail
+
 ROOT = Path(__file__).resolve().parents[1]
 SUBSCRIPTION = "00000000-0000-0000-0000-000000000001"
 
 
-def snapshot(cli, work, inputs):
+def snapshot(cli, work, inputs, entry="main.bicep"):
     params = work / "case.bicepparam"
-    params.write_text("using './main.bicep'\n" + inputs, encoding="utf-8")
+    params.write_text(f"using './{entry}'\n" + inputs, encoding="utf-8")
     subprocess.run([cli, "snapshot", str(params), "--mode", "overwrite", "--location", "eastus2",
                     "--resource-group", "rg-local", "--subscription-id", SUBSCRIPTION], check=True)
     result = json.loads((work / "case.snapshot.json").read_text(encoding="utf-8-sig"))
@@ -65,9 +67,13 @@ def main():
     parser.add_argument("--bicep", default="bicep")
     cli = parser.parse_args().bicep
     with tempfile.TemporaryDirectory() as directory:
-        work = Path(directory)
+        work = Path(directory) / "bicep"
+        work.mkdir()
+        shutil.copytree(ROOT.parent / "workflows", work.parent / "workflows")
+        shutil.copyfile(ROOT / "mail-forms.bicep", work / "mail-forms.bicep")
         shutil.copyfile(ROOT / "main.bicep", work / "main.bicep")
         verify(cli, work)
+        check_mail(cli, work, snapshot)
     print("Bicep deployment contract passed.")
 
 

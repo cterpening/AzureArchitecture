@@ -1,0 +1,6 @@
+azure-functions==2.4.0
+azure-ai-documentintelligence==1.0.2
+azure-storage-blob==12.31.1
+azure-cosmos==4.17.1
+azure-identity==1.27.1
+pypdf==7.3.1

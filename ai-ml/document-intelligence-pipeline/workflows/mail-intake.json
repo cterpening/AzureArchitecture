@@ -1,0 +1,138 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "type": "Object"
+    },
+    "trustedSender": {
+      "type": "String"
+    },
+    "blobEndpoint": {
+      "type": "String"
+    }
+  },
+  "triggers": {
+    "Mailbox": {
+      "type": "ApiConnectionNotification",
+      "splitOn": "@triggerBody()?['value']",
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['office365']['connectionId']"
+          }
+        },
+        "fetch": {
+          "method": "get",
+          "pathTemplate": {
+            "template": "/v3/Mail/OnNewEmail"
+          },
+          "queries": {
+            "folderPath": "Inbox",
+            "fetchOnlyWithAttachment": true,
+            "importance": "Any",
+            "from": "@parameters('trustedSender')",
+            "includeAttachments": false
+          }
+        },
+        "subscribe": {
+          "method": "post",
+          "pathTemplate": {
+            "template": "/GraphMailSubscriptionPoke/$subscriptions"
+          },
+          "queries": {
+            "folderPath": "Inbox",
+            "fetchOnlyWithAttachment": true,
+            "importance": "Any",
+            "from": "@parameters('trustedSender')"
+          },
+          "body": {
+            "NotificationUrl": "@listCallbackUrl()"
+          }
+        }
+      },
+      "conditions": [
+        {
+          "expression": "@equals(toLower(coalesce(triggerBody()?['from'], '')), toLower(parameters('trustedSender')))"
+        }
+      ],
+      "runtimeConfiguration": {
+        "secureData": {
+          "properties": [
+            "outputs"
+          ]
+        }
+      }
+    }
+  },
+  "actions": {
+    "Attachments": {
+      "type": "Foreach",
+      "foreach": "@triggerBody()?['attachments']",
+      "runtimeConfiguration": {
+        "concurrency": {
+          "repetitions": 1
+        }
+      },
+      "actions": {
+        "Pdf": {
+          "type": "If",
+          "expression": "@and(not(equals(item()?['isInline'], true)), endsWith(toLower(coalesce(item()?['name'], '')), '.pdf'), greater(item()?['size'], 0), lessOrEquals(item()?['size'], 8388608))",
+          "actions": {
+            "Fetch": {
+              "type": "ApiConnection",
+              "inputs": {
+                "host": {
+                  "connection": {
+                    "name": "@parameters('$connections')['office365']['connectionId']"
+                  }
+                },
+                "method": "get",
+                "path": "/codeless/v1.0/me/messages/@{encodeURIComponent(triggerBody()?['id'])}/attachments/@{encodeURIComponent(item()?['id'])}"
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs",
+                    "outputs"
+                  ]
+                }
+              }
+            },
+            "Store": {
+              "type": "Http",
+              "runAfter": {
+                "Fetch": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "method": "PUT",
+                "uri": "@concat(parameters('blobEndpoint'), 'pdf-inbox/', guid(), '.pdf')",
+                "headers": {
+                  "Content-Type": "application/pdf",
+                  "x-ms-version": "2023-11-03",
+                  "x-ms-blob-type": "BlockBlob"
+                },
+                "authentication": {
+                  "type": "ManagedServiceIdentity",
+                  "audience": "https://storage.azure.com/"
+                },
+                "body": "@base64ToBinary(body('Fetch')?['contentBytes'])"
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs",
+                    "outputs"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {}
+}

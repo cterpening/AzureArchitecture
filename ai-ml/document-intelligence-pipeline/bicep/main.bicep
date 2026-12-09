@@ -143,3 +143,19 @@ output documentIntelligenceEndpoint string = accounts[0].properties.endpoint
 output openaiEndpoint string = accounts[1].properties.endpoint
 output searchServiceName string = search.name
 output vaultUri string = vault.properties.vaultUri
+
+@description('Optional Office 365 connector, approved sender, analysis model and intake activation flag.')
+param pdfMail object?
+
+module forms 'mail-forms.bicep' = if (pdfMail != null) {
+  name: 'pdf-mail-forms'
+  params: {
+    prefix: 'forms${suffix}'
+    location: location
+    tags: resourceTags
+    analysisAccount: accounts[0].name
+    settings: pdfMail!
+  }
+  dependsOn: [accounts[0]]
+}
+output formsFunctionName string? = pdfMail == null ? null : forms!.outputs.functionName
