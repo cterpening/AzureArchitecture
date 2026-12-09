@@ -1,0 +1,698 @@
+{
+  "reviewed": "2026-12-08",
+  "scope": "The 55 original catalog IDs that lacked a recorded URL and the 18 previously unregistered directories. Introducing commits establish local history. Supporting references describe related services or concepts. A primary source requires an explicit attribution for this starter.",
+  "starters": {
+    "acr-tasks": {
+      "path": "devops/acr-tasks",
+      "evidence_file": "devops/acr-tasks/README.md",
+      "first_commit_containing_file": "8afb4e68ca46bcee484904f4d3938ba068e4fd6a",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "ai-ml-ai-foundry-llm-fine-tuning": {
+      "path": "ai-ml/ai-foundry-llm-fine-tuning",
+      "evidence_file": "ai-ml/ai-foundry-llm-fine-tuning/README.md",
+      "first_commit_containing_file": "3f3a7c0f8a0c5087eba7629a7cb561e5ec5b62d3",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/fine-tuning",
+        "https://learn.microsoft.com/en-us/azure/ai-studio/concepts/ai-resources"
+      ]
+    },
+    "ai-ml-aml-batch-inference": {
+      "path": "ai-ml/aml-batch-inference",
+      "evidence_file": "ai-ml/aml-batch-inference/README.md",
+      "first_commit_containing_file": "73b02b1640d3fe7f9fafb2a78ecf446ff57ab593",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
+        "https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-batch-endpoint"
+      ]
+    },
+    "apim-event-grid-fanout": {
+      "path": "integration/apim-event-grid-fanout",
+      "evidence_file": "integration/apim-event-grid-fanout/README.md",
+      "first_commit_containing_file": "c43c7efd1679e2bf41a109cdbb46b09c85555a44",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "apim-internal-vnet": {
+      "path": "networking/apim-internal-vnet",
+      "evidence_file": "networking/apim-internal-vnet/README.md",
+      "first_commit_containing_file": "ba616e9d799651a877c4b540028d30a09c2fc6b2",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/api-management/api-management-using-with-internal-vnet"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "arc-data-services": {
+      "path": "hybrid/arc-data-services",
+      "evidence_file": "hybrid/arc-data-services/README.md",
+      "first_commit_containing_file": "43c7c30b828af813abb6634ac5de296fc0b62217",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-arc/data/overview",
+        "https://learn.microsoft.com/en-us/azure/azure-arc/data/create-data-controller-indirect-cli",
+        "https://learn.microsoft.com/en-us/azure/azure-arc/data/managed-instance-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "availability-zones": {
+      "path": "reliability/availability-zones",
+      "evidence_file": "reliability/availability-zones/README.md",
+      "first_commit_containing_file": "8ea855aa44e3f1fab74e39b53b9cedfa3c9f7d31",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-use-availability-zones",
+        "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-high-availability"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-ai-foundry": {
+      "path": "ai-ml/azure-ai-foundry",
+      "evidence_file": "ai-ml/azure-ai-foundry/README.md",
+      "first_commit_containing_file": "fea7e8294b63601f3d12ed2fa67f7fc7e6419042",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/ai-studio/what-is-ai-studio",
+        "https://learn.microsoft.com/en-us/azure/ai-studio/concepts/ai-resources",
+        "https://learn.microsoft.com/en-us/azure/ai-studio/how-to/model-catalog-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-app-service-environment": {
+      "path": "web/azure-app-service-environment",
+      "evidence_file": "web/azure-app-service-environment/README.md",
+      "first_commit_containing_file": "0ae4b688e4c8b2f88757d1873f361bac0b6d915d",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-applied-ai-services": {
+      "path": "ai-ml/azure-applied-ai-services",
+      "evidence_file": "ai-ml/azure-applied-ai-services/README.md",
+      "first_commit_containing_file": "5136483308c6260f7810476f3c0cfd93a8a7c4d5",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-attestation": {
+      "path": "security/azure-attestation",
+      "evidence_file": "security/azure-attestation/README.md",
+      "first_commit_containing_file": "e24bfb4eb509ec5f9560de99f3fc71c347d5b45d",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-backup-blobs": {
+      "path": "storage/azure-backup-blobs",
+      "evidence_file": "storage/azure-backup-blobs/README.md",
+      "first_commit_containing_file": "9d8017fa5d327158168fc399d22f0787d11c3d7c",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-confidential-computing--security-azure-confidential-computing": {
+      "path": "security/azure-confidential-computing",
+      "evidence_file": "security/azure-confidential-computing/README.md",
+      "first_commit_containing_file": "bf034095f5d0a243c62f78af4fc5c4590933bce0",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/confidential-computing/overview",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/dcv3-series",
+        "https://learn.microsoft.com/en-us/azure/attestation/overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-container-apps-jobs": {
+      "path": "compute/azure-container-apps-jobs",
+      "evidence_file": "compute/azure-container-apps-jobs/README.md",
+      "first_commit_containing_file": "348519c100ef81e79e76604a379cda995e739af4",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-container-storage": {
+      "path": "storage/azure-container-storage",
+      "evidence_file": "storage/azure-container-storage/README.md",
+      "first_commit_containing_file": "12a4e783965669bce062d2d5e7fe2c3543541d2d",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/storage/container-storage/container-storage-introduction",
+        "https://learn.microsoft.com/en-us/azure/storage/container-storage/use-container-storage-with-managed-disks",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/lsv3-series"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-cosmosdb-cassandra": {
+      "path": "database/azure-cosmosdb-cassandra",
+      "evidence_file": "database/azure-cosmosdb-cassandra/README.md",
+      "first_commit_containing_file": "422c57d3f6dead648c0ac9a4d15d56d2f23d1dbe",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-dashboard": {
+      "path": "devops/azure-dashboard",
+      "evidence_file": "devops/azure-dashboard/README.md",
+      "first_commit_containing_file": "6a51433eab38555e254c89e51542c30c83718585",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-data-explorer": {
+      "path": "data/azure-data-explorer",
+      "evidence_file": "data/azure-data-explorer/README.md",
+      "first_commit_containing_file": "4930f03dee15dc76ce96bfa983c6c6ef16fb8b0a",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b",
+      "variant_note": "An earlier starter shared this directory. Its README references do not establish this catalog variant's source.",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/architecture/browse/"
+      ]
+    },
+    "azure-ddos-ip-protection": {
+      "path": "security/azure-ddos-ip-protection",
+      "evidence_file": "security/azure-ddos-ip-protection/README.md",
+      "first_commit_containing_file": "a561e4dc0df3efa4880caad1ccbfab0a0d1e1f81",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-digital-twins": {
+      "path": "compute/azure-digital-twins",
+      "evidence_file": "compute/azure-digital-twins/README.md",
+      "first_commit_containing_file": "49cd00de7efe683f727f4cf52279b5dddc5686bb",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-elastic-san": {
+      "path": "storage/azure-elastic-san",
+      "evidence_file": "storage/azure-elastic-san/README.md",
+      "first_commit_containing_file": "66e3ff6f4ab53fa7f3da5d89db7fb6f39c98e83b",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-introduction",
+        "https://learn.microsoft.com/en-us/azure/storage/container-storage/use-container-storage-with-elastic-san",
+        "https://learn.microsoft.com/en-us/azure/storage/elastic-san/elastic-san-networking"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-file-sync": {
+      "path": "storage/azure-file-sync",
+      "evidence_file": "storage/azure-file-sync/README.md",
+      "first_commit_containing_file": "b2b87edf21c4933a92934f71553bce18f1b4c6ef",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-firewall-manager": {
+      "path": "networking/azure-firewall-manager",
+      "evidence_file": "networking/azure-firewall-manager/README.md",
+      "first_commit_containing_file": "cd4e06bd85259e5fbee92edc5ab612f51b0963fe",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-front-door-cdn": {
+      "path": "web/azure-front-door-cdn",
+      "evidence_file": "web/azure-front-door-cdn/README.md",
+      "first_commit_containing_file": "e3c7c8d2b7145dd2922aae2c6f619f729cbfdeae",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-kubernetes-fleet": {
+      "path": "compute/azure-kubernetes-fleet",
+      "evidence_file": "compute/azure-kubernetes-fleet/README.md",
+      "first_commit_containing_file": "4b586eaddad1cd548493dfe96906cdd87fdc88ca",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-load-testing": {
+      "path": "devops/azure-load-testing-new",
+      "evidence_file": "devops/azure-load-testing-new/README.md",
+      "first_commit_containing_file": "179e2d873bf2e168758fdefeba65a49f5d98ffd0",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-logic-apps-consumption": {
+      "path": "integration/azure-logic-apps-consumption",
+      "evidence_file": "integration/azure-logic-apps-consumption/README.md",
+      "first_commit_containing_file": "7f2b999b97c9a9ddb050e5b78a7a91c538de4382",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-machine-learning-studio": {
+      "path": "ai-ml/azure-machine-learning-studio",
+      "evidence_file": "ai-ml/azure-machine-learning-studio/README.md",
+      "first_commit_containing_file": "fb1fbeff44458c99ce6ac73c705ee1936221cf2c",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-managed-grafana": {
+      "path": "devops/azure-managed-grafana",
+      "evidence_file": "devops/azure-managed-grafana/README.md",
+      "first_commit_containing_file": "11054e1487c8f37f6e00fa4d998149dde09ca203",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-monitor-logs": {
+      "path": "devops/azure-monitor-logs",
+      "evidence_file": "devops/azure-monitor-logs/README.md",
+      "first_commit_containing_file": "f2025f307fab6e75e5cabe3922d305c04b151d6a",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-notification-hubs": {
+      "path": "integration/azure-notification-hubs",
+      "evidence_file": "integration/azure-notification-hubs/README.md",
+      "first_commit_containing_file": "46fbbba7fe35a4bab90f3175d2885136527c1315",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-openai-embeddings": {
+      "path": "ai-ml/azure-openai-embeddings",
+      "evidence_file": "ai-ml/azure-openai-embeddings/README.md",
+      "first_commit_containing_file": "78a2f596c39475d40aa1e1f5bae39392676de4fc",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-operator-nexus": {
+      "path": "industry/azure-operator-nexus",
+      "evidence_file": "industry/azure-operator-nexus/README.md",
+      "first_commit_containing_file": "99e2f2305359232070bcc99eb07d1f3de61ceb14",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index",
+        "https://learn.microsoft.com/en-us/azure/operator-nexus/overview",
+        "https://learn.microsoft.com/en-us/azure/operator-nexus/concepts-network-fabric"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-payment-hsm": {
+      "path": "security/azure-payment-hsm",
+      "evidence_file": "security/azure-payment-hsm/README.md",
+      "first_commit_containing_file": "c3277fbbf90f8d232269e0dd31a1124548057680",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index",
+        "https://learn.microsoft.com/en-us/azure/payment-hsm/overview",
+        "https://learn.microsoft.com/en-us/azure/payment-hsm/create-payment-hsm"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-policy-initiatives": {
+      "path": "governance/azure-policy-initiatives",
+      "evidence_file": "governance/azure-policy-initiatives/README.md",
+      "first_commit_containing_file": "d633c0c2c13850e6363f4eb9bd22f74454208ca7",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-postgresql-geo-redundant": {
+      "path": "database/azure-postgresql-geo-redundant",
+      "evidence_file": "database/azure-postgresql-geo-redundant/README.md",
+      "first_commit_containing_file": "219553ce23041ab8e29db38a1e2a359d0529b731",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-red-hat-openshift": {
+      "path": "compute/azure-red-hat-openshift",
+      "evidence_file": "compute/azure-red-hat-openshift/README.md",
+      "first_commit_containing_file": "6d9a5460c97ab2184702a9d7051ed1a23a670d7b",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/openshift/intro-openshift",
+        "https://learn.microsoft.com/en-us/azure/openshift/support-lifecycle",
+        "https://learn.microsoft.com/en-us/azure/openshift/howto-upgrade",
+        "https://learn.microsoft.com/en-us/cli/azure/aro#az-aro-get-versions"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b",
+      "variant_note": "An earlier starter shared this directory. Its README references do not establish this catalog variant's source."
+    },
+    "azure-sentinel": {
+      "path": "security/azure-sentinel",
+      "evidence_file": "security/azure-sentinel/README.md",
+      "first_commit_containing_file": "54d7c492f8d5660363225ab0204693f5fd90e1e6",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-service-bus-geo-dr": {
+      "path": "integration/azure-service-bus-geo-dr",
+      "evidence_file": "integration/azure-service-bus-geo-dr/README.md",
+      "first_commit_containing_file": "aaf4968a039e57cc931aa866890b042d44a55f41",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-spring-apps": {
+      "path": "compute/azure-spring-apps",
+      "evidence_file": "compute/azure-spring-apps/README.md",
+      "first_commit_containing_file": "6dcb05357523d6b795962d1a7da86c6996e0c209",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-sql-managed-instance-auto": {
+      "path": "database/azure-sql-managed-instance-auto",
+      "evidence_file": "database/azure-sql-managed-instance-auto/README.md",
+      "first_commit_containing_file": "4668e12644d999ed2b8aa7d337d74d8e859e6dfd",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-static-web-apps-api": {
+      "path": "web/azure-static-web-apps-api",
+      "evidence_file": "web/azure-static-web-apps-api/README.md",
+      "first_commit_containing_file": "1fb7e51c5719ade64630b77a3bd0226b367128ea",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-storage-account-secure": {
+      "path": "storage/azure-storage-account-secure",
+      "evidence_file": "storage/azure-storage-account-secure/README.md",
+      "first_commit_containing_file": "f072b9b6521dff9d178c5008b602e2bed7320734",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-tags-governance": {
+      "path": "governance/azure-tags-governance",
+      "evidence_file": "governance/azure-tags-governance/README.md",
+      "first_commit_containing_file": "1a9cbf87acd0cccb9b6257182bc24448b5303959",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "azure-vmware-solution": {
+      "path": "hybrid/azure-vmware-solution",
+      "evidence_file": "hybrid/azure-vmware-solution/README.md",
+      "first_commit_containing_file": "660e1ca3912ed46fe028ddb02b62ccb65b830295",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/architecture/browse/",
+        "https://learn.microsoft.com/en-us/azure/azure-vmware/introduction",
+        "https://learn.microsoft.com/en-us/azure/azure-vmware/concepts-networking",
+        "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b",
+      "variant_note": "An earlier starter shared this directory. Its README references do not establish this catalog variant's source."
+    },
+    "backup-vms": {
+      "path": "disaster-recovery/backup-vms",
+      "evidence_file": "disaster-recovery/backup-vms/README.md",
+      "first_commit_containing_file": "2926314bedcc531f857138a69f8501cae4bbe679",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction",
+        "https://learn.microsoft.com/en-us/azure/backup/backup-azure-recovery-services-vault-overview",
+        "https://learn.microsoft.com/en-us/azure/backup/backup-azure-manage-vms"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "cyclecloud-slurm": {
+      "path": "hpc/cyclecloud-slurm",
+      "evidence_file": "hpc/cyclecloud-slurm/README.md",
+      "first_commit_containing_file": "64f0bf999fdf713129c0be1dc7740b642b36aca9",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/cyclecloud/overview",
+        "https://learn.microsoft.com/en-us/azure/cyclecloud/slurm",
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/hbv3-series"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "data-databricks-modern-analytics": {
+      "path": "data/databricks-modern-analytics",
+      "evidence_file": "data/databricks-modern-analytics/README.md",
+      "first_commit_containing_file": "22a7fb9b6ae240f5772c75c34cc42d85c77b89de",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/",
+        "https://learn.microsoft.com/en-us/azure/databricks/"
+      ]
+    },
+    "data-etl-data-factory-synapse": {
+      "path": "data/etl-data-factory-synapse",
+      "evidence_file": "data/etl-data-factory-synapse/README.md",
+      "first_commit_containing_file": "bad909c222507e041be707c9cb2f9c1fb0f9080b",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/data-factory/",
+        "https://learn.microsoft.com/en-us/azure/synapse-analytics/",
+        "https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+      ]
+    },
+    "data-fabric-real-time-analytics": {
+      "path": "data/fabric-real-time-analytics",
+      "evidence_file": "data/fabric-real-time-analytics/README.md",
+      "first_commit_containing_file": "c8500f2fa0203c21b5700265e82c68437e5eef13",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/fabric/",
+        "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/",
+        "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview"
+      ]
+    },
+    "data-synapse-link-cosmos": {
+      "path": "data/synapse-link-cosmos",
+      "evidence_file": "data/synapse-link-cosmos/README.md",
+      "first_commit_containing_file": "92b906430c240f1d1715ec7879d778565f7af55e",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link"
+      ]
+    },
+    "database-cosmos-mongodb": {
+      "path": "database/cosmos-mongodb",
+      "evidence_file": "database/cosmos-mongodb/README.md",
+      "first_commit_containing_file": "6856b14dd74b81fd3705c8fa09f4b8db7143a9cd",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction"
+      ]
+    },
+    "database-mysql-flexible-ha": {
+      "path": "database/mysql-flexible-ha",
+      "evidence_file": "database/mysql-flexible-ha/README.md",
+      "first_commit_containing_file": "dc6137c31295ae7e699e48072b5aced376d571e6",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-high-availability"
+      ]
+    },
+    "database-sql-database-security-module": {
+      "path": "database/sql-database-security-module",
+      "evidence_file": "database/sql-database-security-module/bicep/main.bicep",
+      "first_commit_containing_file": "c4f8e9eeb3d56accf3c9c64e99b272258120ca93",
+      "disposition": "external_origin_unverified"
+    },
+    "defender-for-containers": {
+      "path": "security/defender-for-containers",
+      "evidence_file": "security/defender-for-containers/README.md",
+      "first_commit_containing_file": "b1ca265512d9f1de0d0f60ea9cd83bbd7b0d6b49",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "devtest-labs": {
+      "path": "devops/devtest-labs",
+      "evidence_file": "devops/devtest-labs/README.md",
+      "first_commit_containing_file": "84fb60dffcf36176a613a7233e7cd9fc72b85433",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "disaster-recovery-aks-cross-region": {
+      "path": "disaster-recovery/aks-cross-region",
+      "evidence_file": "disaster-recovery/aks-cross-region/README.md",
+      "first_commit_containing_file": "16ca1e83cc59a87742e09589c7e7e76bc801c60d",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/aks/operator-best-practices-multi-region",
+        "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-geo-replication"
+      ]
+    },
+    "disaster-recovery-sql-auto-failover": {
+      "path": "disaster-recovery/sql-auto-failover",
+      "evidence_file": "disaster-recovery/sql-auto-failover/README.md",
+      "first_commit_containing_file": "17c45914456efe480f8665a437cb7a6c850cd988",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-sql/database/auto-failover-group-overview",
+        "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview"
+      ]
+    },
+    "entra-external-id": {
+      "path": "security/entra-external-id",
+      "evidence_file": "security/entra-external-id/README.md",
+      "first_commit_containing_file": "661dfd879b75b49347fa9c40efd91f2acf26e7d2",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview",
+        "https://learn.microsoft.com/en-us/azure/active-directory-b2c/user-flow-overview",
+        "https://learn.microsoft.com/en-us/azure/active-directory-b2c/custom-policy-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "integration-event-hubs-functions-performance": {
+      "path": "integration/event-hubs-functions-performance",
+      "evidence_file": "integration/event-hubs-functions-performance/README.md",
+      "first_commit_containing_file": "cd16d416ddcae605bf9bab80a888df3aa66f24c9",
+      "disposition": "repository_custom",
+      "catalog_id_introduced_commit": "cd16d416ddcae605bf9bab80a888df3aa66f24c9"
+    },
+    "microsoft-defender-for-cloud": {
+      "path": "security/microsoft-defender-for-cloud",
+      "evidence_file": "security/microsoft-defender-for-cloud/README.md",
+      "first_commit_containing_file": "cf8ff6da2ce7018a25ae44084743c3c5004c44e0",
+      "disposition": "external_origin_unverified",
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "multi-region-active-active": {
+      "path": "reliability/multi-region-active-active",
+      "evidence_file": "reliability/multi-region-active-active/README.md",
+      "first_commit_containing_file": "70756e19d79f1256424241e02217c419bf81f1e4",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region",
+        "https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods",
+        "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-app-service"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "networking-network-security-module": {
+      "path": "networking/network-security-module",
+      "evidence_file": "networking/network-security-module/ARCHITECTURE_part1.md",
+      "first_commit_containing_file": "5f099340d5ddc6b43474f0255576724fd7f1785a",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-overview"
+      ]
+    },
+    "private-endpoint-hub": {
+      "path": "networking/private-endpoint-hub",
+      "evidence_file": "networking/private-endpoint-hub/README.md",
+      "first_commit_containing_file": "a3fbfd5b24e38a0c5da5c6aca22d0e20352e6e0a",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns",
+        "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview",
+        "https://learn.microsoft.com/en-us/azure/architecture/networking/hub-spoke-vwan-architecture"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "reliability-deployment-stamps": {
+      "path": "reliability/deployment-stamps",
+      "evidence_file": "reliability/deployment-stamps/README.md",
+      "first_commit_containing_file": "f90e744bda5f04cf45ae7449d19fdb6d5869f4c5",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/traffic-manager/",
+        "https://learn.microsoft.com/en-us/azure/app-service/manage-scale-up"
+      ]
+    },
+    "reliability-mission-critical-web": {
+      "path": "reliability/mission-critical-web",
+      "evidence_file": "reliability/mission-critical-web/README.md",
+      "first_commit_containing_file": "3c256ea9394642cdb1fcc8dd6bc0f9c6907c19e6",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/well-architected/reliability/",
+        "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+        "https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/tier-comparison"
+      ]
+    },
+    "security-pim": {
+      "path": "security/pim",
+      "evidence_file": "security/pim/README.md",
+      "first_commit_containing_file": "2f964b68f055f884e1b0149e495c230d226f2859",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-overview",
+        "https://learn.microsoft.com/en-us/azure/active-directory/roles/security-emergency-access",
+        "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/identity-baseline/"
+      ]
+    },
+    "security-zero-trust-access": {
+      "path": "security/zero-trust-access",
+      "evidence_file": "security/zero-trust-access/README.md",
+      "first_commit_containing_file": "b8dec2ad45c86e97f0bac7ad010fed143cfb302b",
+      "disposition": "documented_source",
+      "recorded_primary_source": "https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/security/zero-trust/azure-infrastructure-overview",
+        "https://learn.microsoft.com/en-us/azure/firewall/premium-features",
+        "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/application-gateway-before-azure-firewall"
+      ]
+    },
+    "site-recovery-avs": {
+      "path": "disaster-recovery/site-recovery-avs",
+      "evidence_file": "disaster-recovery/site-recovery-avs/README.md",
+      "first_commit_containing_file": "7c61d02f6a59ef38c8c45d085d43d974436a69a9",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/site-recovery/avs-tutorial-prepare-azure",
+        "https://learn.microsoft.com/en-us/azure/site-recovery/vmware-azure-tutorial",
+        "https://learn.microsoft.com/en-us/azure/site-recovery/vmware-azure-set-up-replication"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "sovereign-landing-zone": {
+      "path": "governance/sovereign-landing-zone",
+      "evidence_file": "governance/sovereign-landing-zone/README.md",
+      "first_commit_containing_file": "f9625019c05fee168d353b3cbcabfff141ec7907",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index",
+        "https://learn.microsoft.com/en-us/industry/sovereignty/cloud-for-sovereignty",
+        "https://learn.microsoft.com/en-us/azure/governance/landing-zones/sovereign-landing-zone-overview"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    },
+    "storage-managed-disks-zrs": {
+      "path": "storage/managed-disks-zrs",
+      "evidence_file": "storage/managed-disks-zrs/README.md",
+      "first_commit_containing_file": "6a3b9e98333f9320b2680ab1dd9f65d9f53b68f7",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy"
+      ]
+    },
+    "storage-netapp-cross-region": {
+      "path": "storage/netapp-cross-region",
+      "evidence_file": "storage/netapp-cross-region/README.md",
+      "first_commit_containing_file": "2abf2fc590d467d83f4abe9e49d98b29f128e00e",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-netapp-netappaccounts-capacitypools-metrics",
+        "https://learn.microsoft.com/en-us/azure/azure-netapp-files/cross-region-replication-introduction"
+      ]
+    },
+    "waf-governance": {
+      "path": "governance/waf-governance",
+      "evidence_file": "governance/waf-governance/README.md",
+      "first_commit_containing_file": "eb674ad110bd515ee495337dfd2871b2f16e22f4",
+      "disposition": "external_origin_unverified",
+      "supporting_references": [
+        "https://learn.microsoft.com/en-us/azure/well-architected/",
+        "https://learn.microsoft.com/en-us/azure/well-architected/assessments",
+        "https://learn.microsoft.com/en-us/azure/advisor/advisor-well-architected-review"
+      ],
+      "catalog_id_introduced_commit": "8e70792fb64deefe1ce95be19455d80356cd0c6b"
+    }
+  }
+}

@@ -5127,6 +5127,7 @@ entries:
     description: APIM Developer in Internal VNet mode with private-only gateway, no public endpoint.
     tags: [apim, internal-vnet, api-gateway, networking, terraform, bicep, caf]
   - id: private-endpoint-hub
+    source: https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network
     pattern: 250
     name: Azure Private Endpoint Hub
     category: networking
@@ -5225,3 +5226,127 @@ entries:
     description: End-to-end document ingestion pipeline using Azure AI Document Intelligence (Form Recognizer), Azure OpenAI (GPT-4o), Azure AI Search, and Key Vault with RBAC wiring and full diagnostic telemetry.
     tags: [document-intelligence, form-recognizer, openai, ai-search, pipeline, ai-ml, terraform, caf]
 # Made with Bob
+
+  - id: ai-ml-ai-foundry-llm-fine-tuning
+    name: "LLM Fine-Tuning on Azure AI Foundry"
+    category: ai-ml
+    path: ai-ml/ai-foundry-llm-fine-tuning
+    source: https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview
+
+  - id: ai-ml-aml-batch-inference
+    name: "Azure Machine Learning Batch Inference Pipeline"
+    category: ai-ml
+    path: ai-ml/aml-batch-inference
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/machine-learning-batch
+
+  - id: data-databricks-modern-analytics
+    name: "Modern Analytics with Azure Databricks"
+    category: data
+    path: data/databricks-modern-analytics
+    pattern: 263
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture
+
+  - id: data-etl-data-factory-synapse
+    name: "ETL/ELT with Azure Data Factory + Synapse Analytics"
+    category: data
+    path: data/etl-data-factory-synapse
+    pattern: 262
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl
+
+  - id: data-fabric-real-time-analytics
+    name: "Real-time Analytics with Microsoft Fabric"
+    category: data
+    path: data/fabric-real-time-analytics
+    pattern: 261
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start
+
+  - id: data-synapse-link-cosmos
+    name: "Azure Synapse Link for Cosmos DB"
+    category: data
+    path: data/synapse-link-cosmos
+    pattern: 260
+
+  - id: database-cosmos-mongodb
+    name: "Azure Cosmos DB for MongoDB"
+    category: database
+    path: database/cosmos-mongodb
+    pattern: 259
+
+  - id: database-mysql-flexible-ha
+    name: "Azure Database for MySQL HA"
+    category: database
+    path: database/mysql-flexible-ha
+    pattern: 257
+
+  - id: database-sql-database-security-module
+    name: "Azure SQL Database Security Module"
+    category: database
+    path: database/sql-database-security-module
+
+  - id: disaster-recovery-aks-cross-region
+    name: "Cross-Region AKS Disaster Recovery"
+    category: disaster-recovery
+    path: disaster-recovery/aks-cross-region
+    pattern: 267
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region
+
+  - id: disaster-recovery-sql-auto-failover
+    name: "DR for Azure SQL with Auto-Failover Groups"
+    category: disaster-recovery
+    path: disaster-recovery/sql-auto-failover
+    pattern: 266
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group
+
+  - id: networking-network-security-module
+    name: "Network Security Module"
+    category: networking
+    path: networking/network-security-module
+
+  - id: reliability-deployment-stamps
+    name: "Deployment Stamps Pattern"
+    category: reliability
+    path: reliability/deployment-stamps
+    pattern: 265
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp
+
+  - id: reliability-mission-critical-web
+    name: "Mission-Critical Baseline (Web Tier)"
+    category: reliability
+    path: reliability/mission-critical-web
+    pattern: 264
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro
+
+  - id: security-pim
+    name: "Privileged Identity Management (PIM)"
+    category: security
+    path: security/pim
+    pattern: 269
+    source: https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure
+
+  - id: security-zero-trust-access
+    name: "Zero Trust Network Access"
+    category: security
+    path: security/zero-trust-access
+    pattern: 268
+    origin: azure-architecture-center
+    source: https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here
+
+  - id: storage-managed-disks-zrs
+    name: "Azure Managed Disks ZRS"
+    category: storage
+    path: storage/managed-disks-zrs
+    pattern: 255
+
+  - id: storage-netapp-cross-region
+    name: "Azure NetApp Files Cross-Region Replication"
+    category: storage
+    path: storage/netapp-cross-region
+    pattern: 256
