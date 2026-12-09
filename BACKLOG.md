@@ -4,7 +4,7 @@ Reviewed December 9, 2026. All 279 catalogued starter folders have Terraform and
 
 ## Architecture implementation worklist
 
-The private inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 72 have a confirmed starter relationship in both languages. **134 scenarios remain**. For **99**, the review identified related code and named the missing capability. For **35**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The repository inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 72 have a confirmed starter relationship in both languages. **134 scenarios remain**. For **99**, the review identified related code and named the missing capability. For **35**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 
@@ -15,7 +15,7 @@ All 279 starters have a recorded decision for each language. 237 have a locally 
 - [x] Add pinned AVM variants for compatible workloads. Keep each starter’s commands and adoption notes in its root README.
 - [x] Run local Terraform mock plans and Bicep comparisons. Track the results for each language separately in the catalog.
 - [x] Export available variants and their verification status for the reviewed public mappings. [Site coverage contract](catalog/site-coverage.md)
-- [ ] After the starter repository becomes public, publish the updated coverage asset and add GitHub README links for reviewed mappings on the companion site. Hub-spoke is the first mapping. [Publication steps](catalog/site-coverage.md#github-links-after-the-repository-becomes-public)
+- [x] Published the starter repository and linked the Hub-spoke README from the featured card and searchable roadmap. Verified both links while signed out. [Live starter card](https://cterpening.github.io/azure-architecture-starter-site/#hub-spoke-starter) · [Adding reviewed mappings](catalog/site-coverage.md#github-starter-links)
 
 ## Terraform provider upgrades
 

@@ -2,7 +2,9 @@
 
 > **Built with [IBM Bob](https://www.ibm.com/products/ibm-bob)** — the majority of the implementations, documentation, IaC validation, and tracking in this repository were generated and maintained by IBM Bob, an AI software engineering assistant. Bob scaffolded each pattern, wrote and validated Terraform and Bicep, authored README and ARCHITECTURE docs, and managed all Git commits end-to-end with minimal human intervention.
 
-This repository contains Azure infrastructure starters in Terraform and Bicep. All 279 starter folders have both Terraform and Bicep entry points and are registered under 287 private catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 206 architecture scenarios, 72 have a confirmed starter relationship and 134 have an identified implementation gap.
+This repository contains Azure infrastructure starters in Terraform and Bicep. All 279 starter folders have both Terraform and Bicep entry points and are registered under 287 catalog IDs. The article inventory tracks 505 Microsoft Learn pages. Of 206 architecture scenarios, 72 have a confirmed starter relationship and 134 have an identified implementation gap.
+
+Browse the [companion site](https://cterpening.github.io/azure-architecture-starter-site/) for reviewed starter links alongside their Microsoft Learn architecture articles.
 
 The [Architecture Center coverage table](catalog/architecture-center-coverage.md) lists each concrete architecture, its Terraform and Bicep entry status, and remaining implementation gaps. The [full inventory](catalog/architecture-center-inventory.json) also includes the guidance pages from Microsoft Learn, source redirects, per-language implementation evidence, and unresolved historical sources.
 
@@ -23,7 +25,7 @@ Of the 279 starters, 237 have a locally verified Azure Verified Modules alternat
 
 ## Refreshing an existing starter
 
-Follow the [starter refresh runbook and validation checklist](STARTER_VALIDATION.md) for the Terraform and Bicep pair. It covers how to split the work across Codex sessions, run checks, document evidence, and land verified changes on private `main`. Use [the backlog](BACKLOG.md) for gaps and blocked work.
+Follow the [starter refresh runbook and validation checklist](STARTER_VALIDATION.md) for the Terraform and Bicep pair. It covers how to split the work across Codex sessions, run checks, document evidence, and land verified changes on `main`. Use [the backlog](BACKLOG.md) for gaps and blocked work.
 
 ## Folder Convention
 

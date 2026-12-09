@@ -25,6 +25,7 @@ $records = foreach ($m in $spec.mappings | Sort-Object id) {
     $formats = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $related = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     $statuses = @{}
+    $starters = [ordered]@{}
     foreach ($id in $m.catalog_ids) {
         if (-not $catalog.ContainsKey($id) -or -not $related.Add($id)) { throw 'Unknown or duplicate catalog ID.' }
         $entry = $catalog[$id]
@@ -35,6 +36,15 @@ $records = foreach ($m in $spec.mappings | Sort-Object id) {
         $source = $entry.Source
         if ($entry.Slug -cnotmatch '^[a-z0-9_-]+(?:/[a-z0-9_-]+)+$') { throw 'Unsafe catalog folder.' }
         $folder = Join-Path $root $entry.Slug
+        if (-not $starters.Contains($entry.Slug)) {
+            if (-not (Test-Path -LiteralPath (Join-Path $folder 'README.md') -PathType Leaf)) {
+                throw 'A mapped starter requires a README.md.'
+            }
+            $starters[$entry.Slug] = [ordered]@{
+                name = $entry.Name
+                url = "https://github.com/cterpening/AzureArchitecture/blob/main/$($entry.Slug)/README.md"
+            }
+        }
         $found = $false
         foreach ($variant in $entryFiles.Keys) {
             $recorded = $entry.Verification.ContainsKey($variant)
@@ -53,12 +63,18 @@ $records = foreach ($m in $spec.mappings | Sort-Object id) {
         if (-not $found) { throw 'A mapped variant has no recognized entry file.' }
     }
     if (-not $urls.Add($source)) { throw 'A Microsoft article cannot have two public IDs.' }
-    # This literal is the entire public contract. Never serialize catalog rows,
-    # paths, internal notes, or diagnostic output into a public asset.
+    # Export the reviewed fields explicitly so new catalog metadata stays out of the site asset.
     $variants = foreach ($variant in $entryFiles.Keys) {
         if ($statuses.ContainsKey($variant)) { [ordered]@{id = $variant; verification = $statuses[$variant]} }
     }
-    [ordered]@{id = $m.id; source = $source; formats = @($formats | Sort-Object); status = 'mapped'; variants = @($variants)}
+    [ordered]@{
+        id = $m.id
+        source = $source
+        formats = @($formats | Sort-Object)
+        status = 'mapped'
+        variants = @($variants)
+        starters = @($starters.Values)
+    }
 }
 $json = ConvertTo-Json -InputObject @($records) -Depth 4 -EscapeHandling EscapeHtml -Compress
 $text = [string]::Concat('window.STARTER_COVERAGE = ', $json, ';', [Environment]::NewLine)

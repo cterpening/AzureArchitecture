@@ -1,45 +1,42 @@
 # Website coverage mappings
 
-The private architecture catalog is the inventory; `site-mappings.json` selects
+The architecture catalog is the inventory. `site-mappings.json` selects
 the reviewed Microsoft source-to-starter relationships shown on the companion
-website. The public slug is stable; do not recycle it when a source link moves.
+website. Keep the public slug stable when a source link moves.
 An article can reference more than one catalog ID if all variants use the same
 canonical Microsoft Learn URL.
 
-The December 9 private inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. For the remaining 134, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Private coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
+The December 9 inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. For the remaining 134, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
-The private AVM assessment covers all 279 starter folders. The public exporter reads verification for the allowlisted article mappings in this repository. The current mapping is Hub-spoke and its export includes all four implementations. Publication to the companion site is pending. [Catalog-wide AVM assessment](avm-assessment.md)
+The AVM assessment covers all 279 starter folders. The exporter reads verification for the reviewed article mappings in this repository. The Hub-spoke export includes all four implementations. [Catalog-wide AVM assessment](avm-assessment.md)
 
-## GitHub links after the repository becomes public
+## GitHub starter links
 
-Once `cterpening/AzureArchitecture` is publicly readable, add a **View starter on GitHub** link to each reviewed mapping on the companion site. For Hub-spoke, link to the [starter README](https://github.com/cterpening/AzureArchitecture/blob/main/networking/hub-spoke-topology/README.md). It contains the original Terraform and Bicep entry points, the AVM alternatives and the local test commands. The Microsoft Learn link on the same card continues to identify the source architecture.
+Each reviewed mapping supplies a **View starter on GitHub** link alongside the Microsoft Learn source. The Hub-spoke README provides the native Terraform and Bicep entry points, the AVM alternatives and the local test commands. [Hub-spoke starter README](https://github.com/cterpening/AzureArchitecture/blob/main/networking/hub-spoke-topology/README.md)
 
-Derive these links from the mapped catalog folders in the coverage exporter. For an article with multiple mapped starters, provide one labeled link per starter. Verify each destination from a signed-out session before publishing the asset and site change. [Companion site](https://cterpening.github.io/azure-architecture-starter-site/) · [Site repository](https://github.com/cterpening/azure-architecture-starter-site)
+The `starters` array contains a `name` and a GitHub README `url` for each distinct mapped folder. Historical catalog IDs sharing a folder produce one link, labeled with the first mapped entry’s title. Check that new destinations open while signed out, regenerate the asset, then publish it to the companion site. [Companion site](https://cterpening.github.io/azure-architecture-starter-site/) · [Site repository](https://github.com/cterpening/azure-architecture-starter-site)
 
 ## Generate the public asset
 
-Run in the repository root with PowerShell 7:
+Run the exporter from the repository root with PowerShell 7.
 
 ```powershell
 pwsh -NoProfile -File scripts/export-site-coverage.ps1 -OutputPath /path/to/coverage.js
 ```
 
-Review and publish only the generated `coverage.js` to the public website repo.
+Review and publish the generated `coverage.js` to the website repository.
 The export includes the public ID, Microsoft source URL, available formats, mapping
-status, and a `variants` list. Each variant has a fixed ID (`terraform`, `bicep`,
+status, starter links and a `variants` list. Each variant has a fixed ID (`terraform`, `bicep`,
 `avm_terraform` or `avm_bicep`) and its own `verification` value. A checked-in entry
-with recorded local checks can report `offline_passed`; other available entries
+with recorded local checks can report `offline_passed`. Other available entries
 report `unverified`. The exporter omits variants with no entry point and rejects
-a catalog verification record whose entry point is missing. Private paths, notes,
-test details, and code stay in this repository.
-Missing entry files, duplicates, or noncanonical URLs stop export. A mapped
-starter has checked-in IaC; it is not deployed, fidelity-checked, or public.
-Publishing downloadable code is a separate approval and validation step.
+a catalog verification record whose entry point is missing. A missing mapped
+README, duplicate public mapping or noncanonical source URL also stops the export.
 
 ## Reconcile the website and the repository
 
 Use the [official Microsoft Browse inventory](https://learn.microsoft.com/en-us/azure/architecture/browse/)
-for article discovery, and the private catalog for actual implementation and
+for article discovery, and the repository catalog for actual implementation and
 verification. The generated public mapping is a reviewed subset, not a count of
 finished starters. Match on the canonical Microsoft URL after checking redirects.
 Several distinct starter variants can match one article; don't turn them into
@@ -65,10 +62,12 @@ from those checks. Do not infer parity from two files existing.
 
 When adding coverage, verify both entry points, run each format's offline tests
 for the default and one meaningful variation, and record intentional omissions.
-Publish only the reviewed mapping (not private code, paths, or verification
-details). See the private inventory below for the full comparison.
+Publish the reviewed mapping and its starter README links. The repository
+inventory below contains the full comparison.
 
-## Private Architecture Center inventory
+<a id="private-architecture-center-inventory"></a>
+
+## Architecture Center inventory
 
 The [coverage table](architecture-center-coverage.md) is the human-readable view of the [machine-readable inventory](architecture-center-inventory.json). Each article has a stable `aac-` ID derived from Microsoft's document ID. The reconciliation preserves the existing ID when the URL or Microsoft document identity continues across refreshes.
 
