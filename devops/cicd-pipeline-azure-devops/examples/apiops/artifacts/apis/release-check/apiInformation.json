@@ -1,0 +1,9 @@
+{
+  "properties": {
+    "displayName": "Release check",
+    "path": "release-check",
+    "apiType": "http",
+    "protocols": ["https"],
+    "subscriptionRequired": true
+  }
+}

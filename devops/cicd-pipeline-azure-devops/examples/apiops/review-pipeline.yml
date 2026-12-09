@@ -1,0 +1,15 @@
+# Register as an Azure Repos required build-validation policy on the protected branch.
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+    clean: true
+  - template: setup.yml
+  - bash: |
+      set -euo pipefail
+      python workflow.py review
+      python -m unittest discover -s tests -v
+    workingDirectory: devops/cicd-pipeline-azure-devops/examples/apiops
+    displayName: Check the contract and exercise the pinned CLI offline

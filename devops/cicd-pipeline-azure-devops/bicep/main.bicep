@@ -73,6 +73,24 @@ param costCenter string = 'Engineering'
 param tags object = {}
 
 // Variables
+type apiopsGrant = {
+  serviceName: string
+  principalId: string
+  mode: 'extract' | 'publish'
+}
+
+@description('Optional federated pipeline principal and existing APIM service in this resource group.')
+param apiopsAccess apiopsGrant?
+
+module apiopsRoles './apiops-access.bicep' = if (apiopsAccess != null) {
+  name: 'apiops-service-access'
+  params: {
+    serviceName: apiopsAccess!.serviceName
+    principalId: apiopsAccess!.principalId
+    mode: apiopsAccess!.mode
+  }
+}
+
 var namePrefix = '${projectName}-${environment}'
 var uniqueSuffix = uniqueString(resourceGroup().id)
 var appServicePlanName = '${namePrefix}-asp'

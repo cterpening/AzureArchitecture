@@ -194,4 +194,6 @@ This solution implements a complete CI/CD pipeline using Azure DevOps services i
 
 ## Runtime upgrade
 
+The [APIOps CLI example](examples/apiops/README.md) extracts an existing API, tests the reviewed change, and promotes the approved commit through test and production. Both infrastructure entry points support optional service-scoped pipeline grants. The example documents separate identities, approvals and resource costs.
+
 Set `ARM_SUBSCRIPTION_ID` or configure an explicit subscription ID for AzureRM 4. Review the plan and test deployed code and dependencies on the .NET 10 stack in both production and staging slots before switching traffic.

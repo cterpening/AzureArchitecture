@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Release check
+  version: "1.0"
+paths:
+  /status:
+    get:
+      operationId: get-status
+      responses:
+        "200":
+          description: The gateway serves the approved policy.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string

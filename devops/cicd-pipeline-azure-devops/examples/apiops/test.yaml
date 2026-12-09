@@ -1,0 +1,4 @@
+apis:
+  - name: release-check
+    properties:
+      displayName: Release check - test

@@ -1,0 +1,13 @@
+steps:
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      npm ci --ignore-scripts --no-audit --no-fund
+      python -m pip install --disable-pip-version-check -r requirements.txt
+    workingDirectory: devops/cicd-pipeline-azure-devops/examples/apiops
+    displayName: Install the reviewed APIOps CLI and contract checker

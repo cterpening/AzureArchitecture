@@ -1,0 +1,23 @@
+# Queue a reviewed main commit. Configure approvals and exclusive locks on the target environments.
+trigger: none
+pr: none
+lockBehavior: sequential
+pool:
+  vmImage: ubuntu-latest
+stages:
+  - template: release-stage.yml
+    parameters:
+      stage: Test
+      target: test
+      connection: apiops-test-publisher
+      group: apiops-test-target
+      environmentName: apiops-test
+      dependsOn: []
+  - template: release-stage.yml
+    parameters:
+      stage: Production
+      target: production
+      connection: apiops-production-publisher
+      group: apiops-production-target
+      environmentName: apiops-production
+      dependsOn: [Test]

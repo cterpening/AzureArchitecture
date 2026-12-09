@@ -500,7 +500,12 @@ Log Analytics Workspace
 - Stream logs to Log Analytics
 - Implement log retention policies
 
+## API Management configuration delivery
+
+The optional [API Management promotion workflow](examples/apiops/README.md) adds a source reader and target publishers to existing APIM services. The protected branch and Azure DevOps environment checks control promotion independently of the application deployment stages.
+
 ## Future Enhancements
+
 - Multi-region deployment with Traffic Manager
 - Container-based deployments with AKS
 - Advanced deployment strategies (progressive exposure)

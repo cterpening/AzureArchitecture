@@ -1,0 +1,36 @@
+parameters:
+  - name: action
+    type: string
+    values: [preview, publish]
+  - name: target
+    type: string
+    values: [test, production]
+  - name: connection
+    type: string
+steps:
+  - task: AzureCLI@2
+    displayName: ${{ parameters.action }} approved commit on ${{ parameters.target }}
+    inputs:
+      azureSubscription: ${{ parameters.connection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      workingDirectory: devops/cicd-pipeline-azure-devops/examples/apiops
+      inlineScript: |
+        set -euo pipefail
+        test "$BUILD_SOURCEBRANCH" = refs/heads/main
+        test "$(git rev-parse HEAD)" = "$BUILD_SOURCEVERSION"
+        test "$(az account show --query id -o tsv)" = "$APIM_SUBSCRIPTION"
+        python workflow.py preview --target '${{ parameters.target }}'
+        if [[ '${{ parameters.action }}' == publish ]]; then
+          python workflow.py publish --target '${{ parameters.target }}'
+          python workflow.py smoke
+          python workflow.py extract --directory "$AGENT_TEMPDIRECTORY/reconciled-${{ parameters.target }}"
+          python workflow.py review --target '${{ parameters.target }}' --directory "$AGENT_TEMPDIRECTORY/reconciled-${{ parameters.target }}"
+        fi
+    env:
+      AZURE_TOKEN_CREDENTIALS: AzureCliCredential
+      APIM_GROUP: $(APIM_GROUP)
+      APIM_SERVICE: $(APIM_SERVICE)
+      APIM_SUBSCRIPTION: $(APIM_SUBSCRIPTION)
+      ${{ if eq(parameters.action, 'publish') }}:
+        APIM_TEST_KEY: $(APIM_TEST_KEY)

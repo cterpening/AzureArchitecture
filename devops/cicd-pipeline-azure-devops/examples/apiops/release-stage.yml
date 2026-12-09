@@ -1,0 +1,50 @@
+parameters:
+  - name: stage
+    type: string
+  - name: target
+    type: string
+  - name: connection
+    type: string
+  - name: group
+    type: string
+  - name: environmentName
+    type: string
+  - name: dependsOn
+    type: object
+stages:
+  - stage: Preview${{ parameters.stage }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: ${{ parameters.group }}
+    jobs:
+      - job: Preview
+        steps:
+          - checkout: self
+            clean: true
+          - template: setup.yml
+          - template: command.yml
+            parameters:
+              action: preview
+              target: ${{ parameters.target }}
+              connection: ${{ parameters.connection }}
+  - stage: ${{ parameters.stage }}
+    dependsOn: Preview${{ parameters.stage }}
+    condition: and(succeeded(), eq(dependencies.Preview${{ parameters.stage }}.result, 'Succeeded'), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    variables:
+      - group: ${{ parameters.group }}
+    jobs:
+      - deployment: Apply
+        environment: ${{ parameters.environmentName }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  clean: true
+                - template: setup.yml
+                - template: command.yml
+                  parameters:
+                    action: publish
+                    target: ${{ parameters.target }}
+                    connection: ${{ parameters.connection }}
