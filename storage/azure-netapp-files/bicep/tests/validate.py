@@ -36,32 +36,55 @@ def main(cli):
     module, = [r for r in resources if r["type"].lower() == "microsoft.resources/deployments"]
     assert "parameters('objectBucket')" in module["condition"]
     assert module.get("dependsOn"), "Bucket creation must follow the volume."
-    sample = json.loads(run(cli, "build-params", ROOT / "object-bucket-example.bicepparam", "--stdout"))
-    # build-params wraps the ARM parameters in the CLI's JSON output.
-    if "parametersJson" in sample:
-        sample = json.loads(sample["parametersJson"])
-    settings = sample["parameters"]["objectBucket"]["value"]
+    examples = {name: (ROOT / filename).read_text() for name, filename in
+                [("prepare", "producer-export-example.bicepparam"), ("publish", "object-bucket-example.bicepparam")]}
+    snapshot_args = ["--mode", "overwrite", "--resource-group", "rg-test",
+                     "--subscription-id", "00000000-0000-0000-0000-000000000001", "--location", "eastus2"]
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp)
-        shutil.copy(ROOT / "object-bucket.bicep", path)
-        (path / "settings.json").write_text(json.dumps(settings))
-        params = path / "case.bicepparam"
-        params.write_text("using './object-bucket.bicep'\nparam settings = loadJsonContent('./settings.json')\n"
-                          "param accountName = 'acct'\nparam poolName = 'pool'\nparam volumeName = 'source'\n")
-        run(cli, "snapshot", params, "--mode", "overwrite", "--resource-group", "rg-test",
-            "--subscription-id", "00000000-0000-0000-0000-000000000001", "--location", "eastus2")
-        data = json.loads((path / "case.snapshot.json").read_text())
-    assert not data["diagnostics"], data["diagnostics"]
-    bucket, = data["predictedResources"]
-    assert bucket["id"].endswith("/netAppAccounts/acct/capacityPools/pool/volumes/source/buckets/published-files")
-    verify(bucket)
-    bucket["properties"]["permissions"] = "ReadWrite"
-    try:
-        verify(bucket)
-    except AssertionError:
-        print("Baseline gate, compiled sample, read-only snapshot and writable-bucket negative control passed.")
-    else:
-        raise AssertionError("The checker accepted a writable bucket.")
+        for source in ROOT.glob("*.bicep"):
+            shutil.copy(source, path)
+        for name, params in [("baseline", "using './main.bicep'"), *examples.items()]:
+            case = path / f"{name}.bicepparam"
+            case.write_text(params)
+            run(cli, "build-params", case, "--stdout")
+            run(cli, "snapshot", case, *snapshot_args)
+            data = json.loads(case.with_suffix(".snapshot.json").read_text(encoding="utf-8-sig"))
+            assert not data["diagnostics"], data["diagnostics"]
+            volume, = [r for r in data["predictedResources"] if r["type"].endswith("/volumes")]
+            buckets = [r for r in data["predictedResources"] if r["type"].endswith("/buckets")]
+            if name == "baseline":
+                assert "exportPolicy" not in volume["properties"] and not buckets
+                continue
+            assert volume["properties"]["exportPolicy"]["rules"] == [{
+                "ruleIndex": 1, "allowedClients": "10.10.2.15/32", "nfsv3": True,
+                "unixReadWrite": True, "unixReadOnly": False, "hasRootAccess": name == "prepare"}]
+            if name == "prepare":
+                assert not buckets
+            else:
+                bucket, = buckets
+                assert bucket["id"] == volume["id"] + "/buckets/published-files"
+                verify(bucket)
+                bucket["properties"]["permissions"] = "ReadWrite"
+                try:
+                    verify(bucket)
+                except AssertionError:
+                    pass
+                else:
+                    raise AssertionError("The checker accepted a writable bucket.")
+
+        group = "param producerExport = { clientCidr: '10.10.2.15/32' }"
+        for replacement, error in [
+            ("", "Specify producerExport"),
+            (group.replace("10.10.2.15/32", "0.0.0.0/0"), "nonzero prefix"),
+            (group.replace(" }", ", bootstrapRoot: true }"), "Bootstrap root requires"),
+        ]:
+            case = path / "invalid.bicepparam"
+            assert group in examples["publish"]
+            case.write_text(examples["publish"].replace(group, replacement))
+            result = subprocess.run([cli, "snapshot", str(case), *snapshot_args], capture_output=True, text=True)
+            assert result.returncode != 0 and error in result.stderr + result.stdout, result
+    print("Baseline, producer bootstrap and published snapshots and negative export controls passed.")
 
 
 if __name__ == "__main__":

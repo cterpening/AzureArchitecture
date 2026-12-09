@@ -3,6 +3,35 @@ import { BucketSettings } from './object-bucket.bicep'
 @description('Enable only after the target directory has been populated.')
 param objectBucket BucketSettings?
 
+type ProducerExport = {
+  clientCidr: string
+  bootstrapRoot: bool?
+}
+
+@description('Single NFSv3 writer export. Temporary root access is permitted only on a /32 host during setup.')
+param producerExport ProducerExport?
+
+var producerPolicy = producerExport == null
+  ? (objectBucket == null ? {} : fail('Specify producerExport before publishing an object bucket.'))
+  : {
+      exportPolicy: {
+        rules: [
+          {
+            ruleIndex: 1
+            allowedClients: contains(producerExport!.clientCidr, '.') && !contains(producerExport!.clientCidr, ':') && parseCidr(producerExport!.clientCidr).cidr > 0 && parseCidr(producerExport!.clientCidr).network == first(split(producerExport!.clientCidr, '/'))
+              ? producerExport!.clientCidr
+              : fail('Use a network-aligned IPv4 producer CIDR with a nonzero prefix.')
+            nfsv3: true
+            unixReadWrite: true
+            unixReadOnly: false
+            hasRootAccess: (producerExport!.?bootstrapRoot ?? false)
+              ? (endsWith(producerExport!.clientCidr, '/32') && objectBucket == null ? true : fail('Bootstrap root requires a single /32 host before bucket publication.'))
+              : false
+          }
+        ]
+      }
+    }
+
 @description('Azure region for all resources.')
 param location string = 'eastus2'
 
@@ -114,6 +143,7 @@ resource volume 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2023-05-0
     ]
     creationToken: volumeName
     serviceLevel: serviceLevel
+    ...producerPolicy
   }
 }
 

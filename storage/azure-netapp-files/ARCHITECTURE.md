@@ -72,7 +72,7 @@ This implementation uses NFSv3 for broad Linux client compatibility. Production 
 
 ```mermaid
 flowchart LR
-    App["NFS application"] -->|Writes source files| Folder["Published volume directory"]
+    App["NFS producer on approved CIDR"] -->|NFSv3 read/write with root squashing| Folder["Published volume directory"]
     Bucket["Read-only S3-compatible bucket"] -->|Non-root Unix UID/GID| Folder
     Lake["Fabric Lakehouse Files shortcut"] --> Gateway["Existing Windows data gateway"]
     Gateway -->|TLS and S3 credentials| Bucket

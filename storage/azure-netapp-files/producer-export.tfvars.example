@@ -1,0 +1,5 @@
+# Use an approved, dedicated NFS producer host and change the example address.
+producer_export = {
+  client_cidr    = "10.10.2.15/32"
+  bootstrap_root = true
+}

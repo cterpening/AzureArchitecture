@@ -4,6 +4,24 @@ variable "location" {
   default     = "eastus2"
 }
 
+variable "producer_export" {
+  description = "Optional single NFSv3 writer export. Bootstrap root access is limited to a single host before object publication."
+  type = object({
+    client_cidr    = string
+    bootstrap_root = optional(bool, false)
+  })
+  default = null
+  validation {
+    condition = var.producer_export == null ? true : try(
+      cidrnetmask(var.producer_export.client_cidr) != "0.0.0.0" &&
+      cidrhost(var.producer_export.client_cidr, 0) == split("/", var.producer_export.client_cidr)[0] &&
+      (!var.producer_export.bootstrap_root || endswith(var.producer_export.client_cidr, "/32")),
+      false
+    )
+    error_message = "Use a network-aligned IPv4 producer CIDR with a nonzero prefix. Bootstrap root requires a /32 host."
+  }
+}
+
 variable "environment" {
   description = "Deployment environment (dev, staging, prod)."
   type        = string

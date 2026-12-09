@@ -1,5 +1,7 @@
 using './main.bicep'
 
+param producerExport = { clientCidr: '10.10.2.15/32' }
+
 // Replace these bindings before enabling access to a populated volume.
 param objectBucket = {
   name: 'published-files'

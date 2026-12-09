@@ -66,4 +66,21 @@ resource "azurerm_netapp_volume" "main" {
   protocols           = ["NFSv3"]
   storage_quota_in_gb = var.volume_size_gb
   tags                = local.tags
+
+  dynamic "export_policy_rule" {
+    for_each = var.producer_export[*]
+    content {
+      rule_index          = 1
+      allowed_clients     = [export_policy_rule.value.client_cidr]
+      protocols_enabled   = ["NFSv3"]
+      unix_read_write     = true
+      root_access_enabled = export_policy_rule.value.bootstrap_root
+    }
+  }
+  lifecycle {
+    precondition {
+      condition     = var.object_bucket == null || try(!var.producer_export.bootstrap_root, false)
+      error_message = "Object publication requires a restricted producer_export with bootstrap_root disabled."
+    }
+  }
 }
