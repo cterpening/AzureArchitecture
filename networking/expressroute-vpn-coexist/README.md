@@ -74,3 +74,7 @@ terraform apply tfplan
 ## Terraform credentials
 
 Inject `TF_VAR_shared_key` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Bicep deployment
+
+The [Bicep entry point](bicep/main.bicep) deploys into a dedicated resource group in a region with three availability zones. Supply `onpremGatewayIp` and a secure `sharedKey` using a Key Vault parameter reference. It creates a route-based VpnGw2AZ gateway and tunnel. `enableExpressRoute=true` adds a separately billed ErGw1AZ gateway in the same GatewaySubnet. Connect the circuit and configure on-premises routing separately. `enableMonitoring=false` omits the workspace, monitoring identity and VPN diagnostics. Preview with `az deployment group what-if --resource-group <group> --template-file bicep/main.bicep --parameters @private.parameters.json`. For the local contract run `python bicep/tests/validate.py --bicep <cli>`. Existing Terraform deployments use their configured gateway SKUs and require a separate Azure gateway migration review before adopting the zone-redundant topology.

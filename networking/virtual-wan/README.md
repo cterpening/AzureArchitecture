@@ -93,3 +93,7 @@ terraform apply tfplan
 ## Terraform monitoring upgrade
 
 Terraform now sends VPN gateway telemetry to the monitoring workspace. Retargeting an existing hub setting can plan replacement. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Bicep deployment
+
+Use the [Bicep entry point](bicep/main.bicep) in a dedicated resource group. The Standard WAN, regional hub, VPN gateway and two VNet connections deploy by default. `enableExpressRouteGateway` adds a billable hub ExpressRoute gateway. `enableMonitoring=false` omits its workspace, monitoring identity and VPN diagnostics. Connect a branch site or an existing circuit separately. Preview with `az deployment group what-if --resource-group <group> --template-file bicep/main.bicep`. For the local contract run `python bicep/tests/validate.py --bicep <cli>` from this folder.

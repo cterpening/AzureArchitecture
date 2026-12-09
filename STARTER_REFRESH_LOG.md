@@ -54,3 +54,7 @@ subscription identifiers, or other nonpublic environment details.
 
 - Added service-specific eligibility and migration notes to the README and architecture documents for Orbital, IoT Central, both classic CDN and Cosmos DB Synapse Link starters, four classic Redis consumers, both Spring Apps starters, Lab Services, B2C, Cosmos DB for PostgreSQL and Dev Box. Historical resources remain available to readers and existing estates.
 - Removed the retired S0 SKU option from Azure Maps. Corrected the phased Blueprints retirement dates and the description of its governance scaffolding. Both Terraform roots passed formatting, backend-disabled initialization, schema validation and both default and monitoring-off mock plans. Both Bicep templates compiled and the Maps ARM parameter allows G2 only. The Blueprints template retained its unused-location advisory. Service eligibility was checked against Microsoft documentation. No subscription deployment occurred.
+
+## 2026-12-08 | Virtual WAN and ExpressRoute/VPN coexistence | Bicep coverage
+
+- Implemented both missing Bicep entry points, documented the billable topology and external branch/circuit prerequisites, and added compiled-template contract tests for the optional ExpressRoute paths, monitoring opt-out, gateway dependencies and the secure VPN key. Both tests passed under Bicep 0.49.2. Terraform 1.13.5 verified formatting, backend-disabled initialization, schema validation and local mock plans in both existing Terraform roots. Azure routing, service provisioning and cutover were not exercised.
