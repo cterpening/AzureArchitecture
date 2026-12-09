@@ -2241,8 +2241,8 @@ entries:
     description: >
       Deterministic outbound-only egress via NAT Gateway with static public IP
       and IP prefix. Private workload subnet, NSG deny-internet-inbound, Azure
-      Bastion for management access, NSG Flow Logs v2 with Traffic Analytics,
-      and zone-redundant public IPs.
+      Bastion for management access, and an optional private Windows Server 2025 VM.
+      Terraform can retain an existing NSG flow log with Traffic Analytics.
     tags:
       - nat-gateway
       - secure-egress

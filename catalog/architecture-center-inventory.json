@@ -28,10 +28,10 @@
       "guidance": 17
     },
     "article_status": {
-      "catalog_mapped": 44,
+      "catalog_mapped": 45,
       "guidance_mapped": 7,
       "not_applicable": 291,
-      "planned": 163
+      "planned": 162
     },
     "catalog_status": {
       "custom": 152,
@@ -8150,20 +8150,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-nat-gateway-secure-egress"
+      ],
       "id": "aac-678f3299-1ff9-8a31-a434-be16f33f90ef",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/nat-gateway-secure-egress"
         ],
-        "assessment": "The article describes a single private Windows VM. The starter already provides the NAT gateway and Bastion path. The workload VM, managed data disk and RDP restriction still require paired implementation evidence."
+        "assessment": "An optional single Windows Server 2025 VM uses a private NIC with Bastion-only RDP and NAT egress. The VM has Trusted Launch, managed identity, boot diagnostics and a separate managed data disk. Confirm the image, regional quota, access path, guest disk initialization and recovery in the target subscription.",
+        "verified_implementation": {
+          "catalog_id": "networking-nat-gateway-secure-egress",
+          "terraform": [
+            "networking/nat-gateway-secure-egress/private-windows-vm.tf",
+            "networking/nat-gateway-secure-egress/nat-gateway-secure-egress.tf"
+          ],
+          "bicep": [
+            "networking/nat-gateway-secure-egress/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-09",
+          "evidence_commit": "3003444c5f69a723e58ea301b0884d2ab030ede4",
+          "terraform_test": "networking/nat-gateway-secure-egress/tests/private-vm.tftest.hcl",
+          "bicep_test": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
+          "local_checks": "Seven native Terraform plans passed across the starter. Three Bicep tests covered four deployment scenarios for the default network, enabled VM and rejected credentials. No Azure VM was provisioned.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/run-sap-bw4hana-with-linux-virtual-machines",
@@ -8441,7 +8462,7 @@
         "candidate_paths": [
           "storage/azure-netapp-files"
         ],
-        "assessment": "Publish a populated NetApp NFS directory as a read-only S3-compatible bucket and expose it as a Fabric lakehouse shortcut through an existing standard-mode gateway. Supply the volume data, vault permissions, certificate, gateway connection and authorized Fabric workspace for a live read.",
+        "assessment": "Publish a populated NetApp NFS directory as a read-only S3-compatible bucket and expose it as a Fabric lakehouse shortcut through an existing standard-mode gateway. Supply the volume data, vault permissions, certificate, gateway connection and authorized Fabric workspace for a live read. The publishing profile restricts NFS write access to a selected producer network and requires root squashing before object access is enabled.",
         "verified_implementation": {
           "catalog_id": "catalog-storage-azure-netapp-files",
           "terraform": [
@@ -8455,10 +8476,10 @@
         },
         "verification": {
           "date": "2026-12-09",
-          "evidence_commit": "2d144242e387565295c7b7c9653b479685722a02",
+          "evidence_commit": "7d5e59309118a63464c9e63cb69e84e71f186c39",
           "terraform_test": "storage/azure-netapp-files/tests/object-bucket.tftest.hcl",
           "bicep_test": "storage/azure-netapp-files/bicep/tests/validate.py",
-          "local_checks": "Three Terraform mock plans, Bicep compilation, parameter and snapshot checks including rejection of a writable bucket mutation, and nine Fabric REST client tests covering both ADLS and S3-compatible shortcuts. No live storage or Fabric read.",
+          "local_checks": "Eight Terraform plans passed. Bicep evaluated file-only, producer preparation and publication; invalid or unrestricted source scopes, retained root and writable-bucket controls were rejected. Nine Fabric HTTP tests cover both supported shortcut types. No live storage or Fabric read.",
           "sandbox_deployment": "not_verified"
         }
       },

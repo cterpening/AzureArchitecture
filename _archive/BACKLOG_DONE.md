@@ -1,5 +1,9 @@
 # Completed backlog work
 
+## December 9 follow-up on ten architectures
+
+Completed ten additional article mappings, including all four outstanding December architecture implementations. Coverage now includes both sides of the Fabric data access workflows, staged model routing, hosted chat, MongoDB mirroring, cache-aside recovery, direct quantum integration, private AKS release promotion and a single Windows VM behind Bastion. The 45 remaining unmatched workflows each have a proposed next test. Maximo's ARO readiness work is documented separately while the application installation stays in the backlog. [Implementation receipts](../STARTER_REFRESH_LOG.md) · [Open architecture work](../BACKLOG.md) · [Quarterly review](../catalog/quarterly-architecture-center-review.md)
+
 ## December 9 architecture implementations
 
 Seven more articles have paired Terraform and Bicep coverage for the workflow described in their review. Six previously had no matching starter. They cover the Software Carbon Intensity calculation, IPv6 hub-and-spoke networking, WordPress on App Service, WordPress on AKS, Cosmos DB change-feed updates to Redis and Word generation from indexed data. The seventh extends an existing gateway to attribute model usage to API Management subscriptions. Each article links to the checked-in implementation and test evidence. [Work log](../STARTER_REFRESH_LOG.md) · [Architecture coverage](../catalog/architecture-center-coverage.md) · [Remaining work](../BACKLOG.md)

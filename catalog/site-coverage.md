@@ -78,13 +78,19 @@ Twelve other catalog IDs retain their original Architecture Center citations. Th
 
 Every formerly ambiguous redirect has a recorded disposition in [scope decisions](architecture-center-scope.json). Product guidance and broad navigation count separately from Architecture Center implementations. Reopen these decisions if Microsoft changes the canonical destination or new evidence identifies the specific previous design.
 
-### December 9, 2026 implementation update
+### December 9, 2026 first implementation pass
 
 A fresh comparison of the English Browse results and table of contents returned the same 505 pages. Of 207 architecture scenarios, 35 now have a tested or previously confirmed relationship to a starter with Terraform and Bicep. The other 172 have individual worklist records. For 124, the review identifies a related starter and the missing behavior. For 48, it identifies the workflow for which no starter was found. [Articles with no matching starter](architecture-center-coverage.md#articles-with-no-matching-starter) · [Implementation comparisons](architecture-center-coverage.md#implementation-comparisons)
 
 The Maximo and blue-green AKS reviews identify related platform code and name the missing workload steps. Microsoft’s threat-mapping article describes an assessment of an existing environment. It retains its published solution-idea metadata and stable ID in the inventory and counts as guidance. [Defensive assessment worksheet](../security/threat-mapping.md)
 
 Seven relationships were added. Six cover previously unmatched workflows. They include measuring software carbon intensity, peering dual-stack VNets, hosting WordPress on App Service and on AKS, updating Redis from the Cosmos DB change feed, and generating Word documents from indexed passages. The seventh adds per-client model usage monitoring to an existing API Management gateway. The inventory gives the tested scope and remaining deployment requirements for each. All 273 starter folders are registered under 281 stable IDs. [Implementation and verification log](../STARTER_REFRESH_LOG.md) · [Private inventory](architecture-center-inventory.json)
+
+### December 9, 2026 follow-up
+
+The inventory now maps **45 of the 207 architecture scenarios** to code in both languages. **162 remain open**, including **117** with related code and **45** with no matching starter. The 45 unmatched articles now each have a proposed implementation or acceptance check, linked from their Microsoft title. All 276 starter folders have registered entries under 284 stable IDs. [Unmatched articles and next checks](architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](architecture-center-coverage.md#implementation-comparisons)
+
+Ten article mappings were added in this pass. Four cover the remaining December articles on Foundry chat, external gateway authentication, model routing and federated Fabric access. The others cover MongoDB Atlas mirroring, read-only NetApp data in Fabric, PostgreSQL cache-aside, direct Azure Quantum jobs, private blue-green AKS releases and a single private Windows VM. The Windows article uses Bastion and NAT and had been incorrectly assessed as a multitier design. Maximo has a tested OpenShift and storage readiness check and remains open for the licensed installation. These are private repository results. [Test evidence](../STARTER_REFRESH_LOG.md) · [December review](quarterly-architecture-center-review.md) · [Maximo readiness](../compute/azure-red-hat-openshift/MAXIMO.md)
 
 From the repository root, run the following with Python 3.10 or later.
 
