@@ -22,6 +22,16 @@ param databaseSecretUri string
 param mysqlAdminPassword string
 param bootstrapHostCidr string = ''
 param tags object = {}
+param logAnalyticsWorkspaceId string = ''
+
+var labels = union({
+  Environment: 'dev'
+  Workload: 'Moodle'
+  ManagedBy: 'Bicep'
+  Owner: 'unassigned'
+  CostCenter: 'unassigned'
+  DataClassification: 'Unclassified'
+}, tags)
 
 var volumeName = 'moodledata'
 var subnetCidr = parseCidr(webSubnetCidr)
@@ -46,14 +56,14 @@ var bootstrapRules = empty(bootstrapHostCidr) ? [] : [
 resource account 'Microsoft.NetApp/netAppAccounts@2023-05-01' = {
   name: 'anf-${namePrefix}'
   location: location
-  tags: tags
+  tags: labels
   properties: {}
 }
 resource pool 'Microsoft.NetApp/netAppAccounts/capacityPools@2023-05-01' = {
   parent: account
   name: 'standard'
   location: location
-  tags: tags
+  tags: labels
   properties: {
     size: 4398046511104
     serviceLevel: 'Standard'
@@ -63,7 +73,7 @@ resource volume 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2023-05-0
   parent: pool
   name: volumeName
   location: location
-  tags: tags
+  tags: labels
   properties: {
     creationToken: volumeName
     serviceLevel: 'Standard'
@@ -79,7 +89,7 @@ resource volume 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2023-05-0
 resource mysql 'Microsoft.DBforMySQL/flexibleServers@2024-12-30' = {
   name: 'mysql-${namePrefix}'
   location: location
-  tags: tags
+  tags: labels
   sku: { name: 'Standard_D2ds_v4', tier: 'GeneralPurpose' }
   properties: {
     version: '8.4'
@@ -99,6 +109,14 @@ resource database 'Microsoft.DBforMySQL/flexibleServers/databases@2024-12-30' = 
   name: 'moodle'
   properties: { charset: 'utf8mb4', collation: 'utf8mb4_unicode_ci' }
 }
+resource mysqlMetrics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (!empty(logAnalyticsWorkspaceId)) {
+  name: 'moodle-mysql-metrics'
+  scope: mysql
+  properties: {
+    workspaceId: logAnalyticsWorkspaceId
+    metrics: [{ category: 'AllMetrics', enabled: true }]
+  }
+}
 var nfsSource = '${volume.properties.mountTargets[0].ipAddress}:/${volumeName}'
 var settings = {
   nfs_source: nfsSource
@@ -111,7 +129,7 @@ var settings = {
 resource web 'Microsoft.Compute/virtualMachineScaleSets@2024-07-01' = {
   name: 'vmss-${namePrefix}'
   location: location
-  tags: tags
+  tags: labels
   sku: { name: 'Standard_D2s_v5', tier: 'Standard', capacity: 2 }
   identity: {
     type: 'UserAssigned'

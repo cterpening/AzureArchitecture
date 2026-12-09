@@ -24,6 +24,20 @@ variables {
 run "paired_private_web_nodes" {
   command = plan
   assert {
+    condition = (
+      length(azurerm_monitor_diagnostic_setting.mysql_metrics) == 0 &&
+      tomap(local.tags) == tomap({
+        Environment = "dev", Workload = "Moodle", ManagedBy = "Terraform",
+        Owner       = "unassigned", CostCenter = "unassigned", DataClassification = "Unclassified"
+      }) &&
+      alltrue([for tags in [
+        azurerm_netapp_account.site.tags, azurerm_netapp_pool.site.tags, azurerm_netapp_volume.data.tags,
+        azurerm_mysql_flexible_server.site.tags, azurerm_linux_virtual_machine_scale_set.web.tags
+      ] : tags == tomap(local.tags)])
+    )
+    error_message = "Tag every supported resource and keep paid external metrics export disabled by default."
+  }
+  assert {
     condition     = azurerm_linux_virtual_machine_scale_set.web.instances == 2 && length(azurerm_linux_virtual_machine_scale_set.web.network_interface[0].ip_configuration[0].public_ip_address) == 0 && contains(azurerm_linux_virtual_machine_scale_set.web.network_interface[0].ip_configuration[0].application_gateway_backend_address_pool_ids, var.gateway_backend_pool_id)
     error_message = "Two private web nodes must use the existing gateway backend pool."
   }
@@ -53,4 +67,36 @@ run "reject_unrestricted_app_export" {
   command = plan
   variables { web_subnet_cidr = "0.0.0.0/0" }
   expect_failures = [var.web_subnet_cidr]
+}
+
+run "mysql_metrics_and_tag_ownership" {
+  command = plan
+  variables {
+    log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.OperationalInsights/workspaces/learning"
+    tags                       = { Environment = "stage", Owner = "learning-team", CostCenter = "training", DataClassification = "Internal", RegionGroup = "primary" }
+  }
+  override_resource {
+    target          = azurerm_mysql_flexible_server.site
+    override_during = plan
+    values = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.DBforMySQL/flexibleServers/mysql-moodleproof"
+    }
+  }
+  assert {
+    condition = (
+      azurerm_monitor_diagnostic_setting.mysql_metrics[0].target_resource_id == azurerm_mysql_flexible_server.site.id &&
+      azurerm_monitor_diagnostic_setting.mysql_metrics[0].log_analytics_workspace_id == var.log_analytics_workspace_id &&
+      length(azurerm_monitor_diagnostic_setting.mysql_metrics[0].enabled_log) == 0 &&
+      one(azurerm_monitor_diagnostic_setting.mysql_metrics[0].enabled_metric).category == "AllMetrics"
+    )
+    error_message = "Only MySQL platform metrics should go to the selected workspace."
+  }
+  assert {
+    condition = alltrue([for tags in [
+      azurerm_netapp_account.site.tags, azurerm_netapp_pool.site.tags, azurerm_netapp_volume.data.tags,
+      azurerm_mysql_flexible_server.site.tags, azurerm_linux_virtual_machine_scale_set.web.tags
+      ] : tags == tomap(merge(var.tags, { Workload = "Moodle", ManagedBy = "Terraform" }))
+    ])
+    error_message = "Each supported resource must receive owner overrides, additional tags and remaining defaults."
+  }
 }

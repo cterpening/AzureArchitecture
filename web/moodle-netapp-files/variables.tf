@@ -68,3 +68,11 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+variable "log_analytics_workspace_id" {
+  type    = string
+  default = null
+  validation {
+    condition     = var.log_analytics_workspace_id == null || can(regex("(?i)^/subscriptions/[a-f0-9-]{36}/resourceGroups/[^/]+/providers/Microsoft[.]OperationalInsights/workspaces/[^/]+$", var.log_analytics_workspace_id))
+    error_message = "Supply the full resource ID of an existing Log Analytics workspace."
+  }
+}

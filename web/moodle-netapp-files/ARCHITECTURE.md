@@ -7,6 +7,7 @@ flowchart LR
     Browser -->|HTTPS| Gateway["Existing Application Gateway"]
     Gateway -->|Private HTTP| Web["Two Moodle VMSS instances"]
     Web -->|MySQL with TLS hostname verification| DB["Private MySQL 8.4 Flexible Server"]
+    DB -.->|Optional export of platform metrics| Workspace["Existing Log Analytics workspace"]
     Web -->|NFSv4.1, UID 33| Files["Azure NetApp Files moodledata volume"]
     Web -->|Managed identity, one secret| Vault["Existing Key Vault"]
     Gallery["Existing Compute Gallery image version"] -->|Preloaded immutable Moodle image| Web

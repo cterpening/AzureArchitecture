@@ -10,6 +10,14 @@ provider "azurerm" {
 data "azurerm_resource_group" "site" { name = var.resource_group_name }
 
 locals {
+  tags = merge({
+    Environment        = "dev"
+    Workload           = "Moodle"
+    ManagedBy          = "Terraform"
+    Owner              = "unassigned"
+    CostCenter         = "unassigned"
+    DataClassification = "Unclassified"
+  }, var.tags)
   group    = var.resource_group_name
   location = data.azurerm_resource_group.site.location
   settings = {
@@ -25,7 +33,7 @@ resource "azurerm_netapp_account" "site" {
   name                = "anf-${var.name_prefix}"
   resource_group_name = local.group
   location            = local.location
-  tags                = var.tags
+  tags                = local.tags
 }
 resource "azurerm_netapp_pool" "site" {
   name                = "standard"
@@ -34,7 +42,7 @@ resource "azurerm_netapp_pool" "site" {
   resource_group_name = local.group
   service_level       = "Standard"
   size_in_tb          = 4
-  tags                = var.tags
+  tags                = local.tags
 }
 resource "azurerm_netapp_volume" "data" {
   name                = "moodledata"
@@ -48,7 +56,7 @@ resource "azurerm_netapp_volume" "data" {
   protocols           = ["NFSv4.1"]
   network_features    = "Standard"
   storage_quota_in_gb = 100
-  tags                = var.tags
+  tags                = local.tags
   dynamic "export_policy_rule" {
     for_each = var.bootstrap_host_cidr[*]
     content {
@@ -81,7 +89,7 @@ resource "azurerm_mysql_flexible_server" "site" {
   delegated_subnet_id   = var.mysql_subnet_id
   private_dns_zone_id   = var.mysql_private_dns_zone_id
   public_network_access = "Disabled"
-  tags                  = var.tags
+  tags                  = local.tags
 }
 resource "azurerm_mysql_flexible_database" "site" {
   name                = "moodle"
@@ -89,6 +97,13 @@ resource "azurerm_mysql_flexible_database" "site" {
   server_name         = azurerm_mysql_flexible_server.site.name
   charset             = "utf8mb4"
   collation           = "utf8mb4_unicode_ci"
+}
+resource "azurerm_monitor_diagnostic_setting" "mysql_metrics" {
+  count                      = var.log_analytics_workspace_id == null ? 0 : 1
+  name                       = "moodle-mysql-metrics"
+  target_resource_id         = azurerm_mysql_flexible_server.site.id
+  log_analytics_workspace_id = var.log_analytics_workspace_id
+  enabled_metric { category = "AllMetrics" }
 }
 resource "azurerm_linux_virtual_machine_scale_set" "web" {
   name                 = "vmss-${var.name_prefix}"
@@ -125,7 +140,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "web" {
       application_gateway_backend_address_pool_ids = [var.gateway_backend_pool_id]
     }
   }
-  tags       = var.tags
+  tags       = local.tags
   depends_on = [azurerm_mysql_flexible_database.site]
 }
 output "mount_source" { value = local.settings.nfs_source }

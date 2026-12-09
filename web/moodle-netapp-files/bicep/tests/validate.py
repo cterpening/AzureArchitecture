@@ -34,8 +34,13 @@ def validate(cli):
         source = '\n'.join(line if not line.startswith('param mysqlAdminPassword') else
                            "param mysqlAdminPassword = 'local-mock-only'" for line in source.splitlines())
         case = work / 'bicep/case.bicepparam'
-        for host in ('', '10.11.1.14/32', '10.11.1.0/24'):
-            case.write_text(source + f"\nparam bootstrapHostCidr = '{host}'\n")
+        workspace = '/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-site/providers/Microsoft.OperationalInsights/workspaces/learning'
+        for host, export in [('', False), ('10.11.1.14/32', False), ('10.11.1.0/24', False), ('', True)]:
+            inputs = source + f"\nparam bootstrapHostCidr = '{host}'\n"
+            if export:
+                inputs += f"param logAnalyticsWorkspaceId = '{workspace}'\n"
+                inputs += "param tags = { Owner: 'learning-team', CostCenter: 'training', RegionGroup: 'primary' }\n"
+            case.write_text(inputs)
             if host.endswith('/24'):
                 result = subprocess.run([cli, 'snapshot', str(case), *args], capture_output=True, text=True)
                 assert result.returncode and 'Bootstrap root requires' in result.stderr + result.stdout
@@ -44,6 +49,17 @@ def validate(cli):
             data = json.loads(case.with_suffix('.snapshot.json').read_text(encoding='utf-8-sig'))
             assert not data['diagnostics'], data['diagnostics']
             resources = {r['type'].split('/')[-1]: r for r in data['predictedResources']}
+            labels = {'Environment': 'dev', 'Workload': 'Moodle', 'ManagedBy': 'Bicep', 'Owner': 'unassigned',
+                      'CostCenter': 'unassigned', 'DataClassification': 'Unclassified'}
+            if export:
+                labels.update(Owner='learning-team', CostCenter='training', RegionGroup='primary')
+            for resource_type in ('flexibleServers', 'netAppAccounts', 'capacityPools', 'volumes', 'virtualMachineScaleSets'):
+                assert resources[resource_type]['tags'] == labels
+            assert ('diagnosticSettings' in resources) == export
+            if export:
+                diagnostic = resources['diagnosticSettings']
+                assert diagnostic['id'].lower().startswith(resources['flexibleServers']['id'].lower() + '/providers/')
+                assert diagnostic['properties'] == {'workspaceId': workspace, 'metrics': [{'category': 'AllMetrics', 'enabled': True}]}
             volume = resources['volumes']['properties']
             assert volume['protocolTypes'] == ['NFSv4.1'] and volume['usageThreshold'] == 100 * 1024**3
             assert resources['capacityPools']['properties']['size'] == 4 * 1024**4
@@ -64,7 +80,7 @@ def validate(cli):
             assert 'local-mock-only' not in boot
             ip = vm['networkProfile']['networkInterfaceConfigurations'][0]['properties']['ipConfigurations'][0]['properties']
             assert 'publicIPAddressConfiguration' not in ip and ip['applicationGatewayBackendAddressPools'] == [{'id': sample['gatewayBackendPoolId']['value']}]
-    print('Compiled template and example. Verified two valid infrastructure snapshots and rejection of broad bootstrap access.')
+    print('Compiled template and example. Verified default, bootstrap and tagged metrics-export snapshots, and rejection of broad bootstrap access.')
 
 
 if __name__ == '__main__':
