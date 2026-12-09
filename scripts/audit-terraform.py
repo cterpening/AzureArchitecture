@@ -14,6 +14,7 @@ provider versions and the SHA-256 of its input files as present in this checkout
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from datetime import date
 import hashlib
 import json
@@ -23,11 +24,47 @@ import re
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
+import time
 
 
 REPO = Path(__file__).resolve().parents[1]
+
+
+def cleanup_path(directory):
+    """Use a lexical Win32 extended path so long provider filenames can be unlinked."""
+    path = os.path.abspath(directory)
+    if os.name != "nt" or path.startswith("\\\\?\\"):
+        return path
+    if path.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + path[2:]
+    return "\\\\?\\" + path
+
+
+@contextmanager
+def audit_directory(*, dir=None, prefix=None):
+    """Only clean the directory created here. Cleanup must preserve the audit result."""
+    directory = tempfile.mkdtemp(dir=dir, prefix=prefix)
+    try:
+        yield directory
+    finally:
+        target = cleanup_path(directory)
+        for delay in (0.05, 0.15, 0.4, 1.0, None):
+            try:
+                shutil.rmtree(target)
+                break
+            except OSError as error:
+                if isinstance(error, FileNotFoundError) and not os.path.lexists(target):
+                    break
+                # A provider process or filesystem filter can briefly hold a file
+                # open. Never change attributes on hard links to the provider mirror.
+                if delay is None or getattr(error, "winerror", None) not in (5, 32, 33, 145):
+                    print(f"Warning: deferred cleanup of Terraform audit directory {directory}: {error}",
+                          file=sys.stderr)
+                    break
+                time.sleep(delay)
 
 # Expectations are independent of the configurations under test. A renamed,
 # removed or accidentally unconditional workspace must fail the corresponding test.
@@ -259,7 +296,7 @@ def check(root, files, temp, cli, plugin_dir):
     # Each worker processes one root at a time. Share installations within that
     # worker only. Each root keeps its own lock, module data and backend metadata.
     mirror = str(plugin_dir) if plugin_dir else None
-    with tempfile.TemporaryDirectory(dir=temp) as work:
+    with audit_directory(dir=temp) as work:
         checkout = Path(work)
         fingerprint = input_sha256(root, files, checkout)
         work = checkout / root
@@ -407,7 +444,7 @@ def main():
     rows = []
     if args.results_dir:
         args.results_dir.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory(prefix="tf-audit-") as temp, ThreadPoolExecutor(max_workers=args.jobs) as pool:
+    with audit_directory(prefix="tf-audit-") as temp, ThreadPoolExecutor(max_workers=args.jobs) as pool:
         jobs = {pool.submit(check, root, contents[root], temp, cli, mirror): root for root in sorted(selected)}
         for n, job in enumerate(as_completed(jobs), 1):
             try:

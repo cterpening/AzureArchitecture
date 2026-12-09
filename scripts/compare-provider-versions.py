@@ -14,7 +14,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import tempfile
 
 import hcl2
 
@@ -68,7 +67,7 @@ def run(cli, args, work, data):
 
 def check(cli, root, files, seed, declaration, temp):
     result = dict(root=root.as_posix(), validate="not-run", mock="not-run", diagnostics=[])
-    with tempfile.TemporaryDirectory(dir=temp) as directory:
+    with audit.audit_directory(dir=temp) as directory:
         checkout = Path(directory)
         audit.input_sha256(root, files, checkout)
         work = checkout / root
@@ -142,7 +141,7 @@ def main():
         configurations = {root: providers for root, providers in configurations.items()
                           if any(p["source"].lower() in candidates for p in providers.values())}
     rows = []
-    with tempfile.TemporaryDirectory(prefix="tf-candidate-") as directory:
+    with audit.audit_directory(prefix="tf-candidate-") as directory:
         temp = Path(directory)
         seeds = {}
         jobs = {}
