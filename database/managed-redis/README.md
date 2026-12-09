@@ -4,6 +4,8 @@ The cache resource in this starter uses classic Azure Cache for Redis. New custo
 
 Both templates configure Redis 6 on classic Premium. Microsoft lists 6.0 as the available classic Premium version. For a migration to Azure Managed Redis, validate the target tier, DNS, client authentication and cutover separately. [Redis versions by tier](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-upgrade)
 
+For a deployable App Service workload that caches PostgreSQL reads and invalidates keys after commit, see [Cache-aside with Azure Managed Redis and PostgreSQL](../cache-aside-redis-postgresql/).
+
 ## Overview
 
 Deploys a **Premium Azure Cache for Redis** with private network access, system-assigned managed identity, and full observability via Log Analytics. The cache is isolated behind a private endpoint, with no public network access, meeting enterprise security and compliance requirements.

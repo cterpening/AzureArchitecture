@@ -4,6 +4,8 @@
 
 Fully managed **PostgreSQL Flexible Server** with VNet integration (private subnet delegation), Azure AD authentication, high-availability (optional zone-redundant standby), configurable backup, and automatic maintenance windows. The admin password is generated at deploy time and stored in Key Vault — no plaintext secrets in code or state.
 
+For a deployable App Service workload that caches PostgreSQL reads and invalidates keys after commit, see [Cache-aside with Azure Managed Redis and PostgreSQL](../cache-aside-redis-postgresql/).
+
 ## Source Reference
 
 - [Azure Database for PostgreSQL Flexible Server overview](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview)

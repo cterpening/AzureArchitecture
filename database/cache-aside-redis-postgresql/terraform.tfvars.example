@@ -1,0 +1,6 @@
+resource_group_name = "rg-cache-demo"
+prefix = "cachedemo01"
+api_audience = "00000000-0000-0000-0000-000000000001"
+
+pg_admin_object_id = "00000000-0000-0000-0000-000000000002"
+pg_admin_group_name = "CacheDemoAdmins"
