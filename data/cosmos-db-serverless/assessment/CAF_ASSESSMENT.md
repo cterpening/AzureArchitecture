@@ -15,7 +15,7 @@
 | Operational Excellence | ✅ Compliant | 4/5 |
 | Performance Efficiency | ⚠️ Partial | 2/4 |
 
-**Overall:** ⚠️ Partial — 11/21 checks passed (~57%)
+**Overall:** ⚠️ Partial — 11/21 checks passed (~52%)
 
 ---
 
@@ -35,7 +35,7 @@
 
 ### ✅ Compliant
 - System-assigned managed identity for service authentication
-- Diagnostic settings with allLogs and metrics forwarded to Log Analytics Workspace
+- The Terraform monitoring option forwards the Cosmos `allLogs` category group to Log Analytics.
 
 ### ❌ Gaps
 - No `azurerm_private_endpoint` for Cosmos DB account
@@ -58,7 +58,7 @@
 ## Operational Excellence
 
 ### ✅ Compliant
-- Diagnostic settings with allLogs + metrics to Log Analytics Workspace
+- The Terraform monitoring option exports the Cosmos `allLogs` category group.
 - System-assigned managed identity reduces credential surface
 - CAF-consistent tags applied
 - Serverless mode simplifies capacity management

@@ -3,7 +3,7 @@
 ## Design Decisions
 
 ### Serverless Capacity Mode
-Serverless accounts do not provision RU/s — throughput is consumed on demand and billed per million RUs. Ideal for dev/test, event-driven, or spiky workloads. Cannot be converted to provisioned; create a new account to switch.
+Serverless accounts consume request units on demand and suit variable workloads. Microsoft supports an in-place switch from serverless to manual provisioned throughput for eligible accounts. Review the migration conditions before changing an existing deployment. [Capacity-mode migration](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-change-capacity-mode)
 
 ### Session Consistency
 Session consistency provides monotonic reads/writes within a session (default and recommended for most applications). Offers better performance than Strong consistency with similar application-level guarantees.
@@ -12,6 +12,8 @@ Session consistency provides monotonic reads/writes within a session (default an
 Using `/id` as the partition key creates a partition per document — suitable for point reads by ID. For large collections with range queries, choose a higher-cardinality partition key (e.g., `/userId`, `/tenantId`).
 
 ## Data Model
+
+The optional contact outbox partitions immutable events and the contact document by `/contactId`. Separate containers hold relay leases and the durable consumer view. [Outbox state and recovery](OUTBOX.md)
 
 ```
 Account: cosmos-cosmos-dev

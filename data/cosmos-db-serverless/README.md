@@ -8,6 +8,8 @@ Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, n
 
 [Azure Cosmos DB serverless](https://learn.microsoft.com/en-us/azure/cosmos-db/serverless)
 
+The optional contact workflow commits an entity and event in one transactional batch, relays the change feed to Service Bus and maintains an idempotent projection. [Transactional outbox deployment and recovery](OUTBOX.md)
+
 ## Category
 
 `data`
@@ -37,16 +39,15 @@ Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, n
 | Resource Group | `rg-{workload}-{env}` | All resources container |
 | Cosmos DB Account | `cosmos-{workload}-{env}` | Serverless, NoSQL |
 | SQL Database | `db-{workload}` | No throughput provisioned |
-| Container | `items` | Partition: `/id`, TTL disabled |
+| Container | `items` | Partition key `/id`, per-item TTL available, no default expiration |
 
 ## Serverless vs Provisioned Throughput
 
 | | Serverless | Provisioned |
 |---|---|---|
 | Billing | Per RU consumed | Per RU/s reserved |
-| Max throughput | 5,000 RU/s burst | Unlimited with scale |
+| Throughput | Up to 5,000 RU/s per physical partition | Configured manual or autoscale throughput, subject to account limits |
 | Single region | Yes | Multi-region available |
-| SLA | 99.9% | 99.99% (multi-region) |
 | Best for | Dev/test, low/variable traffic | Production, predictable load |
 
 ## Prerequisites
@@ -67,9 +68,7 @@ terraform apply -var-file=terraform.tfvars.example
 
 ## Cost Considerations
 
-- Serverless: ~\$0.25 per million RUs consumed
-- Storage: ~\$0.25/GB/month
-- No minimum spend — idle = \$0
+Cosmos DB bills for consumed request units and stored data. Retained data and optional monitoring can incur charges when the app is idle. Enabling the outbox also provisions a dedicated S1 plan and a Standard Service Bus namespace. [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db/)
 
 ## Security Considerations
 

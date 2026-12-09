@@ -17,8 +17,17 @@ param costCenter string = 'CC-000'
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
 
+@description('Enable the contact outbox by supplying the producer principal object ID.')
+@maxLength(36)
+param outboxProducerObjectId string = ''
+
 var accountName = 'cosmos-${workload}-${environment}'
 var databaseName = 'db-${workload}'
+var objectIdParts = split(outboxProducerObjectId, '-')
+var hexDigits = toLower(replace(outboxProducerObjectId, '-', ''))
+var invalidDigits = filter(range(0, length(hexDigits)), i => !contains('0123456789abcdef', substring(hexDigits, i, 1)))
+var validProducerId = map(objectIdParts, part => length(part)) == [8, 4, 4, 4, 12] && empty(invalidDigits)
+var enableOutbox = empty(outboxProducerObjectId) ? false : (validProducerId ? true : fail('Supply the producer principal object ID as a GUID.'))
 
 var tags = {
   Environment: environment
@@ -92,3 +101,16 @@ resource container 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/container
 output cosmosAccountName string = cosmosAccount.name
 output cosmosEndpoint string = cosmosAccount.properties.documentEndpoint
 output databaseName string = database.name
+
+module outbox './outbox.bicep' = if (enableOutbox) {
+  name: 'contact-outbox'
+  params: {
+    accountName: cosmosAccount.name
+    databaseName: database.name
+    producerObjectId: outboxProducerObjectId
+    location: location
+    tags: tags
+  }
+}
+
+output outboxWorkerName string = outbox.?outputs.workerName ?? ''
