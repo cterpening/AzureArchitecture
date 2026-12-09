@@ -135,6 +135,20 @@ class InventoryTests(unittest.TestCase):
             with self.assertRaises(inventory.Incomplete):
                 run()
 
+    def test_scaffold_gap_on_a_source_match(self):
+        url = inventory.CENTER + "example-scenario/test"
+        docs = {url: {"canonical": url, "document_id": "test", "topic": "example-scenario", "http_status": 200}}
+        catalog = {"s": {"catalog_id": "s", "path": "sample", "origin": "azure-architecture-center", "source": url}}
+        decision = {"relationship": "partial_variant", "canonical_url": url, "reason": "Terraform implements the app.",
+                    "implementation_gaps": {"bicep": "Resource group only."}}
+        with patch.object(inventory, "entry_points", return_value={"terraform": "sample/a.tf", "bicep": "sample/main.bicep"}):
+            result = inventory.manifest({url: "A"}, 1, {url: "A"}, {}, 1, catalog, docs, None,
+                                        {"reviewed_sources": {"s": decision}})
+        article, = result["articles"]
+        self.assertEqual((article["implementation"], article["terraform"], article["bicep"]),
+                         ("catalog_mapped", "entry_present", "planned"))
+        self.assertTrue(result["catalog"][0]["entry_points"]["bicep"])
+
     def test_checked_in_coverage_is_consistent(self):
         data = json.loads(inventory.INDEX.read_text(encoding="utf-8"))
         ids = {r["id"] for r in data["articles"]}
@@ -147,7 +161,8 @@ class InventoryTests(unittest.TestCase):
             if r["kind"] == "architecture":
                 for lang in ("terraform", "bicep"):
                     source_ids = r.get("source_catalog_ids", r["catalog_ids"])
-                    found = any(catalog[k]["entry_points"][lang] for k in source_ids)
+                    found = any(catalog[k]["entry_points"][lang] and lang not in catalog[k].get("implementation_gaps", {})
+                                for k in source_ids)
                     subset = r.get("scenario_review", {}).get("verified_implementation", {})
                     if subset.get(lang):
                         found = bool(catalog[subset["catalog_id"]]["entry_points"][lang]) or found

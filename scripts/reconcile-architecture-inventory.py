@@ -249,6 +249,8 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
                 elif decision["relationship"] == "partial_variant" and canonical in by_url:
                     status = "reviewed_redirect_variant" if canonical != link else "source_matched"
                     by_url[canonical]["catalog_ids"].append(row["catalog_id"])
+                    if decision.get("implementation_gaps"):
+                        item["implementation_gaps"] = decision["implementation_gaps"]
                 else:
                     status = "scope_mismatch"
                     if canonical in by_url:
@@ -283,6 +285,7 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
     prior = {row["url"]: row for row in (previous or {}).get("articles", [])}
     prior_id = {row["microsoft_document_id"]: row for row in prior.values()}
     catalog_paths = {r["catalog_id"]: r["entry_points"] for r in catalog_report}
+    gaps = {r["catalog_id"]: r.get("implementation_gaps", {}) for r in catalog_report}
     stable_ids = set()
     for row in by_url.values():
         former = prior.get(row["url"], prior_id.get(row["microsoft_document_id"], {}))
@@ -320,7 +323,7 @@ def manifest(browse, pages, toc, external, occurrences, catalog, resolved, previ
                     row["source_catalog_ids"] = source_ids
             row["implementation"] = "catalog_mapped" if row["catalog_ids"] else "planned"
             for language in ("terraform", "bicep"):
-                present = any(catalog_paths[cid][language] for cid in source_ids) or reviewed_languages.get(language)
+                present = any(catalog_paths[cid][language] and language not in gaps[cid] for cid in source_ids) or reviewed_languages.get(language)
                 row[language] = "entry_present" if present else "planned"
         else:
             row["implementation"] = "guidance_mapped" if row["catalog_ids"] else "not_applicable"
@@ -359,7 +362,7 @@ def coverage_table(data):
         f"Of these, **{counts['article_status'].get('catalog_mapped', 0)}** have an associated catalog starter and "
         f"**{counts['article_status'].get('planned', 0)}** need a confirmed implementation mapping. "
         "Planned entries have no verified implementation for that language. Source-matched starters are shown "
-        "by entry file. Independently reviewed infrastructure subsets are credited only for languages with "
+        "by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with "
         "supporting code. Test and deployment evidence belongs to each starter.", "",
         "The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, "
         "both source indexes, guidance-only records, the catalog source resolution for every starter ID, "

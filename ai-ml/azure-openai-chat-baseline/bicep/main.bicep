@@ -1,5 +1,5 @@
 // Azure OpenAI Chat Baseline Architecture
-// This Bicep template deploys a complete chat application using Azure OpenAI with RAG pattern
+// This entry creates the resource group. The Terraform starter provisions the chat workload.
 
 targetScope = 'subscription'
 

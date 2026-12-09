@@ -219,7 +219,7 @@
       "kind": "architecture",
       "implementation": "catalog_mapped",
       "terraform": "entry_present",
-      "bicep": "entry_present"
+      "bicep": "planned"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
@@ -8897,7 +8897,10 @@
         "bicep": "ai-ml/azure-openai-chat-baseline/bicep/main.bicep"
       },
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
-      "scope_note": "The starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline.",
+      "scope_note": "The Terraform starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline.",
+      "implementation_gaps": {
+        "bicep": "The subscription-scoped Bicep entry creates only the resource group. Its model, search and application parameters do not provision the workload."
+      },
       "source_status": "reviewed_redirect_variant"
     },
     {

@@ -65,7 +65,10 @@
     "ai-ml-azure-openai-chat-baseline": {
       "relationship": "partial_variant",
       "canonical_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
-      "reason": "The starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline."
+      "reason": "The Terraform starter provisions a chat app and Azure OpenAI infrastructure. The redirected article describes the successor Foundry chat baseline.",
+      "implementation_gaps": {
+        "bicep": "The subscription-scoped Bicep entry creates only the resource group. Its model, search and application parameters do not provision the workload."
+      }
     },
     "hybrid-azure-stack-hci": {
       "relationship": "partial_variant",
