@@ -22,7 +22,7 @@ module "network_security" {
 }
 ```
 
-Run `terraform init` and `terraform plan` in that root. The module attaches NSGs during VNet creation. The default permits HTTP and HTTPS from the internet to the web subnet, and disables management RDP unless a trusted address or CIDR is supplied. Specify non-overlapping subnet prefixes inside the chosen VNet address space. Use `log_analytics_workspace_id` to export NSG events and rule counters. Log ingestion and an existing DDoS plan can incur charges. Workloads, public IPs, gateways and a workspace are external to this module.
+Run `terraform init` and `terraform plan` in that root. For a standalone root, configure the AzureRM provider locally and supply the [example variables](terraform.tfvars.example). The module attaches NSGs during VNet creation. The default permits HTTP and HTTPS from the internet to the web subnet, and disables management RDP unless a trusted address or CIDR is supplied. Specify non-overlapping subnet prefixes inside the chosen VNet address space. Use `log_analytics_workspace_id` to export NSG events and rule counters. Log ingestion and an existing DDoS plan can incur charges. Workloads, public IPs, gateways and a workspace are external to this module.
 
 ## Adopting existing infrastructure
 
@@ -32,4 +32,4 @@ Azure stopped creating new NSG flow logs in June 2025. Use `legacy_nsg_flow_logs
 
 ## Local validation
 
-From this directory run `terraform init -backend=false`, `terraform validate` and `terraform test`. The mock plans exercise all four subnet bindings, restricted web ingress, RDP source selection, optional service endpoints, DDoS and diagnostic exports. Actual traffic, DNS and Azure resource adoption require verification in the destination environment.
+From this directory run `terraform init -backend=false`, `terraform validate` and `terraform test`. The mock plans exercise all four subnet bindings, restricted web ingress, RDP source selection, optional service endpoints, DDoS and diagnostic exports. To compare all 22 rules across Terraform and Bicep in both public-web and restricted modes, run `python tests/check_rule_parity.py --terraform terraform --bicep bicep --plugin-dir <provider-mirror>` with Bicep CLI 0.49.2 and Terraform 1.13.5. Actual traffic, DNS and Azure resource adoption require verification in the destination environment.

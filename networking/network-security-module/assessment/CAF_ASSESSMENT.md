@@ -23,6 +23,8 @@ This October assessment covers the Bicep implementation. The [Terraform module a
 
 ---
 
+The pillar notes below are the October findings. The December Terraform implementation includes NSG diagnostics and optional management of existing legacy flow logs.
+
 ## Reliability
 
 ### ✅ Compliant
@@ -113,5 +115,5 @@ _Add a new row each time the assessment is updated. Do not edit previous rows._
 
 ## Notes
 
-- This is the only networking pattern in the repo without a Terraform implementation. Adding `main.tf` would bring it in line with the rest of the catalog.
+- The [Terraform module](../main.tf) now supplies the network, inline NSGs/rules and optional diagnostic exports. The original table above preserves the October assessment.
 - NSG flow logs v2 with traffic analytics are the most operationally valuable addition — they are demonstrated in `networking/nat-gateway-secure-egress` and can be used as a reference.
