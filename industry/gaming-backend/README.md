@@ -206,3 +206,9 @@ Production costs scale primarily with AKS node count, Cosmos RU provisioning, an
 ## Terraform Kubernetes version
 
 Fresh clusters use the AKS recommended version for their region. To keep an explicit version on an existing cluster, set `aks_kubernetes_version` to its supported version and review the plan before upgrading. [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 4 mock plans run locally. The workload uses [avm-res-signalrservice-webpubsub 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-signalrservice-webpubsub/azure/0.2.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

@@ -1,0 +1,10 @@
+{
+  "*": {
+    "module.wan.module.virtual_wan[0].azurerm_virtual_wan.virtual_wan[0]": {
+      "type": "Standard"
+    },
+    "module.wan.module.virtual_wan[0].module.virtual_hubs.azurerm_virtual_hub.virtual_hub[\"primary\"]": {
+      "sku": "Standard"
+    }
+  }
+}

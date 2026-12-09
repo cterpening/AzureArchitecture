@@ -61,3 +61,9 @@ Earlier revisions used a VNet of `10.0.0.0/8`, which includes the ARO pod CIDR. 
 ## Terraform credentials
 
 Provide `TF_VAR_service_principal_client_id` for the OpenShift application and inject `TF_VAR_service_principal_client_secret` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-redhatopenshift-openshiftcluster 0.0.4](https://registry.terraform.io/modules/Azure/avm-res-redhatopenshift-openshiftcluster/azurerm/0.0.4). From the variant directory, run `terraform test -json -verbose | python ../../../scripts/check-avm-workload-plans.py` to inspect properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

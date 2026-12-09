@@ -89,3 +89,13 @@ Earlier versions of this starter assigned both regional resource groups the same
 Before upgrading a partially applied stack, back up the state and compare the Azure IDs reported by `terraform state show azurerm_resource_group.primary` and `terraform state show azurerm_resource_group.secondary`. If both addresses track the same Azure group, keep the primary address and detach the duplicate secondary state entry using `terraform state rm azurerm_resource_group.secondary`. This state operation leaves the Azure group intact. Review the next plan for creation of the distinct secondary group. Moving a cluster out of the original group through Terraform can require replacement. Migrate its application and data before that replacement and verify the primary group is retained.
 
 The normal Terraform suite tests both region names, explicit overrides, opt-out and Traffic Manager priorities. `python tests/check_registry_access.py --terraform <executable> --plugin-dir <offline-provider-mirror>` checks both registry authorization modes and both kubelet principals against synthetic ARM responses.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 10 mock plans run locally. The workload uses [avm-res-network-trafficmanagerprofile 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-network-trafficmanagerprofile/azurerm/0.2.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py disaster-recovery/aks-cross-region/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/trafficmanagerprofile 0.4.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/trafficmanagerprofile/0.4.0/avm/res/network/trafficmanagerprofile). The module enables the profile, leaves Traffic View disabled and sets the maximum number of returned answers to one unless the original profile supplies other values.

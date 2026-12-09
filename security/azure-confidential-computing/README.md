@@ -45,3 +45,9 @@ Inject `TF_VAR_admin_password` from your secret store before planning. For an ex
 ## OS image and migration
 
 The DCsv3 VM targets Intel SGX enclaves on Ubuntu Server 22.04 Gen2. Verify the SGX device and install the workload's DCAP/attestation and enclave runtime dependencies. Plan an image migration for an existing VM and test attestation in the target region. [Microsoft SGX VM requirements](https://learn.microsoft.com/en-us/azure/confidential-computing/virtual-machine-solutions-sgx)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-compute-virtualmachine 0.22.1](https://registry.terraform.io/modules/Azure/avm-res-compute-virtualmachine/azurerm/0.22.1). The AVM owns the original workload VM and NIC. Supplied credentials, workload images and marketplace plans are retained. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

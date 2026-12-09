@@ -1,0 +1,9 @@
+location            = "eastus2"
+environment         = "dev"
+workload            = "svchealth"
+owner               = "ops-team"
+cost_center         = "CC-000"
+data_classification = "Internal"
+alert_email_address = "ops-team@example.com"
+monitored_services  = []
+monitored_regions   = ["eastus2", "westus2", "Global"]

@@ -284,3 +284,7 @@ Added 40 Terraform variants and 14 Bicep variants. The catalog lists 43 locally 
 ## 2026-12-09 | Databases, AI, compute and integration | AVM
 
 Added 48 Terraform and 48 Bicep implementations. Terraform 1.13.5 validated each configuration and passed its mock plans, including the relevant monitoring opt-outs. Bicep 0.49.2 compiled and compared the deployed resource graphs under default and custom inputs. The starter READMEs record pinned releases, reproduction commands and module settings that differ from the originals. These checks ran locally. The catalog and tests ship with this commit. The Azure environment and public site were untouched. [Per-language verification](catalog/avm-assessment.md)
+
+## 2026-12-09 | Virtual WAN, workload networks, compute and governance | AVM
+
+This batch adds 91 Terraform and 54 Bicep variants. The catalog now lists 182 Terraform and 119 Bicep local passes. Local validation used Terraform 1.13.5 or 1.17.3 as recorded per starter. The CI matrix selects a compatible version for each configuration. Inner-plan tests exercise settings that the module outputs do not expose, including WAF mode, Event Hubs capacity and Virtual WAN hub SKU. Bicep 0.49.2 compiled the original and variant, then compared their default and custom resource snapshots. The checked-in tests and catalog ship in the same commit. No Azure deployment or public site publication took place. [Per-starter evidence](catalog/avm-assessment.md)

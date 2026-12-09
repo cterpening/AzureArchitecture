@@ -146,3 +146,9 @@ az deployment sub create \
 - Set up HANA System Replication (HSR) between the two HANA nodes
 - Integrate Azure Monitor for SAP Solutions for SAP-aware monitoring
 - Add private DNS zones for SAP hostname resolution
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-network-loadbalancer 0.6.1](https://registry.terraform.io/modules/Azure/avm-res-network-loadbalancer/azurerm/0.6.1). SAP HA frontend addresses are read from Azure after the load balancers are created. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

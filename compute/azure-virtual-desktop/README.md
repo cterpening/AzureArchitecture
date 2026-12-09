@@ -147,3 +147,9 @@ Inject `TF_VAR_admin_password` from your secret store before planning. For an ex
 ## Updating existing session hosts
 
 The session host image is `MicrosoftWindowsDesktop:windows-11:win11-25h2-avd:latest`. Microsoft ended Windows 11 Enterprise multi-session 23H2 servicing on November 10, 2026. Verify the 25H2 image in the deployment region and confirm your applications, policies and profile containers work on a pilot host. Changing the Terraform image reference can replace existing VMs. Add capacity, confirm host registration, use AVD drain mode and wait for sessions to end before retiring the old machines. [Windows servicing calendar](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) · [Microsoft image SKU list](https://learn.microsoft.com/en-us/azure/azure-local/manage/virtual-machine-image-azure-marketplace)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-desktopvirtualization-hostpool 0.6.0](https://registry.terraform.io/modules/Azure/avm-res-desktopvirtualization-hostpool/azurerm/0.6.0). The module owns registration-token creation with a 720-hour expiry. To rotate an existing token, use the module lifecycle. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

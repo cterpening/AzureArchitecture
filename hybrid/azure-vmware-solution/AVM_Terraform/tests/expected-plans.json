@@ -1,0 +1,11 @@
+{
+  "*": {
+    "module.avs_main.azapi_resource.this_private_cloud": {
+      "body.properties.availability.strategy": "SingleZone",
+      "body.properties.internet": "Disabled",
+      "body.properties.managementCluster.clusterSize": 3,
+      "body.properties.networkBlock": "192.168.48.0/22",
+      "body.sku.name": "av36"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "*": {
+    "module.namespace_main.azurerm_eventhub_namespace.this[0]": {
+      "sku": "Standard",
+      "capacity": 1,
+      "public_network_access_enabled": true
+    }
+  }
+}

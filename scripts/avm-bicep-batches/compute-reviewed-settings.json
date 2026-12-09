@@ -1,0 +1,48 @@
+{
+  "Microsoft.ContainerService/managedClusters": {
+    "note": "The AKS variant preserves the Free control-plane tier, original public or private access, and the MC_ node resource group naming convention. The module explicitly sends the AKS load balancer timeout of 30 minutes, default storage drivers, and disabled add-ons where the original omitted them.",
+    "settings": {
+      "sku.name": "Base",
+      "sku.tier": "Free",
+      "properties.enableRBAC": true,
+      "properties.disableLocalAccounts": false,
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.supportPlan": "KubernetesOfficial",
+      "properties.autoUpgradeProfile.upgradeChannel": "none",
+      "properties.networkProfile.ipFamilies": [
+        "IPv4"
+      ],
+      "properties.networkProfile.outboundType": "loadBalancer",
+      "properties.networkProfile.loadBalancerProfile.allocatedOutboundPorts": 0,
+      "properties.networkProfile.loadBalancerProfile.idleTimeoutInMinutes": 30,
+      "properties.networkProfile.loadBalancerProfile.backendPoolType": "NodeIPConfiguration",
+      "properties.metricsProfile.costAnalysis.enabled": false,
+      "properties.ingressProfile.webAppRouting.enabled": false,
+      "properties.addonProfiles.httpApplicationRouting.enabled": false,
+      "properties.addonProfiles.ingressApplicationGateway.enabled": false,
+      "properties.addonProfiles.aciConnectorLinux.enabled": false,
+      "properties.addonProfiles.azurepolicy.enabled": false,
+      "properties.addonProfiles.openServiceMesh.enabled": false,
+      "properties.addonProfiles.kubeDashboard.enabled": false,
+      "properties.addonProfiles.azureKeyvaultSecretsProvider.enabled": false,
+      "properties.addonProfiles.omsagent.enabled": false,
+      "properties.storageProfile.blobCSIDriver.enabled": false,
+      "properties.storageProfile.diskCSIDriver.enabled": true,
+      "properties.storageProfile.fileCSIDriver.enabled": true,
+      "properties.storageProfile.snapshotController.enabled": true
+    }
+  },
+  "Microsoft.App/managedEnvironments": {
+    "note": "The Container Apps environment module uses ME_<environment-name> for the infrastructure resource group, truncated to 63 characters, when the original lets Azure choose this name. It preserves public access, zone redundancy, and peer traffic encryption from the original configuration.",
+    "settings": {
+      "properties.daprAIConnectionString": "",
+      "properties.daprAIInstrumentationKey": "",
+      "properties.customDomainConfiguration.certificatePassword": "",
+      "properties.customDomainConfiguration.dnsSuffix": "",
+      "properties.peerTrafficConfiguration.encryption.enabled": false,
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.vnetConfiguration.internal": false,
+      "properties.zoneRedundant": false
+    }
+  }
+}

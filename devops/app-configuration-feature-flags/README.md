@@ -156,3 +156,9 @@ builder.Configuration.AddAzureAppConfiguration(options =>
 2. Add percentage-based rollout filter to `BetaUI` feature flag for gradual rollout.
 3. Wire App Configuration change events to Azure Event Grid for real-time push refresh.
 4. Add additional labels (`staging`, `prod`) with environment-specific values.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-appconfiguration-configurationstore 0.6.0](https://registry.terraform.io/modules/Azure/avm-res-appconfiguration-configurationstore/azure/0.6.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

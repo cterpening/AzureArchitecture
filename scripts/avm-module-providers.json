@@ -1,10 +1,54 @@
 {
+  "Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm": {
+    "0.18.2": [
+      "azapi",
+      "azurerm",
+      "modtm",
+      "random"
+    ]
+  },
+  "Azure/avm-ptn-network-routeserver/azurerm": {
+    "0.1.6": [
+      "azapi",
+      "azurerm",
+      "time"
+    ]
+  },
+  "Azure/avm-ptn-policyassignment/azurerm": {
+    "0.2.2": [
+      "azapi",
+      "azurerm",
+      "time"
+    ]
+  },
+  "Azure/avm-res-apimanagement-service/azurerm": {
+    "0.10.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
   "Azure/avm-res-app-managedenvironment/azurerm": {
     "0.2.1": [
       "azapi",
       "azurerm",
       "modtm",
       "random"
+    ]
+  },
+  "Azure/avm-res-appconfiguration-configurationstore/azure": {
+    "0.6.0": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-avs-privatecloud/azurerm": {
+    "0.13.1": [
+      "azapi",
+      "azurerm",
+      "random",
+      "time"
     ]
   },
   "Azure/avm-res-batch-batchaccount/azurerm": {
@@ -17,6 +61,18 @@
   "Azure/avm-res-botservice-botservice/azurerm": {
     "0.7.0": [
       "azapi"
+    ]
+  },
+  "Azure/avm-res-cache-redis/azurerm": {
+    "0.5.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-cdn-profile/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm"
     ]
   },
   "Azure/avm-res-cognitiveservices-account/azurerm": {
@@ -40,10 +96,30 @@
       "random"
     ]
   },
+  "Azure/avm-res-compute-virtualmachine/azurerm": {
+    "0.22.1": [
+      "azapi",
+      "random",
+      "time",
+      "tls"
+    ]
+  },
+  "Azure/avm-res-containerinstance-containergroup/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
   "Azure/avm-res-containerregistry-registry/azurerm": {
     "0.9.0": [
       "azapi",
       "azurerm"
+    ]
+  },
+  "Azure/avm-res-containerservice-managedcluster/azurerm": {
+    "0.9.0": [
+      "azapi",
+      "random"
     ]
   },
   "Azure/avm-res-databricks-workspace/azurerm": {
@@ -82,6 +158,12 @@
       "random"
     ]
   },
+  "Azure/avm-res-desktopvirtualization-hostpool/azurerm": {
+    "0.6.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
   "Azure/avm-res-devcenter-devcenter/azurerm": {
     "0.2.0": [
       "azapi",
@@ -106,6 +188,36 @@
     "0.2.0": [
       "azapi",
       "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-fabric-capacity/azure": {
+    "0.3.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-insights-actiongroup/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-insights-activitylogalert/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-insights-autoscalesetting/azurerm": {
+    "0.2.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-keyvault-managedhsm/azure": {
+    "0.3.0": [
+      "azapi",
       "random"
     ]
   },
@@ -139,6 +251,19 @@
       "azapi"
     ]
   },
+  "Azure/avm-res-network-applicationgateway/azurerm": {
+    "0.6.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-network-azurefirewall/azurerm": {
+    "0.5.0": [
+      "azapi",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-network-bastionhost/azurerm": {
     "0.10.0": [
       "azapi",
@@ -153,10 +278,47 @@
       "time"
     ]
   },
+  "Azure/avm-res-network-dnsresolver/azurerm": {
+    "0.9.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-network-firewallpolicy/azurerm": {
+    "0.4.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-network-loadbalancer/azurerm": {
+    "0.5.0": [
+      "azapi",
+      "azurerm",
+      "modtm",
+      "random"
+    ],
+    "0.6.1": [
+      "azapi",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-network-natgateway/azurerm": {
     "0.4.0": [
       "azapi",
       "random"
+    ]
+  },
+  "Azure/avm-res-network-networkmanager/azurerm": {
+    "0.4.0": [
+      "azapi",
+      "azurerm"
+    ]
+  },
+  "Azure/avm-res-network-networkwatcher/azurerm": {
+    "0.4.0": [
+      "azapi",
+      "azurerm"
     ]
   },
   "Azure/avm-res-network-privatednszone/azurerm": {
@@ -178,6 +340,13 @@
       "random"
     ]
   },
+  "Azure/avm-res-operationalinsights-workspace/azurerm": {
+    "0.7.0": [
+      "azapi",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-portal-dashboard/azurerm": {
     "0.3.0": [
       "azapi",
@@ -194,6 +363,13 @@
     "1.4.0": [
       "azapi",
       "time"
+    ]
+  },
+  "Azure/avm-res-redhatopenshift-openshiftcluster/azurerm": {
+    "0.0.4": [
+      "azapi",
+      "azurerm",
+      "random"
     ]
   },
   "Azure/avm-res-search-searchservice/azurerm": {
@@ -214,10 +390,51 @@
       "random"
     ]
   },
+  "Azure/avm-res-sql-managedinstance/azurerm": {
+    "0.3.3": [
+      "azapi",
+      "azurerm",
+      "random"
+    ]
+  },
+  "Azure/avm-res-sql-server/azurerm": {
+    "0.3.0": [
+      "azapi",
+      "azurerm",
+      "random",
+      "time"
+    ]
+  },
+  "Azure/avm-res-storage-storageaccount/azurerm": {
+    "0.11.0": [
+      "azapi",
+      "random",
+      "time"
+    ]
+  },
   "Azure/avm-res-synapse-workspace/azurerm": {
     "0.2.0": [
       "azapi",
       "azurerm",
+      "time"
+    ]
+  },
+  "Azure/avm-res-web-hostingenvironment/azurerm": {
+    "2.1.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-web-serverfarm/azurerm": {
+    "2.1.0": [
+      "azapi",
+      "random"
+    ]
+  },
+  "Azure/avm-res-web-site/azurerm": {
+    "0.25.1": [
+      "azapi",
+      "random",
       "time"
     ]
   },

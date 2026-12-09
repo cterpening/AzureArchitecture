@@ -308,3 +308,9 @@ This solution is provided as-is under the MIT License.
 ## Existing Terraform flow logs
 
 Azure has retired creation of new NSG flow logs. Existing deployments that manage these logs must set `enable_nsg_flow_logs = true` before upgrading to keep their current resources while planning migration. Review the plan and preserve your log storage account and retention policy before changing this setting. [Microsoft migration guide](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-network-firewallpolicy 0.4.0](https://registry.terraform.io/modules/Azure/avm-res-network-firewallpolicy/azurerm/0.4.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

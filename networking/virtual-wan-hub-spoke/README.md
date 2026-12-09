@@ -100,3 +100,9 @@ terraform apply -var="project_name=myproj" -var="deploy_firewall=true"
 ## Terraform monitoring upgrade
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-ptn-alz-connectivity-virtual-wan 0.18.2](https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2). After initialization, run `python scripts/avm_terraform_plans.py networking/virtual-wan-hub-spoke/AVM_Terraform` from the repository root to check properties inside the published module. When both firewall deployment and monitoring are enabled, this variant also sends firewall diagnostics to the workspace. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

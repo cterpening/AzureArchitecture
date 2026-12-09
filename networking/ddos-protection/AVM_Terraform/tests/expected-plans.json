@@ -1,0 +1,8 @@
+{
+  "*": {
+    "module.protection_main.azapi_resource.this": {
+      "type": "Microsoft.Network/ddosProtectionPlans@2024-05-01",
+      "location": "eastus2"
+    }
+  }
+}

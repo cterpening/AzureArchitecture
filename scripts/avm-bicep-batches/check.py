@@ -1,19 +1,23 @@
 """Compile an AVM starter and compare its offline ARM deployment snapshots with the original."""
 
 import argparse
-import copy
 import json
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 
+from compute_settings import normalize_compute
+
 
 FIXTURES = {
     "owner": "test-team", "costCenter": "CC-100", "environment": "dev", "projectName": "avmtest",
     "prefix": "avmtest", "location": "eastus2", "apiAudience": "api://00000000-0000-0000-0000-000000000002",
     "deployingPrincipalId": "00000000-0000-0000-0000-000000000003", "clusterCertThumbprint": "1" * 40,
-    "resourceSuffix": "avmtest",
+    "resourceSuffix": "avmtest", "namePrefix": "avmtest", "bootstrapVaultName": "kv-avm-bootstrap",
+    "adminEmail": "site-owner@example.invalid", "pgAdminObjectId": "00000000-0000-0000-0000-000000000004",
+    "pgAdminGroupName": "test-postgres-admins", "sqlAdminGroupName": "test-sql-admins",
+    "sqlAdminObjectId": "00000000-0000-0000-0000-000000000005",
 }
 
 
@@ -33,6 +37,45 @@ def build(cli, main, path):
     return read(path)
 
 
+def pinned_modules(entry, required=True):
+    found = []
+    pending, seen = [entry], set()
+    while pending:
+        source_file = pending.pop().resolve()
+        if source_file in seen:
+            continue
+        seen.add(source_file)
+        source = source_file.read_text(encoding="utf-8-sig")
+        for ref in re.findall(r"^\s*module \w+ '([^']+)'", source, re.M):
+            if ref.startswith("br/public:avm/"):
+                if not re.fullmatch(r"br/public:avm/[^']+:\d+\.\d+\.\d+", ref):
+                    raise ValueError(f"Unpinned AVM module {ref} in {source_file}")
+                found.append(ref)
+            elif ref.endswith(".bicep"):
+                pending.append(source_file.parent / ref)
+    if required and not found:
+        raise ValueError("No pinned public AVM module call found")
+    return found
+
+
+def telemetry_wiring(template):
+    count = 0
+    resources = template["resources"]
+    for resource in resources.values() if isinstance(resources, dict) else resources:
+        if resource["type"].casefold() != "microsoft.resources/deployments":
+            continue
+        deployment = resource["properties"]
+        nested = deployment.get("template", {})
+        parameters = nested.get("parameters", {})
+        switch = next((k for k in ("enableAvmTelemetry", "enableTelemetry") if k in parameters), None)
+        if not switch:
+            continue
+        if deployment["parameters"].get(switch, {}).get("value") != "[parameters('enableAvmTelemetry')]":
+            raise ValueError(f"AVM telemetry switch is disconnected in {resource['name']}")
+        count += telemetry_wiring(nested) if switch == "enableAvmTelemetry" else 1
+    return count
+
+
 def snapshot(cli, template, params, label):
     values = template.with_name(label + ".inputs.json")
     values.write_text(json.dumps(params), encoding="utf-8")
@@ -40,8 +83,10 @@ def snapshot(cli, template, params, label):
     statements = [f"using './{template.name}'", *(
         f"param {key} = loadJsonContent('./{values.name}').{key}" for key in params)]
     source.write_text("\n".join(statements) + "\n", encoding="utf-8")
+    schema = read(template)["$schema"].rsplit("/", 1)[-1].lower()
+    scope = ("--resource-group", "rg-avm-test") if schema == "deploymenttemplate.json#" else ()
     run(cli, "snapshot", source, "--mode", "overwrite", "--subscription-id", "00000000-0000-0000-0000-000000000001",
-        "--resource-group", "rg-avm-test", "--location", "eastus2", "--deployment-name", "local-avm-test")
+        *scope, "--location", "eastus2", "--deployment-name", "local-avm-test")
     result = read(source.with_suffix(".snapshot.json"))
     if result["diagnostics"]:
         raise ValueError(result["diagnostics"])
@@ -61,7 +106,7 @@ def normalize(value):
 
 
 def contract(resource):
-    result = copy.deepcopy(resource)
+    result = normalize(resource)
     result.pop("apiVersion")
     props = result.setdefault("properties", {})
     identity = result.get("identity") or {}
@@ -117,6 +162,61 @@ def contract(resource):
     elif kind == "microsoft.eventgrid/topics":
         result.setdefault("kind", "Azure")
         props.setdefault("disableLocalAuth", False)
+    elif kind == "microsoft.eventhub/namespaces":
+        props.setdefault("kafkaEnabled", result["sku"]["name"] != "Basic")
+    elif kind == "microsoft.servicebus/namespaces":
+        sku = result["sku"]
+        sku.setdefault("tier", sku["name"])
+        props.setdefault("premiumMessagingPartitions", 1 if sku["name"] == "Premium" else 0)
+    elif kind == "microsoft.apimanagement/service" and result["sku"]["name"] != "Consumption":
+        props.setdefault("developerPortalStatus", "Enabled")
+        props.setdefault("customProperties", {})
+    elif kind == "microsoft.network/firewallpolicies" and props.get("insights", {}).get("isEnabled"):
+        props["insights"].setdefault("retentionDays", 365)
+    elif kind == "microsoft.synapse/workspaces":
+        storage = props["defaultDataLakeStorage"]
+        endpoint = re.fullmatch(r"\[reference\('([^']+)', '[^']+'\)\.primaryEndpoints\.dfs\]", storage["accountUrl"])
+        if endpoint:
+            storage.setdefault("resourceId", endpoint[1])
+        if props.get("managedVirtualNetwork"):
+            storage.setdefault("createManagedPrivateEndpoint", False)
+            props.setdefault("managedVirtualNetworkSettings", {"allowedAadTenantIdsForLinking": [],
+                             "linkedAccessCheckOnTargetResource": False, "preventDataExfiltration": False})
+        props.setdefault("publicNetworkAccess", "Enabled")
+        # The evaluator redacts secure inputs. Synapse AVM omits the value for an empty
+        # password. Both test cases supply a nonempty local fixture for this parameter.
+        password = props.get("sqlAdministratorLoginPassword", "")
+        guarded = re.fullmatch(r"\[if\(not\(empty\((parameters\('[^']+'\))\)\), "
+                               r"parameters\('sqlAdministratorLoginPassword'\), null\(\)\)\]", password)
+        if guarded:
+            props["sqlAdministratorLoginPassword"] = f"[{guarded[1]}]"
+    elif kind == "microsoft.dbforpostgresql/flexibleservers":
+        props.setdefault("createMode", "Default")
+        props.setdefault("replicationRole", "None")
+        network = props.setdefault("network", {})
+        network.setdefault("publicNetworkAccess", "Disabled" if network.get("delegatedSubnetResourceId") else "Enabled")
+        props.setdefault("authConfig", {"activeDirectoryAuth": "Disabled", "passwordAuth": "Enabled"})
+        props.setdefault("maintenanceWindow", {"customWindow": "Disabled"})
+        window = props["maintenanceWindow"]
+        if window.get("customWindow") == "Disabled":
+            for field in ("dayOfWeek", "startHour", "startMinute"):
+                window.setdefault(field, 0)
+        availability = props.get("highAvailability", {})
+        if availability.get("mode") == "Disabled" and availability.get("standbyAvailabilityZone") == "":
+            availability.pop("standbyAvailabilityZone")
+    elif kind == "microsoft.documentdb/databaseaccounts":
+        capabilities = props.setdefault("capabilities", [])
+        if {"name": "EnableServerless"} in capabilities:
+            capabilities.remove({"name": "EnableServerless"})
+            props.setdefault("capacityMode", "Serverless")
+        props.setdefault("capacityMode", "Provisioned")
+        for region in props.get("locations", []):
+            region.setdefault("isZoneRedundant", False)
+        if {"name": "EnableCassandra"} in capabilities:
+            props.setdefault("enableCassandraConnector", False)
+    elif kind == "microsoft.documentdb/databaseaccounts/sqldatabases":
+        props.setdefault("options", {})
+    normalize_compute(result)
     return normalize(result)
 
 
@@ -149,10 +249,15 @@ def cases(template, base):
             required[name] = FIXTURES[name]
         else:
             raise ValueError(f"Supply a local fixture for required input {name} in {base}")
+    if template["parameters"].get("originKind", {}).get("defaultValue") == "existing" and "existingOriginHostName" in template["parameters"]:
+        required["existingOriginHostName"] = "origin.example.test"
     custom = dict(required)
+    if "existingOriginHostName" in required and "blob-website" in template["parameters"]["originKind"].get("allowedValues", []):
+        custom.update(originKind="blob-website", existingOriginHostName="")
     for name, value in {"environment": "prod", "owner": "operations-test", "costCenter": "CC-999",
                         "location": "westus2", "replicaCount": 2, "enableMonitoring": False,
-                        "enableSemanticSearch": False, "enableMetadataSearch": True}.items():
+                        "enableSemanticSearch": False, "enableMetadataSearch": True, "deployWorkload": True,
+                        "customModel": {"modelId": "warehouse-v1"}}.items():
         if name in template["parameters"]:
             spec = template["parameters"][name]
             if name == "environment":
@@ -176,30 +281,33 @@ def check(path, cli):
         telemetry = parameters.pop("enableAvmTelemetry", None)
         if not telemetry or telemetry.get("defaultValue") is not False or parameters != base["parameters"]:
             raise ValueError("Inputs or AVM telemetry defaults differ")
-        source = (path / "main.bicep").read_text(encoding="utf-8-sig")
-        calls = re.findall(r"^module \w+ '(br/public:avm/[^']+:\d+\.\d+\.\d+)'", source, re.M)
-        if not calls:
-            raise ValueError("No pinned public AVM module call found")
-        declarations = variant["resources"]
-        resources = declarations.values() if isinstance(declarations, dict) else declarations
-        modules = [r for r in resources if r["type"].lower() == "microsoft.resources/deployments" and
-                   "enableTelemetry" in r["properties"].get("template", {}).get("parameters", {})]
-        if len(modules) < len(calls) or any(r["properties"]["parameters"].get("enableTelemetry", {}).get("value")
-                                           != "[parameters('enableAvmTelemetry')]" for r in modules):
+        calls = pinned_modules(path / "main.bicep")
+        if telemetry_wiring(variant) < len(calls):
             raise ValueError("AVM telemetry switch is disconnected")
         registry = read(Path(__file__).resolve().parents[2] / "catalog/avm-source-snapshot.json")["modules"]
         entries = {f"{m['source']}:{m['release']}": m for m in registry if m["language"] == "Bicep" and m.get("release")}
-        kinds = {entries[call]["arm"].casefold() for call in calls if entries[call].get("arm")}
+        # Some originals already call older public AVM releases for supporting resources.
+        # Both builds restored those exact versions. Verify new calls against the reviewed registry snapshot.
+        original_pins = set(pinned_modules(original / "main.bicep", required=False))
+        new_calls = set(calls) - original_pins
+        if not new_calls:
+            raise ValueError("The variant adds no verified workload module")
+        kinds = {entries[call]["arm"].casefold() for call in new_calls if entries[call].get("arm")}
         profiles = read(Path(__file__).with_name("reviewed-settings.json"))
+        compute_profiles = Path(__file__).with_name("compute-reviewed-settings.json")
+        if compute_profiles.is_file():
+            profiles.update(read(compute_profiles))
         reviewed = {k.casefold(): v for k, v in profiles.items() if k.casefold() in kinds}
         for options in reviewed.values():
             print(options["note"])
+        exercised = set()
         for label, values in cases(base, original):
             reference = snapshot(cli, base_arm, values, label)
             settings = dict(values, enableAvmTelemetry=True) if label == "custom" else values
             candidate = snapshot(cli, variant_arm, settings, label)
             left = {r["id"]: expected_resource(r, reviewed) for r in reference["predictedResources"]}
             right = {r["id"]: contract(r) for r in candidate["predictedResources"]}
+            exercised.update(r["type"].casefold() for r in candidate["predictedResources"])
             if left.keys() != right.keys():
                 raise ValueError(f"{label}: resource identity differences {left.keys() ^ right.keys()}")
             for rid in left:
@@ -208,6 +316,8 @@ def check(path, cli):
             if normalize(reference["outputs"]) != normalize(candidate["outputs"]):
                 raise ValueError(f"{label}: output differences\noriginal={reference['outputs']}\nAVM={candidate['outputs']}")
             print(f"{path.parent.name} {label}: {len(left)} resources and {len(reference['outputs'])} outputs matched")
+        if not kinds <= exercised:
+            raise ValueError(f"No scenario deployed these AVM workloads: {sorted(kinds - exercised)}")
 
 
 if __name__ == "__main__":

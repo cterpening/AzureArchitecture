@@ -1,0 +1,6 @@
+prefix       = "sanddev"
+location     = "eastus2"
+network_slot = 0
+modules = {
+  application_network = true
+}

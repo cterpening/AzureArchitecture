@@ -1,0 +1,11 @@
+{
+  "*": {
+    "module.gateway_main.azapi_resource.this": {
+      "body.sku.name": "Standard",
+      "body.properties.idleTimeoutInMinutes": 10,
+      "body.zones": [
+        "1"
+      ]
+    }
+  }
+}

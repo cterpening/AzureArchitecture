@@ -1,0 +1,9 @@
+{
+  "*": {
+    "module.topic_main.azapi_resource.this": {
+      "body.properties.disableLocalAuth": false,
+      "body.properties.inputSchema": "EventGridSchema",
+      "body.properties.publicNetworkAccess": "Enabled"
+    }
+  }
+}

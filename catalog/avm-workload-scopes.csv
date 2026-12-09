@@ -184,10 +184,10 @@ integration/communication-services,scenario,Microsoft.Communication/communicatio
 integration/data-share,resource,Microsoft.DataShare/accounts,,
 integration/event-driven-architecture,scenario,Microsoft.EventGrid/topics;Microsoft.ServiceBus/namespaces;Microsoft.Logic/workflows,,
 integration/event-grid-driven,scenario,Microsoft.EventGrid/topics;Microsoft.ServiceBus/namespaces;Microsoft.Web/sites,,
-integration/event-grid-mqtt,scenario,Microsoft.EventGrid/namespaces,,
+integration/event-grid-mqtt,scenario,Microsoft.EventGrid/namespaces;Microsoft.EventHub/namespaces,,
 integration/event-hubs-functions-performance,scenario,Microsoft.EventHub/namespaces/eventhubs;Microsoft.Web/sites,,
 integration/event-hubs-schema-registry,scenario,Microsoft.EventHub/namespaces,,
-integration/logic-apps-enterprise,scenario,Microsoft.Logic/workflows;Microsoft.Logic/integrationAccounts,,
+integration/logic-apps-enterprise,scenario,Microsoft.Web/sites;Microsoft.Logic/workflows;Microsoft.Logic/integrationAccounts,,
 integration/logic-apps-standard,scenario,Microsoft.Web/sites,,
 integration/notification-hubs-mobile-push,scenario,Microsoft.NotificationHubs/namespaces,,
 integration/serverless-api,scenario,Microsoft.Web/sites;Microsoft.ApiManagement/service,avm/ptn/app/function-app,avm-ptn-function-app-storage-private-endpoints

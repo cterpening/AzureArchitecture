@@ -1,0 +1,13 @@
+{
+  "*": {
+    "module.assignment_allowed_locations.azapi_resource.policy_assignment": {
+      "body.properties.enforcementMode": "Default",
+      "body.properties.parameters.listOfAllowedLocations.value": [
+        "usgovvirginia",
+        "usgovtexas",
+        "usgovarizona"
+      ],
+      "body.properties.policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e56962a6-4747-49cd-b67b-bf8b01975c4c"
+    }
+  }
+}

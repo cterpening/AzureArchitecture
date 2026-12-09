@@ -1,0 +1,22 @@
+terraform {
+  required_version = ">= 1.12, < 2.0"
+  required_providers {
+    modtm = { source = "Azure/modtm", version = "= 0.3.5" }
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "= 4.58.0"
+    }
+    azapi = {
+      source  = "Azure/azapi"
+      version = "= 2.14.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "= 3.9.1"
+    }
+  }
+}
+
+provider "azurerm" {
+  features {}
+}

@@ -1,0 +1,10 @@
+{
+  "*": {
+    "module.gateway_main.azapi_resource.this": {
+      "body.properties.sku.tier": "WAF_v2",
+      "body.properties.webApplicationFirewallConfiguration.enabled": true,
+      "body.properties.webApplicationFirewallConfiguration.ruleSetType": "OWASP",
+      "body.properties.webApplicationFirewallConfiguration.firewallMode": "Detection"
+    }
+  }
+}

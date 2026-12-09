@@ -1,0 +1,8 @@
+{
+  "*": {
+    "module.router_main.azapi_resource.route_server_hub": {
+      "body.properties.sku": "Standard",
+      "body.properties.allowBranchToBranchTraffic": true
+    }
+  }
+}

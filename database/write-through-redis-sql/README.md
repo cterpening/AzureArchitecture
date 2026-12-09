@@ -56,3 +56,9 @@ docker compose -p sql-cache-test -f tests/compose.yaml down -v
 ```
 
 On December 9, 2026, three Terraform full mock plans and two evaluated Bicep snapshots plus an invalid administrator case passed. Ten Python tests covered signed tokens, forwarded identity, acknowledgement states, SQL rollback, Redis outage and recovery, idempotent retries, eviction, concurrent writes, lost acknowledgements and a racing read fill. Six used TDS and Redis together. Microsoft ScriptDom 180.154.0 parsed the schema, bootstrap and parameterized runtime SQL. Azure SQL engine behavior, Azure Functions hosting, private routing, live identity grants and cloud performance remain deployment checks.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 3 mock plans run locally. The workload uses [avm-res-sql-server 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-sql-server/azurerm/0.3.0). The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

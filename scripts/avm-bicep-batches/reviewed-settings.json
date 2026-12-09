@@ -39,7 +39,8 @@
       "properties.publicNetworkAccess": "Enabled",
       "properties.redundancyMode": "None",
       "properties.scmSiteAlsoStopped": false,
-      "properties.storageAccountRequired": false
+      "properties.storageAccountRequired": false,
+      "kind": "app"
     },
     "note": "For a site without a private endpoint or an explicit access setting, the module selects Enabled for the site endpoint. Set publicNetworkAccess to Disabled when adding a private endpoint. Client certificates stay optional to configure, with Required mode if mutual TLS is enabled."
   },
@@ -55,5 +56,107 @@
       "sku.capacity": 1
     },
     "note": "When the original plan omits capacity or zone redundancy, this variant selects one instance and leaves zone redundancy disabled."
+  },
+  "Microsoft.EventHub/namespaces": {
+    "settings": {
+      "properties.disableLocalAuth": false,
+      "properties.isAutoInflateEnabled": false,
+      "properties.maximumThroughputUnits": 0,
+      "properties.minimumTlsVersion": "1.2",
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.zoneRedundant": true
+    },
+    "note": "For an unspecified namespace setting the module selects TLS 1.2, requests zone redundancy where Azure supports it, and retains the default public endpoint. The Kafka endpoint follows the namespace tier."
+  },
+  "Microsoft.ServiceBus/namespaces": {
+    "settings": {
+      "properties.disableLocalAuth": false,
+      "properties.minimumTlsVersion": "1.2",
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.zoneRedundant": true
+    },
+    "note": "The namespace module selects TLS 1.2 and requests zone redundancy in supported regions. An explicit access or zone setting in the starter takes precedence."
+  },
+  "Microsoft.OperationalInsights/workspaces": {
+    "settings": {
+      "properties.features.searchVersion": 1,
+      "properties.features.enableLogAccessUsingOnlyResourcePermissions": true,
+      "properties.features.disableLocalAuth": false,
+      "properties.forceCmkForQuery": false,
+      "properties.publicNetworkAccessForIngestion": "Enabled",
+      "properties.publicNetworkAccessForQuery": "Enabled",
+      "properties.workspaceCapping.dailyQuotaGb": -1
+    },
+    "note": "The workspace preserves resource-context access, local authentication, and uncapped ingestion when the original template leaves these settings unspecified."
+  },
+  "Microsoft.ApiManagement/service": {
+    "settings": {
+      "zones": [],
+      "properties.additionalLocations": [],
+      "properties.apiVersionConstraint": {
+        "minApiVersion": "2021-08-01"
+      },
+      "properties.notificationSenderEmail": "apimgmt-noreply@mail.windowsazure.com",
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.disableGateway": false,
+      "properties.virtualNetworkType": "None",
+      "properties.restore": false
+    },
+    "note": "The module sets the minimum management API version to 2021-08-01 unless configured otherwise. It retains the developer portal on supported SKUs, the original gateway networking, and Azure's service-managed TLS cipher configuration."
+  },
+  "Microsoft.Network/firewallPolicies": {
+    "settings": {
+      "properties.sql.allowSqlRedirect": false,
+      "properties.threatIntelWhitelist": {
+        "fqdns": [],
+        "ipAddresses": []
+      },
+      "properties.threatIntelMode": "Alert"
+    },
+    "note": "Firewall threat intelligence defaults to Alert with an empty allowlist. For enabled Firewall Insights the module uses 365-day retention unless the starter specifies another value."
+  },
+  "Microsoft.Network/trafficManagerProfiles": {
+    "settings": {
+      "properties.profileStatus": "Enabled",
+      "properties.trafficViewEnrollmentStatus": "Disabled",
+      "properties.maxReturn": 1
+    },
+    "note": "The module enables the profile, leaves Traffic View disabled and sets the maximum number of returned answers to one unless the original profile supplies other values."
+  },
+  "Microsoft.Synapse/workspaces": {
+    "settings": {},
+    "note": "The module passes the storage resource ID alongside the existing DFS URL, and omits an empty SQL password. Managed VNet workspaces retain the specified connectivity and the original SQL credentials."
+  },
+  "Microsoft.DocumentDB/databaseAccounts": {
+    "settings": {
+      "properties.publicNetworkAccess": "Enabled",
+      "properties.minimalTlsVersion": "Tls12",
+      "properties.networkAclBypass": "None",
+      "properties.defaultIdentity": "FirstPartyIdentity",
+      "properties.capacity": {
+        "totalThroughputLimit": -1
+      },
+      "properties.ipRules": [],
+      "properties.virtualNetworkRules": [],
+      "properties.backupPolicy": {
+        "type": "Periodic",
+        "periodicModeProperties": {
+          "backupIntervalInMinutes": 240,
+          "backupRetentionIntervalInHours": 8,
+          "backupStorageRedundancy": "Geo"
+        }
+      },
+      "properties.enableAnalyticalStorage": false,
+      "properties.enablePartitionMerge": false,
+      "properties.enableBurstCapacity": false,
+      "properties.enableFreeTier": false,
+      "properties.isVirtualNetworkFilterEnabled": false,
+      "properties.disableKeyBasedMetadataWriteAccess": false,
+      "properties.disableLocalAuth": false,
+      "properties.enableAutomaticFailover": false,
+      "properties.enablePerRegionPerPartitionAutoscale": false,
+      "properties.enableMultipleWriteLocations": false
+    },
+    "note": "When unspecified, the account uses TLS 1.2, the public endpoint, key-based access, and periodic geo-redundant backups every four hours with eight hours of retention. Database throughput, account capacity mode, failover locations and consistency follow the original starter."
   }
 }

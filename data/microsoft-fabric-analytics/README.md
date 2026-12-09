@@ -75,3 +75,9 @@ Budget for provisioned F capacity, storage, transactions, network access and log
 Terraform's existing resources keep their addresses. Check the plan for resource-name collisions and existing RBAC assignments before adoption. Import pre-existing resources you intend to manage. For removal, notify consumers, remove the shortcut from the lakehouse, remove unused connections and product grants, and verify that access is revoked. Preserve required source data and logs before approving a Terraform destroy plan or deleting a dedicated Azure group. In incremental Bicep deployments, omitting the product or setting `deployFabricCapacity=false` retains existing Azure resources and grants. Remove those individually after reviewing their exact IDs. Azure and Fabric have separate lifecycles. Reassign any dependent Fabric workspaces before retiring capacity.
 
 The original Terraform diagnostic settings still project account metrics and blob logs to Log Analytics. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-fabric-capacity 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-fabric-capacity/azure/0.3.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

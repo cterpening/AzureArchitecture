@@ -40,3 +40,9 @@ terraform plan
 - Front Door health probe checks `/health` every 30 seconds
 - HTTPS redirect enforced on the route
 - Database layer (Cosmos DB multi-write or SQL geo-replication) required for full active-active
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-web-site 0.25.1](https://registry.terraform.io/modules/Azure/avm-res-web-site/azurerm/0.25.1). The workload runs on App Service with the original operating system, runtime and per-site settings. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

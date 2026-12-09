@@ -97,3 +97,9 @@ Terraform now sends VPN gateway telemetry to the monitoring workspace. Retargeti
 ## Bicep deployment
 
 Use the [Bicep entry point](bicep/main.bicep) in a dedicated resource group. The Standard WAN, regional hub, VPN gateway and two VNet connections deploy by default. `enableExpressRouteGateway` adds a billable hub ExpressRoute gateway. `enableMonitoring=false` omits its workspace, monitoring identity and VPN diagnostics. Connect a branch site or an existing circuit separately. Preview with `az deployment group what-if --resource-group <group> --template-file bicep/main.bicep`. For the local contract run `python bicep/tests/validate.py --bicep <cli>` from this folder.
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-ptn-alz-connectivity-virtual-wan 0.18.2](https://registry.terraform.io/modules/Azure/avm-ptn-alz-connectivity-virtual-wan/azurerm/0.18.2). After initialization, run `python scripts/avm_terraform_plans.py networking/virtual-wan/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

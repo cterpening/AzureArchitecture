@@ -23,3 +23,9 @@ Azure Route Server simplifies dynamic routing between network virtual appliances
 ## Terraform monitoring upgrade
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
+
+## Terraform with Azure Verified Modules
+
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-ptn-network-routeserver 0.1.6](https://registry.terraform.io/modules/Azure/avm-ptn-network-routeserver/azurerm/0.1.6). After initialization, run `python scripts/avm_terraform_plans.py networking/azure-route-server/AVM_Terraform` from the repository root to check properties inside the published module. The variant disables module usage telemetry.
+
+Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.

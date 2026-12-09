@@ -39,3 +39,7 @@ terraform init && terraform validate && terraform plan
 - Switch IDPS mode to `Deny` after validating baseline rules
 - Enable TLS inspection with an intermediate CA certificate
 - Add application and network rule collections to the policy
+
+## Bicep with Azure Verified Modules
+
+From the repository root, run `python scripts/avm-bicep-batches/check.py networking/firewall-premium/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/firewall-policy 0.4.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/firewall-policy/0.4.0/avm/res/network/firewall-policy). Firewall threat intelligence defaults to Alert with an empty allowlist. For enabled Firewall Insights the module uses 365-day retention unless the starter specifies another value.

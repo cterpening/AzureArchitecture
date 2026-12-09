@@ -116,6 +116,8 @@ The previous Linux Consumption option supplied no hosting plan. Select Premium o
 
 ## Terraform with Azure Verified Modules
 
+After initialization, run the repository-level `python scripts/avm_terraform_plans.py integration/event-hubs-functions-performance/AVM_Terraform` command to inspect properties inside the published module.
+
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 4 mock plans run locally. The workload uses [avm-res-eventhub-namespace 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-eventhub-namespace/azurerm/0.2.0). The variant disables module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
