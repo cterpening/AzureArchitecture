@@ -72,12 +72,14 @@ Catalog entries should use one of these statuses:
 
 ## Current Index
 
+The table includes all 269 registered starter folders. Some folders have multiple historical catalog entries. For coverage by language and the scope of each match, use the [Architecture Center inventory](catalog/architecture-center-coverage.md).
+
 | Title | Category | Status | Path | Source |
 | --- | --- | --- | --- | --- |
 | Event Hubs and Azure Functions - Performance and Scale | integration | ✅ implemented | `integration/event-hubs-functions-performance/` | Source link pending confirmation |
 | Basic Web Application on Azure | web | ✅ implemented | `web/basic-web-application/` | [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app) |
 | Serverless API with Azure Functions and API Management | integration | ✅ implemented | `integration/serverless-api/` | [Serverless web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/serverless/web-app) |
-| Static Website with Azure Static Web Apps | web | ✅ implemented | `web/static-website/` | [Static web app with API](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/static-web-app-with-api) |
+| Static Website with Azure Static Web Apps | web | ✅ implemented | `web/static-website/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Azure Kubernetes Service (AKS) Baseline Architecture | compute | ✅ implemented | `compute/aks-baseline/` | [Baseline architecture for an AKS cluster](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) |
 | Hub-spoke Network Topology | networking | ✅ implemented | `networking/hub-spoke-topology/` | [Hub-spoke](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/hub-spoke) |
 | Multi-Region Web Application on Azure | web | ✅ implemented | `web/multi-region-web-app/` | [Multi-region web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/multi-region) |
@@ -108,8 +110,8 @@ Catalog entries should use one of these statuses:
 | Azure Synapse Analytics End-to-End | data | ✅ implemented | `data/synapse-analytics-end-to-end/` | [Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end) |
 | Azure Service Bus Messaging Patterns | integration | ✅ implemented | `integration/service-bus-messaging/` | [Enterprise messaging with Service Bus](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/queues-events) |
 | Azure App Service Landing Zone | web | ✅ implemented | `web/app-service-landing-zone/` | [App Service baseline architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service/architectures/baseline-zone-redundant) |
-| Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [SQL MI landing zone](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone) |
-| Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Microsoft Fabric analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
+| Azure SQL Managed Instance | database | ✅ implemented | `database/sql-managed-instance/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Microsoft Fabric Analytics Platform | data | ✅ implemented | `data/microsoft-fabric-analytics/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Azure Red Hat OpenShift | compute | ✅ implemented | `compute/azure-red-hat-openshift/` | [ARO reference architecture](https://learn.microsoft.com/en-us/azure/openshift/intro-openshift) |
 | Azure Spring Apps Enterprise ⚠️ (retiring 2028) | compute | ✅ implemented | `compute/azure-spring-apps/` | [Azure Spring Apps docs](https://learn.microsoft.com/en-us/azure/spring-apps/) |
 | Azure Kubernetes Fleet Manager | compute | ✅ implemented | `compute/aks-fleet-manager/` | [AKS Fleet Manager overview](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/overview) |
@@ -128,12 +130,12 @@ Catalog entries should use one of these statuses:
 | Azure Logic Apps Enterprise Integration | integration | ✅ implemented | `integration/logic-apps-enterprise/` | [Basic enterprise integration](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/enterprise-integration/basic-enterprise-integration) |
 | Azure SQL Database Elastic Pools | database | ✅ implemented | `database/sql-elastic-pools/` | [Azure SQL elastic pools](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview) |
 | Microservices with Dapr on AKS | compute | ✅ implemented | `compute/aks-dapr-microservices/` | [Advanced AKS microservices architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-microservices/aks-microservices-advanced) |
-| Azure OpenAI with APIM Token Throttling | ai-ml | ✅ implemented | `ai-ml/openai-apim-gateway/` | [Azure OpenAI architecture](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture) |
+| Azure OpenAI with APIM Token Throttling | ai-ml | ✅ implemented | `ai-ml/openai-apim-gateway/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Azure Cosmos DB for PostgreSQL (Citus) | database | ✅ implemented | `database/cosmos-db-postgresql/` | [Cosmos DB for PostgreSQL](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/introduction) |
 | Azure Event Grid Event-Driven Architecture | integration | ✅ implemented | `integration/event-grid-driven/` | [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven) |
 | Azure VMware Solution (AVS) | hybrid | ✅ implemented | `hybrid/azure-vmware-solution/` | [AVS landing zone](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-vmware-solution-foundation-landing-zone) |
 | Azure Stack HCI | hybrid | ✅ implemented | `hybrid/azure-stack-hci/` | [Azure Stack HCI baseline](https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-stack-hci-baseline) |
-| Azure Data Explorer (Kusto) Analytics | data | ✅ implemented | `data/azure-data-explorer/` | [Interactive analytics with ADX](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-data-explorer-interactive-analytics) |
+| Azure Data Explorer (Kusto) Analytics | data | ✅ implemented | `data/azure-data-explorer/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Azure AI Search Semantic + Vector RAG | ai-ml | ✅ implemented | `ai-ml/ai-search-vector-rag/` | [RAG with Azure AI Search](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) |
 | Azure Landing Zone (Enterprise Scale) | governance | ✅ implemented | `governance/enterprise-scale-landing-zone/` | [ALZ conceptual architecture](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/enterprise-scale/architecture) |
 | SWIFT Connectivity on Azure | industry | ✅ implemented | `industry/swift-on-azure/` | [SWIFT CSP-CSCF on Azure](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-swift-cscp) |
@@ -334,37 +336,22 @@ Catalog entries should use one of these statuses:
 | Azure SQL Hyperscale | database | ✅ implemented | `database/sql-hyperscale/` | [SQL Hyperscale](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq) |
 | Azure Cosmos DB for MongoDB | database | ✅ implemented | `database/cosmos-mongodb/` | [Cosmos MongoDB](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/introduction) |
 | Azure Synapse Link for Cosmos DB | data | ✅ implemented | `data/synapse-link-cosmos/` | [Synapse Link](https://learn.microsoft.com/en-us/azure/cosmos-db/synapse-link) |
-| Real-time Analytics with Microsoft Fabric | data | ✅ implemented | `data/fabric-real-time-analytics/` | [Fabric Real-Time Analytics](https://learn.microsoft.com/en-us/azure/architecture/data-guide/fabric/fabric-where-to-start) |
+| Real-time Analytics with Microsoft Fabric | data | ✅ implemented | `data/fabric-real-time-analytics/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | ETL/ELT with Azure Data Factory + Synapse | data | ✅ implemented | `data/etl-data-factory-synapse/` | [ETL/ELT guide](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl) |
 | Modern Analytics with Azure Databricks | data | ✅ implemented | `data/databricks-modern-analytics/` | [Databricks Modern Analytics](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture) |
 | Mission-Critical Baseline (Web Tier) | reliability | ✅ implemented | `reliability/mission-critical-web/` | [Mission-Critical AKS](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-mission-critical/mission-critical-intro) |
 | Deployment Stamps Pattern | reliability | ✅ implemented | `reliability/deployment-stamps/` | [Deployment Stamps](https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp) |
-| DR for Azure SQL with Auto-Failover Groups | disaster-recovery | ✅ implemented | `disaster-recovery/sql-auto-failover/` | [SQL Failover Groups](https://learn.microsoft.com/en-us/azure/architecture/solutions/sql-failover-group) |
-| Cross-Region AKS Disaster Recovery | disaster-recovery | ✅ implemented | `disaster-recovery/aks-cross-region/` | [AKS Multi-Region](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/aks-multi-region) |
+| DR for Azure SQL with Auto-Failover Groups | disaster-recovery | ✅ implemented | `disaster-recovery/sql-auto-failover/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Cross-Region AKS Disaster Recovery | disaster-recovery | ✅ implemented | `disaster-recovery/aks-cross-region/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | Zero Trust Network Access | security | ✅ implemented | `security/zero-trust-access/` | [Zero Trust security](https://learn.microsoft.com/en-us/azure/architecture/guide/security/security-start-here) |
 | Privileged Identity Management (PIM) | security | ✅ implemented | `security/pim/` | [PIM documentation](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Azure Backup for VMs (Policy-Driven) | disaster-recovery | Terraform | `disaster-recovery/backup-policy-vms/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| Azure SQL Database Security Module | database | Bicep | `database/sql-database-security-module/` | [Provenance record](catalog/starter-provenance-review.json) |
+| Document Intelligence Ingestion Pipeline | ai-ml | Terraform | `ai-ml/document-intelligence-pipeline/` | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
+| ExpressRoute and VPN Coexistence | networking | Terraform and Bicep | `networking/expressroute-vpn-coexist/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover) |
+| Health Endpoint Monitoring | reliability | Terraform | `reliability/health-endpoint-monitoring/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring) |
+| Network Security Module | networking | Bicep | `networking/network-security-module/` | [Provenance record](catalog/starter-provenance-review.json) |
+| Azure Virtual WAN Hub-Spoke | networking | Terraform and Bicep | `networking/virtual-wan/` | [Microsoft article](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke-virtual-wan-architecture) |
 
 ## Per-Solution Documentation Standard
 
@@ -400,5 +387,4 @@ Each solution folder should contain:
 ## Notes
 
 - Repository uses a flat category structure: `<category>/<solution-slug>/`
-- Three Azure Architecture Center implementations added with proper source attribution
 - Event Hubs implementation relocated to `integration/` category for consistency

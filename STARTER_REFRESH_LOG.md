@@ -89,3 +89,8 @@ subscription identifiers, or other nonpublic environment details.
 ## 2026-12-08 | Diagnostic settings
 
 - Investigated all 36 declarations, changed 31 Terraform starters, and added six synthetic category plans and five compiled ARM regression checks. Twenty settings have service-specific documentation supporting their outcome, 13 consult the target at deployment, and three await read-only category output from a representative resource. [Review by ARM resource type](catalog/diagnostic-category-review.md)
+
+## 2026-12-08 | Classic CDN and deployment image follow-up
+
+- The shared Front Door Standard starter supports a new storage website, public media for Static Web Apps, or an existing origin. Both classic starters document side-by-side previews and migration. Ten mock plans passed across three Terraform roots and the compiled ARM tests checked route paths, origin host headers and optional resources. Custom domain validation, DNS switching and traffic remain operational steps.
+- Changed AVD session hosts from Windows 11 Enterprise multi-session 23H2 to 25H2. Corrected the classic Premium Redis Bicep engine to 6 and removed a conflicting Node 18 setting from the Front Door WAF Linux origin app. Terraform default and opt-out cases and the compiled host/OS tests passed. Updated the hybrid network VM CLI example, retired-service adoption instructions and outdated model dates.
