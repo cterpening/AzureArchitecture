@@ -23,7 +23,7 @@ Prefix sizing guidance:
 
 ### Zone Placement
 
-NAT Gateway supports single-zone placement only (not zone-spanning). This pattern places the gateway in zone 1 with the workload subnet unzoned. For zone-resilient egress in production, deploy three NAT Gateways (one per zone) each in a zone-specific subnet:
+The Standard NAT Gateway in this starter is zonal. This pattern places the gateway in zone 1 with the workload subnet unzoned. For zone-resilient egress in production, deploy three NAT Gateways (one per zone) each in a zone-specific subnet:
 
 ```
 Zone 1: snet-workload-z1 → NAT GW z1 → PIP z1
@@ -44,9 +44,15 @@ Workload NSG rules (priority order):
 
 Outbound is unrestricted at the NSG level — NAT Gateway handles SNAT for all egress. Add Azure Firewall + UDR (`0.0.0.0/0 → Firewall`) to enforce FQDN-level egress policy.
 
+### Private Windows instance
+
+The optional VM uses the workload subnet and NAT Gateway for internet egress. Inbound checks run at the subnet and NIC. The subnet permits VNet traffic, while the VM NIC admits TCP 3389 from the Bastion CIDR at priority 100 and denies all other inbound flows at priority 110. Other workloads on the subnet retain their existing rules. The VM has no public IP. Operators reach Bastion via TLS and sign in to Windows using RDP from inside the VNet.
+
+Zone 1 contains both the VM and its persistent data disk. The Generation 2 Windows Server 2025 image uses Trusted Launch and managed boot diagnostics. The VM's system-assigned identity receives no workload permissions by default. The OS disk and attached data disk use Premium SSD. The data disk starts unformatted. A single VM can be unavailable during repair or failure. Choose Azure Backup retention, restore testing, guest monitoring and any zone-redundant application design according to the workload. [Microsoft single-VM reference](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm)
+
 ### Traffic Analytics
 
-NSG Flow Logs v2 with Traffic Analytics (10-minute intervals) are enabled. KQL queries in Log Analytics enable:
+Terraform can retain previously deployed NSG flow logs with Traffic Analytics (10-minute intervals). New deployments omit retired NSG flow logging. KQL queries in Log Analytics enable:
 - Top talkers by destination IP
 - Unusual egress volume alerts
 - Denied inbound connection attempts
@@ -92,7 +98,7 @@ Private Endpoints in the workload subnet bypass NAT Gateway for traffic to Azure
 - [ ] Enable Azure Firewall and route all egress through it before NAT Gateway
 - [ ] Add DDoS Network Protection plan to the VNet (for Bastion PIP and any other PIPs)
 - [ ] Upgrade Bastion to Standard SKU for native client and IP-based connection
-- [ ] Enable NSG flow logs retention > 90 days for compliance workloads
+- [ ] Set an appropriate retention period when migrating to virtual network flow logs
 - [ ] Set up Log Analytics alert: `BytesOut > threshold` per 5 minutes for data exfiltration detection
 - [ ] Apply Azure Policy: deny deployment of public IPs on workload subnets
 

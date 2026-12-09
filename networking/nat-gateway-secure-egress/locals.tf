@@ -10,6 +10,9 @@ locals {
 
   resource_suffix = var.resource_suffix != "" ? var.resource_suffix : random_string.suffix.result
 
+  original_flow_storage_name = "stflow${var.project_name}${local.resource_suffix}"
+  flow_storage_name          = can(regex("^[a-z0-9]{3,24}$", local.original_flow_storage_name)) ? local.original_flow_storage_name : "stflow${substr(sha256(local.original_flow_storage_name), 0, 18)}"
+
   common_tags = merge({
     Environment        = var.environment
     Workload           = var.project_name

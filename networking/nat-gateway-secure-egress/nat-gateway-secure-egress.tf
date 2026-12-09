@@ -148,7 +148,7 @@ resource "azurerm_network_watcher" "main" {
 }
 
 resource "azurerm_storage_account" "flow_logs" {
-  name                     = "stflow${var.project_name}${local.resource_suffix}"
+  name                     = local.flow_storage_name
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = "Standard"

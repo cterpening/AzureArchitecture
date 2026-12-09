@@ -19,8 +19,8 @@ param vnetAddressSpace string = '10.0.0.0/16'
 @description('Workload subnet prefix')
 param workloadSubnetPrefix string = '10.0.1.0/24'
 
-@description('Bastion subnet prefix — must be /27 or larger')
-param bastionSubnetPrefix string = '10.0.255.0/27'
+@description('Bastion subnet prefix — use /26 or larger for new deployments')
+param bastionSubnetPrefix string = '10.0.255.0/26'
 
 @description('Public IP prefix length (28–31)')
 @minValue(28)
@@ -41,6 +41,23 @@ param owner string = 'Network-Team'
 @description('Cost center tag value')
 param costCenter string = 'Engineering'
 
+@description('Add a private Windows Server instance on the workload subnet.')
+param enableWindowsVm bool = false
+
+@secure()
+@minLength(12)
+@maxLength(123)
+@description('Supply the local administrator password from Key Vault when enabling the VM.')
+param windowsAdminPassword string?
+
+@description('Pin an available marketplace version for a controlled release.')
+param windowsImageVersion string = 'latest'
+
+@minLength(1)
+@maxLength(20)
+@description('Local Windows administrator login.')
+param windowsAdminUsername string = 'vmoperator'
+
 var commonTags = {
   Environment: environment
   Workload: projectName
@@ -58,7 +75,9 @@ var vnetName = 'vnet-${projectName}-${environment}-${resourceSuffix}'
 var nsgWorkloadName = 'nsg-workload-${resourceSuffix}'
 var bastionPipName = 'pip-bastion-${projectName}-${environment}-${resourceSuffix}'
 var bastionName = 'bas-${projectName}-${environment}-${resourceSuffix}'
-var flowStorageName = 'stflow${projectName}${resourceSuffix}'
+var originalFlowStorageName = 'stflow${projectName}${resourceSuffix}'
+var flowStorageName = length(originalFlowStorageName) <= 24 ? originalFlowStorageName : 'stflow${take(toLower(projectName), 5)}${uniqueString(resourceGroup().id, projectName, resourceSuffix)}'
+var windowsName = 'vm-${projectName}-${environment}-${resourceSuffix}'
 
 // ---------------------------------------------------------------------------
 // Log Analytics
@@ -274,6 +293,116 @@ resource flowStorage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   }
 }
 
+resource windowsNsg 'Microsoft.Network/networkSecurityGroups@2023-04-01' = if (enableWindowsVm) {
+  name: 'nsg-${windowsName}'
+  location: location
+  tags: commonTags
+  properties: {
+    securityRules: [
+      {
+        name: 'AllowBastionRdp'
+        properties: {
+          priority: 100
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Tcp'
+          sourcePortRange: '*'
+          destinationPortRange: '3389'
+          sourceAddressPrefix: bastionSubnetPrefix
+          destinationAddressPrefix: '*'
+        }
+      }
+      {
+        name: 'DenyOtherInbound'
+        properties: {
+          priority: 110
+          direction: 'Inbound'
+          access: 'Deny'
+          protocol: '*'
+          sourcePortRange: '*'
+          destinationPortRange: '*'
+          sourceAddressPrefix: '*'
+          destinationAddressPrefix: '*'
+        }
+      }
+    ]
+  }
+}
+
+resource windowsNic 'Microsoft.Network/networkInterfaces@2023-04-01' = if (enableWindowsVm) {
+  name: 'nic-${windowsName}'
+  location: location
+  tags: commonTags
+  properties: {
+    networkSecurityGroup: { id: windowsNsg!.id }
+    ipConfigurations: [{
+      name: 'private'
+      properties: {
+        privateIPAllocationMethod: 'Dynamic'
+        subnet: { id: '${vnet.id}/subnets/snet-workload' }
+      }
+    }]
+  }
+}
+
+resource windowsData 'Microsoft.Compute/disks@2024-03-02' = if (enableWindowsVm) {
+  name: 'disk-${windowsName}-data'
+  location: location
+  zones: ['1']
+  sku: { name: 'Premium_LRS' }
+  tags: commonTags
+  properties: { creationData: { createOption: 'Empty' }, diskSizeGB: 32 }
+}
+
+resource windowsVm 'Microsoft.Compute/virtualMachines@2024-11-01' = if (enableWindowsVm) {
+  name: windowsName
+  location: location
+  zones: ['1']
+  identity: { type: 'SystemAssigned' }
+  tags: commonTags
+  properties: {
+    hardwareProfile: { vmSize: 'Standard_D2s_v5' }
+    securityProfile: {
+      securityType: 'TrustedLaunch'
+      uefiSettings: { secureBootEnabled: true, vTpmEnabled: true }
+    }
+    storageProfile: {
+      imageReference: {
+        publisher: 'MicrosoftWindowsServer'
+        offer: 'WindowsServer'
+        sku: '2025-datacenter-azure-edition'
+        version: windowsImageVersion
+      }
+      osDisk: {
+        createOption: 'FromImage'
+        caching: 'ReadWrite'
+        managedDisk: { storageAccountType: 'Premium_LRS' }
+        deleteOption: 'Delete'
+      }
+      dataDisks: [{
+        lun: 0
+        name: windowsData!.name
+        createOption: 'Attach'
+        caching: 'ReadOnly'
+        managedDisk: { id: windowsData!.id }
+        deleteOption: 'Detach'
+      }]
+    }
+    networkProfile: { networkInterfaces: [{ id: windowsNic!.id }] }
+    osProfile: {
+      computerName: 'win${take(uniqueString(resourceGroup().id, windowsName), 12)}'
+      adminUsername: windowsAdminUsername
+      adminPassword: windowsAdminPassword ?? fail('Enabling the Windows VM requires a 12 to 123 character administrator password.')
+      windowsConfiguration: {
+        enableAutomaticUpdates: true
+        provisionVMAgent: true
+        patchSettings: { patchMode: 'AutomaticByPlatform', assessmentMode: 'AutomaticByPlatform' }
+      }
+    }
+    diagnosticsProfile: { bootDiagnostics: { enabled: true } }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Outputs
 // ---------------------------------------------------------------------------
@@ -285,3 +414,5 @@ output vnetId string = vnet.id
 output workloadSubnetId string = '${vnet.id}/subnets/snet-workload'
 output bastionHostDnsName string = bastion.properties.dnsName
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+output windowsVmName string? = enableWindowsVm ? windowsVm!.name : null

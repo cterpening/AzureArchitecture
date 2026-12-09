@@ -37,7 +37,7 @@ Internet
 │  snet-workload  10.0.1.0/24  ──────────►│ NAT Gateway associated
 │  (NSG: deny internet inbound)           │
 │                                         │
-│  AzureBastionSubnet  10.0.255.0/27      │
+│  AzureBastionSubnet  10.0.255.0/26      │
 │  ← Bastion PIP (Standard)               │
 └─────────────────────────────────────────┘
              │ RDP/SSH over TLS (no port 22/3389 exposed)
@@ -54,7 +54,7 @@ Internet
 | `azurerm_log_analytics_workspace` | Flow log analytics (Traffic Analytics) |
 | `azurerm_public_ip_prefix` | Static /31 IP prefix for deterministic egress range |
 | `azurerm_public_ip` (NAT) | Static public IP for NAT Gateway |
-| `azurerm_nat_gateway` | Zone-redundant NAT Gateway |
+| `azurerm_nat_gateway` | Standard zonal NAT Gateway in zone 1 |
 | `azurerm_nat_gateway_public_ip_association` | Binds static IP to NAT GW |
 | `azurerm_nat_gateway_public_ip_prefix_association` | Binds prefix to NAT GW |
 | `azurerm_virtual_network` | Hub VNet with workload + Bastion subnets |
@@ -70,7 +70,7 @@ Internet
 ## Prerequisites
 
 - Azure subscription with Contributor access
-- Terraform ≥ 1.0
+- Terraform ≥ 1.3 (1.7+ for mock tests)
 - Azure CLI with Bicep extension
 - `Microsoft.Network` RP registered
 
@@ -85,15 +85,15 @@ environment            = "prod"
 location               = "eastus"
 vnet_address_space     = "10.0.0.0/16"
 workload_subnet_prefix = "10.0.1.0/24"
-bastion_subnet_prefix  = "10.0.255.0/27"
+bastion_subnet_prefix  = "10.0.255.0/26"
 public_ip_prefix_length = 31
 ```
 
 ```bash
 cd networking/nat-gateway-secure-egress
 terraform init
-terraform plan -var-file=terraform.tfvars.example
-terraform apply -var-file=terraform.tfvars.example
+terraform plan
+terraform apply
 ```
 
 ### Bicep
@@ -106,22 +106,26 @@ az deployment group create \
   --parameters projectName=myworkload environment=prod
 ```
 
+### Private Windows VM
+
+Both templates support a single private Windows Server 2025 VM on the workload subnet. Enable it with `enable_windows_vm` (Terraform) or `enableWindowsVm` (Bicep). The default deploys the network alone. The [Windows VM runbook](WINDOWS_VM.md) covers credential inputs, Bastion access, managed disks, costs, adoption, cleanup and local tests. [Microsoft reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm)
+
 ## Customization
 
 | Variable | Default | Description |
 |---|---|---|
 | `project_name` | *(required)* | Alphanumeric, max 12 chars |
 | `environment` | `dev` | dev / staging / prod |
-| `location` | `eastus` | Azure region |
+| `location` | `eastus2` | Azure region |
 | `vnet_address_space` | `10.0.0.0/16` | VNet CIDR |
 | `workload_subnet_prefix` | `10.0.1.0/24` | Workload subnet CIDR |
-| `bastion_subnet_prefix` | `10.0.255.0/27` | Bastion subnet (min /27) |
+| `bastion_subnet_prefix` | `10.0.255.0/26` | Bastion subnet (/26 or larger for new deployments) |
 | `public_ip_prefix_length` | `31` | /28–/31 prefix for egress IPs |
 | `idle_timeout_minutes` | `10` | TCP idle timeout (4–120) |
 
 ## Operational Considerations
 
-- **Deterministic egress IP**: External partners (SaaS APIs, on-premises firewalls) can allowlist the single IP or the /31 prefix — no SNAT port exhaustion surprises.
+- **Deterministic egress IP**: External partners (SaaS APIs, on-premises firewalls) can allowlist both the standalone IP and the /31 prefix, since either can be selected for outbound connections.
 - **SNAT port capacity**: NAT Gateway provides 64,512 SNAT ports per public IP. Add more IPs from the prefix pool if workloads need more concurrent connections.
 - **Zone placement**: NAT Gateway is placed in zone 1 with zone-redundant PIPs. For full zone-redundant NAT, deploy one NAT Gateway per zone and associate each to a zone-specific subnet.
 - **No inbound**: NAT Gateway is egress-only. Inbound traffic requires a separate Load Balancer or Application Gateway (no conflict with NAT GW).
@@ -129,17 +133,13 @@ az deployment group create \
 
 ## Cost Considerations
 
-- NAT Gateway: ~$0.045/hour + $0.045/GB processed egress.
-- Public IP Prefix (/31): ~$0.006/hour for 2 IPs.
-- Bastion Basic: ~$0.19/hour.
-- Flow log storage: minimal (Standard LRS).
-- **Cost saving vs VM public IPs**: Eliminating per-VM public IPs (Standard ~$0.005/hour each) and using NAT GW simplifies egress and typically reduces cost at scale.
+Bastion, NAT Gateway, processed data, public IP resources, log ingestion and storage have separate meters. The Windows option adds compute and managed disks. Model the selected region and usage in the [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
 
 ## Security Considerations
 
 - NSG denies all internet inbound — workload VMs have no public IP and cannot be reached from internet.
-- Bastion provides browser-based RDP/SSH over TLS — port 22/3389 never open on NSG.
-- Traffic Analytics with 10-minute intervals provides egress visibility and anomaly detection.
+- Bastion provides browser-based access over TLS. On the optional Windows NIC, only TCP 3389 from the Bastion subnet is allowed inbound.
+- Existing Terraform NSG flow logs with Traffic Analytics can provide 10-minute egress telemetry.
 - Combine with Azure Firewall for FQDN-level egress filtering (NAT GW handles SNAT, Firewall handles policy).
 
 ## Next Steps
