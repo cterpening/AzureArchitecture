@@ -10,6 +10,8 @@ Azure Cosmos DB for NoSQL in Serverless capacity mode — pay per RU consumed, n
 
 The optional contact workflow commits an entity and event in one transactional batch, relays the change feed to Service Bus and maintains an idempotent projection. [Transactional outbox deployment and recovery](OUTBOX.md)
 
+The optional retention workflow replicates recent Cosmos data to Azure Tables in two regions. A separately enabled timer retires a source record after checking both archived copies. [Replication, retention and recovery](ARCHIVE.md)
+
 ## Category
 
 `data`

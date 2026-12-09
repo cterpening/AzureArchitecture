@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PRODUCER = "00000000-0000-0000-0000-000000000001"
 
 
-def entries(cli, work, template, params, expect_invalid=False):
+def entries(cli, work, template, params, expect_invalid=""):
     case = work / "case.bicepparam"
     case.write_text(f"using './{template}'\n" + params, encoding="utf-8")
     result = subprocess.run([cli, "snapshot", str(case), "--mode", "overwrite", "--subscription-id", PRODUCER,
                              "--resource-group", "rg-test", "--location", "eastus2"], capture_output=True, text=True)
     data = json.loads((work / "case.snapshot.json").read_text(encoding="utf-8-sig"))
     if expect_invalid:
-        assert "producer principal object ID" in str(data["diagnostics"]) + result.stderr
+        assert expect_invalid in str(data["diagnostics"]) + result.stderr
         return
     assert result.returncode == 0 and not result.stderr, result.stderr
     assert not data["diagnostics"], data["diagnostics"]
@@ -32,9 +32,13 @@ def one(resources, suffix):
 def check(cli, work):
     built = subprocess.run([cli, "build", str(work / "main.bicep"), "--stdout"], capture_output=True, text=True)
     assert built.returncode == 0 and not built.stderr, built.stderr
-    deployment = one(json.loads(built.stdout)["resources"], "/deployments")
+    model = json.loads(built.stdout)["resources"]
+    resources = model.values() if isinstance(model, dict) else model
+    deployments = {r["name"]: r for r in resources if r["type"].endswith("/deployments")}
+    deployment = deployments["contact-outbox"]
     assert "enableOutbox" in deployment["condition"]
-    assert any("sqlDatabases" in dep for dep in deployment["dependsOn"])
+    assert any(dep == "database" or "sqlDatabases" in dep for dep in deployment["dependsOn"])
+    assert any(dep == "database" or "sqlDatabases" in dep for dep in deployments["cosmos-table-archive"]["dependsOn"])
     subprocess.run([cli, "build-params", str(work / "outbox.bicepparam"), "--outfile", str(work / "example.json")], check=True)
     base = entries(cli, work, "main.bicep", "")
     assert one(base, "/containers")["properties"]["resource"]["partitionKey"]["paths"] == ["/id"]
@@ -43,7 +47,7 @@ def check(cli, work):
     assert one(active, "/sites")["kind"] == "functionapp,linux"
     assert any(r["type"].endswith("/sqlRoleAssignments") and r["properties"]["principalId"] == PRODUCER
                and r["properties"]["scope"].endswith("/dbs/db-cosmos/colls/contact-events") for r in active)
-    entries(cli, work, "main.bicep", "param outboxProducerObjectId = 'display-name'", expect_invalid=True)
+    entries(cli, work, "main.bicep", "param outboxProducerObjectId = 'display-name'", expect_invalid="producer principal object ID")
 
     args = f"param producerObjectId = '{PRODUCER}'\nparam accountName = 'test-account'\nparam databaseName = 'contacts'\n"
     rows = entries(cli, work, "outbox.bicep", args + "param location = 'eastus2'\nparam tags = {}")
@@ -81,10 +85,13 @@ def main():
     parser.add_argument("--bicep", default="bicep")
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
-        for name in ("main.bicep", "outbox.bicep", "outbox.bicepparam"):
+        for name in ("main.bicep", "outbox.bicep", "outbox.bicepparam", "archive.bicep", "archive.bicepparam"):
             shutil.copy(ROOT / name, work)
-        check(parser.parse_args().bicep, work)
-    print("Outbox Bicep compilation, sample, three positive snapshots and an invalid principal check passed.")
+        cli = parser.parse_args().bicep
+        check(cli, work)
+        from archive_checks import check_archive
+        check_archive(cli, work, entries, PRODUCER)
+    print("Base account, transactional outbox and archive Bicep checks passed.")
 
 
 if __name__ == "__main__":

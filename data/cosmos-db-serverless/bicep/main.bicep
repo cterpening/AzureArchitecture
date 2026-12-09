@@ -21,6 +21,15 @@ param dataClassification string = 'Internal'
 @maxLength(36)
 param outboxProducerObjectId string = ''
 
+type archiveSettings = {
+  producerObjectId: string
+  secondaryLocation: string
+  startPurge: bool?
+}
+
+@description('Enable the archive with a producer principal and a second Azure region. Purging starts disabled.')
+param archive archiveSettings?
+
 var accountName = 'cosmos-${workload}-${environment}'
 var databaseName = 'db-${workload}'
 var objectIdParts = split(outboxProducerObjectId, '-')
@@ -114,3 +123,18 @@ module outbox './outbox.bicep' = if (enableOutbox) {
 }
 
 output outboxWorkerName string = outbox.?outputs.workerName ?? ''
+
+module retention './archive.bicep' = if (archive != null) {
+  name: 'cosmos-table-archive'
+  params: {
+    location: location
+    secondaryLocation: archive!.secondaryLocation
+    producerObjectId: archive!.producerObjectId
+    startPurge: archive!.?startPurge ?? false
+    accountName: cosmosAccount.name
+    databaseName: database.name
+    tags: tags
+  }
+}
+
+output archiveFunctionNames object = retention.?outputs.functionNames ?? {}

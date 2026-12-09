@@ -1,4 +1,5 @@
 mock_provider "azurerm" {}
+mock_provider "azapi" {}
 run "base_only" {
   command = plan
   assert {

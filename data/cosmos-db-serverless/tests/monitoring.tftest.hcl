@@ -1,4 +1,5 @@
 mock_provider "azurerm" {}
+mock_provider "azapi" {}
 
 run "serverless_defaults" {
   command = plan

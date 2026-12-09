@@ -1,0 +1,26 @@
+x-table: &table
+  image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+  command: azurite-table --tableHost 0.0.0.0
+  environment:
+    AZURITE_ACCOUNTS: localarchive:YXJjaGl2ZS1maXh0dXJl
+  healthcheck:
+    test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:10002/localarchive', r => process.exit(0)).on('error', () => process.exit(1))"]
+    interval: 2s
+    timeout: 2s
+    retries: 30
+
+services:
+  cosmos:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest@sha256:84c17aaea89478e4bad9a6136ef3980952c4e19d482d82306c8d756127082c37
+    ports: ["127.0.0.1:57881:8081"]
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "--output", "/dev/null", "http://127.0.0.1:8081/"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  primary:
+    <<: *table
+    ports: ["127.0.0.1:57882:10002"]
+  secondary:
+    <<: *table
+    ports: ["127.0.0.1:57883:10002"]

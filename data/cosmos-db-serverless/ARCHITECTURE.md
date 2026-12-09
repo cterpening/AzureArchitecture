@@ -15,6 +15,8 @@ Using `/id` as the partition key creates a partition per document — suitable f
 
 The optional contact outbox partitions immutable events and the contact document by `/contactId`. Separate containers hold relay leases and the durable consumer view. [Outbox state and recovery](OUTBOX.md)
 
+The independent retention workflow groups hot records by tenant in Cosmos and uses the same tenant and item ID to find either regional Table copy. A durable scan cursor tracks expiry separately from the change-feed lease checkpoints. [Archive workflow](ARCHIVE.md)
+
 ```
 Account: cosmos-cosmos-dev
 └─ Database: db-cosmos
