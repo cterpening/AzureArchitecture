@@ -75,8 +75,7 @@ resource "azurerm_monitor_diagnostic_setting" "sql_database" {
     category = "Errors"
   }
 
-  metric {
+  enabled_metric {
     category = "Basic"
-    enabled  = true
   }
 }

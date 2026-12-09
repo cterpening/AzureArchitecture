@@ -18,6 +18,11 @@ run "default_web_starter" {
   command = plan
 
   assert {
+    condition     = one(azurerm_monitor_diagnostic_setting.sql_database[0].enabled_metric).category == "Basic"
+    error_message = "The managed SQL database diagnostic setting must export the Basic metric category."
+  }
+
+  assert {
     condition     = length(azurerm_linux_web_app.main.connection_string) == 0
     error_message = "The sample must start without an application SQL credential by default."
   }
