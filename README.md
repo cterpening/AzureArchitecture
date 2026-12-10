@@ -2,7 +2,7 @@
 
 Explore 279 Azure infrastructure starters in Terraform and Bicep. The collection includes implementations of Microsoft Azure Architecture Center scenarios and examples developed for this project.
 
-[Browse the starter index](#current-index) · [Explore the companion website](https://cterpening.github.io/azure-architecture-starter-site/)
+[Browse the starter index](#current-index) · [Search the website directory](https://cterpening.github.io/azure-architecture-starter-site/starters.html) · [Explore the architecture roadmap](https://cterpening.github.io/azure-architecture-starter-site/#roadmap)
 
 ## Use a starter
 
@@ -57,6 +57,7 @@ Choose a category or a starter title. Each title opens the starter README. Some 
 | [Azure AI Search](ai-ml/azure-search/README.md) | [Azure AI Search](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search) |
 | [Azure AI Search (Semantic)](ai-ml/ai-search-semantic/README.md) | [Azure AI Search Semantic ranking](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview) |
 | [Azure AI Search Semantic + Vector RAG](ai-ml/ai-search-vector-rag/README.md) | [RAG with Azure AI Search](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview) |
+| [Azure AI Search with Semantic Ranking](ai-ml/ai-search-semantic/README.md) | [RAG solution design guide](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide) |
 | [Azure Applied AI Services](ai-ml/azure-applied-ai-services/README.md) | [Azure Applied AI Services](https://learn.microsoft.com/en-us/azure/applied-ai-services/) |
 | [Azure Bot Service](ai-ml/azure-bot-service/README.md) | [Azure Bot Service overview](https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview) |
 | [Azure Cognitive Services Multi-Service](ai-ml/cognitive-services/README.md) | [Azure AI services overview](https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) |
@@ -74,6 +75,7 @@ Choose a category or a starter title. Each title opens the starter README. Some 
 | [LLM Fine-Tuning on Azure AI Foundry](ai-ml/ai-foundry-llm-fine-tuning/README.md) | [Fine-tune models in AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview) |
 | [MLOps v2 on Azure](ai-ml/mlops-v2/README.md) | [Machine learning operations (MLOps) v2](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) |
 | [Multi-Modal AI — Vision + Language](ai-ml/multimodal-vision-language/README.md) | [Using vision-enabled chat models](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
+| [Responsible AI Dashboard Infrastructure](ai-ml/responsible-ai-dashboard/README.md) | [Responsible AI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 | [Responsible AI Governance Dashboard](ai-ml/responsible-ai-dashboard/README.md) | [RAI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 
 ### Compute

@@ -1,9 +1,9 @@
 {
-  "schema": 1,
-  "mappings": [
+  "schema": 2,
+  "aliases": [
     {
-      "id": "hub-spoke",
-      "catalog_ids": ["networking-hub-spoke-topology"]
+      "article_id": "aac-104eba32-c77e-b013-e161-ff616d16a0f7",
+      "public_id": "hub-spoke"
     }
   ]
 }

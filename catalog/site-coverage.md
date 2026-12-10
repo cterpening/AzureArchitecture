@@ -1,12 +1,10 @@
 # Website coverage mappings
 
-The architecture catalog is the inventory. `site-mappings.json` selects
-the reviewed Microsoft source-to-starter relationships shown on the companion
-website. Keep the public slug stable when a source link moves.
-An article can reference more than one catalog ID if all variants use the same
-canonical Microsoft Learn URL.
+The companion website uses the reviewed article-to-starter relationships in the Architecture Center inventory. Each `catalog_mapped` architecture and `guidance_mapped` guide supplies its canonical Microsoft Learn URL, title and starter IDs. The exporter resolves those IDs to folders in the starter catalog. Planned scenarios and related-code candidates appear in the coverage report. [Architecture Center inventory](architecture-center-inventory.json) · [Coverage report](architecture-center-coverage.md)
 
-The December 9 inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. For the remaining 134, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
+Articles use their stable inventory IDs on the website. An existing public ID such as `hub-spoke` can be retained through an alias. [Public ID aliases](site-mappings.json)
+
+The December 9 inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. Seven guidance articles also map to starters. Together these 79 articles link to 65 distinct starter folders. For the remaining 134 architecture scenarios, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
 The AVM assessment covers all 279 starter folders. The exporter reads verification for the reviewed article mappings in this repository. The Hub-spoke export includes all four implementations. [Catalog-wide AVM assessment](avm-assessment.md)
 
@@ -25,7 +23,7 @@ pwsh -NoProfile -File scripts/export-site-coverage.ps1 -OutputPath /path/to/cove
 ```
 
 Review and publish the generated `coverage.js` to the website repository.
-The export includes the public ID, Microsoft source URL, available formats, mapping
+The export includes the public ID, article title and kind, Microsoft source URL, available formats, mapping
 status, starter links and a `variants` list. Each variant has a fixed ID (`terraform`, `bicep`,
 `avm_terraform` or `avm_bicep`) and its own `verification` value. A checked-in entry
 with recorded local checks can report `offline_passed`. Other available entries
@@ -35,13 +33,7 @@ README, duplicate public mapping or noncanonical source URL also stops the expor
 
 ## Reconcile the website and the repository
 
-Use the [official Microsoft Browse inventory](https://learn.microsoft.com/en-us/azure/architecture/browse/)
-for article discovery, and the repository catalog for actual implementation and
-verification. The generated public mapping is a reviewed subset, not a count of
-finished starters. Match on the canonical Microsoft URL after checking redirects.
-Several distinct starter variants can match one article; don't turn them into
-duplicate public rows. Treat missing or inaccessible sources as unresolved, not
-as removed.
+Use Microsoft's Browse inventory and table of contents for article discovery. Record each reviewed relationship in the Architecture Center inventory with the corresponding starter IDs. Several starters can map to the same article, and a starter can support several reviewed scenarios. Record the implemented scope in the coverage report. [Microsoft Browse](https://learn.microsoft.com/en-us/azure/architecture/browse/) · [Coverage report](architecture-center-coverage.md)
 
 A starter has two separate verification records (Terraform and Bicep). Record
 the test path, what passed, and the evidence commit. `offline_passed` means
@@ -49,7 +41,7 @@ offline checks passed at that revision, not that a cloud deployment succeeded.
 Hub-spoke is the reference. Its overall implementation status is separate
 from those checks. Do not infer parity from two files existing.
 
-### Initial reconciliation: refreshed starters
+### Initial reconciliation history
 
 | Starter | What to reconcile before claiming public coverage |
 | --- | --- |
