@@ -1,33 +1,33 @@
-# Architecture Notes: Multi-Modal AI Vision + Language
+# Multimodal vision and language architecture
 
 ## Model Selection
 
-GPT-4o (`2024-11-20`) is the recommended model for multi-modal workloads in 2025:
-- Natively accepts image URLs and base64-encoded images in the messages array
-- Supports up to 20 images per request
-- 128k context window — sufficient for multi-image document analysis
-- Replaces the deprecated `gpt-4-vision-preview` model
+For new deployments, this starter suggests **GPT-5.1** (`2025-11-13`) as a replacement for GPT-4o (`2024-11-20`). GPT-5.1 accepts text and images through Chat Completions. Microsoft lists both versions for regional Standard in East US, the starter’s default OpenAI region. Check the model offer and quota for the target subscription before deploying. [Model capabilities](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-51) · [Regional availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard#standardregional)
 
-**Do not use**: `gpt-4-vision-preview` (deprecated), `gpt-4-0314` (retired).
+Applications pass the **deployment name** in the API’s `model` field. The default name stays `gpt-4o` for existing clients, even when GPT-5.1 serves the requests. A new installation can choose `vision-chat`. Read the selected name from the Terraform output `openai_deployment_name` or the Bicep output `openAiDeploymentName`. [Configuration and examples](README.md)
+
+For an existing deployment, explicitly pin the current model and version before upgrading the starter. Evaluate the candidate in a separate deployment using representative images and transcripts. Compare response accuracy, latency, token usage and cost before switching callers. Microsoft schedules the remaining applicable GPT-4o offerings for retirement on April 14, 2027, and GPT-5.1 for July 13, 2027. The quarterly review is due March 29, 2027. [Model inventory](../MODEL_INVENTORY.md) · [Microsoft retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai)
 
 ## APIM as AI Gateway
 
-APIM sits in front of all three AI services to provide:
+The starter provisions APIM and the three AI services. An application team can configure the gateway with these policies.
+
 - **Single endpoint** for client applications
 - **Key rotation** without client changes (API keys stored in KV, referenced as named values)
 - **Rate limiting** per subscription to prevent runaway costs
 - **Request logging** to Log Analytics for usage analytics and chargebacks
 - **Mock responses** for dev/test environments
 
-Routing policy sketch:
+The following sketch routes traffic after the backends and named values have been configured.
+
 ```xml
 <policies>
   <inbound>
     <choose>
-      <when condition="@(context.Request.Url.Path.StartsWith("/vision"))">
+      <when condition='@(context.Request.Url.Path.StartsWith("/vision"))'>
         <set-backend-service base-url="{{computer-vision-endpoint}}" />
       </when>
-      <when condition="@(context.Request.Url.Path.StartsWith("/speech"))">
+      <when condition='@(context.Request.Url.Path.StartsWith("/speech"))'>
         <set-backend-service base-url="{{speech-endpoint}}" />
       </when>
       <otherwise>
@@ -43,25 +43,24 @@ Routing policy sketch:
 
 | Pattern | When to use | Notes |
 |---|---|---|
-| Base64 inline | Small images (<5 MB), single request | No storage needed |
-| URL reference | Images in public/SAS-authenticated storage | Lower token cost |
-| Blob pre-processing | Large images, batch processing | Resize to ≤2048px before sending |
+| Base64 data URL | An application has the image bytes locally | Include the image MIME type in the data URL. |
+| HTTPS URL | The image is already in storage | Use a URL the Azure OpenAI service can read. |
+| Blob pre-processing | Large scans or batches | Crop or resize only after checking that required text and features remain legible. |
 
-### Image size guidelines (GPT-4o)
-- High detail mode: up to 2048×2048 px (768 tokens per image tile)
-- Low detail mode: 85 tokens regardless of size — use for thumbnails/icons
+Image limits and token usage depend on the selected model, image dimensions and detail setting. Compare the same sample images at the detail levels your model supports and use the measured token usage to estimate cost. [Vision request guidance](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision)
 
-## Speech-to-Text → GPT-4o Pipeline
+## Speech transcription and language analysis
 
 ```
 Audio file (WAV/MP3/OGG)
   → Speech Service: transcription (real-time or batch)
   → Text transcript
-  → GPT-4o: summarisation / Q&A / action extraction
+  → Vision and language deployment for summarization, Q&A or action extraction
   → Structured JSON output
 ```
 
-For meeting transcription with speaker diarization:
+For meeting transcription with speaker diarization, use the Speech SDK.
+
 ```python
 from azure.cognitiveservices.speech import SpeechConfig, AudioConfig
 from azure.cognitiveservices.speech.transcription import ConversationTranscriber
@@ -71,11 +70,12 @@ from azure.cognitiveservices.speech.transcription import ConversationTranscriber
 
 ## Responsible AI Considerations
 
-Multi-modal models introduce specific RAI risks:
+Evaluate multimodal models using representative inputs.
+
 - **Privacy**: Images may contain faces, license plates, personal information — apply Azure AI Vision face blur or Content Safety before logging
-- **Hallucination**: GPT-4o may describe objects not present — validate critical outputs with Azure AI Vision detection
+- **Accuracy.** The model can describe objects that are absent. Compare critical descriptions with labeled examples.
 - **Bias**: Object detection models may have demographic biases — test with diverse image sets
-- **Content moderation**: Use Azure Content Safety to screen inputs before forwarding to GPT-4o
+- **Content moderation.** Use Azure Content Safety to screen inputs before forwarding them to the model.
 
 ## Security Hardening Checklist
 
@@ -83,11 +83,11 @@ Multi-modal models introduce specific RAI risks:
 - [ ] Set `networkAcls.defaultAction = "Deny"` on all accounts
 - [ ] Restrict APIM outbound to AI service private endpoints via VNet integration
 - [ ] Rotate AI service keys on a 90-day schedule via Key Vault rotation policy
-- [ ] Enable Content Safety API in parallel with GPT-4o calls for production
+- [ ] Test the application's Content Safety policy against representative images and prompts
 
 ## References
 
-- [GPT-4o vision documentation](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision)
+- [Vision-enabled chat models](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision)
 - [Azure AI Vision 4.0](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis)
 - [Speech-to-text overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text)
 - [APIM AI gateway pattern](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-architecture)

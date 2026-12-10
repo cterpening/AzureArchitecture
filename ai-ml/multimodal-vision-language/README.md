@@ -1,17 +1,39 @@
-# Multi-Modal AI — Vision + Language (GPT-4o Vision)
+# Multimodal AI with Azure OpenAI, Vision and Speech
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
 ## Overview
 
-End-to-end multi-modal AI pipeline combining **Azure OpenAI GPT-4o** (vision + language understanding), **Azure AI Vision** (image analysis, OCR, object detection), and **Azure AI Speech** (speech-to-text), unified behind an **API Management** gateway. Applications submit images, documents, or audio to a single API endpoint and receive rich natural-language responses grounded in visual and audio content.
+This starter provisions an Azure OpenAI vision deployment, Azure AI Vision for image analysis and OCR, Azure AI Speech for transcription, and an API Management gateway. The Python example calls the OpenAI endpoint directly. The architecture notes show how to connect the services through gateway policies. [Architecture notes](ARCHITECTURE.md)
+
+## Suggested model replacement
+
+**GPT‑5.1 (`gpt-5.1`, version `2025-11-13`) is the suggested replacement for GPT‑4o and the default for new installations.** It accepts text and image inputs and is listed for regional Standard deployments in East US, the starter’s default region. Microsoft schedules its retirement for **July 13, 2027**. The remaining applicable public Azure offerings of the previous `gpt-4o` version `2024-11-20` retire **April 14, 2027**. Check your subscription’s quota before deploying. [Model capabilities](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure#gpt-51) · [Regional availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability?pivots=standard#standardregional) · [Retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule#azure-openai)
+
+| Setting | Terraform | Bicep | Default |
+| --- | --- | --- | --- |
+| Model ID | `model_name` | `modelName` | `gpt-5.1` |
+| Model version | `model_version` | `modelVersion` | `2025-11-13` |
+| Deployment name used by clients | `deployment_name` | `deploymentName` | `gpt-4o` (the original client alias) |
+
+For a new installation, you can choose a name such as `vision-chat` and keep using it across model upgrades. Read the configured name from the Terraform output `openai_deployment_name` or the Bicep output `openAiDeploymentName`.
+
+### Existing deployments
+
+To keep the original deployment while evaluating GPT‑5.1, set the previous model and version **before** your first plan or deployment with these templates. Keep the existing deployment name.
+
+| Implementation | Inputs to keep GPT‑4o |
+| --- | --- |
+| Terraform (`terraform.tfvars`) | `model_name = "gpt-4o"` and `model_version = "2024-11-20"` on separate lines |
+| Bicep (Azure CLI) | `--parameters modelName=gpt-4o modelVersion=2024-11-20` |
+
+Changing the model ID or deployment name forces Terraform to replace the Azure deployment. For a side-by-side trial, provision a second, separately managed deployment with its own name. Compare image descriptions and OCR results on representative inputs, then check latency and token cost before switching callers. Review the Terraform plan or Bicep what-if before applying. [Provider behavior](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/internal/services/cognitive/cognitive_deployment_resource.go) · [Quarterly model review](../MODEL_INVENTORY.md#quarterly-review)
 
 ## Source Reference
 
-- [Azure OpenAI GPT-4o vision](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models#gpt-4o-and-gpt-4-turbo)
+- [Vision-enabled chat models](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/gpt-with-vision)
 - [Azure AI Vision overview](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview)
 - [Azure AI Speech overview](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview)
-- [Multi-modal with Azure AI](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision)
 
 ## Category
 
@@ -32,7 +54,7 @@ Client Application
   ┌─────┼──────────────────────────────┐
   ▼     ▼                              ▼
 Azure OpenAI    Azure AI Vision    Azure AI Speech
-GPT-4o          (image analysis,   (speech-to-text,
+Vision model    (image analysis,   (speech-to-text,
 (vision+lang)   OCR, objects)      speaker ID)
   │                   │                  │
   └───────────────────┴──────────────────┘
@@ -50,8 +72,8 @@ GPT-4o          (image analysis,   (speech-to-text,
 | `azurerm_log_analytics_workspace` | Gateway logs, AI service metrics |
 | `azurerm_key_vault` | Service key storage |
 | `azurerm_storage_account` | Image/audio input staging + output storage |
-| `azurerm_cognitive_account` (OpenAI, GPT-4o) | Multi-modal vision + language model |
-| `azurerm_cognitive_deployment` (gpt-4o) | GPT-4o `2024-11-20` deployment |
+| `azurerm_cognitive_account` (OpenAI) | Hosts the regional model endpoint |
+| `azurerm_cognitive_deployment` | Selected vision model, version and client alias |
 | `azurerm_cognitive_account` (Computer Vision) | Image analysis, OCR, spatial analysis |
 | `azurerm_cognitive_account` (Speech) | Speech-to-text, text-to-speech |
 | `azurerm_api_management` | Unified AI gateway, key rotation, rate limiting |
@@ -60,38 +82,57 @@ GPT-4o          (image analysis,   (speech-to-text,
 ## Prerequisites
 
 - Azure subscription with OpenAI access (request at [aka.ms/oai/access](https://aka.ms/oai/access))
-- OpenAI available in `openai_location` region
-- Terraform ≥ 1.0 / Azure CLI with Bicep
+- Regional Standard capacity for the chosen model and version in `openai_location` or `openAiLocation`
+- Terraform or Azure CLI with Bicep. The local tests use Terraform 1.13.5 and Bicep CLI 0.49.2.
 
 ## Usage
 
 ### Terraform
 
+For a new installation, this example uses the client deployment name `vision-chat`. For an existing installation, keep your current name and follow the [migration guidance](#existing-deployments).
+
 ```bash
 cd ai-ml/multimodal-vision-language/terraform
 terraform init
-terraform apply \
+terraform plan -out=vision.tfplan \
   -var project_name=multimodal \
   -var environment=dev \
-  -var openai_location=eastus
+  -var openai_location=eastus \
+  -var deployment_name=vision-chat
 ```
 
-### Call GPT-4o with an image (Python)
+After reviewing the plan, run `terraform apply vision.tfplan` to deploy it.
+
+### Bicep
+
+From the repository root, preview a new deployment in an existing resource group. Replace `$RESOURCE_GROUP` with its name. To deploy the reviewed parameters, use `az deployment group create` with the same arguments.
+
+```bash
+az deployment group what-if --resource-group "$RESOURCE_GROUP" \
+  --template-file ai-ml/multimodal-vision-language/bicep/main.bicep \
+  --parameters projectName=multimodal deploymentName=vision-chat
+```
+
+### Call the deployment with an image (Python)
+
+Install the `openai` package and supply your endpoint, API key and deployment alias through the environment. For the Terraform example above, set `AZURE_OPENAI_ENDPOINT` from `terraform output -raw openai_endpoint` and `AZURE_OPENAI_DEPLOYMENT_NAME` from `terraform output -raw openai_deployment_name`. An existing client using the original alias can continue sending `gpt-4o` even when the underlying model changes. [Azure OpenAI v1 API](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle)
 
 ```python
-from openai import AzureOpenAI
 import base64
+import os
 
-client = AzureOpenAI(
-    azure_endpoint="<openai-endpoint>",
-    api_version="2024-10-21",
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=os.environ["AZURE_OPENAI_ENDPOINT"].rstrip("/") + "/openai/v1/",
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
 )
 
 with open("image.jpg", "rb") as f:
     image_b64 = base64.b64encode(f.read()).decode()
 
 response = client.chat.completions.create(
-    model="gpt-4o",
+    model=os.environ["AZURE_OPENAI_DEPLOYMENT_NAME"],
     messages=[
         {
             "role": "user",
@@ -110,36 +151,35 @@ print(response.choices[0].message.content)
 | Variable | Default | Description |
 |---|---|---|
 | `project_name` | *(required)* | Alphanumeric, max 12 chars |
-| `openai_location` | `eastus` | Region with GPT-4o availability |
-| `gpt4o_capacity_tpm` | `10` | Tokens per minute (×1000) |
+| `openai_location` | `eastus` | Regional Standard location for the selected model |
+| `gpt4o_capacity_tpm` | `10` | Regional Standard capacity units for the selected model |
 | `apim_sku` | `Developer` | Use `Standard` for production |
 
 ## Use Cases
 
 | Scenario | Services used |
 |---|---|
-| Invoice / receipt extraction | GPT-4o vision + AI Vision OCR |
-| Product image classification | GPT-4o vision + Computer Vision |
-| Meeting transcript + summary | AI Speech (STT) → GPT-4o summarisation |
-| Accessibility alt-text generation | GPT-4o vision |
-| Document QA with images | GPT-4o vision (PDF page screenshots) |
-| Safety content moderation | GPT-4o vision + Azure Content Safety |
+| Invoice / receipt extraction | Vision-enabled chat + AI Vision OCR |
+| Product image classification | Vision-enabled chat + Computer Vision |
+| Meeting transcript + summary | Speech transcription followed by model summarisation |
+| Accessibility alt-text generation | Vision-enabled chat |
+| Document QA with images | Send page images with the question |
+| Safety content moderation | Vision-enabled chat + Azure Content Safety |
 
 ## Security Considerations
 
-- All AI service keys managed through APIM named values sourced from Key Vault (APIM MSI → Key Vault Secrets User).
-- APIM enforces rate limiting and subscription keys — clients never hold AI service keys directly.
-- Diagnostic logs capture all model invocations for audit.
+- For clients using APIM, configure backend authentication, subscription access and rate-limiting policies. The Python example calls the Azure OpenAI endpoint directly.
+- Review the OpenAI audit logs and gateway diagnostic settings before handling production prompts or images.
 - Set `networkAcls.defaultAction = "Deny"` and add APIM subnet to `virtualNetworkRules` for production.
 
 ## Cost Considerations
 
 | Service | Pricing model |
 |---|---|
-| GPT-4o | ~$2.50/1M input tokens, ~$10/1M output tokens |
-| Computer Vision S1 | ~$1.50/1,000 transactions |
-| Speech | ~$1/hour of audio |
-| APIM Developer | ~$0.07/hour (not for production SLA) |
+| Azure OpenAI | Input and output tokens at the selected model’s regional rate, including image input tokens. [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/) |
+| Computer Vision S1 | Transactions for each image analysis operation |
+| Speech | Audio processed by the selected speech feature |
+| API Management | Gateway tier, capacity and time provisioned |
 
 ## Next Steps
 
@@ -148,13 +188,19 @@ print(response.choices[0].message.content)
 3. Enable private endpoints on all cognitive services for network isolation.
 4. Integrate Azure AI Document Intelligence for structured document extraction.
 
+## Local model-selection tests
+
+From either Terraform implementation directory, run `terraform init -backend=false`, `terraform validate` and `terraform test`. Each suite checks the suggested model with the original client alias, the explicit GPT-4o pin for an existing deployment, and a custom alias.
+
+From the repository root, run `python ai-ml/multimodal-vision-language/bicep/tests/validate.py` with Bicep CLI on PATH. It compiles both Bicep implementations and checks those three selections in each evaluated ARM template. These checks exercise the infrastructure configuration locally. Image quality, latency and subscription capacity require a live evaluation.
+
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/multimodal-vision-language/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/cognitive-services/account 0.19.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/cognitive-services/account/0.19.3/avm/res/cognitive-services/account).
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5. The 2 mock plans run locally. The workload uses [avm-res-cognitiveservices-account 0.14.0](https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+The [AVM Terraform implementation](AVM_Terraform/main.tf) uses the [Cognitive Services account module 0.14.0](https://registry.terraform.io/modules/Azure/avm-res-cognitiveservices-account/azurerm/0.14.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 

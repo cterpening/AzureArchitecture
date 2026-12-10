@@ -32,6 +32,7 @@ Run `terraform state list` to confirm you can see your existing resources. Revie
 | --- | --- |
 | Which Microsoft architectures have a starter, and what’s missing? | [Architecture Center coverage](catalog/architecture-center-coverage.md) |
 | Which starters use Azure Verified Modules, and which versions were tested? | [Module assessment by starter](catalog/avm-assessment.md#starter-lookup) |
+| Which Azure OpenAI models do the starters use, and when do they retire? | [Model versions and suggested replacements](ai-ml/MODEL_INVENTORY.md) |
 | What passed locally, and how can I repeat the checks? | [Repository audit](catalog/repository-audit.md#local-checks) |
 | Where can I find the catalog data? | [Starter catalog (YAML)](catalog/azure-architecture-catalog.yaml) · [Microsoft Learn inventory (JSON)](catalog/architecture-center-inventory.json) |
 
@@ -72,7 +73,7 @@ Choose a category or a starter title. Each title opens the starter README. Some 
 | [Document Intelligence Ingestion Pipeline](ai-ml/document-intelligence-pipeline/README.md) | [Historical source under review](catalog/architecture-center-coverage.md#historical-sources-with-no-verified-replacement) |
 | [LLM Fine-Tuning on Azure AI Foundry](ai-ml/ai-foundry-llm-fine-tuning/README.md) | [Fine-tune models in AI Foundry](https://learn.microsoft.com/en-us/azure/ai-studio/concepts/fine-tuning-overview) |
 | [MLOps v2 on Azure](ai-ml/mlops-v2/README.md) | [Machine learning operations (MLOps) v2](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/machine-learning-operations-v2) |
-| [Multi-Modal AI — Vision + Language](ai-ml/multimodal-vision-language/README.md) | [GPT-4o vision](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
+| [Multi-Modal AI — Vision + Language](ai-ml/multimodal-vision-language/README.md) | [Using vision-enabled chat models](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision) |
 | [Responsible AI Governance Dashboard](ai-ml/responsible-ai-dashboard/README.md) | [RAI dashboard overview](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard) |
 
 ### Compute

@@ -10,13 +10,25 @@ param environment string = 'dev'
 @description('Azure region')
 param location string = resourceGroup().location
 
-@description('OpenAI service region (must support GPT-4o)')
+@description('OpenAI account region with regional Standard capacity for the selected vision model')
 param openAiLocation string = 'eastus'
+
+@description('Azure OpenAI vision model ID. GPT-5.1 is the suggested replacement for GPT-4o.')
+@minLength(1)
+param modelName string = 'gpt-5.1'
+
+@description('Dated version of the selected Azure OpenAI model')
+@minLength(1)
+param modelVersion string = '2025-11-13'
+
+@description('Deployment name used by clients. The default preserves the original deployment address.')
+@minLength(1)
+param deploymentName string = 'gpt-4o'
 
 @description('Resource suffix for uniqueness')
 param resourceSuffix string = uniqueString(resourceGroup().id)
 
-@description('GPT-4o deployment capacity (thousands of tokens per minute)')
+@description('Regional Standard capacity units for the selected model')
 param gpt4oCapacityTpm int = 10
 
 @description('APIM SKU: Developer, Basic, Standard, Premium')
@@ -108,7 +120,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
 }
 
 // ---------------------------------------------------------------------------
-// Azure OpenAI — GPT-4o (vision + language)
+// Azure OpenAI vision and language model
 // ---------------------------------------------------------------------------
 
 module openAiAvm 'br/public:avm/res/cognitive-services/account:0.19.3' = {
@@ -135,8 +147,8 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2023-10-01-preview' existi
   name: openAiName
 }
 
-resource gpt4oDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-10-01-preview' = {
-  name: 'gpt-4o'
+resource visionDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-10-01-preview' = {
+  name: deploymentName
   parent: openAi
   sku: {
     name: 'Standard'
@@ -145,8 +157,8 @@ resource gpt4oDeployment 'Microsoft.CognitiveServices/accounts/deployments@2023-
   properties: {
     model: {
       format: 'OpenAI'
-      name: 'gpt-4o'
-      version: '2024-11-20'
+      name: modelName
+      version: modelVersion
     }
   }
   dependsOn: [openAiAvm]
@@ -243,6 +255,7 @@ resource apimDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 // ---------------------------------------------------------------------------
 
 output openAiEndpoint string = openAiAvm.outputs.endpoint
+output openAiDeploymentName string = deploymentName
 output visionEndpoint string = visionAvm.outputs.endpoint
 output speechEndpoint string = speechAvm.outputs.endpoint
 output apimGatewayUrl string = apim.properties.gatewayUrl

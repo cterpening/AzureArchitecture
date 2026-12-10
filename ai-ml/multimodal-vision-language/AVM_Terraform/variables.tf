@@ -48,13 +48,34 @@ variable "openai_location" {
   default     = "eastus"
 }
 
+variable "model_name" {
+  description = "Azure OpenAI model ID for vision and chat."
+  type        = string
+  default     = "gpt-5.1"
+  nullable    = false
+}
+
+variable "model_version" {
+  description = "Azure model version available for the selected model and region."
+  type        = string
+  default     = "2025-11-13"
+  nullable    = false
+}
+
+variable "deployment_name" {
+  description = "Deployment alias used by API clients. The default preserves the original endpoint route."
+  type        = string
+  default     = "gpt-4o"
+  nullable    = false
+}
+
 variable "resource_suffix" {
   type    = string
   default = ""
 }
 
 variable "gpt4o_capacity_tpm" {
-  description = "GPT-4o deployment capacity in thousands of tokens per minute."
+  description = "Regional Standard model deployment capacity in Azure quota units."
   type        = number
   default     = 10
 }

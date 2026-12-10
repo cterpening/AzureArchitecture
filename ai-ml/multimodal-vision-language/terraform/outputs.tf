@@ -6,6 +6,11 @@ output "openai_endpoint" {
   value = azurerm_cognitive_account.openai.endpoint
 }
 
+output "openai_deployment_name" {
+  description = "Deployment alias to pass as the model in Azure OpenAI API calls."
+  value       = azurerm_cognitive_deployment.gpt4o.name
+}
+
 output "vision_endpoint" {
   value = azurerm_cognitive_account.vision.endpoint
 }

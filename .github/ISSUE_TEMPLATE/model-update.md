@@ -1,47 +1,31 @@
 ---
-name: AI model update needed
-about: Flag a model retirement, version upgrade, or new model family adoption
-title: "chore(ai-ml): update <model-name> in <pattern-slug>"
+name: Review an Azure AI model
+about: Record a quarterly lifecycle review or evaluate a suggested replacement for a starter
+title: "Review <model and version> in <starter>"
 labels: ["model-update", "ai-ml"]
 assignees: []
 ---
 
-## Model details
+## Model lifecycle
+
+Review each model quarterly. Start evaluating a successor once a model has six months or less before its published retirement. Record the exact model version, deployment type, and Azure region because availability varies by offering. [Microsoft retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) · [Regional availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability)
 
 | Field | Value |
 |---|---|
-| **Current model** | e.g. `gpt-4o 2024-11-20` |
-| **Recommended replacement** | e.g. `gpt-4o 2025-04-14` |
-| **Reason** | Retirement / new stable version / new model family |
-| **Retirement date** | |
-| **Source** | Link to Azure OpenAI deprecation notice or changelog |
+| Current model and version | |
+| Current model retirement date and source | |
+| Deployment type and Azure region | |
+| Suggested replacement and version | |
+| Suggested replacement retirement date and source | |
+| Next review date | |
 
-## Affected patterns
+## Affected starters
 
-<!-- List all patterns that reference the deprecated/outdated model. -->
+<!-- Link the starter READMEs. Identify which configurations select the model by default and which retain it as an explicit option. -->
 
-- `ai-ml/`
-- 
+## Decision and evidence
 
-## Impact assessment
-
-- [ ] API compatibility confirmed (same endpoint / same request format)
-- [ ] Capacity / TPM limits verified for replacement model
-- [ ] `azurerm_cognitive_deployment` resource `model.version` updated in each pattern
-- [ ] `ai-ml/MODEL_INVENTORY.md` updated
-- [ ] `MODEL_HISTORY.md` updated in each affected pattern (add Rev entry)
-
-## Files to update
-
-```
-ai-ml/<pattern>/main.tf        # model.version = "..."
-ai-ml/<pattern>/MODEL_HISTORY.md
-ai-ml/MODEL_INVENTORY.md
-```
-
-## Checklist before closing
-
-- [ ] All affected `main.tf` files updated and `terraform fmt` run
-- [ ] `MODEL_INVENTORY.md` Rev C (or next revision) entry added
-- [ ] `MODEL_HISTORY.md` updated in every changed pattern
-- [ ] PR merged and verified by re-running `scripts/caf-scan.ps1`
+- Record the decision to retain the current model, test a candidate, or change the suggested default.
+- For a candidate, check supported request parameters and input types. Record regional quota, cost, and results on representative requests when a live comparison is available.
+- For a default change, exercise the suggested and previous model versions in Terraform and Bicep, including available AVM variants. Verify the application deployment alias and document how existing users can retain their current model.
+- Record the review and next checkpoint in `ai-ml/MODEL_INVENTORY.md`. Add a dated entry to each affected starter’s `MODEL_HISTORY.md` when its rollout guidance or configuration changes.
