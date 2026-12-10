@@ -72,7 +72,7 @@ $records = foreach ($m in $mapped | Sort-Object id) {
     $variants = foreach ($variant in $entryFiles.Keys) {
         if ($statuses.ContainsKey($variant)) { [ordered]@{id = $variant; verification = $statuses[$variant]} }
     }
-    [ordered]@{
+    $record = [ordered]@{
         id = $publicId
         source = $m.url
         kind = $kind
@@ -82,6 +82,10 @@ $records = foreach ($m in $mapped | Sort-Object id) {
         variants = @($variants)
         starters = @($starters.Values)
     }
+    if ($m.PSObject.Properties['scenario_review'] -and $m.scenario_review.outcome -ceq 'verified_infrastructure_subset') {
+        $record.scope = $m.scenario_review.assessment
+    }
+    $record
 }
 foreach ($articleId in $aliases.Keys) {
     if ($articleId -cnotin $mapped.id) { throw "Coverage alias refers to an unmapped article: $articleId" }
