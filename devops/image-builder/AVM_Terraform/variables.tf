@@ -45,3 +45,14 @@ variable "enable_avm_telemetry" {
   description = "Allow the published workload modules to emit AVM usage telemetry."
   default     = false
 }
+
+variable "image_generation" {
+  description = "Hyper-V generation for new builds. V2 publishes to a separate image definition."
+  type        = string
+  default     = "V1"
+  nullable    = false
+  validation {
+    condition     = contains(["V1", "V2"], var.image_generation)
+    error_message = "Select V1 or V2."
+  }
+}

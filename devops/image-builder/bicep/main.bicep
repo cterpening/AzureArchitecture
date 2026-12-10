@@ -10,6 +10,10 @@ param approvedImageVersions galleryVersion[] = []
 @description('Effect for resource-group VMs that do not use an approved version.')
 param vmImagePolicyEffect string = 'Audit'
 
+@allowed(['V1', 'V2'])
+@description('Hyper-V generation for new builds. V2 publishes to a separate image definition.')
+param imageGeneration string = 'V1'
+
 @description('Azure region.')
 param location string = 'eastus2'
 
@@ -56,18 +60,19 @@ resource gallery 'Microsoft.Compute/galleries@2022-08-03' = {
   }
 }
 
-resource imageDefinition 'Microsoft.Compute/galleries/images@2022-08-03' = {
+resource imageDefinitions 'Microsoft.Compute/galleries/images@2022-08-03' = [for generation in (imageGeneration == 'V2' ? ['V1', 'V2'] : ['V1']): {
   parent: gallery
-  name: 'ubuntu-22-04-lts'
+  name: generation == 'V2' ? 'ubuntu-22-04-lts-gen2' : 'ubuntu-22-04-lts'
   location: location
   tags: tags
   properties: {
     osType: 'Linux'
+    hyperVGeneration: generation
     osState: 'Generalized'
     identifier: {
       publisher: 'myorg'
       offer: 'ubuntu-server'
-      sku: '22-04-lts-hardened'
+      sku: generation == 'V2' ? '22-04-lts-hardened-gen2' : '22-04-lts-hardened'
     }
     recommended: {
       vCPUs: {
@@ -79,6 +84,41 @@ resource imageDefinition 'Microsoft.Compute/galleries/images@2022-08-03' = {
         max: 32
       }
     }
+  }
+}]
+
+var distributionImageId = imageDefinitions[imageGeneration == 'V2' ? 1 : 0].id
+
+// Image Builder's published permissions for managed-image staging and gallery distribution.
+resource publisherRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
+  name: guid(resourceGroup().id, 'image-builder-publish')
+  properties: {
+    roleName: 'Image Builder publish ${uniqueString(resourceGroup().id)}'
+    description: 'Manage build images and publish versions in this resource group.'
+    type: 'CustomRole'
+    assignableScopes: [resourceGroup().id]
+    permissions: [
+      {
+        actions: [
+          'Microsoft.Compute/images/read'
+          'Microsoft.Compute/images/write'
+          'Microsoft.Compute/images/delete'
+          'Microsoft.Compute/galleries/read'
+          'Microsoft.Compute/galleries/images/read'
+          'Microsoft.Compute/galleries/images/versions/read'
+          'Microsoft.Compute/galleries/images/versions/write'
+        ]
+      }
+    ]
+  }
+}
+
+resource builderPublish 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, builderIdentity.id, publisherRole.id)
+  properties: {
+    roleDefinitionId: publisherRole.id
+    principalId: builderIdentity.properties.principalId
+    principalType: 'ServicePrincipal'
   }
 }
 
@@ -92,12 +132,13 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2023-07-01
       '${builderIdentity.id}': {}
     }
   }
+  dependsOn: [builderPublish]
   properties: {
     source: {
       type: 'PlatformImage'
       publisher: 'Canonical'
-      offer: '0001-com-ubuntu-server-jammy'
-      sku: '22_04-lts-gen2'
+      offer: 'ubuntu-22_04-lts'
+      sku: imageGeneration == 'V2' ? 'server' : 'server-gen1'
       version: 'latest'
     }
     customize: [
@@ -113,7 +154,7 @@ resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2023-07-01
     distribute: [
       {
         type: 'SharedImage'
-        galleryImageId: imageDefinition.id
+        galleryImageId: distributionImageId
         runOutputName: 'ubuntu-output'
         replicationRegions: [location]
       }
@@ -139,7 +180,7 @@ resource galleryAssignment 'Microsoft.Authorization/policyAssignments@2024-04-01
     parameters: {
       effect: { value: vmImagePolicyEffect }
       allowedImageIds: {
-        value: [for v in approvedImageVersions: '${imageDefinition.id}/versions/${v.major}.${v.minor}.${v.patch}']
+        value: [for v in approvedImageVersions: '${distributionImageId}/versions/${v.major}.${v.minor}.${v.patch}']
       }
     }
   }

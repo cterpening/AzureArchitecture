@@ -28,6 +28,7 @@ resource "azurerm_shared_image" "ubuntu" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
+  hyper_v_generation  = "V1"
   tags                = local.tags
 
   identifier {
@@ -35,6 +36,29 @@ resource "azurerm_shared_image" "ubuntu" {
     offer     = "ubuntu-server"
     sku       = "22-04-lts-hardened"
   }
+}
+
+resource "azurerm_shared_image" "ubuntu_gen2" {
+  count = var.image_generation == "V2" ? 1 : 0
+
+  name                = "ubuntu-22-04-lts-gen2"
+  gallery_name        = azurerm_shared_image_gallery.main.name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  os_type             = "Linux"
+  hyper_v_generation  = "V2"
+  tags                = local.tags
+
+  identifier {
+    publisher = "myorg"
+    offer     = "ubuntu-server"
+    sku       = "22-04-lts-hardened-gen2"
+  }
+}
+
+locals {
+  ubuntu_sku            = var.image_generation == "V2" ? "server" : "server-gen1"
+  distribution_image_id = var.image_generation == "V2" ? azurerm_shared_image.ubuntu_gen2[0].id : azurerm_shared_image.ubuntu.id
 }
 
 # Azure Image Builder template — deployed via ARM template as
@@ -63,9 +87,9 @@ module "image_template" {
   location         = local.location
   tags             = local.tags
   identity         = { type = "UserAssigned", user_assigned_resource_ids = [azurerm_user_assigned_identity.builder.id] }
-  source_image     = { type = "PlatformImage", publisher = "Canonical", offer = "0001-com-ubuntu-server-jammy", sku = "22_04-lts-gen2", version = "latest" }
+  source_image     = { type = "PlatformImage", publisher = "Canonical", offer = "ubuntu-22_04-lts", sku = local.ubuntu_sku, version = "latest" }
   customize        = [{ type = "Shell", name = "harden", inline = ["sudo apt-get update -y", "sudo apt-get upgrade -y"] }]
-  distribute       = [{ type = "SharedImage", galleryImageId = azurerm_shared_image.ubuntu.id, runOutputName = "ubuntu-output", replicationRegions = [local.location] }]
+  distribute       = [{ type = "SharedImage", galleryImageId = local.distribution_image_id, runOutputName = "ubuntu-output", replicationRegions = [local.location] }]
   depends_on       = [azurerm_role_assignment.builder_contrib]
   enable_telemetry = var.enable_avm_telemetry
 }

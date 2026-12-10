@@ -341,7 +341,7 @@
     }
   },
   "Microsoft.VirtualMachineImages/imageTemplates": {
-    "note": "The Gen2 build VM keeps its default Standard_D2ds_v4 size and the source OS disk size. The existing workload and environment provide the template name and stable suffix.",
+    "note": "The build VM keeps its default Standard_D2ds_v4 size and the source OS disk size for both image generations. The existing workload and environment provide the template name and stable suffix.",
     "settings": {
       "properties.buildTimeoutInMinutes": 0,
       "properties.autoRun.state": "Disabled",

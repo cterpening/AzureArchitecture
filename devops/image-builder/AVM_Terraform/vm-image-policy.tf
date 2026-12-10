@@ -45,7 +45,7 @@ resource "azurerm_resource_group_policy_assignment" "gallery_versions" {
   parameters = jsonencode({
     effect = { value = var.vm_image_policy_effect }
     allowedImageIds = { value = [
-      for v in var.approved_image_versions : "${azurerm_shared_image.ubuntu.id}/versions/${v.major}.${v.minor}.${v.patch}"
+      for v in var.approved_image_versions : "${local.distribution_image_id}/versions/${v.major}.${v.minor}.${v.patch}"
     ] }
   })
 }
