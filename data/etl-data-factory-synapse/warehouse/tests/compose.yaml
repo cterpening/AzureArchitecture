@@ -1,0 +1,10 @@
+services:
+  warehouse:
+    image: jonathanpotts/babelfishpg@sha256:a2c5e6381b2984c251d25ac22171d095e95e5156e45770dd6c0da10384c7712b
+    command: ["-u", "warehousefixture", "-p", "${WAREHOUSE_TEST_PASSWORD:?Supply a disposable fixture password}"]
+    ports: ["127.0.0.1::1433"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 2s
+      timeout: 3s
+      retries: 60

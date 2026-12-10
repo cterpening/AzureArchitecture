@@ -1,0 +1,23 @@
+[
+  {
+    "name": "LoadDimensionAndFact",
+    "type": "SqlServerStoredProcedure",
+    "linkedServiceName": {"referenceName": "SalesWarehouseSql", "type": "LinkedServiceReference"},
+    "policy": {"timeout": "0.00:30:00", "retry": 2, "retryIntervalInSeconds": 30},
+    "typeProperties": {
+      "storedProcedureName": "dbo.LoadWarehouseBatch",
+      "storedProcedureParameters": {
+        "BatchId": {"type": "Int32", "value": {"type": "Expression", "value": "@int(pipeline().parameters.batchId)"}}
+      }
+    }
+  },
+  {
+    "name": "ReadWarehouseTotals",
+    "type": "Script",
+    "dependsOn": [{"activity": "LoadDimensionAndFact", "dependencyConditions": ["Succeeded"]}],
+    "linkedServiceName": {"referenceName": "SalesWarehouseSql", "type": "LinkedServiceReference"},
+    "typeProperties": {
+      "scripts": [{"type": "Query", "text": "SELECT COALESCE(SUM(SaleCount), 0) AS SaleCount, COALESCE(SUM(TotalCents), 0) AS TotalCents FROM dbo.WhSalesByCustomer"}]
+    }
+  }
+]
