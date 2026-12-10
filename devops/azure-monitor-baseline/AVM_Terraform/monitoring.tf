@@ -37,12 +37,14 @@ module "actiongroup_main" {
 }
 
 resource "azurerm_monitor_metric_alert" "cpu" {
-  count               = var.enable_monitoring ? 1 : 0
-  name                = "alert-cpu-${local.resource_suffix}"
-  resource_group_name = azurerm_resource_group.main.name
-  scopes              = [azurerm_resource_group.main.id]
-  description         = "High CPU usage alert"
-  severity            = 2
+  count                    = var.enable_monitoring ? 1 : 0
+  name                     = "alert-cpu-${local.resource_suffix}"
+  resource_group_name      = azurerm_resource_group.main.name
+  scopes                   = [azurerm_resource_group.main.id]
+  target_resource_type     = "Microsoft.Compute/virtualMachines"
+  target_resource_location = var.location
+  description              = "High CPU usage alert"
+  severity                 = 2
 
   criteria {
     metric_namespace = "Microsoft.Compute/virtualMachines"

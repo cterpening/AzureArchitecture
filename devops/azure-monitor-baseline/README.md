@@ -65,11 +65,11 @@ az deployment group create \
 
 ## Collect performance counters from an Arc-enabled server
 
-The native Terraform and both Bicep entry points can collect guest CPU and available memory from one existing Windows or Linux Azure Arc server. Supply its name and resource group in the deployment subscription to opt in. The templates look up the host’s operating system, install Azure Monitor Agent in the host’s region, and associate a data collection rule with that machine. The rule sends one-minute samples to the starter’s Log Analytics workspace. This covers guest performance collection from Microsoft’s hybrid monitoring architecture. Fleet onboarding, a private ingestion endpoint, dependency mapping and SIEM forwarding require separate configuration. [Hybrid monitoring architecture](https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-perf-monitoring) · [Performance counter collection](https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-performance)
+All four Terraform and Bicep entry points can collect guest CPU and available memory from one existing Windows or Linux Azure Arc server. Supply its name and resource group in the deployment subscription to opt in. The templates look up the host’s operating system, install Azure Monitor Agent in the host’s region, and associate a data collection rule with that machine. The rule sends one-minute samples to the starter’s Log Analytics workspace. This covers guest performance collection from Microsoft’s hybrid monitoring architecture. Fleet onboarding, a private ingestion endpoint, dependency mapping and SIEM forwarding require separate configuration. [Hybrid monitoring architecture](https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-perf-monitoring) · [Performance counter collection](https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-performance)
 
 The host needs an online Connected Machine agent with a system-assigned identity, extension installation enabled and outbound access to the public Azure Monitor endpoints. The deployment identity needs to read the host and manage its extension, the rule and its association in the host resource group. Use a supported workspace region. Check for an existing agent or collection rule on the host first. If another deployment owns the agent, coordinate ownership before adopting it. Overlapping rules can ingest the same counter twice. [Azure Monitor Agent requirements](https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-requirements)
 
-Add this object to the native Terraform variable file and keep `enable_monitoring = true`.
+Add this object to the variable file for either Terraform implementation and keep `enable_monitoring = true`.
 
 ```hcl
 arc_host = {
@@ -147,6 +147,6 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py devops/
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-insights-actiongroup 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-insights-actiongroup/azurerm/0.3.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The mock plans run locally and exercise the default action group, the monitoring toggle, and optional Linux and Windows Arc collection. The workload uses [avm-res-insights-actiongroup 0.3.0](https://registry.terraform.io/modules/Azure/avm-res-insights-actiongroup/azurerm/0.3.0). Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
