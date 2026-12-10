@@ -63,6 +63,44 @@ az deployment group create \
                owner=team@example.com costCenter=CC-123
 ```
 
+## Collect performance counters from an Arc-enabled server
+
+The native Terraform and both Bicep entry points can collect guest CPU and available memory from one existing Windows or Linux Azure Arc server. Supply its name and resource group in the deployment subscription to opt in. The templates look up the host’s operating system, install Azure Monitor Agent in the host’s region, and associate a data collection rule with that machine. The rule sends one-minute samples to the starter’s Log Analytics workspace. This covers guest performance collection from Microsoft’s hybrid monitoring architecture. Fleet onboarding, a private ingestion endpoint, dependency mapping and SIEM forwarding require separate configuration. [Hybrid monitoring architecture](https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-perf-monitoring) · [Performance counter collection](https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-performance)
+
+The host needs an online Connected Machine agent with a system-assigned identity, extension installation enabled and outbound access to the public Azure Monitor endpoints. The deployment identity needs to read the host and manage its extension, the rule and its association in the host resource group. Use a supported workspace region. Check for an existing agent or collection rule on the host first. If another deployment owns the agent, coordinate ownership before adopting it. Overlapping rules can ingest the same counter twice. [Azure Monitor Agent requirements](https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-requirements)
+
+Add this object to the native Terraform variable file and keep `enable_monitoring = true`.
+
+```hcl
+arc_host = {
+  name                = "branch-01"
+  resource_group_name = "rg-machines"
+}
+```
+
+For Bicep, add the following to your existing parameter file.
+
+```bicep
+param arcHost = {
+  name: 'branch-01'
+  resourceGroupName: 'rg-machines'
+}
+```
+
+After deployment, open **Logs** in the destination workspace and substitute the server’s full Arc resource ID below. Confirm that the result includes recent CPU and memory samples for that host. Windows reports `Available MBytes` and Linux reports `Available MBytes Memory`. A heartbeat by itself does not confirm that either counter arrived.
+
+```kusto
+let hostId = "/subscriptions/<subscription>/resourceGroups/<group>/providers/Microsoft.HybridCompute/machines/<host>";
+Perf
+| where TimeGenerated > ago(30m) and _ResourceId =~ hostId
+| where CounterName in ("% Processor Time", "Available MBytes", "Available MBytes Memory")
+| summarize Samples=count(), Latest=max(TimeGenerated) by Computer, ObjectName, CounterName
+```
+
+Ingestion and retention incur workspace charges. Removing `arc_host` from Terraform plans removal of this configuration’s agent, rule and association. Omitting `arcHost` from an incremental Bicep deployment leaves previously created resources in place. To stop collection, remove this rule’s association on the host, then remove the rule if unused. Keep a shared agent while other collection rules need it.
+
+From the starter directory, run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, `terraform -chdir=terraform test` and `python bicep/tests/validate.py` with Terraform 1.17.3 and Bicep CLI 0.49.2. The tests check both operating systems, resource scope, workspace routing and default behavior. Live extension health and receipt of samples require a connected host.
+
 ## Customization
 
 | Parameter | Default | Notes |

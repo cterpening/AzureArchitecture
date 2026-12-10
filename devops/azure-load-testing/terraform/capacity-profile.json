@@ -1,0 +1,9 @@
+{
+  "profile": "product-lookup-v1",
+  "clients": 2,
+  "requests_per_client": 12,
+  "service_time_ms": 30,
+  "target_goodput_rps": 40,
+  "target_p95_ms": 100,
+  "target_availability": 1.0
+}

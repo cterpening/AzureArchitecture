@@ -30,6 +30,16 @@ param owner string
 @description('Cost centre tag value.')
 param costCenter string
 
+type arcTarget = {
+  @minLength(1)
+  name: string
+  @minLength(1)
+  resourceGroupName: string
+}
+
+@description('Existing Arc-enabled machine in this subscription. Omit to leave Arc performance collection off.')
+param arcHost arcTarget?
+
 // ---------------------------------------------------------------------------
 // Variables
 // ---------------------------------------------------------------------------
@@ -160,9 +170,8 @@ resource logAlert 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = 
     criteria: {
       allOf: [
         {
-          query: 'requests | where toint(resultCode) >= 500 | summarize ErrorCount = count() by bin(timestamp, 5m)'
-          timeAggregation: 'Total'
-          metricMeasureColumn: 'ErrorCount'
+          query: 'AppRequests | where toint(ResultCode) >= 500'
+          timeAggregation: 'Count'
           operator: 'GreaterThan'
           threshold: errorThreshold
           failingPeriods: {
@@ -181,8 +190,27 @@ resource logAlert 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = 
 }
 
 // ---------------------------------------------------------------------------
-// Outputs
+// Guest performance counters from an existing Arc host
 // ---------------------------------------------------------------------------
+
+resource arcMachine 'Microsoft.HybridCompute/machines@2024-07-10' existing = if (arcHost != null) {
+  name: arcHost.?name ?? 'unused'
+  scope: resourceGroup(arcHost.?resourceGroupName ?? resourceGroup().name)
+}
+
+module arcPerformance 'arc-performance.bicep' = if (arcHost != null) {
+  name: 'arc-perf-${uniqueString(resourceGroup().id, baseName)}'
+  scope: resourceGroup(arcHost.?resourceGroupName ?? resourceGroup().name)
+  params: {
+    machineName: arcHost.?name ?? 'unused'
+    machineLocation: arcHost != null ? arcMachine!.location : ''
+    osType: arcHost != null ? arcMachine!.properties.osType! : ''
+    baseName: baseName
+    workspaceId: logAnalyticsWorkspace.id
+    workspaceLocation: location
+    tags: tags
+  }
+}
 
 output logAnalyticsWorkspaceId string = logAnalyticsWorkspace.id
 output appInsightsInstrumentationKey string = appInsights.properties.InstrumentationKey
