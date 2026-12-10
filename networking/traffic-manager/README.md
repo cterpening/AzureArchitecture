@@ -32,7 +32,7 @@ gateway_origins = {
 
 Gateway mode provisions the profile and configures its two public IP endpoints. The regional gateways, WAFs, application tiers, certificates and authoritative DNS zone are owned separately. On existing Terraform state, switching from the default App Service mode plans removal of the two managed apps and service plans. Use a distinct profile and state for a staged cutover if those apps still serve traffic. Bicep incremental deployments leave previously deployed apps and plans running until their owner retires them.
 
-The existing App Service example specifies B1 plans. Microsoft requires Standard or higher for Web Apps registered as Azure endpoints. Select supported App Service SKUs before deploying that topology. [Microsoft endpoint requirements](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-endpoint-types#web-apps-as-endpoints)
+The existing App Service example defaults to B1 plans. Microsoft requires Standard or higher to register Web Apps as Traffic Manager Azure endpoints. For a working App Service deployment, set Terraform’s `app_service_sku = "S1"` or Bicep’s `appServiceSku = 'S1'`. Both regional plans use the chosen SKU and incur its charges. The gateway option creates neither plan. [Microsoft endpoint requirements](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-endpoint-types#web-apps-as-endpoints)
 
 ### Verify regional failover
 
@@ -92,8 +92,8 @@ In a nonproduction environment, record the endpoint monitor status, DNS answers 
 ```bash
 cd networking/traffic-manager/terraform
 terraform init
-terraform plan -var-file=terraform.tfvars.example
-terraform apply -var-file=terraform.tfvars.example
+terraform plan -var-file=terraform.tfvars.example -var='app_service_sku=S1'
+terraform apply -var-file=terraform.tfvars.example -var='app_service_sku=S1'
 ```
 
 ### Bicep
@@ -104,7 +104,7 @@ Run this example from the starter folder containing this README.
 az deployment group create \
   --resource-group rg-tm-dev \
   --template-file bicep/main.bicep \
-  --parameters environment=dev workload=tm profileName=my-unique-tm-profile
+  --parameters environment=dev workload=tm profileName=my-unique-tm-profile appServiceSku=S1
 ```
 
 ## Customization

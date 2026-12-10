@@ -61,7 +61,8 @@ def main():
         folder = Path(tmp)
         for variant in ("bicep", "AVM_Bicep"):
             shutil.copyfile(ROOT / variant / "main.bicep", folder / "main.bicep")
-            for name, params in (("default", "using 'main.bicep'\n"), ("gateways", fixture)):
+            default = "using 'main.bicep'\n"
+            for name, params in (("default", default), ("standard", default + "param appServiceSku = 'S1'\n"), ("gateways", fixture)):
                 path = folder / f"{name}.bicepparam"
                 path.write_text(params, encoding="utf-8")
                 subprocess.run([args.bicep, "snapshot", str(path), "--mode", "overwrite", "--location", "eastus2",
@@ -77,7 +78,11 @@ def main():
                 else:
                     assert len(apps) == 4
                     assert all("/sites/" in e["properties"]["targetResourceId"] for e in profile["endpoints"])
-    print("Four deployment snapshots and both gateway failover, cache expiry and recovery timelines passed.")
+                    plans = [r for r in apps if r["type"].lower().endswith("/serverfarms")]
+                    assert len(plans) == 2
+                    expected = ("S1", "Standard") if name == "standard" else ("B1", "Basic")
+                    assert all((plan["sku"]["name"], plan["sku"]["tier"]) == expected for plan in plans)
+    print("Six deployment snapshots and both gateway failover, cache expiry and recovery timelines passed.")
 
 
 if __name__ == "__main__":

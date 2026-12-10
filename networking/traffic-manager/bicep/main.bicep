@@ -20,6 +20,10 @@ param costCenter string = 'CC-000'
 @description('Data classification tag value.')
 param dataClassification string = 'Internal'
 
+@description('SKU for the demo App Service plans. Select S1 for native Traffic Manager App Service endpoints.')
+@allowed(['B1', 'S1'])
+param appServiceSku string = 'B1'
+
 @description('Traffic Manager routing method.')
 @allowed(['Priority', 'Weighted', 'Performance', 'Geographic'])
 param routingMethod string = 'Priority'
@@ -74,8 +78,8 @@ resource primaryPlan 'Microsoft.Web/serverfarms@2023-01-01' = if (gatewayOrigins
   tags: tags
   kind: 'linux'
   sku: {
-    name: 'B1'
-    tier: 'Basic'
+    name: appServiceSku
+    tier: appServiceSku == 'S1' ? 'Standard' : 'Basic'
   }
   properties: {
     reserved: true
@@ -104,8 +108,8 @@ resource secondaryPlan 'Microsoft.Web/serverfarms@2023-01-01' = if (gatewayOrigi
   tags: tags
   kind: 'linux'
   sku: {
-    name: 'B1'
-    tier: 'Basic'
+    name: appServiceSku
+    tier: appServiceSku == 'S1' ? 'Standard' : 'Basic'
   }
   properties: {
     reserved: true

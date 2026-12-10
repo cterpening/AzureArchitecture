@@ -68,6 +68,16 @@ variable "data_classification" {
   default     = "Internal"
 }
 
+variable "app_service_sku" {
+  description = "SKU for both demo App Service plans. Select S1 to register the apps as native Traffic Manager endpoints."
+  type        = string
+  default     = "B1"
+  validation {
+    condition     = contains(["B1", "S1"], var.app_service_sku)
+    error_message = "Choose B1 (Basic) or S1 (Standard)."
+  }
+}
+
 variable "routing_method" {
   description = "Traffic routing method (Priority, Weighted, Performance, Geographic, Subnet, MultiValue)."
   type        = string

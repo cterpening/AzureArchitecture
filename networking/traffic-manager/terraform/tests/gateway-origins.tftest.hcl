@@ -3,8 +3,17 @@ mock_provider "azurerm" {}
 run "default_app_pair" {
   command = plan
   assert {
-    condition     = length(azurerm_linux_web_app.primary) == 1 && length(azurerm_linux_web_app.secondary) == 1 && length(azurerm_traffic_manager_azure_endpoint.primary.custom_header) == 0
+    condition     = length(azurerm_linux_web_app.primary) == 1 && length(azurerm_linux_web_app.secondary) == 1 && length(azurerm_traffic_manager_azure_endpoint.primary.custom_header) == 0 && azurerm_service_plan.primary[0].sku_name == "B1" && azurerm_service_plan.secondary[0].sku_name == "B1"
     error_message = "Default callers keep their two App Services and probe configuration."
+  }
+}
+
+run "standard_app_endpoints" {
+  command = plan
+  variables { app_service_sku = "S1" }
+  assert {
+    condition     = azurerm_service_plan.primary[0].sku_name == "S1" && azurerm_service_plan.secondary[0].sku_name == "S1" && length(azurerm_linux_web_app.primary) == 1 && length(azurerm_linux_web_app.secondary) == 1
+    error_message = "Both regional App Service plans must support native Traffic Manager endpoints when Standard is selected."
   }
 }
 

@@ -12,7 +12,7 @@ resource "azurerm_service_plan" "primary" {
   location            = local.location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
-  sku_name            = "B1"
+  sku_name            = var.app_service_sku
   tags                = local.tags
 }
 
@@ -53,7 +53,7 @@ resource "azurerm_service_plan" "secondary" {
   location            = var.secondary_location
   resource_group_name = azurerm_resource_group.main.name
   os_type             = "Linux"
-  sku_name            = "B1"
+  sku_name            = var.app_service_sku
   tags                = local.tags
 }
 
