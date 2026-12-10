@@ -108,6 +108,22 @@ class Warehouse(unittest.TestCase):
             list(pool.map(self.run_batch, [1, 1]))
         self.assertEqual(self.totals(), (1, 250))
 
+    def test_dimension_conflicts_preserve_display_spelling_and_checkpoint(self):
+        self.stage(1, [(10, 7, "North", 125)])
+        self.run_batch(1)
+        self.stage(2, [(11, 7, "North", 100), (12, 7, "NORTH", 200)])
+        for conflicting_name in ("NORTH", "North "):
+            with self.subTest(name=conflicting_name):
+                self.cursor.execute("UPDATE dbo.WhSaleStage SET CustomerName=%s WHERE SaleId=12", (conflicting_name,))
+                with self.assertRaises(pytds.Error):
+                    self.run_batch(2)
+                self.cursor.execute("SELECT LastBatch FROM dbo.WhCursor")
+                self.assertEqual(self.cursor.fetchone(), (1,))
+                self.assertEqual(self.totals(), (1, 125))
+        self.cursor.execute("UPDATE dbo.WhSaleStage SET CustomerName='North' WHERE SaleId=12")
+        self.run_batch(2)
+        self.assertEqual(self.totals(), (3, 425))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

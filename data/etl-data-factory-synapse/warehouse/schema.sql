@@ -50,7 +50,10 @@ BEGIN
         FROM dbo.WhSaleStage WHERE BatchId = @BatchId;
         IF @expected IS NULL OR @expected <> (SELECT COUNT_BIG(*) FROM #incoming)
             THROW 50003, 'Publish the complete staged batch before loading.', 1;
-        IF EXISTS (SELECT CustomerId FROM #incoming GROUP BY CustomerId HAVING COUNT(DISTINCT CustomerName) > 1)
+        -- A display label has a single spelling in a batch, even under a case-insensitive database collation.
+        IF EXISTS (SELECT CustomerId FROM #incoming GROUP BY CustomerId
+                   HAVING COUNT(DISTINCT CONVERT(varbinary(240), CustomerName)) > 1
+                       OR MIN(DATALENGTH(CustomerName)) <> MAX(DATALENGTH(CustomerName)))
             THROW 50004, 'Conflicting dimension rows for one customer.', 1;
         IF EXISTS (SELECT SaleId FROM #incoming GROUP BY SaleId HAVING COUNT(DISTINCT CustomerId) > 1 OR COUNT(DISTINCT AmountCents) > 1)
             THROW 50005, 'Conflicting fact rows for one sale.', 1;

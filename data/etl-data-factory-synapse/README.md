@@ -65,7 +65,7 @@ python -m pip install python-tds==1.17.1
 python warehouse/tests/test_load.py
 ```
 
-The two Terraform variants each passed four mock plans. Each Bicep variant passed default and configured snapshots (`--avm` selects the module variant), and AVM baseline parity checks passed. Three TDS integration tests cover corrections, duplicate source rows, concurrent replay, incomplete batches, conflicting records, checkpoint rollback and grouped report totals. Confirm managed identity access, integration runtime networking and actual ADF execution in the target environment.
+The two Terraform variants each passed four mock plans. Each Bicep variant passed default and configured snapshots (`--avm` selects the module variant), and AVM baseline parity checks passed. Four TDS integration tests cover corrections, duplicate source rows, concurrent replay, incomplete batches, conflicting records and display names, checkpoint rollback and grouped report totals. Confirm managed identity access, integration runtime networking and actual ADF execution in the target environment.
 
 ## Resources Deployed
 
