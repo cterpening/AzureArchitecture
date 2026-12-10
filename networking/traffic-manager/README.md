@@ -10,6 +10,36 @@ Azure Traffic Manager with Priority routing across two App Service instances in 
 
 [Azure Traffic Manager overview](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview)
 
+## Route one hostname to two existing Application Gateways
+
+All four implementations can deploy the DNS and health-monitoring portion of Microsoft's multiregion design. Supply the public IP resource IDs of two existing regional Application Gateways. The profile then uses priority 1 for the primary gateway and 2 for the standby. Both endpoints carry weight 100. Priority mode chooses the highest-priority healthy endpoint. [Multiregion load balancing](https://learn.microsoft.com/en-us/azure/architecture/high-availability/traffic-manager-application-gateway)
+
+1. Give each gateway's public IP a DNS label. Configure an HTTPS listener for the same public hostname on both gateways, install the corresponding certificate, and serve HTTP 200 at the health path when the regional backend is ready. Permit the Azure Traffic Manager probes through regional access controls. The probe sends the listener's `Host` header. Client TLS validation still needs a separate check. [Endpoint requirements](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-endpoint-types) · [Endpoint monitoring](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring)
+2. Choose one infrastructure implementation. In Terraform, set `gateway_origins` as below and choose a globally unique `profile_name`. For Bicep, use `gatewayOrigins`; the parameter file includes the corresponding fields. Supply your actual resource IDs and listener hostname. [Bicep example](bicep/gateway-origins.bicepparam)
+
+```hcl
+gateway_origins = {
+  primary_public_ip_id   = "/subscriptions/<subscription-id>/resourceGroups/east/providers/Microsoft.Network/publicIPAddresses/east-pip"
+  secondary_public_ip_id = "/subscriptions/<subscription-id>/resourceGroups/west/providers/Microsoft.Network/publicIPAddresses/west-pip"
+  listener_host          = "shop.example.org"
+  probe_path             = "/ready"
+  probe_port             = 443
+  dns_ttl                = 30
+}
+```
+
+3. After checking both endpoints are healthy, point the public hostname's CNAME at the Traffic Manager FQDN output in the authoritative DNS zone. For a zone apex hosted in Azure DNS, use a supported alias record. Verify the hostname resolves through the profile and complete an HTTPS request that validates the public hostname and certificate.
+
+Gateway mode provisions the profile and configures its two public IP endpoints. The regional gateways, WAFs, application tiers, certificates and authoritative DNS zone are owned separately. On existing Terraform state, switching from the default App Service mode plans removal of the two managed apps and service plans. Use a distinct profile and state for a staged cutover if those apps still serve traffic. Bicep incremental deployments leave previously deployed apps and plans running until their owner retires them.
+
+The existing App Service example specifies B1 plans. Microsoft requires Standard or higher for Web Apps registered as Azure endpoints. Select supported App Service SKUs before deploying that topology. [Microsoft endpoint requirements](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-endpoint-types#web-apps-as-endpoints)
+
+### Verify regional failover
+
+From this starter directory, run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate` and `terraform -chdir=terraform test`. Use `AVM_Terraform` as the directory for the module variant. Run `python bicep/tests/validate.py` with a snapshot-capable Bicep CLI on PATH. The tests evaluate the untouched App Service template and the gateway template in both Bicep variants. The gateway fixture models a failed primary, a cached primary response, expiry and cutover, and restoration after the secondary answer expires. [DNS timeline test](bicep/tests/validate.py)
+
+In a nonproduction environment, record the endpoint monitor status, DNS answers from a recursive resolver and the serving region returned by a representative request before, during and after a controlled regional backend failure. Allow for probe aggregation and DNS caching. When every enabled endpoint is degraded, Traffic Manager considers all enabled endpoints eligible. An offline timeline cannot establish real failover time. [Traffic Manager failover and recovery](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring#endpoint-failover-and-recovery)
+
 ## Category
 
 `networking`

@@ -10,15 +10,15 @@ output "traffic_manager_fqdn" {
 
 output "primary_app_url" {
   description = "Primary App Service default hostname."
-  value       = "https://${azurerm_linux_web_app.primary.default_hostname}"
+  value       = var.gateway_origins == null ? "https://${azurerm_linux_web_app.primary[0].default_hostname}" : null
 }
 
 output "secondary_app_url" {
   description = "Secondary App Service default hostname."
-  value       = "https://${azurerm_linux_web_app.secondary.default_hostname}"
+  value       = var.gateway_origins == null ? "https://${azurerm_linux_web_app.secondary[0].default_hostname}" : null
 }
 
 output "primary_app_identity" {
   description = "Primary app system-assigned managed identity principal ID."
-  value       = azurerm_linux_web_app.primary.identity[0].principal_id
+  value       = var.gateway_origins == null ? azurerm_linux_web_app.primary[0].identity[0].principal_id : null
 }
