@@ -2,6 +2,15 @@
 // Azure Image Builder
 // Pattern #163 — devops/image-builder
 
+import { galleryVersion } from '../bicep/gallery-policy-definition.bicep'
+
+@description('Approved versions of this image definition. An empty list disables the policy.')
+param approvedImageVersions galleryVersion[] = []
+
+@allowed(['Audit', 'Deny'])
+@description('Effect for resource-group VMs that do not use an approved version.')
+param vmImagePolicyEffect string = 'Audit'
+
 @description('Azure region.')
 param location string = 'eastus2'
 
@@ -124,6 +133,30 @@ module imageTemplateAvm 'br/public:avm/res/virtual-machine-images/image-template
 
 resource imageTemplate 'Microsoft.VirtualMachineImages/imageTemplates@2023-07-01' existing = {
   name: templateName
+}
+
+var enableGalleryPolicy = !empty(approvedImageVersions)
+var policyName = 'approved-vm-images-${uniqueString(resourceGroup().id)}'
+
+module galleryPolicy '../bicep/gallery-policy-definition.bicep' = if (enableGalleryPolicy) {
+  scope: subscription()
+  name: policyName
+  params: {
+    definitionName: policyName
+  }
+}
+
+resource galleryAssignment 'Microsoft.Authorization/policyAssignments@2024-04-01' = if (enableGalleryPolicy) {
+  name: 'approved-vm-images'
+  properties: {
+    policyDefinitionId: galleryPolicy!.outputs.id
+    parameters: {
+      effect: { value: vmImagePolicyEffect }
+      allowedImageIds: {
+        value: [for v in approvedImageVersions: '${imageDefinition.id}/versions/${v.major}.${v.minor}.${v.patch}']
+      }
+    }
+  }
 }
 
 output galleryName string = gallery.name

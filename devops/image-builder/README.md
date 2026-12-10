@@ -42,13 +42,45 @@ terraform init && terraform validate && terraform plan
 - Add Windows image definitions for Windows Server 2022
 - Set replication regions list for multi-region image distribution
 
+## Audit or enforce approved VM images
+
+The optional VM image policy restricts standalone VMs in this starter’s resource group to selected versions of the `ubuntu-22-04-lts` Compute Gallery image. The custom policy definition lives at subscription scope. Its single assignment lives on the resource group. The deploying identity needs permission to create the definition and assignment at those scopes. [Manage virtual machine compliance](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/security/virtual-machine-compliance)
+
+Build, validate and publish a gallery image before approving its release number. Confirm that the builder identity can read the source and write the gallery version, and that the source and destination image definitions use compatible VM generations. List the published versions with `az sig image-version list --resource-group <group> --gallery-name <gallery> --gallery-image-definition ubuntu-22-04-lts --query "[].name"`.
+
+All four implementations leave the policy off with an empty list. Add a version to start auditing. The Terraform and Bicep examples below approve version `1.2.3` and use the default `Audit` effect.
+
+```hcl
+approved_image_versions = [{ major = 1, minor = 2, patch = 3 }]
+```
+
+```bicep
+param approvedImageVersions = [{ major: 1, minor: 2, patch: 3 }]
+```
+
+Review the group’s Azure Policy compliance results. When workloads are ready, set `vm_image_policy_effect = "Deny"` in Terraform or `param vmImagePolicyEffect = 'Deny'` in Bicep. The rule checks the VM’s image resource ID against exact approved version IDs and requires the OS disk creation option `FromImage`. Marketplace images, floating gallery references such as `latest`, other galleries, and attached OS disk creation all fail the check. During a rollout, include both approved release numbers until the previous version can retire.
+
+Audit can flag existing VMs. Deny can block subsequent creates or updates to noncompliant VMs. Existing machines need a separate replacement plan. VM scale sets, post-deployment guest configuration, disk contents and patch verification are outside this policy’s scope. The example checks the declared VM request and trusts the releases approved by the gallery owner.
+
+To stop enforcement, redeploy the same list with the audit effect. Terraform plans removal of the assignment and definition when the list becomes empty. An incremental Bicep deployment retains previously created resources when their condition turns false. To retire that pilot, remove the `approved-vm-images` assignment from this resource group and then delete its unreferenced custom definition. Keep Image Builder’s staging VMs in their separate staging resource group so they can still use the Marketplace source image.
+
+From this starter directory, run the offline checks:
+
+```sh
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform test
+python bicep/tests/validate.py --bicep bicep
+```
+
+The Bicep snapshots exercise the default configuration, audit and deny, compare both languages’ policy rules and evaluate approved, unapproved, Marketplace and attached-disk requests. Azure policy propagation and enforcement on submitted VM requests require a target subscription.
+
 ## Terraform diagnostics
 
 Image Builder uses Microsoft.VirtualMachineImages/imageTemplates through an ARM deployment. The Azure Monitor index lists no resource log category for image templates. Inspect the build output in the Image Builder staging resource group. Terraform omits the previously invalid resource-level diagnostic setting. If an earlier configuration already managed `azurerm_monitor_diagnostic_setting.main[0]`, inspect the plan before updating. Removing that resource from configuration plans deletion of its managed diagnostic setting. [Azure Monitor resource log index](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/logs-index)
 
 ## Terraform with Azure Verified Modules
 
-From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 2 mock plans run locally. The workload uses [avm-res-virtualmachineimages-imagetemplate 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-virtualmachineimages-imagetemplate/azurerm/0.2.0). The published module owns the image template. The incremental ARM deployment preserves its original deployment ID. After initialization, run `python scripts/avm_terraform_plans.py devops/image-builder/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
+From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The three mock plans run locally. The workload uses [avm-res-virtualmachineimages-imagetemplate 0.2.0](https://registry.terraform.io/modules/Azure/avm-res-virtualmachineimages-imagetemplate/azurerm/0.2.0). The published module owns the image template. The incremental ARM deployment preserves its original deployment ID. After initialization, run `python scripts/avm_terraform_plans.py devops/image-builder/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
 

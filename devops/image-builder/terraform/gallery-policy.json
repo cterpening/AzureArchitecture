@@ -1,0 +1,27 @@
+{
+  "parameters": {
+    "allowedImageIds": {
+      "type": "Array",
+      "metadata": {"displayName": "Approved gallery image version IDs"}
+    },
+    "effect": {
+      "type": "String",
+      "allowedValues": ["Audit", "Deny"],
+      "defaultValue": "Audit"
+    }
+  },
+  "policyRule": {
+    "if": {
+      "allOf": [
+        {"field": "type", "equals": "Microsoft.Compute/virtualMachines"},
+        {"anyOf": [
+          {"field": "Microsoft.Compute/imageId", "exists": "false"},
+          {"field": "Microsoft.Compute/imageId", "notIn": "[parameters('allowedImageIds')]"},
+          {"field": "Microsoft.Compute/virtualMachines/storageProfile.osDisk.createOption", "exists": "false"},
+          {"field": "Microsoft.Compute/virtualMachines/storageProfile.osDisk.createOption", "notEquals": "FromImage"}
+        ]}
+      ]
+    },
+    "then": {"effect": "[parameters('effect')]"}
+  }
+}
