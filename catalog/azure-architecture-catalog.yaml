@@ -3125,31 +3125,46 @@ entries:
       - caf
 
   - id: ai-ml-multimodal-vision-language
-    name: Multi-Modal AI â€” Vision + Language
+    name: Multi-Modal AI — Vision + Language
     category: ai-ml
     status: implemented
     path: ai-ml/multimodal-vision-language
     verification:
+      terraform:
+        status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed three mock plans covering the suggested model, the GPT-4o compatibility pin, and a custom deployment alias and capacity.
+        test_path: ai-ml/multimodal-vision-language/terraform/tests/model-selection.tftest.hcl
+        evidence_commit: b6bdeff093454053f0d175c59ecb95c65e63644d
+      bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compiled the template and passed three deployment snapshots for the suggested model, the GPT-4o compatibility pin, and a custom alias.
+        test_path: ai-ml/multimodal-vision-language/bicep/tests/validate.py
+        evidence_commit: b6bdeff093454053f0d175c59ecb95c65e63644d
       avm_bicep:
         status: offline_passed
-        checks: Bicep 0.49.2 compared default and custom ARM snapshots with the original
-        test_path: scripts/avm-bicep-batches/check.py
+        checks: Bicep 0.49.2 passed the same three model-selection snapshots and the default and custom AVM parity checks.
+        test_path: ai-ml/multimodal-vision-language/bicep/tests/validate.py
+        evidence_commit: b6bdeff093454053f0d175c59ecb95c65e63644d
       avm_terraform:
         status: offline_passed
-        checks: Terraform 1.13.5 validated the configuration and passed 2 local mock plans
+        checks: Terraform 1.13.5 validated the AVM variant and passed three mock plans covering the model settings, workload modules, and monitoring.
         test_path: ai-ml/multimodal-vision-language/AVM_Terraform/tests/workload.tftest.hcl
+        evidence_commit: b6bdeff093454053f0d175c59ecb95c65e63644d
     implementation:
       readme_path: ai-ml/multimodal-vision-language/README.md
+      terraform_path: ai-ml/multimodal-vision-language/terraform/
+      bicep_path: ai-ml/multimodal-vision-language/bicep/
       avm_bicep_path: ai-ml/multimodal-vision-language/AVM_Bicep/
       avm_terraform_path: ai-ml/multimodal-vision-language/AVM_Terraform/
     source: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/gpt-with-vision
     origin: custom
     description: >
-      GPT-4o (2024-11-20) + Azure AI Vision (Computer Vision S1) + Azure AI
-      Speech behind a unified APIM gateway. Storage for image/audio inputs.
-      Supports image captioning, OCR, speech-to-text, and visual QA workloads.
+      Azure OpenAI, Azure AI Vision, and Azure AI Speech behind an API Management
+      gateway, with storage for image and audio inputs. The chat model and version
+      are configurable. The starter suggests GPT-5.1 (2025-11-13) as a
+      replacement for GPT-4o (2024-11-20).
     tags:
-      - gpt-4o
+      - azure-openai
       - vision
       - multimodal
       - computer-vision
