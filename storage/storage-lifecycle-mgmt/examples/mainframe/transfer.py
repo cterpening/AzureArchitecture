@@ -10,7 +10,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from azure.core import MatchConditions
-from azure.core.exceptions import ResourceExistsError
+from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
 
@@ -168,6 +168,57 @@ def convert(service, dataset, generation, layout):
         return {"blob": key, "records": m["records"], "sha256": digest}
 
 
+def load_ledger(service, dataset, generation, previous, expected_accounts, expected_total_cents):
+    """Publish the reconciled account balances and their source checkpoint in one blob write."""
+    if not re.fullmatch(r"G[0-9]{4}V00", generation):
+        raise ValueError("Use a GnnnnV00 ledger generation")
+    if previous is not None and (not re.fullmatch(r"G[0-9]{4}V00", previous)
+                                 or int(generation[1:5]) != int(previous[1:5]) + 1):
+        raise ValueError("An incremental load requires the immediately preceding generation")
+
+    layout = json.loads(Path(__file__).with_name("layout.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryFile() as source:
+        manifest = fetch(service, dataset, generation, source)
+        validate_layout(layout, manifest["lrecl"])
+        changes = {}
+        while record := source.read(manifest["lrecl"]):
+            row = decode_record(record, layout)
+            account = row["account"]
+            if not account or account in changes:
+                raise ValueError("A generation must have a distinct nonempty key for each account")
+            # The fixed copybook has exactly two decimal places. Keep all arithmetic in cents.
+            changes[account] = int(row["amount"].replace(".", ""))
+
+    target = service.get_blob_client(RECORDS, f"ledgers/{dataset}/current.json")
+    try:
+        download = target.download_blob()
+    except ResourceNotFoundError:
+        current, etag = None, None
+    else:
+        current, etag = json.loads(download.readall()), download.properties.etag
+
+    receipt = {"dataset": dataset, "generation": generation, "previous": previous,
+               "source_sha256": manifest["sha256"], "source_rows": manifest["records"],
+               "accounts": expected_accounts, "total_cents": expected_total_cents}
+    if current and current["receipt"]["generation"] == generation:
+        if receipt != current["receipt"]:
+            raise ValueError("Replay disagrees with the committed ledger receipt")
+        return receipt
+    checkpoint = current["receipt"]["generation"] if current is not None else None
+    if checkpoint != previous:
+        raise ValueError("Previous generation disagrees with the committed ledger checkpoint")
+    balances = current["balances_cents"] if current is not None else {}
+    balances.update(changes)
+    if len(balances) != expected_accounts or sum(balances.values()) != expected_total_cents:
+        raise ValueError("Target count or amount disagrees with the source control totals")
+    payload = canonical({"receipt": receipt, "balances_cents": balances})
+    if etag is None:
+        target.upload_blob(payload, overwrite=False)
+    else:
+        target.upload_blob(payload, overwrite=True, etag=etag, match_condition=MatchConditions.IfNotModified)
+    return receipt
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--account-url", required=True)
@@ -179,6 +230,10 @@ def main():
     put.add_argument("--lrecl", type=int, required=True)
     commands.add_parser("restore").add_argument("file", type=Path)
     commands.add_parser("convert").add_argument("layout", type=Path)
+    ledger = commands.add_parser("load-ledger", help="publish a reconciled account balance snapshot")
+    ledger.add_argument("--previous", help="preceding GnnnnV00 generation for an incremental load")
+    ledger.add_argument("--expected-accounts", type=int, required=True)
+    ledger.add_argument("--expected-total-cents", type=int, required=True)
     args = parser.parse_args()
     endpoint = urlsplit(args.account_url)
     if (endpoint.scheme != "https" or not re.fullmatch(r"[a-z0-9]{3,24}\.blob\.core\.windows\.net", endpoint.netloc)
@@ -189,8 +244,11 @@ def main():
             result = archive(service, args.file, args.dataset, args.generation, args.lrecl)
         elif args.command == "restore":
             result = restore(service, args.dataset, args.generation, args.file)
-        else:
+        elif args.command == "convert":
             result = convert(service, args.dataset, args.generation, json.loads(args.layout.read_text(encoding="utf-8")))
+        else:
+            result = load_ledger(service, args.dataset, args.generation, args.previous,
+                                 args.expected_accounts, args.expected_total_cents)
     print(json.dumps(result, indent=2))
 
 

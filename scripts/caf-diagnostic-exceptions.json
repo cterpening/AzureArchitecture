@@ -22,14 +22,14 @@
     "reason": "The published module creates a Microsoft.Portal/dashboards dashboard. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
   },
   "devops/image-builder": {
-    "resources": "azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
+    "resources": "azurerm_policy_definition azurerm_resource_group_policy_assignment azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
     "arm_types": "Microsoft.VirtualMachineImages/imageTemplates",
-    "reason": "Image Builder writes customization and validation logs to its staging storage account.",
+    "reason": "Image Builder writes build logs to staging storage. The optional image policy definition and assignment record changes in the subscription activity log.",
     "source": "https://learn.microsoft.com/azure/virtual-machines/linux/image-builder-troubleshoot"
   },
   "devops/image-builder/AVM_Terraform": {
-    "resources": "azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
-    "reason": "Image Builder writes customization and validation logs to its staging storage account.",
+    "resources": "azurerm_policy_definition azurerm_resource_group_policy_assignment azurerm_resource_group_template_deployment azurerm_role_assignment azurerm_shared_image azurerm_shared_image_gallery",
+    "reason": "Image Builder writes build logs to staging storage. The optional image policy definition and assignment record changes in the subscription activity log.",
     "source": "https://learn.microsoft.com/azure/virtual-machines/linux/image-builder-troubleshoot",
     "modules": {
       "image_template": {
@@ -94,8 +94,8 @@
     "source": "https://learn.microsoft.com/azure/lighthouse/how-to/view-service-provider-activity"
   },
   "governance/azure-policy-initiatives": {
-    "resources": "azurerm_policy_definition azurerm_policy_set_definition",
-    "reason": "Policy definitions and initiatives have no listed resource-log category or exportable metric. Azure Policy operations are available in the activity log.",
+    "resources": "azurerm_policy_definition azurerm_policy_set_definition azurerm_resource_group_policy_assignment azurerm_role_assignment",
+    "reason": "Policy definitions, initiatives and assignments have no resource-level diagnostic settings. The subscription activity log records policy and role assignment changes, including the optional tag pilot.",
     "source": "https://learn.microsoft.com/azure/azure-monitor/platform/activity-log-schema"
   },
   "governance/azure-tags-governance": {

@@ -51,7 +51,7 @@ entries:
     $aliases = '{"schema":2,"aliases":[{"article_id":"article-one","public_id":"public-one"}]}'
     $inventory = @"
 {"schema_version":1,"articles":[
-    {"id":"article-one","kind":"architecture","title":"Example architecture","url":"$source","implementation":"catalog_mapped","catalog_ids":["record-one","record-two","record-alias"]},
+    {"id":"article-one","kind":"architecture","title":"Example architecture","url":"$source","implementation":"catalog_mapped","catalog_ids":["record-one","record-two","record-alias"],"scenario_review":{"outcome":"verified_infrastructure_subset","assessment":"Peering was tested locally.","internal":"NEVER_EXPORT"}},
     {"id":"guide-two","kind":"guidance","title":"Reviewed guidance","url":"$guidance","implementation":"guidance_mapped","catalog_ids":["record-two"]},
     {"id":"related-only","kind":"architecture","url":"NEVER_EXPORT","implementation":"planned","catalog_ids":[],"scenario_review":{"candidate_paths":["networking/example"]}},
     {"id":"unmapped","kind":"guidance","url":"NEVER_EXPORT","implementation":"not_applicable","catalog_ids":[]}
@@ -85,6 +85,7 @@ entries:
         throw 'Expected reviewed guidance at its own URL, independent of the catalog source.'
     }
     $starters = $mapping.starters
+    if ($mapping.scope -cne 'Peering was tested locally.') { throw 'Missing implementation scope for a reviewed subset.' }
     $baseUrl = 'https://github.com/cterpening/AzureArchitecture/blob/main'
     if ($starters.Count -ne 2 -or ($starters.name -join ',') -cne 'Example Network,Alternate Network' -or
         $starters[0].url -cne "$baseUrl/networking/example/README.md" -or

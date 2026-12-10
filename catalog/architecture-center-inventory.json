@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 72,
+      "catalog_mapped": 78,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 134
+      "planned": 128
     },
     "catalog_status": {
       "custom": 152,
@@ -2964,21 +2964,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "devops-azure-load-testing"
+      ],
       "id": "aac-34ed51e6-265e-aae0-f552-0900a345b3be",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/scalable-apps-performance-modeling-site-reliability",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "devops/azure-load-testing"
         ],
-        "assessment": "The load testing service starter does not implement the application performance model and iterative SRE workflow.",
-        "next_step": "Run a fixed workload through a local service, record latency and throughput, and compare measured behavior with an explicit capacity model."
+        "assessment": "A fixed product-lookup workload measures throughput, availability and p95 latency on a local service with one or two processing slots. It compares observations with model ceilings and service objectives. The starter can provision a private container for the reports. Production capacity, autoscaling and deployed Azure measurements remain open.",
+        "verified_implementation": {
+          "catalog_id": "devops-azure-load-testing",
+          "terraform": [
+            "devops/azure-load-testing/terraform/capacity.tf"
+          ],
+          "bicep": [
+            "devops/azure-load-testing/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "7ddcca94a6acc7eb1496744b37b93473be866d27",
+          "terraform_test": "devops/azure-load-testing/terraform/tests/capacity.tftest.hcl",
+          "bicep_test": "devops/azure-load-testing/bicep/tests/validate.py",
+          "local_checks": "Two native Terraform mock plans, two Bicep snapshots and AVM Bicep comparisons covered the optional report container. Three Python tests exercised real loopback requests and success/failure evaluations.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
@@ -3146,21 +3165,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-etl-data-factory-synapse"
+      ],
       "id": "aac-15bc531d-2f60-0d8d-986d-744cdafc3df6",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/small-medium-data-warehouse",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/etl-data-factory-synapse"
         ],
-        "assessment": "An integration factory and Spark pool are present. The complete small-business warehouse, loading and consumption flow is absent.",
-        "next_step": "Load a dimension and fact table through the orchestration pipeline. Verify incremental updates, duplicate source rows and a representative reporting query."
+        "assessment": "Data Factory loads a customer dimension and sales fact table in an existing Azure SQL database, then queries a reporting view. Corrections and duplicate deliveries share a transactional batch checkpoint. Source extraction, a Power BI report and a tenant run under the factory identity remain open.",
+        "verified_implementation": {
+          "catalog_id": "data-etl-data-factory-synapse",
+          "terraform": [
+            "data/etl-data-factory-synapse/terraform/sales-warehouse.tf"
+          ],
+          "bicep": [
+            "data/etl-data-factory-synapse/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "6f18c69ac36699c4a052a76df9e13fb136a30528",
+          "terraform_test": "data/etl-data-factory-synapse/terraform/tests/sales-warehouse.tftest.hcl",
+          "bicep_test": "data/etl-data-factory-synapse/bicep/tests/validate.py",
+          "local_checks": "Four mock plans per Terraform variant, native and AVM Bicep evaluation and four SQL tests over TDS against Babelfish verified duplicate delivery, conflicting display strings including case and trailing spaces, incremental corrections, rollback and cumulative reporting.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
@@ -4086,19 +4124,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "storage-lifecycle-management"
+      ],
       "id": "aac-c507fc69-d557-40ef-a757-fb543c867a03",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No mainframe data modernization pipeline for the article's source systems was located.",
-        "next_step": "Choose a source file or table and define its target schema. Reconcile an initial load and one incremental update, including source encoding and numeric precision."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "storage/storage-lifecycle-mgmt"
+        ],
+        "assessment": "The file migration example converts a CP037 fixed ledger layout with packed-decimal balances. It reconciles whole-ledger counts and integer cents for an initial generation and subsequent upserts in Blob Storage. A source owner still needs to verify the export and copybook. Db2, IMS, deletion records and large-scale migration remain open.",
+        "verified_implementation": {
+          "catalog_id": "storage-lifecycle-management",
+          "terraform": [
+            "storage/storage-lifecycle-mgmt/terraform/mainframe.tf"
+          ],
+          "bicep": [
+            "storage/storage-lifecycle-mgmt/bicep/mainframe.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "7ddcca94a6acc7eb1496744b37b93473be866d27",
+          "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
+          "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
+          "local_checks": "Three native Terraform mock plans and three Bicep snapshot cases verified the isolated archive. Ten local tests with Azure SDK, Azurite and SFTP covered reconciliation, incremental balances, replay, invalid batches, concurrent writes, conversion and restore.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes",
@@ -4405,21 +4464,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "devops-image-builder"
+      ],
       "id": "aac-f21772ad-661a-7986-e55f-8da920a9fa37",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/security/virtual-machine-compliance",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
-          "governance/azure-policy-initiatives"
+          "devops/image-builder"
         ],
-        "assessment": "A policy initiative is present. The scenario requires the article's full VM compliance evaluation and remediation flow.",
-        "next_step": "Define a VM policy and remediation assignment. Evaluate compliant and noncompliant fixtures and check how the remediation identity is scoped."
+        "assessment": "The image builder targets a matching Gen1 or Gen2 gallery definition. An optional resource-group policy audits standalone VMs against approved image versions and can deny requests with an unapproved image or an attached OS disk. Live image publication, in-guest drift and replacement of existing VMs remain open.",
+        "verified_implementation": {
+          "catalog_id": "devops-image-builder",
+          "terraform": [
+            "devops/image-builder/terraform/vm-image-policy.tf",
+            "devops/image-builder/terraform/gallery-policy.json"
+          ],
+          "bicep": [
+            "devops/image-builder/bicep/main.bicep",
+            "devops/image-builder/bicep/gallery-policy-definition.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "1fa72296c4f39983154a2feb3989d393b20cb318",
+          "terraform_test": "devops/image-builder/terraform/tests/vm-image-policy.tftest.hcl",
+          "bicep_test": "devops/image-builder/bicep/tests/validate.py",
+          "local_checks": "Five native and four AVM Terraform mock plans, six Bicep evaluations and AVM comparisons checked generation pairing, policy wiring and scoped Bicep publishing access. Twelve compliant and noncompliant fixtures were evaluated for each policy effect.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/serverless/microservices-with-container-apps",
@@ -6488,22 +6568,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "catalog-networking-traffic-manager"
+      ],
       "id": "aac-363ebddf-0348-98e1-fd24-0eef444d383a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/high-availability/traffic-manager-application-gateway",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
-          "networking/traffic-manager",
-          "networking/application-gateway-v2"
+          "networking/traffic-manager"
         ],
-        "assessment": "The individual traffic manager and application gateway starters do not assemble a cross-region gateway topology.",
-        "next_step": "Direct one hostname to two regional application gateways. Test probe failure, DNS TTL and restoration with one regional backend unavailable."
+        "assessment": "A Traffic Manager priority profile targets two existing regional Application Gateway public IPs. The endpoints use an HTTPS listener host, probe path and port. A local model exercises failover, DNS cache expiry and recovery. Regional backends, certificate checks, public DNS and observed failover still need a target environment.",
+        "verified_implementation": {
+          "catalog_id": "catalog-networking-traffic-manager",
+          "terraform": [
+            "networking/traffic-manager/terraform/trafficmanager.tf"
+          ],
+          "bicep": [
+            "networking/traffic-manager/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "d71f254a895cc167b176c5ccf8813bd0855c6439",
+          "terraform_test": "networking/traffic-manager/terraform/tests/gateway-origins.tftest.hcl",
+          "bicep_test": "networking/traffic-manager/bicep/tests/validate.py",
+          "local_checks": "Four native and six AVM Terraform mock plans, six Bicep evaluations and AVM comparisons checked gateway and App Service configurations. The failover test used configuration from the evaluated templates.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-hybrid-kubernetes",
@@ -6767,21 +6865,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "devops-azure-monitor-baseline"
+      ],
       "id": "aac-47dcc640-58a4-2c9c-9c17-1f60263b5276",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-perf-monitoring",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "devops/azure-monitor-baseline"
         ],
-        "assessment": "General Azure Monitor resources do not deploy the hybrid agents, collection rules and host performance monitoring topology.",
-        "next_step": "Attach the monitoring agent and a scoped data collection rule to a representative hybrid host. Verify that the agreed performance counters reach the intended workspace."
+        "assessment": "One existing Windows or Linux Arc server can send CPU and memory samples to Log Analytics through a host-specific agent and data collection rule. All four starter variants support the option. Live sample receipt, onboarding a fleet and private ingestion remain open.",
+        "verified_implementation": {
+          "catalog_id": "devops-azure-monitor-baseline",
+          "terraform": [
+            "devops/azure-monitor-baseline/terraform/arc-performance.tf"
+          ],
+          "bicep": [
+            "devops/azure-monitor-baseline/bicep/main.bicep",
+            "devops/azure-monitor-baseline/bicep/arc-performance.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-10",
+          "evidence_commit": "06b108f30d673008af2f3cd51e3fd2bfd5e5be19",
+          "terraform_test": "devops/azure-monitor-baseline/terraform/tests/arc-performance.tftest.hcl",
+          "bicep_test": "devops/azure-monitor-baseline/bicep/tests/validate.py",
+          "local_checks": "Five native and five AVM Terraform mock plans checked both operating systems and disabled paths. Three Bicep evaluations and AVM comparisons checked the agent, rule, host association and workspace stream.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-start-here",

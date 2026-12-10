@@ -1,10 +1,10 @@
 # Azure Architecture backlog
 
-Reviewed December 9, 2026. All 279 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
+Reviewed December 10, 2026. All 279 catalogued starter folders have Terraform and Bicep entry points. The [repository audit](catalog/repository-audit.md) records what passed locally and which plans still have limited coverage. [Completed backlog](_archive/BACKLOG_DONE.md)
 
 ## Architecture implementation worklist
 
-The repository inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 72 have a confirmed starter relationship in both languages. **134 scenarios remain**. For **99**, the review identified related code and named the missing capability. For **35**, it found no starter implementing the article’s workflow. [Full list of articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
+The repository inventory tracks 505 English Architecture Center pages. Of 206 concrete scenarios, 78 have a confirmed starter relationship in both languages. **128 scenarios remain**. For **94**, the review identified related code and named the missing capability. For **34**, it found no starter implementing the article’s workflow. The public roadmap includes 104 of these open scenarios and gives a next step for each. [Public roadmap worklist](https://cterpening.github.io/azure-architecture-starter-site/?coverage=open#roadmap) · [Articles with no matching starter](catalog/architecture-center-coverage.md#articles-with-no-matching-starter) · [Existing starter comparisons](catalog/architecture-center-coverage.md#implementation-comparisons)
 
 The [Maximo readiness guide](compute/azure-red-hat-openshift/MAXIMO.md) covers OpenShift and storage preflight. Installation of the licensed IBM applications remains open. The [blue-green AKS starter](disaster-recovery/aks-cross-region/BLUE_GREEN.md) now includes a tested promotion and rollback workflow. Threat mapping is tracked as guidance, with a [worksheet for assessing an existing environment](security/threat-mapping.md).
 

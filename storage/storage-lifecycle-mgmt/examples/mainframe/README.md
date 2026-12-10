@@ -34,6 +34,23 @@ python transfer.py --account-url https://<account>.blob.core.windows.net --datas
 
 The checked-in [layout](layout.json) defines an eight-byte EBCDIC account and a four-byte signed packed decimal with two fractional places. The converter supports CP037 and CP500 text and packed fields with C, D or F sign nibbles. Decimal strings preserve scale. Validate the layout against the real copybook before processing customer files. The program rejects unsupported field types, invalid packed digits and trailing partial records. It publishes the converted file only after every record passes, using a separate container and the layout digest in its name. Variable-blocked records, copybook parsing, GDG catalog management, source deletions and bidirectional conflict resolution require other tooling.
 
+## Reconcile an initial load and incremental balances
+
+The `load-ledger` command implements the fixed-record file path in Microsoft's mainframe data modernization architecture. It uses the archive account, containers and identity provisioned by this starter. The source layout is the checked-in CP037 ledger copybook mapping. Each record supplies an eight-byte account key and a signed packed balance with two decimal places. The JSON target stores one current balance per account in integer cents. [Modernize mainframe and midrange data](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure)
+
+Archive a complete starting generation, then archive a delta containing one replacement balance per changed or new account. Obtain the expected **whole-ledger** count and total independently from the source owner after each cut. For the synthetic test data, the initial two balances total 12,333 cents. The next cut changes one balance, retains another and adds a third, for a total of 1,119 cents.
+
+```sh
+python transfer.py --account-url https://<account>.blob.core.windows.net --dataset FIN.LEDGER --generation G0001V00 load-ledger --expected-accounts 2 --expected-total-cents 12333
+python transfer.py --account-url https://<account>.blob.core.windows.net --dataset FIN.LEDGER --generation G0002V00 load-ledger --previous G0001V00 --expected-accounts 3 --expected-total-cents 1119
+```
+
+Consumers read `mainframe-records/ledgers/FIN.LEDGER/current.json`. The balances and the source generation, digest and control totals commit in one conditional blob write. A failed reconciliation leaves the previous version readable. If two writers race or the response is lost, retry with the original inputs. A replay of the current generation returns its receipt. A stale predecessor fails before it can replace a newer balance.
+
+This example keeps the keyed balance set in memory and supports consecutive `GnnnnV00` generations. Deletion records, generation wraparound, other copybooks, database CDC and large datasets need their own processing contract. Verify the copybook, control totals and a representative migration with the source owner before a production cutover.
+
 ## Local verification
+
+Run `python -m unittest -v test_ledger` for the ledger integration tests. These start Azurite in a disposable Docker container. To use a local npm installation of Azurite instead, set `AZURITE_BLOB_JS` to its `dist/src/blob/main.js`. The tests exercise the initial load, incremental load, replay, stale inputs, a failed reconciliation and a concurrent writer using real Blob SDK requests.
 
 Run `python -m unittest discover -v` from this directory with Docker running. The suite uses pinned Linux OpenSSH and Azurite images on loopback ports, generated keys and synthetic data. It verifies a byte-identical SFTP return, positive and negative packed amounts, conversion replay, restart between writing the content and manifest, rejection of the wrong SSH host key and preservation of an existing destination. Test containers are removed at completion. Run `terraform -chdir=terraform test` and `python bicep/tests/validate.py --bicep bicep` from the starter root to check the infrastructure. A mainframe owner must verify the source export, catalog attributes, encoding, reconciliation and restored application behavior on an entitled system.

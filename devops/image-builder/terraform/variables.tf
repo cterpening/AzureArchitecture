@@ -39,3 +39,14 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "image_generation" {
+  description = "Hyper-V generation for new builds. V2 publishes to a separate image definition."
+  type        = string
+  default     = "V1"
+  nullable    = false
+  validation {
+    condition     = contains(["V1", "V2"], var.image_generation)
+    error_message = "Select V1 or V2."
+  }
+}

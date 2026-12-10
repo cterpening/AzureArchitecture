@@ -28,6 +28,45 @@ Source Systems → ADF Pipelines (Extract)
 
 [ETL vs ELT — Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl)
 
+## Optional sales warehouse
+
+All four implementations can add a batch pipeline to the starter's Data Factory. It loads a customer dimension and sales fact table in an Azure SQL database you supply. The report groups sales by customer and uses integer cents. Upstream extraction, Fabric capacity, OneLake and Power BI reports are separate parts of the reference architecture. [Small and medium business data warehouses](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/small-medium-data-warehouse)
+
+1. Use an Azure SQL database with a Microsoft Entra administrator. Select an integration runtime in this factory that can reach the database and validate its server certificate. Both implementations accept an existing runtime name and otherwise use `AutoResolveIntegrationRuntime`. Configure the private network path if your database requires private access. [Azure SQL connector](https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-sql-database)
+2. Set Terraform's `sales_warehouse = { server = "example.database.windows.net", database = "sales", integration_runtime = "PrivateSqlRuntime" }`, or set the equivalent Bicep parameter `salesWarehouse` with keys `server`, `database`, `integrationRuntime`. Omit the parameter to retain the original deployment.
+3. In a database with unused `Wh*` object names, run the schema once using a SQL client that recognizes `GO`. As the Entra administrator, replace the bracketed factory name below with the factory's managed identity name. The pipeline uses its system-assigned identity. [Warehouse schema](warehouse/schema.sql)
+
+```sql
+CREATE USER [your-data-factory-name] FROM EXTERNAL PROVIDER;
+GRANT EXECUTE ON dbo.LoadWarehouseBatch TO [your-data-factory-name];
+GRANT SELECT ON dbo.WhSalesByCustomer TO [your-data-factory-name];
+```
+
+4. Have the source publisher insert a complete delta and its row count in one transaction. Batch IDs start at 1 and increase by one. Keep published batches immutable. A later batch can correct the amount or customer for an existing sale, and updates to a customer's name change its current reporting label.
+
+```sql
+BEGIN TRANSACTION;
+INSERT INTO dbo.WhSaleStage (BatchId, SaleId, CustomerId, CustomerName, AmountCents)
+VALUES (1, 10, 7, N'North', 250), (1, 10, 7, N'North', 250), (1, 11, 7, N'North', 300);
+INSERT INTO dbo.WhBatch (BatchId, ExpectedRows) VALUES (1, 3);
+COMMIT TRANSACTION;
+```
+
+5. In Data Factory, run `LoadSalesWarehouse` with the string parameter `batchId` set to `"1"`. The reporting activity returns two sales and 550 cents for the sample. Replaying the batch preserves those totals. Conflicting rows or a missing preceding batch fail the load. The checkpoint and both target tables commit together. [Pipeline activities](warehouse/activities.json)
+
+Run these checks from this starter's root using Terraform 1.7+, Bicep CLI with snapshot support, Python and Docker. The SQL fixture creates an isolated local Babelfish container and removes it after the tests.
+
+```sh
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
+python bicep/tests/validate.py
+python -m pip install python-tds==1.17.1
+python warehouse/tests/test_load.py
+```
+
+The two Terraform variants each passed four mock plans. Each Bicep variant passed default and configured snapshots (`--avm` selects the module variant), and AVM baseline parity checks passed. Four TDS integration tests cover corrections, duplicate source rows, concurrent replay, incomplete batches, conflicting records and display names, checkpoint rollback and grouped report totals. Confirm managed identity access, integration runtime networking and actual ADF execution in the target environment.
+
 ## Resources Deployed
 
 | Resource | Name Pattern | Notes |

@@ -5,6 +5,18 @@ param workload string = 'etl-adf-syn'
 param owner string = 'platform-team'
 param costCenter string = 'CC-001'
 
+type warehouseTarget = {
+  @minLength(1)
+  server: string
+  @minLength(1)
+  database: string
+  @minLength(1)
+  integrationRuntime: string?
+}
+
+@description('Existing Azure SQL database for the optional incremental sales warehouse pipeline.')
+param salesWarehouse warehouseTarget?
+
 @secure()
 param sqlAdministratorLoginPassword string
 
@@ -72,6 +84,42 @@ module adfAvm 'br/public:avm/res/data-factory/factory:0.14.0' = {
 
 resource adf 'Microsoft.DataFactory/factories@2018-06-01' existing = {
   name: adfName
+}
+
+resource warehouseService 'Microsoft.DataFactory/factories/linkedservices@2018-06-01' = if (salesWarehouse != null) {
+  parent: adf
+  dependsOn: [adfAvm]
+  name: 'SalesWarehouseSql'
+  properties: {
+    type: 'AzureSqlDatabase'
+    typeProperties: {
+      server: salesWarehouse!.server
+      database: salesWarehouse!.database
+      authenticationType: 'SystemAssignedManagedIdentity'
+      encrypt: 'mandatory'
+      trustServerCertificate: false
+    }
+    connectVia: {
+      type: 'IntegrationRuntimeReference'
+      referenceName: salesWarehouse.?integrationRuntime ?? 'AutoResolveIntegrationRuntime'
+    }
+  }
+}
+
+resource warehousePipeline 'Microsoft.DataFactory/factories/pipelines@2018-06-01' = if (salesWarehouse != null) {
+  parent: adf
+  name: 'LoadSalesWarehouse'
+  properties: {
+    concurrency: 1
+    parameters: {
+      batchId: {
+        type: 'String'
+        defaultValue: ''
+      }
+    }
+    activities: loadJsonContent('../warehouse/activities.json')
+  }
+  dependsOn: [warehouseService]
 }
 
 resource synapseWorkspace 'Microsoft.Synapse/workspaces@2021-06-01' = {

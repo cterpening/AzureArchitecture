@@ -20,6 +20,9 @@ param costCenter string
 @description('Object ID of the deploying principal for role assignment')
 param deployingPrincipalId string
 
+@description('Create a private container for performance-model run reports.')
+param enableCapacityReports bool = false
+
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
@@ -85,6 +88,16 @@ resource testScriptsContainer 'Microsoft.Storage/storageAccounts/blobServices/co
   name: '${storageAccount.name}/default/test-scripts'
   properties: {
     publicAccess: 'None'
+  }
+}
+
+resource capacityReports 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01' = if (enableCapacityReports) {
+  name: '${storageAccount.name}/default/capacity-reports'
+  properties: {
+    publicAccess: 'None'
+    metadata: {
+      profile: loadJsonContent('../terraform/capacity-profile.json').profile
+    }
   }
 }
 

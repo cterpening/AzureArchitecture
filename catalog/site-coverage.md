@@ -4,7 +4,7 @@ The companion website uses the reviewed article-to-starter relationships in the 
 
 Articles use their stable inventory IDs on the website. An existing public ID such as `hub-spoke` can be retained through an alias. [Public ID aliases](site-mappings.json)
 
-The December 9 inventory covers all 505 English Architecture Center pages. Of 206 architecture scenarios, 72 map to a starter in both infrastructure formats. Seven guidance articles also map to starters. Together these 79 articles link to 65 distinct starter folders. For the remaining 134 architecture scenarios, reviewers identified 99 scenarios with related code and missing capabilities and 35 articles with no matching starter. The dated entries below preserve earlier counts. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
+The December 9 Microsoft index snapshot covers 505 English Architecture Center pages. After the December 10 implementation review, 78 of its 206 architecture scenarios map to a starter in both infrastructure formats. Seven guidance articles also map to starters. Together these 85 articles link to 69 distinct starter folders. For the remaining 128 architecture scenarios, reviewers identified 94 with related code and missing capabilities and 34 with no matching starter. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
 The AVM assessment covers all 279 starter folders. The exporter reads verification for the reviewed article mappings in this repository. The Hub-spoke export includes all four implementations. [Catalog-wide AVM assessment](avm-assessment.md)
 
@@ -22,7 +22,7 @@ Run the exporter from the repository root with PowerShell 7.
 pwsh -NoProfile -File scripts/export-site-coverage.ps1 -OutputPath /path/to/coverage.js
 ```
 
-Review and publish the generated `coverage.js` to the website repository.
+Review and publish the generated `coverage.js` to the website repository. For a reviewed implementation subset, the exported `scope` field describes what the starter covers and outstanding work. For open articles, regenerate the companion site's `worklist.js` from the same inventory so its next steps and related links match the coverage report. [Site build commands](https://github.com/cterpening/azure-architecture-starter-site#readme)
 The export includes the public ID, article title and kind, Microsoft source URL, available formats, mapping
 status, starter links and a `variants` list. Each variant has a fixed ID (`terraform`, `bicep`,
 `avm_terraform` or `avm_bicep`) and its own `verification` value. A checked-in entry

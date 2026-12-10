@@ -31,6 +31,8 @@ Run `terraform state list` to confirm you can see your existing resources. Revie
 | Question | Where to look |
 | --- | --- |
 | Which Microsoft architectures have a starter, and what’s missing? | [Architecture Center coverage](catalog/architecture-center-coverage.md) |
+| What implementation work is still on the public roadmap? | [Open roadmap items and their next steps](https://cterpening.github.io/azure-architecture-starter-site/?coverage=open#roadmap) |
+| Can I try a CAF fix on one resource group? | [Audit missing tags, optionally enforce inheritance, and choose when to backfill](governance/azure-policy-initiatives/README.md#optional-caf-tag-inheritance) |
 | Which starters use Azure Verified Modules, and which versions were tested? | [Module assessment by starter](catalog/avm-assessment.md#starter-lookup) |
 | Which Azure OpenAI models do the starters use, and when do they retire? | [Model versions and suggested replacements](ai-ml/MODEL_INVENTORY.md) |
 | What passed locally, and how can I repeat the checks? | [Repository audit](catalog/repository-audit.md#local-checks) |

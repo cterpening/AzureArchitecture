@@ -2,7 +2,6 @@
   "*": {
     "module.image_template.azapi_resource.image_template": {
       "body.properties.source.publisher": "Canonical",
-      "body.properties.source.sku": "22_04-lts-gen2",
       "body.properties.customize.0.inline": [
         "sudo apt-get update -y",
         "sudo apt-get upgrade -y"
@@ -11,7 +10,30 @@
       "body.properties.distribute.0.runOutputName": "ubuntu-output",
       "body.properties.distribute.0.replicationRegions": [
         "eastus2"
-      ]
+      ],
+      "body.properties.source.offer": "ubuntu-22_04-lts"
+    }
+  },
+  "default_workload": {
+    "module.image_template.azapi_resource.image_template": {
+      "body.properties.source.sku": "server-gen1"
+    }
+  },
+  "monitoring_off": {
+    "module.image_template.azapi_resource.image_template": {
+      "body.properties.source.sku": "server-gen1"
+    }
+  },
+  "deny_unapproved_vm_images": {
+    "module.image_template.azapi_resource.image_template": {
+      "body.properties.source.sku": "server-gen1",
+      "body.properties.distribute.0.galleryImageId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/rg-imgbuilder-dev/providers/Microsoft.Compute/galleries/sigimgbuilderdev/images/ubuntu-22-04-lts"
+    }
+  },
+  "gen2_build_and_policy": {
+    "module.image_template.azapi_resource.image_template": {
+      "body.properties.source.sku": "server",
+      "body.properties.distribute.0.galleryImageId": "/subscriptions/00000000-0000-4000-8000-000000000001/resourceGroups/rg-imgbuilder-dev/providers/Microsoft.Compute/galleries/sigimgbuilderdev/images/ubuntu-22-04-lts-gen2"
     }
   }
 }

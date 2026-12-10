@@ -28,6 +28,7 @@ resource "azurerm_shared_image" "ubuntu" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   os_type             = "Linux"
+  hyper_v_generation  = "V1"
   tags                = local.tags
 
   identifier {
@@ -35,6 +36,29 @@ resource "azurerm_shared_image" "ubuntu" {
     offer     = "ubuntu-server"
     sku       = "22-04-lts-hardened"
   }
+}
+
+resource "azurerm_shared_image" "ubuntu_gen2" {
+  count = var.image_generation == "V2" ? 1 : 0
+
+  name                = "ubuntu-22-04-lts-gen2"
+  gallery_name        = azurerm_shared_image_gallery.main.name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+  os_type             = "Linux"
+  hyper_v_generation  = "V2"
+  tags                = local.tags
+
+  identifier {
+    publisher = "myorg"
+    offer     = "ubuntu-server"
+    sku       = "22-04-lts-hardened-gen2"
+  }
+}
+
+locals {
+  ubuntu_sku            = var.image_generation == "V2" ? "server" : "server-gen1"
+  distribution_image_id = var.image_generation == "V2" ? azurerm_shared_image.ubuntu_gen2[0].id : azurerm_shared_image.ubuntu.id
 }
 
 # Azure Image Builder template — deployed via ARM template as
@@ -65,8 +89,8 @@ resource "azurerm_resource_group_template_deployment" "image_template" {
           source = {
             type      = "PlatformImage"
             publisher = "Canonical"
-            offer     = "0001-com-ubuntu-server-jammy"
-            sku       = "22_04-lts-gen2"
+            offer     = "ubuntu-22_04-lts"
+            sku       = local.ubuntu_sku
             version   = "latest"
           }
           customize = [
@@ -79,7 +103,7 @@ resource "azurerm_resource_group_template_deployment" "image_template" {
           distribute = [
             {
               type               = "SharedImage"
-              galleryImageId     = azurerm_shared_image.ubuntu.id
+              galleryImageId     = local.distribution_image_id
               runOutputName      = "ubuntu-output"
               replicationRegions = [local.location]
             }

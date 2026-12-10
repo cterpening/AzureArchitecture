@@ -16,7 +16,13 @@ resource "azurerm_resource_group" "main" {
   tags     = local.common_tags
 }
 
+moved {
+  from = azurerm_monitor_scheduled_query_rules_alert_v2.errors
+  to   = azurerm_monitor_scheduled_query_rules_alert_v2.errors[0]
+}
+
 resource "azurerm_monitor_scheduled_query_rules_alert_v2" "errors" {
+  count                = var.enable_monitoring ? 1 : 0
   name                 = "alert-errors-${local.resource_suffix}"
   resource_group_name  = azurerm_resource_group.main.name
   location             = azurerm_resource_group.main.location
@@ -26,7 +32,7 @@ resource "azurerm_monitor_scheduled_query_rules_alert_v2" "errors" {
   severity             = 2
 
   criteria {
-    query                   = "requests | where resultCode >= 500 | summarize count() by bin(timestamp, 5m) | where count_ > ${var.error_threshold}"
+    query                   = "AppRequests | where toint(ResultCode) >= 500"
     time_aggregation_method = "Count"
     operator                = "GreaterThan"
     threshold               = var.error_threshold

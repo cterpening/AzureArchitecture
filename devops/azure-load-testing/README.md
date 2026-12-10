@@ -73,3 +73,31 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py devops/
 ## AVM compatibility
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.LoadTestService/loadTests.
+
+## Model and measure API capacity
+
+Run a local product lookup with one service slot, then repeat the same workload with two slots. The experiment starts its own HTTP service on loopback. Each of two clients looks up the same product 12 times and validates the returned price and SKU. It records successful requests per second, the fraction of attempts that returned the expected product, and the nearest-rank p95 latency across all attempts. This implements the performance-modeling exercise in Microsoft's scalable API scenario. The article also covers Azure ingress, AKS autoscaling and production telemetry. [Microsoft architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/scalable-apps-performance-modeling-site-reliability)
+
+From this starter folder, run with Python 3.10 or newer. Choose a new filename for each measurement.
+
+```sh
+python examples/capacity/experiment.py --output capacity-run.json
+python -m unittest discover -s examples/capacity
+```
+
+The [workload profile](terraform/capacity-profile.json) assumes 30 ms of service time per lookup. The modeled ceiling is `min(clients, service slots) / service time in seconds`, or 33.3 and 66.7 requests per second. The target is 40 successful requests per second, 100% successful lookups and p95 at or below 100 ms. Compare `modeled_ceiling_rps`, `goodput_rps` and `slo_checks` for the two trials in the report. One slot falls short of the throughput target by design. The second trial shows whether the extra capacity is sufficient on your machine. Scheduling and HTTP overhead affect the measurements.
+
+To retain results in Azure, set `enable_capacity_reports = true` in native Terraform or `enableCapacityReports=true` in either Bicep implementation. This adds a private `capacity-reports` container in the existing storage account and records the workload profile in its metadata. An identity with Blob Data Contributor access to that container can upload each report using a unique blob name. Substitute your account name and the report's `run_id` below.
+
+```sh
+az storage blob upload --auth-mode login --account-name <storage-account> --container-name capacity-reports --file capacity-run.json --name <run-id>.json --overwrite false
+```
+
+The local checks cover both Terraform mock plans, both evaluated Bicep configurations and successful and failed SLO evaluations. Azure resource creation, report uploads and measurements on deployed applications require a target environment.
+
+```sh
+terraform -chdir=terraform init -backend=false
+terraform -chdir=terraform validate
+terraform -chdir=terraform test
+python bicep/tests/validate.py --bicep bicep
+```
