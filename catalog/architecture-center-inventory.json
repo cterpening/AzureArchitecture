@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 112,
+      "catalog_mapped": 113,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 94
+      "planned": 93
     },
     "catalog_status": {
       "custom": 152,
@@ -3276,21 +3276,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-0e4f4c7c-f268-b75b-2486-5c4418e5b24e",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/data-warehouse",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The starter builds Azure platform resources, without the Fabric ingestion, warehouse and analytics workload in the article.",
-        "next_step": "Load a small Fabric warehouse from staged source files. Reconcile facts and dimensions and rerun the load to check idempotency."
+        "assessment": "A governed ADLS landing container and Fabric Warehouse item support transactional loads into a dimensional sales schema. Hosted Fabric identity, COPY INTO permissions, the Fabric SQL endpoint and service-level performance require a target workspace.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/main.tf",
+            "data/microsoft-fabric-analytics/warehouse/load.py"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/warehouse/check_landing.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b477d5c4e7dc2bc0a20ae194273554b6fbcf61cf",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+          "local_checks": "Five native and three AVM Terraform plans, four Bicep graphs and five Fabric client fixtures passed. Two loads against a real TDS endpoint using Babelfish produced four products, five facts and 5,850 cents after concurrent replay. Five rejection cases rolled back.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
