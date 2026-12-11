@@ -23,6 +23,14 @@ run "two_regional_extensions" {
     )
     error_message = "Each workload region must connect to the shared WAN with a different resolver endpoint."
   }
+  assert {
+    condition = alltrue([for region in keys(var.topology.regions) :
+      azurerm_role_assignment.probe[region].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.probe[region].principal_type == "ServicePrincipal" &&
+      one(azurerm_monitor_diagnostic_setting.blob_reads[region].enabled_log).category == "StorageRead"
+    ])
+    error_message = "Every regional account needs scoped probe access and read diagnostics."
+  }
 }
 
 run "reject_forwarding_loop" {

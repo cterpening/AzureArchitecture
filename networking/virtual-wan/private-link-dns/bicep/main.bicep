@@ -83,3 +83,20 @@ module regions '../regional.json' = [for region in regionList: {
 }]
 
 output branchForwarders object = toObject(regionList, region => region.key, region => region.value.inboundIp)
+
+resource probe 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${name}-read-probe'
+  location: location
+  tags: commonTags
+}
+module verification 'probe.bicep' = [for (region, i) in regionList: {
+  name: 'probe-${region.key}'
+  params: {
+    storageName: region.value.storageAccount
+    workspaceName: '${name}-${region.key}-logs'
+    identityId: probe.id
+    principalId: probe.properties.principalId
+  }
+  dependsOn: [regions[i]]
+}]
+output probeClientId string = probe.properties.clientId

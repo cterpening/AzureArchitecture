@@ -65,6 +65,27 @@ def verify(resources, topology):
     assert zone["name"] == "privatelink.blob.core.windows.net" and len(hubs) == len(
         topology["regions"]
     )
+    assert len(by_type("Microsoft.ManagedIdentity/userAssignedIdentities")) == 1
+    grants = by_type("Microsoft.Authorization/roleAssignments")
+    reads = by_type("Microsoft.Insights/diagnosticSettings")
+    for spec in topology["regions"].values():
+        account_id = get("Microsoft.Storage/storageAccounts", spec["storageAccount"])[
+            "id"
+        ]
+        (reader,) = [r for r in grants if r["id"].startswith(account_id + "/")]
+        assert (
+            reader["properties"]["roleDefinitionId"]
+            .lower()
+            .endswith("/2a2b9908-6ea1-4ae2-8e65-a410df84e7d1")
+        )
+        (read,) = [
+            r
+            for r in reads
+            if r["id"].startswith(account_id + "/blobServices/default/")
+        ]
+        assert read["properties"]["logs"] == [
+            {"category": "StorageRead", "enabled": True}
+        ]
     for key, spec in topology["regions"].items():
         prefix = "vwan-private-dns-" + key
         hub = get(network + "virtualHubs", prefix + "-hub")
