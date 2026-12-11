@@ -1,0 +1,39 @@
+{
+  "hub": "10.250.0.0/23",
+  "secureAggregate": "10.1.0.0/16",
+  "performanceAggregate": "10.2.0.0/16",
+  "networks": {
+    "otTransit": {
+      "department": "ot",
+      "prefix": "10.16.240.0/24",
+      "subnet": "10.16.240.0/26",
+      "appliance": "10.16.240.4"
+    },
+    "itTransit": {
+      "department": "it",
+      "prefix": "10.17.240.0/24",
+      "subnet": "10.17.240.0/26",
+      "appliance": "10.17.240.4"
+    },
+    "otA": {
+      "department": "ot",
+      "prefix": "10.1.1.0/24",
+      "subnet": "10.1.1.0/26"
+    },
+    "otB": {
+      "department": "ot",
+      "prefix": "10.1.2.0/24",
+      "subnet": "10.1.2.0/26"
+    },
+    "itA": {
+      "department": "it",
+      "prefix": "10.2.1.0/24",
+      "subnet": "10.2.1.0/26"
+    },
+    "itB": {
+      "department": "it",
+      "prefix": "10.2.2.0/24",
+      "subnet": "10.2.2.0/26"
+    }
+  }
+}
