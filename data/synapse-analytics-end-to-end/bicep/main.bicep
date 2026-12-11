@@ -3,6 +3,11 @@
 // Azure Architecture Center - CAF-aligned Bicep template
 // =============================================================================
 
+import { CaptureSettings } from './cdc-capture.bicep'
+
+@description('Optional inventory change capture for the Synapse Spark lakehouse job.')
+param cdcCapture CaptureSettings?
+
 @description('Project name (lowercase alphanumeric, max 12 chars)')
 @minLength(2)
 @maxLength(12)
@@ -254,6 +259,11 @@ resource synapseDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
 // =============================================================================
 // Outputs
 // =============================================================================
+
+module cdcSource './cdc-capture.bicep' = if (cdcCapture != null) {
+  name: 'cdc-${uniqueString(storage.id, cdcCapture!.namespace)}'
+  params: { settings: cdcCapture!, storageName: storage.name, location: location, tags: commonTags }
+}
 
 output synapseWorkspaceId string = synapseWorkspace.id
 output storageAccountName string = storage.name

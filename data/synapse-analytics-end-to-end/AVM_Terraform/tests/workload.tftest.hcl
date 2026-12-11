@@ -47,6 +47,38 @@ run "default_workload" {
   }
 }
 
+run "capture_to_lakehouse" {
+  command = plan
+  variables {
+    cdc_capture = {
+      namespace             = "inventory-cdc-sample"
+      job_principal_id      = "00000000-0000-0000-0000-000000000001"
+      producer_principal_id = "00000000-0000-0000-0000-000000000002"
+    }
+  }
+  assert {
+    condition = (
+      !azurerm_eventhub_namespace.cdc["inventory"].public_network_access_enabled &&
+      !azurerm_eventhub_namespace.cdc["inventory"].local_authentication_enabled &&
+      azurerm_role_assignment.cdc_job["cdc-capture"].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.cdc_job["cdc-validated"].role_definition_name == "Storage Blob Data Contributor" &&
+      azurerm_role_assignment.cdc_job["cdc-capture"].principal_id == var.cdc_capture.job_principal_id &&
+      azurerm_role_assignment.cdc_sender["inventory"].role_definition_name == "Azure Event Hubs Data Sender" &&
+      azurerm_role_assignment.cdc_sender["inventory"].principal_id == var.cdc_capture.producer_principal_id &&
+      azurerm_role_assignment.capture_writer["inventory"].role_definition_name == "Storage Blob Data Contributor"
+    )
+    error_message = "Keep default ingress private and grant the source, job and producer their respective data roles."
+  }
+  assert {
+    condition = (
+      azapi_resource.inventory["inventory"].body.properties.captureDescription.destination.identity.type == "SystemAssigned" &&
+      azapi_resource.inventory["inventory"].body.properties.captureDescription.destination.properties.blobContainer == "cdc-capture" &&
+      azapi_resource.inventory["inventory"].body.properties.captureDescription.encoding == "Avro"
+    )
+    error_message = "Persist inventoried changes using Avro capture with the namespace identity."
+  }
+}
+
 run "monitoring_disabled" {
   command = plan
   variables {

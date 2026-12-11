@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+All four variants can add Event Hubs Capture and storage access for a Synapse Spark job that maintains an inventory Delta table from PostgreSQL changes. The example includes a serverless SQL query and a local Spark replay test. [Near real-time lakehouse workflow](lakehouse-cdc/README.md)
+
 > **Source**: [Azure Architecture Center — Azure Synapse Analytics end-to-end](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end)
 > **Category**: Data
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
