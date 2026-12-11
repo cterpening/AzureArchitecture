@@ -57,8 +57,16 @@ def main():
                     continue
                 if event["type"] == "test_plan" and event["@testfile"].replace("\\", "/") == "tests/topology.tftest.hcl":
                     run = event["@testrun"]
+                    # This case ends at the expected resource precondition, before a plan exists.
+                    if run == "reject_inspection_without_firewall":
+                        continue
+                    changes = event["test_plan"].get("resource_changes")
+                    if not changes:
+                        print(f"{run}: Terraform returned no resource changes to inspect.", file=sys.stderr)
+                        failed = True
+                        continue
                     seen.add(run)
-                    error = check_telemetry(run, event["test_plan"]["resource_changes"])
+                    error = check_telemetry(run, changes)
                     if error:
                         print(f"{run}: {error}", file=sys.stderr)
                         failed = True

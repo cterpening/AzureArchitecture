@@ -39,7 +39,7 @@ module "backup_main" {
 }
 
 resource "azurerm_data_protection_backup_policy_blob_storage" "main" {
-  name               = "bkpol-blobs-${var.environment}"
-  vault_id           = module.backup_main.resource_id
+  name                                   = "bkpol-blobs-${var.environment}"
+  vault_id                               = module.backup_main.resource_id
   operational_default_retention_duration = "P30D"
 }
