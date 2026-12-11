@@ -485,12 +485,30 @@
     },
     "aac-3245a55f-b527-c69d-a2fd-694dd6206eb7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-baseline",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/etl-data-factory-synapse"
       ],
-      "assessment": "The sample provisions Data Factory and Synapse rather than the article's self-hosted source ingestion and Databricks medallion processing.",
-      "next_step": "Route a small SQL source through Data Factory and Databricks bronze, silver and gold layers. Check row counts, deduplication and the final SQL serving table."
+      "assessment": "The optional finance pipeline reads closed SQL batches through a self-hosted integration runtime, processes bronze, silver and gold Delta tables in Databricks and publishes validated totals to SQL. Running the hosted runtime, notebook and private connections requires the target landing zone.",
+      "verified_implementation": {
+        "catalog_id": "data-etl-data-factory-synapse",
+        "terraform": [
+          "data/etl-data-factory-synapse/terraform/finance-baseline.tf",
+          "data/etl-data-factory-synapse/finance-baseline/factory.json"
+        ],
+        "bicep": [
+          "data/etl-data-factory-synapse/bicep/main.bicep",
+          "data/etl-data-factory-synapse/finance-baseline/factory.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "41ddfaede4c716da95f7cdf1f17fd78c3edb6fb6",
+        "terraform_test": "data/etl-data-factory-synapse/terraform/tests/finance-baseline.tftest.hcl",
+        "bicep_test": "data/etl-data-factory-synapse/bicep/tests/validate.py",
+        "local_checks": "Six Terraform plans and three Bicep snapshots passed. A local TDS-compatible source and real Spark/Delta replay produced three current transactions, two account totals and 920 cents from five input rows. Replays, conflicting corrections, empty input and publication rollback were exercised.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-d38f2399-214e-9762-a9f9-c8230afa7e68": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-index",
@@ -967,12 +985,29 @@
     },
     "aac-deacbdaf-559a-d1b3-3d50-d3e4d411a282": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/enterprise-file-shares-disaster-recovery",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/netapp-cross-region"
       ],
-      "assessment": "The starter provisions Azure NetApp Files pools. Its topology does not implement the full file-share failover workflow, including the clients' regional cutover.",
-      "next_step": "Capture the replication state of a test share, document failover and repoint a test client. Verify file contents, permissions and the failback point."
+      "assessment": "The companion creates regional SMB volumes with NTFS security in AD-connected Azure NetApp Files pools. After an operator promotes the destination, the DFS switch checks the replica state and verifies the recovered marker's contents and permissions before redirecting clients. Autonomous outage detection, live replication, client sessions and measured recovery objectives require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "storage-netapp-cross-region",
+        "terraform": [
+          "storage/netapp-cross-region/enterprise-share/terraform/main.tf"
+        ],
+        "bicep": [
+          "storage/netapp-cross-region/enterprise-share/bicep/main.bicep",
+          "storage/netapp-cross-region/enterprise-share/bicep/volume.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "cd69b8be201e8dfcf2b197c4fd97ce053c76d611",
+        "terraform_test": "storage/netapp-cross-region/enterprise-share/terraform/tests/replication.tftest.hcl",
+        "bicep_test": "storage/netapp-cross-region/enterprise-share/tests/verify_bicep.py",
+        "local_checks": "Three Terraform plans and two Bicep snapshots passed. Windows PowerShell 5.1 and 7 exercised the referral-state and marker checks locally, including retry and reverse direction.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-48f1e98e-b6a3-3c44-37ae-7c84a068cb92": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/moodle-azure-netapp-files",
@@ -1031,13 +1066,33 @@
     },
     "aac-bb4e04dc-fc84-e958-89a8-e144ed5564b0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "networking/application-gateway-v2",
         "networking/front-door-waf",
         "networking/firewall-premium"
       ],
-      "assessment": "One starter uses Front Door WAF and the other deploys Azure Firewall. Neither implements their placement with Application Gateway in the same traffic path.",
-      "next_step": "Connect Application Gateway and Azure Firewall in the documented order. Trace a permitted request and a denied request and verify the return route."
+      "assessment": "The optional profile places a public Application Gateway WAF in front of Azure Firewall Standard and a private HTTP backend. Subnet routes send the backend's replies through the same firewall. The tested profile covers this ordering and an HTTP backend. Live WAF, firewall, probe and route behavior require the deployed network.",
+      "verified_implementation": {
+        "catalog_id": "azure-application-gateway-v2",
+        "terraform": [
+          "networking/application-gateway-v2/terraform/inspected-backend.tf",
+          "networking/application-gateway-v2/terraform/application-gateway-v2.tf"
+        ],
+        "bicep": [
+          "networking/application-gateway-v2/bicep/inspected-backend.bicep",
+          "networking/application-gateway-v2/bicep/gateway-network.bicep",
+          "networking/application-gateway-v2/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d06c672c7424f5f03069aec302ac902f1e4d8e50",
+        "terraform_test": "networking/application-gateway-v2/terraform/tests/gateway.tftest.hcl",
+        "bicep_test": "networking/application-gateway-v2/tests/check_inspected_path.py",
+        "local_checks": "Two full native Terraform mock plans, four native/AVM Bicep snapshots and default/custom AVM parity checks passed. The local checks exercised the permitted HTTP path, denied paths and the route for backend replies.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-76dd0196-b4d6-8533-0065-84eef60d3945": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gitops-aks/gitops-blueprint-aks",
@@ -1084,12 +1139,32 @@
     },
     "aac-d362bece-0c0e-0733-7964-55462abc4033": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/azure-file-sync"
       ],
-      "assessment": "The storage and sync service do not establish Active Directory Domain Services authentication for on-premises clients and the Azure share.",
-      "next_step": "Configure the share with an AD DS identity, assign access and map it from a domain-joined on-premises client. Verify allowed and denied identities."
+      "assessment": "The native templates adopt the storage account's AD DS identity, create share-scoped SMB role assignments and support private access from a connected network. The client procedure checks private DNS, TCP 445 and Kerberos. A joined account, synchronized groups and an on-premises SMB session are required to confirm access in Azure.",
+      "verified_implementation": {
+        "catalog_id": "azure-file-sync",
+        "terraform": [
+          "storage/azure-file-sync/terraform/hybrid-access.tf",
+          "storage/azure-file-sync/terraform/private-network.tf",
+          "storage/azure-file-sync/terraform/azure-file-sync.tf"
+        ],
+        "bicep": [
+          "storage/azure-file-sync/bicep/hybrid-access.bicep",
+          "storage/azure-file-sync/bicep/private-endpoint.bicep",
+          "storage/azure-file-sync/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "4861312eb879873949e803311e77df64a4efa3be",
+        "terraform_test": "storage/azure-file-sync/terraform/tests/hybrid-access.tftest.hcl",
+        "bicep_test": "storage/azure-file-sync/bicep/tests/validate.py",
+        "local_checks": "Ten Terraform mock plans, six Bicep snapshots and the sample build passed. The Windows client suite exercised ACLs and allowed and denied operations on a local NTFS folder.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-f1bd911e-7a2a-75d9-2cc0-1d94f14c3d80": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
@@ -1764,12 +1839,30 @@
     },
     "aac-d20e646f-ab65-35af-4eb1-2d3e96070a81": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-file-share",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/azure-file-sync"
       ],
-      "assessment": "The Azure share and sync group do not implement AD DS identity-based authorization for the file share.",
-      "next_step": "Apply AD DS share permissions and filesystem ACLs. Test read, write and denial on the same file using representative domain identities."
+      "assessment": "AD DS adoption, scoped reader, contributor and ACL-administrator roles, and the client ACL procedure extend the Azure Files and File Sync starter. The procedure tests a shared marker using separate identities. Live SMB, domain synchronization and observed file replication require the target network and domain.",
+      "verified_implementation": {
+        "catalog_id": "azure-file-sync",
+        "terraform": [
+          "storage/azure-file-sync/terraform/hybrid-access.tf",
+          "storage/azure-file-sync/terraform/azure-file-sync.tf"
+        ],
+        "bicep": [
+          "storage/azure-file-sync/bicep/hybrid-access.bicep",
+          "storage/azure-file-sync/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "4861312eb879873949e803311e77df64a4efa3be",
+        "terraform_test": "storage/azure-file-sync/terraform/tests/hybrid-access.tftest.hcl",
+        "bicep_test": "storage/azure-file-sync/bicep/tests/validate.py",
+        "local_checks": "Ten Terraform mock plans and six Bicep snapshots passed. PowerShell 5.1 and 7 exercised local NTFS ACLs, repeated marker creation and allowed and denied access.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-227aedba-d11a-8b7e-3454-bccc71afe451": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private",
@@ -2448,13 +2541,31 @@
     },
     "aac-c0643c49-94fa-953e-0c0b-19b3d476f08c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/iot-azure-data-explorer",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/azure-data-explorer",
         "industry/iot-hub-architecture"
       ],
-      "assessment": "Standalone Data Explorer and IoT Hub starters do not connect an IoT Hub source to Data Explorer tables and ingestion mappings.",
-      "next_step": "Connect a dedicated IoT Hub consumer group to a Data Explorer table and mapping. Check a valid telemetry row and an invalid payload against ingestion diagnostics."
+      "assessment": "An existing IoT Hub feeds a dedicated consumer group into the ADX telemetry database. Both templates install the table and JSON mapping before the connection. Live message delivery and ingestion failures require an authorized hub and cluster. The article's separate Cosmos DB operational application and downstream dashboards are outside this starter.",
+      "verified_implementation": {
+        "catalog_id": "azure-data-explorer",
+        "terraform": [
+          "data/azure-data-explorer/terraform/iot.tf",
+          "data/azure-data-explorer/terraform/azure-data-explorer.tf"
+        ],
+        "bicep": [
+          "data/azure-data-explorer/bicep/iot-consumer.bicep",
+          "data/azure-data-explorer/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "7c721a4a92b8dcfd28426c3516308d5aa0574165",
+        "terraform_test": "data/azure-data-explorer/terraform/tests/iot.tftest.hcl",
+        "bicep_test": "data/azure-data-explorer/iot/verify.py",
+        "local_checks": "Two Terraform mock plans and two Bicep deployment snapshots verified the optional connection, consumer group, hub, policy, schema and mapping. The sample reading projected into all four expected columns using the deployed mapping.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-8b2740bd-cd04-e1fc-b7ed-7c63ca7c38c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication",
