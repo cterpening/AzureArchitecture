@@ -22,10 +22,12 @@ resource "azurerm_monitor_action_group" "advisor" {
   tags = local.tags
 }
 
-# Azure Advisor Alert — High severity recommendations
+# Advisor recommendation events in this resource group
 resource "azurerm_monitor_activity_log_alert" "advisor" {
   name                = local.advisor_alert_name
   resource_group_name = azurerm_resource_group.main.name
+  location            = "global"
+  enabled             = true
   scopes              = [azurerm_resource_group.main.id]
   description         = "Alert when Azure Advisor generates a high-severity recommendation"
 
