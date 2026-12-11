@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "accountName": {
+      "type": "string"
+    },
+    "retentionDays": {
+      "type": "int",
+      "minValue": 1,
+      "maxValue": 146000
+    },
+    "writerPrincipalId": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "readerPrincipalId": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36
+    }
+  },
+  "variables": {
+    "containerName": "[concat(parameters('accountName'), '/default/evidence-custody')]",
+    "containerId": "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',parameters('accountName'),'default','evidence-custody')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('containerName')]",
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('containerName'), '/default')]",
+      "dependsOn": [
+        "[variables('containerId')]"
+      ],
+      "properties": {
+        "immutabilityPeriodSinceCreationInDays": "[parameters('retentionDays')]",
+        "allowProtectedAppendWrites": false,
+        "allowProtectedAppendWritesAll": false
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers/providers/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[concat(variables('containerName'), '/Microsoft.Authorization/', guid(variables('containerId'), parameters('writerPrincipalId'), 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'))]",
+      "dependsOn": [
+        "[variables('containerId')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+        "principalId": "[parameters('writerPrincipalId')]"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers/providers/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[concat(variables('containerName'), '/Microsoft.Authorization/', guid(variables('containerId'), parameters('readerPrincipalId'), '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1'))]",
+      "dependsOn": [
+        "[variables('containerId')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')]",
+        "principalId": "[parameters('readerPrincipalId')]"
+      }
+    }
+  ]
+}

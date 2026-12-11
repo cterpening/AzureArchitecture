@@ -219,12 +219,30 @@
     },
     "aac-7e0ccfa2-3af7-3379-4d33-690c8cc2cf43": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/secure-compute-for-research",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/azure-confidential-computing"
       ],
-      "assessment": "A confidential VM is one component. The controlled research environment, secure data ingress and governed researcher access are absent.",
-      "next_step": "Define a researcher role, controlled input area and approved results export. Test an allowed analysis and a rejected export of a source file using synthetic data."
+      "assessment": "Two private Blob accounts, five separate principals, container-level roles, private endpoints, DNS and audit logs support a research analysis and independent release approval. The example exports fixed aggregate counts from a synthetic study. The research owner must assess disclosure risk, desktop session controls, real RBAC propagation and private routing.",
+      "verified_implementation": {
+        "catalog_id": "azure-confidential-computing--security-azure-confidential-computing",
+        "terraform": [
+          "security/azure-confidential-computing/terraform/research.tf",
+          "security/azure-confidential-computing/research/export.py"
+        ],
+        "bicep": [
+          "security/azure-confidential-computing/bicep/main.bicep",
+          "security/azure-confidential-computing/research/deployment.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "02e5bb871c4ebd2da248c060161675aa9e51e631",
+        "terraform_test": "security/azure-confidential-computing/terraform/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "security/azure-confidential-computing/research/verify_access.py",
+        "local_checks": "Three Azurite tests exercised a permitted analysis and publication, HTTP 403 on two unauthorized paths, denied and missing approvals, raw-source export rejection, small cells and digest substitution. Both Bicep variants passed baseline, enabled and conflicting-identity cases. Selected and candidate Terraform suites and both AVM variants passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ab893449-4556-c03b-0b89-08fa558f0b7a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway",
@@ -407,17 +425,36 @@
     },
     "aac-94301395-5747-6a38-235b-adacaf36ae53": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multi-modal-content-processing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "compute/functions-flex-consumption",
         "ai-ml/multimodal-vision-language"
       ],
-      "assessment": "This starter provisions model capacity and inference services. It does not supply the article's multimodal content processing pipeline.",
+      "assessment": "An uploaded PDF or audio revision goes to its matching Content Understanding contract before a structured chat mapper and conditional review. Azurite and Cosmos DB supply durable storage. Inference quality, managed-identity authorization and actual service delivery require a target tenant.",
       "upstream_example": {
         "url": "https://github.com/microsoft/content-processing-solution-accelerator/blob/8204a917d8c118390cd0fd5e9066a9a75bd236a9/infra/main.bicep",
         "scope": "Subscription deployment for the content-processing accelerator.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Route a short document and media clip through the appropriate extractors. Verify that both outputs retain source identity and can resume after a failed stage."
+      "verified_implementation": {
+        "catalog_id": "compute-functions-flex-consumption",
+        "terraform": [
+          "compute/functions-flex-consumption/terraform/content.tf",
+          "compute/functions-flex-consumption/examples/content-processing/app/intake.py"
+        ],
+        "bicep": [
+          "compute/functions-flex-consumption/bicep/main.bicep",
+          "compute/functions-flex-consumption/examples/content-processing/deployment.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c36ea995b8d18b9dad71d64cf6861de2d8013889",
+        "terraform_test": "compute/functions-flex-consumption/terraform/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "compute/functions-flex-consumption/examples/content-processing/tests/validate.py",
+        "local_checks": "Eleven Terraform plans and four configured Bicep snapshots passed. A PDF and a synthesized WAV passed separate extraction contracts against HTTP fixtures. Blob, Queue and Cosmos emulators preserved the source identity and artifacts, recovered a transient mapping failure without extracting again, and preserved a human correction on replay.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-0936d286-68c9-358d-7818-7efe79e44cb1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multiple-agent-workflow-automation",
@@ -748,12 +785,31 @@
     },
     "aac-c236b176-0122-3677-61bf-a9153bac769f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/combine-relational-nosql",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "database/sql-database-security-module",
         "database/sql-managed-instance"
       ],
-      "assessment": "An individual relational database starter does not implement the routed SQL and Cosmos DB application data paths.",
-      "next_step": "Route a transactional write and a document lookup to their respective stores. Verify propagation, missing references and retry behavior against local data."
+      "assessment": "The product service reads a partitioned Cosmos catalog and the orders service stores transactional snapshots in SQL through two identity-authenticated API Management interfaces. Hosted identity grants, the gateway and database connectivity require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "database-sql-database-security-module",
+        "terraform": [
+          "database/sql-database-security-module/terraform/polyglot.tf",
+          "database/sql-database-security-module/polyglot/verify.py"
+        ],
+        "bicep": [
+          "database/sql-database-security-module/bicep/polyglot.bicep",
+          "database/sql-database-security-module/polyglot/check_gateway.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "9ecf539c10adbc5112d92cda2020e0a17c5ef81f",
+        "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+        "bicep_test": "database/sql-database-security-module/polyglot/check_gateway.py",
+        "local_checks": "Native and AVM Terraform each passed four full plans, and four Bicep snapshots exercised enabled and default profiles. A Cosmos emulator, Babelfish, two isolated application services and a proxy tested concurrent duplicate submissions, atomic rejection, a price change and repeatable order totals of 36 and 46 dollars.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e3b0cc81-5681-213d-8898-ca81b0007fc9": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
@@ -1262,10 +1318,30 @@
     },
     "aac-e7b130b0-a3fd-3fd7-900f-7bc900e23ef2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located.",
-      "next_step": "Use a synthetic disk image to test collection, independent digest verification and append-only custody records. The evidence owner must verify retention and handoff for the actual case."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "storage/azure-storage-account-secure"
+      ],
+      "assessment": "A private Blob container with configurable retention and separate writer and reader roles receives a supplied disk image and signed, create-only custody receipts. The verifier rehashes the image and validates the handoff against an independently retained head and public-key roster. Azure retention locking, role enforcement and real case handoff require the evidence owner.",
+      "verified_implementation": {
+        "catalog_id": "azure-storage-account-secure",
+        "terraform": [
+          "storage/azure-storage-account-secure/terraform/custody.tf",
+          "storage/azure-storage-account-secure/custody/receipts.py"
+        ],
+        "bicep": [
+          "storage/azure-storage-account-secure/bicep/main.bicep",
+          "storage/azure-storage-account-secure/custody/resources.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "db15354d0c65562031368b8e6ad803059cff12a6",
+        "terraform_test": "storage/azure-storage-account-secure/terraform/tests/custody.tftest.hcl",
+        "bicep_test": "storage/azure-storage-account-secure/custody/verify_template.py",
+        "local_checks": "The storage root passed selected and candidate Terraform suites and both AVM checks. Native and AVM Bicep evaluated baseline and configured retention, scoped roles and access logs. Four Azurite tests used a synthetic two-MiB image to verify the original digest, competing offers, recipient acceptance, altered evidence and signatures, and removal of the last receipt.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-bb4e04dc-fc84-e958-89a8-e144ed5564b0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
@@ -1491,12 +1567,30 @@
     },
     "aac-925b9484-871c-8571-70a1-07c166dd21aa": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/iot/iot-private-file-upload",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "industry/iot-hub-architecture"
       ],
-      "assessment": "An IoT Hub and Functions environment does not implement the article's private-network file-upload path.",
-      "next_step": "Stage the private storage and IoT endpoints, upload a small file and verify its completion notification. Check that the public client path fails."
+      "assessment": "IoT Hub issues a correlated upload request to a private file gateway. A scoped Blob upload and completion notification are verified with a device fixture. Actual twin delivery, DNS, Azure firewall enforcement and IoT Hub notifications require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "industry-iot-hub-architecture",
+        "terraform": [
+          "industry/iot-hub-architecture/terraform/private-upload.tf",
+          "industry/iot-hub-architecture/private-upload/device.py"
+        ],
+        "bicep": [
+          "industry/iot-hub-architecture/bicep/main.bicep",
+          "industry/iot-hub-architecture/private-upload/network.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "ed6041b4008e78d89f521d68125ebc31a5b9b070",
+        "terraform_test": "industry/iot-hub-architecture/terraform/tests/private-upload.tftest.hcl",
+        "bicep_test": "industry/iot-hub-architecture/private-upload/tests/validate.py",
+        "local_checks": "Three Terraform plans and four staged and activated Bicep snapshots passed along with standard AVM parity. The device SDK uploaded a signed binary to Azurite through a local TLS gateway. A second listener denied the same signed path, a failed transfer kept its correlation ID and a mismatched twin hostname was rejected.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-6cf87174-bde3-8399-28a1-124fbb2bb14b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
@@ -1981,12 +2075,30 @@
     },
     "aac-ab3eff74-b7b9-d89d-0534-2492c0ddab8d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-content-delivery",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/front-door-waf"
       ],
-      "assessment": "The starter secures a web origin; the article's mission-critical content delivery and failure-handling design is broader.",
-      "next_step": "Exercise cacheable and uncached requests against two origin stamps. Verify behavior when an origin fails and when a new asset version is released."
+      "assessment": "Two public asset origins serve immutable releases through Azure Front Door and an independent AWS CloudFront distribution. Certificate validation, DNS, Private Link, WAF enforcement and global cache fills require the deployed provider environments.",
+      "verified_implementation": {
+        "catalog_id": "networking-front-door-waf",
+        "terraform": [
+          "networking/front-door-waf/multi-cdn-content/terraform/main.tf",
+          "networking/front-door-waf/multi-cdn-content/origin.cjs"
+        ],
+        "bicep": [
+          "networking/front-door-waf/multi-cdn-content/bicep/main.bicep",
+          "networking/front-door-waf/multi-cdn-content/cloudfront/stack.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "7b3e9eda26dd8c5f55f2c9793f41ac9a2ad13b19",
+        "terraform_test": "networking/front-door-waf/multi-cdn-content/terraform/tests/content.tftest.hcl",
+        "bicep_test": "networking/front-door-waf/multi-cdn-content/tests/check_content.py",
+        "local_checks": "Five full native Terraform plans, four Bicep snapshots and CloudFormation lint passed. Two NGINX caches and two Node origins exercised cold refill after a primary failure, warmed hits, an uncached manifest change, coexisting immutable assets and primary recovery.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-12546588-d518-a5ce-83e5-b07c3c2e7c4d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-global-http-ingress",

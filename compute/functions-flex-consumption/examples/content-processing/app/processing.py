@@ -14,7 +14,7 @@ from azure.cosmos import exceptions
 API = "2025-11-01"
 MAX_BYTES = 8 * 1024 * 1024
 SUBJECT = "/blobServices/default/containers/content-input/blobs/"
-FINAL = {"indexed", "superseded", "rejected"}
+FINAL = {"indexed", "superseded", "rejected", "needs_review", "reviewed"}
 
 
 def queue_events(body):
@@ -115,11 +115,15 @@ class Understanding:
         return response.json()
 
 
-def route(payload, mime):
+def route(payload, mime, map_intake=False):
+    if map_intake and mime == "application/pdf" and payload.startswith(b"%PDF-"):
+        return "prebuilt-layout"
+    if map_intake and mime in {"audio/wav", "audio/x-wav", "audio/wave"} and payload[:4] == b"RIFF" and payload[8:12] == b"WAVE":
+        return "prebuilt-audioSearch"
     if ((mime == "image/png" and payload.startswith(b"\x89PNG\r\n\x1a\n"))
             or (mime == "image/jpeg" and payload.startswith(b"\xff\xd8\xff"))):
         return "product-image-v1"
-    raise InvalidContent("Upload a PNG or JPEG with the matching content type")
+    raise InvalidContent("Input format or content type is unsupported for this workload")
 
 
 def project(analyzer, result):
@@ -136,14 +140,16 @@ def project(analyzer, result):
     return {"category": category, "caption": caption, "tags": tags}
 
 
-def process(event, blob_url, topic, blobs, index, ai, poll_seconds=240, sleep=time.sleep):
+def process(event, blob_url, topic, blobs, index, ai, intake=None, poll_seconds=240, sleep=time.sleep):
     row = index.begin(source_record(event, blob_url, topic))
     if row["state"] in FINAL:
         return row
+    if row["state"] in {"extracted", "mapped"}:
+        return intake.finish(row, index)
     if row["state"] == "received":
         try:
             payload, mime = blobs.read(row["source"])
-            analyzer = route(payload, mime)
+            analyzer = route(payload, mime, map_intake=intake is not None)
         except (ResourceModifiedError, ResourceNotFoundError):
             return index.save(row, state="superseded")
         except InvalidContent as error:
@@ -155,6 +161,10 @@ def process(event, blob_url, topic, blobs, index, ai, poll_seconds=240, sleep=ti
         operation = ai.result(row["operation"])
         status = operation["status"].lower()
         if status == "succeeded":
+            if row["analyzer"] != "product-image-v1":
+                artifact = intake.store(f"{row['id']}/{row['operation']}/extraction.json", operation["result"])
+                row = index.save(row, state="extracted", extraction=artifact)
+                return intake.finish(row, index)
             metadata = project(row["analyzer"], operation["result"])
             return index.save(row, state="indexed", metadata=metadata)
         if status in {"failed", "canceled", "cancelled"}:

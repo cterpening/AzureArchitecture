@@ -1,0 +1,318 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Alternate CDN for immutable public assets. Deploy in us-east-1 for CloudFront WAF and ACM.",
+  "Parameters": {
+    "PrimaryOrigin": {
+      "Type": "String",
+      "AllowedPattern": "[a-z0-9.-]+\\.azurewebsites\\.net"
+    },
+    "SecondaryOrigin": {
+      "Type": "String",
+      "AllowedPattern": "[a-z0-9.-]+\\.azurewebsites\\.net"
+    },
+    "AssetHostname": {
+      "Type": "String"
+    },
+    "CertificateArn": {
+      "Type": "String",
+      "AllowedPattern": "arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-f-]{36}"
+    }
+  },
+  "Rules": {
+    "SeparateRegions": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Not": [
+              {
+                "Fn::Equals": [
+                  {
+                    "Ref": "PrimaryOrigin"
+                  },
+                  {
+                    "Ref": "SecondaryOrigin"
+                  }
+                ]
+              }
+            ]
+          },
+          "AssertDescription": "Supply distinct regional origin hostnames."
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "ImmutableAssets": {
+      "Type": "AWS::CloudFront::CachePolicy",
+      "Properties": {
+        "CachePolicyConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-immutable"
+          },
+          "MinTTL": 0,
+          "DefaultTTL": 0,
+          "MaxTTL": 86400,
+          "ParametersInCacheKeyAndForwardedToOrigin": {
+            "CookiesConfig": {
+              "CookieBehavior": "none"
+            },
+            "HeadersConfig": {
+              "HeaderBehavior": "none"
+            },
+            "QueryStringsConfig": {
+              "QueryStringBehavior": "none"
+            },
+            "EnableAcceptEncodingGzip": false
+          }
+        }
+      }
+    },
+    "NeverCache": {
+      "Type": "AWS::CloudFront::CachePolicy",
+      "Properties": {
+        "CachePolicyConfig": {
+          "Name": {
+            "Fn::Sub": "${AWS::StackName}-uncached"
+          },
+          "MinTTL": 0,
+          "DefaultTTL": 0,
+          "MaxTTL": 0,
+          "ParametersInCacheKeyAndForwardedToOrigin": {
+            "CookiesConfig": {
+              "CookieBehavior": "none"
+            },
+            "HeadersConfig": {
+              "HeaderBehavior": "none"
+            },
+            "QueryStringsConfig": {
+              "QueryStringBehavior": "none"
+            },
+            "EnableAcceptEncodingGzip": false
+          }
+        }
+      }
+    },
+    "EdgeWaf": {
+      "Type": "AWS::WAFv2::WebACL",
+      "Properties": {
+        "Scope": "CLOUDFRONT",
+        "DefaultAction": {
+          "Allow": {}
+        },
+        "VisibilityConfig": {
+          "CloudWatchMetricsEnabled": true,
+          "SampledRequestsEnabled": true,
+          "MetricName": "GlobalAssetRequests"
+        },
+        "Rules": [
+          {
+            "Name": "BlockAcceptancePath",
+            "Priority": 1,
+            "Action": {
+              "Block": {}
+            },
+            "Statement": {
+              "ByteMatchStatement": {
+                "FieldToMatch": {
+                  "UriPath": {}
+                },
+                "PositionalConstraint": "ENDS_WITH",
+                "SearchString": "/waf-check",
+                "TextTransformations": [
+                  {
+                    "Priority": 0,
+                    "Type": "NONE"
+                  }
+                ]
+              }
+            },
+            "VisibilityConfig": {
+              "CloudWatchMetricsEnabled": true,
+              "SampledRequestsEnabled": true,
+              "MetricName": "BlockedAcceptancePath"
+            }
+          },
+          {
+            "Name": "AWSCommonRules",
+            "Priority": 2,
+            "OverrideAction": {
+              "None": {}
+            },
+            "Statement": {
+              "ManagedRuleGroupStatement": {
+                "VendorName": "AWS",
+                "Name": "AWSManagedRulesCommonRuleSet"
+              }
+            },
+            "VisibilityConfig": {
+              "CloudWatchMetricsEnabled": true,
+              "SampledRequestsEnabled": true,
+              "MetricName": "ManagedCommonRules"
+            }
+          }
+        ]
+      }
+    },
+    "Distribution": {
+      "Type": "AWS::CloudFront::Distribution",
+      "Properties": {
+        "DistributionConfig": {
+          "Comment": "Independent cache for the Azure public asset stamps",
+          "Enabled": true,
+          "Aliases": [
+            {
+              "Ref": "AssetHostname"
+            }
+          ],
+          "ViewerCertificate": {
+            "AcmCertificateArn": {
+              "Ref": "CertificateArn"
+            },
+            "SslSupportMethod": "sni-only",
+            "MinimumProtocolVersion": "TLSv1.2_2021"
+          },
+          "WebACLId": {
+            "Fn::GetAtt": [
+              "EdgeWaf",
+              "Arn"
+            ]
+          },
+          "Origins": [
+            {
+              "Id": "primary",
+              "DomainName": {
+                "Ref": "PrimaryOrigin"
+              },
+              "ConnectionAttempts": 1,
+              "ConnectionTimeout": 2,
+              "CustomOriginConfig": {
+                "HTTPSPort": 443,
+                "OriginProtocolPolicy": "https-only",
+                "OriginReadTimeout": 5,
+                "OriginSSLProtocols": [
+                  "TLSv1.2"
+                ]
+              }
+            },
+            {
+              "Id": "secondary",
+              "DomainName": {
+                "Ref": "SecondaryOrigin"
+              },
+              "ConnectionAttempts": 1,
+              "ConnectionTimeout": 2,
+              "CustomOriginConfig": {
+                "HTTPSPort": 443,
+                "OriginProtocolPolicy": "https-only",
+                "OriginReadTimeout": 5,
+                "OriginSSLProtocols": [
+                  "TLSv1.2"
+                ]
+              }
+            }
+          ],
+          "OriginGroups": {
+            "Quantity": 1,
+            "Items": [
+              {
+                "Id": "regional-origins",
+                "FailoverCriteria": {
+                  "StatusCodes": {
+                    "Quantity": 4,
+                    "Items": [
+                      500,
+                      502,
+                      503,
+                      504
+                    ]
+                  }
+                },
+                "Members": {
+                  "Quantity": 2,
+                  "Items": [
+                    {
+                      "OriginId": "primary"
+                    },
+                    {
+                      "OriginId": "secondary"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "DefaultCacheBehavior": {
+            "TargetOriginId": "regional-origins",
+            "ViewerProtocolPolicy": "redirect-to-https",
+            "AllowedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "CachedMethods": [
+              "GET",
+              "HEAD"
+            ],
+            "CachePolicyId": {
+              "Ref": "NeverCache"
+            }
+          },
+          "CacheBehaviors": [
+            {
+              "PathPattern": "/assets/*",
+              "TargetOriginId": "regional-origins",
+              "ViewerProtocolPolicy": "redirect-to-https",
+              "AllowedMethods": [
+                "GET",
+                "HEAD"
+              ],
+              "CachedMethods": [
+                "GET",
+                "HEAD"
+              ],
+              "CachePolicyId": {
+                "Ref": "ImmutableAssets"
+              }
+            }
+          ],
+          "CustomErrorResponses": [
+            {
+              "ErrorCode": 404,
+              "ErrorCachingMinTTL": 0
+            },
+            {
+              "ErrorCode": 500,
+              "ErrorCachingMinTTL": 0
+            },
+            {
+              "ErrorCode": 502,
+              "ErrorCachingMinTTL": 0
+            },
+            {
+              "ErrorCode": 503,
+              "ErrorCachingMinTTL": 0
+            },
+            {
+              "ErrorCode": 504,
+              "ErrorCachingMinTTL": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "DistributionHostname": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Distribution",
+          "DomainName"
+        ]
+      }
+    },
+    "DistributionId": {
+      "Value": {
+        "Ref": "Distribution"
+      }
+    }
+  }
+}

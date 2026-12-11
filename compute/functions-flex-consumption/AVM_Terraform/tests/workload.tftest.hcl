@@ -75,8 +75,31 @@ run "image_classification" {
       module.function_main.resource.body.properties.functionAppConfig.runtime.name == "python" &&
       local.content_settings.CONTENT_FOUNDRY_URL == "https://catalog-foundry.cognitiveservices.azure.com" &&
       length(azurerm_resource_group_template_deployment.content) == 1 &&
-      jsondecode(azurerm_resource_group_template_deployment.content[0].template_content).resources[0].properties.publicAccess == "None"
+      !contains(keys(local.content_settings), "CONTENT_MAPPING_DEPLOYMENT") &&
+      length([for r in jsondecode(azurerm_resource_group_template_deployment.content[0].template_content).resources : r if endswith(r.type, "/blobServices/containers") && strcontains(r.name, "content-input") && r.properties.publicAccess == "None"]) == 1
     )
     error_message = "The optional content worker requires a Python host, Foundry endpoint and private ingestion."
   }
+}
+
+run "multimodal_intake" {
+  command = plan
+  variables {
+    content_foundry_account    = "catalog-foundry"
+    content_mapping_deployment = "intake-model"
+  }
+  assert {
+    condition = (
+      local.content_settings.CONTENT_MAPPING_DEPLOYMENT == "intake-model" &&
+      local.content_settings.CONTENT_OPENAI_URL == "https://catalog-foundry.openai.azure.com" &&
+      length(azurerm_resource_group_template_deployment.content) == 1
+    )
+    error_message = "The document and audio mapper requires the configured deployment and OpenAI endpoint."
+  }
+}
+
+run "mapping_requires_foundry" {
+  command = plan
+  variables { content_mapping_deployment = "intake-model" }
+  expect_failures = [azurerm_resource_group.main]
 }

@@ -1,0 +1,32 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Commerce catalog",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/items/{sku}": {
+      "get": {
+        "operationId": "read-product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalog document with current revision"
+          },
+          "404": {
+            "description": "Unknown SKU"
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,14 @@
 
 targetScope = 'resourceGroup'
 
+@description('Existing Cosmos DB account, API Management and Entra-protected commerce backends.')
+param polyglot object = {}
+
+module commerce './polyglot.bicep' = if (!empty(polyglot)) {
+  name: 'commerce-${uniqueString(deployment().name)}'
+  params: { profile: polyglot }
+}
+
 // ============================================================================
 // PARAMETERS
 // ============================================================================

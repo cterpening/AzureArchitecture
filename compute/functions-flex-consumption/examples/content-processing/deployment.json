@@ -8,6 +8,7 @@
     "storageName": {
       "type": "string"
     },
+    "enableMapping": { "type": "bool", "defaultValue": false },
     "workerPrincipalId": {
       "type": "string"
     },
@@ -26,6 +27,25 @@
     "aiUser": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908')]"
   },
   "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "condition": "[parameters('enableMapping')]",
+      "name": "[format('{0}/default/content-results', parameters('storageName'))]",
+      "properties": { "publicAccess": "None" }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "condition": "[parameters('enableMapping')]",
+      "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', parameters('foundryName')), parameters('workerPrincipalId'), 'openai-user')]",
+      "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('foundryName'))]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd')]",
+        "principalId": "[parameters('workerPrincipalId')]",
+        "principalType": "ServicePrincipal"
+      }
+    },
     {
       "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
       "apiVersion": "2023-05-01",

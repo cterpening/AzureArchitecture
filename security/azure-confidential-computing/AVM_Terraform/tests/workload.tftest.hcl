@@ -53,3 +53,30 @@ run "monitoring_off" {
     error_message = "The workload configuration and monitoring must follow the selected inputs."
   }
 }
+
+
+run "controlled_research_export" {
+  command = plan
+  variables {
+    research_export = jsondecode(file("../research/profile.example.json"))
+  }
+  assert {
+    condition = (
+      length(azurerm_resource_group_template_deployment.research_export) == 1 &&
+      length(jsondecode(azurerm_resource_group_template_deployment.research_export[0].template_content).variables.grants) == 9
+    )
+    error_message = "The approved research profile must contain distinct container-scoped roles."
+  }
+}
+
+run "reject_shared_reviewer_and_publisher" {
+  command = plan
+  variables {
+    research_export = merge(jsondecode(file("../research/profile.example.json")), {
+      principals = merge(jsondecode(file("../research/profile.example.json")).principals, {
+        publisher = jsondecode(file("../research/profile.example.json")).principals.reviewer
+      })
+    })
+  }
+  expect_failures = [var.research_export]
+}

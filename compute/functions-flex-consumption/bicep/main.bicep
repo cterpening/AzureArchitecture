@@ -31,12 +31,18 @@ param sciStorageAccountName string = ''
 @description('Existing same-group Foundry account and custom subdomain. Enables the Python content worker in Azure public cloud.')
 param contentFoundryAccount string = ''
 
-var contentSettings = empty(contentFoundryAccount) ? [] : [
+@description('Optional same-account Azure OpenAI chat deployment for PDF and WAV service intake.')
+param contentMappingDeployment string = ''
+
+var contentSettings = empty(contentFoundryAccount) ? (empty(contentMappingDeployment) ? [] : fail('Supply the Foundry account when enabling mapping.')) : concat([
   { name: 'CONTENT_FOUNDRY_URL', value: 'https://${contentFoundryAccount}.cognitiveservices.azure.com' }
   { name: 'CONTENT_BLOB_URL', value: storage.properties.primaryEndpoints.blob }
   { name: 'CONTENT_TOPIC', value: storage.id }
   { name: 'CONTENT_COSMOS_URL', value: 'https://${storageName}-cu.documents.azure.com:443/' }
-]
+], empty(contentMappingDeployment) ? [] : [
+  { name: 'CONTENT_MAPPING_DEPLOYMENT', value: contentMappingDeployment }
+  { name: 'CONTENT_OPENAI_URL', value: 'https://${contentFoundryAccount}.openai.azure.com' }
+])
 
 @minValue(30)
 @maxValue(730)
@@ -193,6 +199,7 @@ module contentPipeline '../examples/content-processing/deployment.json' = if (!e
     location: location
     storageName: storage.name
     foundryName: empty(sciStorageAccountName) ? contentFoundryAccount : fail('Use separate hosts for the Python content worker and the .NET carbon app.')
+    enableMapping: !empty(contentMappingDeployment)
     workerPrincipalId: funcApp.identity.principalId
     tags: tags
   }

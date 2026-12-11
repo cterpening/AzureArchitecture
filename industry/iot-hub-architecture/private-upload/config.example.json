@@ -1,0 +1,10 @@
+{
+  "storageName": "deviceuploadsabc",
+  "virtualNetworkId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/iot",
+  "endpointSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/iot/subnets/endpoints",
+  "gatewaySubnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/iot/subnets/ingress",
+  "gatewayHost": "uploads.example.net",
+  "gatewayIdentityId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-network/providers/Microsoft.ManagedIdentity/userAssignedIdentities/ingress",
+  "certificateSecretId": "https://certvault.vault.azure.net/secrets/iot-ingress",
+  "activate": false
+}

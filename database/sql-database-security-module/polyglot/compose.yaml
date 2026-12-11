@@ -1,0 +1,60 @@
+services:
+  cosmos:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest@sha256:84c17aaea89478e4bad9a6136ef3980952c4e19d482d82306c8d756127082c37
+    networks: [catalogdata]
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "--output", "/dev/null", "http://127.0.0.1:8081/"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  sql:
+    image: jonathanpotts/babelfishpg@sha256:a2c5e6381b2984c251d25ac22171d095e95e5156e45770dd6c0da10384c7712b
+    command: ["-u", "commerce", "-p", "${POLYGLOT_FIXTURE_PASSWORD:?Set a disposable SQL test password}"]
+    networks: [ordersdata]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  catalog:
+    build: .
+    networks: [api, catalogdata]
+    depends_on:
+      cosmos: {condition: service_healthy}
+    environment:
+      SERVICE: catalog
+      LOCAL_TEST: "1"
+      COSMOS_ENDPOINT: http://cosmos:8081
+      COSMOS_TEST_KEY: Zml4dHVyZQ==
+      COSMOS_DATABASE: commerce
+      COSMOS_CONTAINER: products
+  orders:
+    build: .
+    networks: [api, ordersdata]
+    depends_on:
+      sql: {condition: service_healthy}
+    environment:
+      SERVICE: orders
+      LOCAL_TEST: "1"
+      SQL_HOST: sql
+      SQL_DATABASE: master
+      SQL_USER: commerce
+      SQL_PASSWORD: "${POLYGLOT_FIXTURE_PASSWORD}"
+      CATALOG_URL: http://catalog:8080
+  proxy:
+    image: nginxinc/nginx-unprivileged:1.29-alpine
+    networks: [api]
+    volumes: [./test-proxy.conf:/etc/nginx/nginx.conf:ro]
+    depends_on: [orders, catalog]
+  proof:
+    build: .
+    command: ["python", "/app/verify.py"]
+    networks: [api, catalogdata, ordersdata]
+    volumes: [./verify.py:/app/verify.py:ro]
+    depends_on: [proxy]
+    environment:
+      SQL_PASSWORD: "${POLYGLOT_FIXTURE_PASSWORD}"
+networks:
+  api: {}
+  catalogdata: {}
+  ordersdata: {}

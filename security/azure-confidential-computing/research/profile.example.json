@@ -1,0 +1,12 @@
+{
+  "releaseSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-release/providers/Microsoft.Network/virtualNetworks/release/subnets/endpoints",
+  "blobDnsZoneId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-network/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net",
+  "auditWorkspaceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-audit/providers/Microsoft.OperationalInsights/workspaces/control",
+  "principals": {
+    "owner": "10000000-0000-0000-0000-000000000001",
+    "researcher": "10000000-0000-0000-0000-000000000002",
+    "reviewer": "10000000-0000-0000-0000-000000000003",
+    "publisher": "10000000-0000-0000-0000-000000000004",
+    "consumer": "10000000-0000-0000-0000-000000000005"
+  }
+}

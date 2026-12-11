@@ -1,0 +1,252 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "settings": {
+      "type": "object"
+    },
+    "researchSubnetId": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "accounts": [
+      "[concat('strlab', uniqueString(resourceGroup().id))]",
+      "[concat('strpub', uniqueString(resourceGroup().id))]"
+    ],
+    "containers": [
+      {
+        "account": 0,
+        "name": "source"
+      },
+      {
+        "account": 0,
+        "name": "candidates"
+      },
+      {
+        "account": 0,
+        "name": "reviews"
+      },
+      {
+        "account": 1,
+        "name": "released"
+      }
+    ],
+    "grants": [
+      {
+        "account": 0,
+        "container": "source",
+        "who": "owner",
+        "access": "write"
+      },
+      {
+        "account": 0,
+        "container": "source",
+        "who": "researcher",
+        "access": "read"
+      },
+      {
+        "account": 0,
+        "container": "candidates",
+        "who": "researcher",
+        "access": "write"
+      },
+      {
+        "account": 0,
+        "container": "candidates",
+        "who": "reviewer",
+        "access": "read"
+      },
+      {
+        "account": 0,
+        "container": "reviews",
+        "who": "reviewer",
+        "access": "write"
+      },
+      {
+        "account": 0,
+        "container": "reviews",
+        "who": "publisher",
+        "access": "read"
+      },
+      {
+        "account": 0,
+        "container": "candidates",
+        "who": "publisher",
+        "access": "read"
+      },
+      {
+        "account": 1,
+        "container": "released",
+        "who": "publisher",
+        "access": "write"
+      },
+      {
+        "account": 1,
+        "container": "released",
+        "who": "consumer",
+        "access": "read"
+      }
+    ],
+    "roles": {
+      "read": "2a2b9908-6ea1-4ae2-8e65-a410df84e7d1",
+      "write": "ba92f5b4-2d11-453d-a403-e96b0029c9fe"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('accounts')[copyIndex()]]",
+      "copy": {
+        "name": "accounts",
+        "count": 2
+      },
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "properties": {
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "publicNetworkAccess": "Disabled",
+        "networkAcls": {
+          "defaultAction": "Deny",
+          "bypass": "None"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(variables('accounts')[variables('containers')[copyIndex()].account],'/default/',variables('containers')[copyIndex()].name)]",
+      "copy": {
+        "name": "datasets",
+        "count": "[length(variables('containers'))]"
+      },
+      "dependsOn": [
+        "accounts"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers/providers/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[concat(variables('accounts')[variables('grants')[copyIndex()].account],'/default/',variables('grants')[copyIndex()].container,'/Microsoft.Authorization/',guid(resourceId('Microsoft.Storage/storageAccounts/blobServices/containers',variables('accounts')[variables('grants')[copyIndex()].account],'default',variables('grants')[copyIndex()].container),parameters('settings').principals[variables('grants')[copyIndex()].who],variables('roles')[variables('grants')[copyIndex()].access]))]",
+      "copy": {
+        "name": "access",
+        "count": "[length(variables('grants'))]"
+      },
+      "dependsOn": [
+        "datasets"
+      ],
+      "properties": {
+        "principalId": "[parameters('settings').principals[variables('grants')[copyIndex()].who]]",
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions',variables('roles')[variables('grants')[copyIndex()].access])]"
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2023-11-01",
+      "name": "[concat('pe-',variables('accounts')[copyIndex()])]",
+      "copy": {
+        "name": "endpoints",
+        "count": 2
+      },
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "accounts"
+      ],
+      "properties": {
+        "subnet": {
+          "id": "[if(equals(copyIndex(),0),parameters('researchSubnetId'),parameters('settings').releaseSubnetId)]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "blob",
+            "properties": {
+              "groupIds": [
+                "blob"
+              ],
+              "privateLinkServiceId": "[resourceId('Microsoft.Storage/storageAccounts', variables('accounts')[copyIndex()])]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat('pe-',variables('accounts')[copyIndex()]),'/default')]",
+      "copy": {
+        "name": "zones",
+        "count": 2
+      },
+      "dependsOn": [
+        "endpoints"
+      ],
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "blob",
+            "properties": {
+              "privateDnsZoneId": "[parameters('settings').blobDnsZoneId]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "[concat(variables('accounts')[copyIndex()],'/default/Microsoft.Insights/research-access')]",
+      "copy": {
+        "name": "diagnostics",
+        "count": 2
+      },
+      "dependsOn": [
+        "accounts"
+      ],
+      "properties": {
+        "workspaceId": "[parameters('settings').auditWorkspaceId]",
+        "logs": [
+          {
+            "category": "StorageRead",
+            "enabled": true
+          },
+          {
+            "category": "StorageWrite",
+            "enabled": true
+          },
+          {
+            "category": "StorageDelete",
+            "enabled": true
+          }
+        ]
+      }
+    }
+  ],
+  "outputs": {
+    "researchAccount": {
+      "type": "string",
+      "value": "[variables('accounts')[0]]"
+    },
+    "releaseAccount": {
+      "type": "string",
+      "value": "[variables('accounts')[1]]"
+    }
+  }
+}

@@ -8,13 +8,22 @@ variable "content_foundry_account" {
   }
 }
 
+variable "content_mapping_deployment" {
+  description = "Optional chat model deployment on the same Foundry account for PDF and WAV service intake."
+  type        = string
+  default     = ""
+}
+
 locals {
-  content_settings = var.content_foundry_account == null ? {} : {
+  content_settings = var.content_foundry_account == null ? {} : merge({
     CONTENT_FOUNDRY_URL = "https://${var.content_foundry_account}.cognitiveservices.azure.com"
     CONTENT_BLOB_URL    = azurerm_storage_account.main.primary_blob_endpoint
     CONTENT_TOPIC       = azurerm_storage_account.main.id
     CONTENT_COSMOS_URL  = "https://${local.storage_name}-cu.documents.azure.com:443/"
-  }
+    }, var.content_mapping_deployment == "" ? {} : {
+    CONTENT_MAPPING_DEPLOYMENT = var.content_mapping_deployment
+    CONTENT_OPENAI_URL         = "https://${var.content_foundry_account}.openai.azure.com"
+  })
 }
 
 resource "azurerm_resource_group_template_deployment" "content" {
@@ -27,6 +36,7 @@ resource "azurerm_resource_group_template_deployment" "content" {
     location          = { value = var.location }
     storageName       = { value = azurerm_storage_account.main.name }
     foundryName       = { value = var.content_foundry_account }
+    enableMapping     = { value = var.content_mapping_deployment != "" }
     workerPrincipalId = { value = module.function_main.system_assigned_mi_principal_id }
     tags              = { value = local.tags }
   })
