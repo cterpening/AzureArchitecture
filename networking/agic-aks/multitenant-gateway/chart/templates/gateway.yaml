@@ -1,0 +1,47 @@
+{{- $gateway := required "Supply gatewayId from the infrastructure deployment." .Values.gatewayId }}
+{{- $waf := required "Supply wafId from the same deployment." .Values.wafId }}
+{{- $names := dict }}
+{{- $groups := dict }}
+{{- $certs := dict }}
+{{- if lt (len .Values.tenants) 2 }}{{ fail "Configure at least two tenants." }}{{ end }}
+{{- range $ns, $tenant := .Values.tenants }}
+{{- if not (regexMatch "^tenant-[a-z0-9]([a-z0-9-]*[a-z0-9])?$" $ns) }}{{ fail "Use a separate tenant- namespace for each workload." }}{{ end }}
+{{- if or (gt (len $ns) 63) (eq $ns $.Release.Namespace) }}{{ fail "Reserve the gateway namespace for the platform." }}{{ end }}
+{{- if or (not (regexMatch "^([a-z0-9]([a-z0-9-]*[a-z0-9])?[.])+[a-z]{2,}$" $tenant.hostname)) (hasKey $names $tenant.hostname) }}{{ fail "Use a distinct, non-wildcard DNS hostname per tenant." }}{{ end }}
+{{- $_ := set $names $tenant.hostname true }}
+{{- if or (not (regexMatch "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$" $tenant.groupId)) (hasKey $groups (lower $tenant.groupId)) }}{{ fail "Use distinct Entra group object IDs for tenant route editors." }}{{ end }}
+{{- $_ := set $groups (lower $tenant.groupId) true }}
+{{- if or (not $tenant.tlsSecret) (hasKey $certs $tenant.tlsSecret) }}{{ fail "Use a separate TLS Secret per tenant listener." }}{{ end }}
+{{- $_ := set $certs $tenant.tlsSecret true }}
+{{- end }}
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shared
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    alb.networking.azure.io/alb-id: {{ $gateway | quote }}
+spec:
+  gatewayClassName: azure-alb-external
+  addresses:
+    - type: alb.networking.azure.io/alb-frontend
+      value: public
+  listeners:
+  {{- range $ns, $tenant := .Values.tenants }}
+    - name: {{ $ns }}
+      hostname: {{ $tenant.hostname | quote }}
+      port: 443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: {{ $tenant.tlsSecret }}
+      allowedRoutes:
+        kinds:
+          - kind: HTTPRoute
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $ns }}
+  {{- end }}

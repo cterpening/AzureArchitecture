@@ -1,0 +1,5 @@
+apiVersion: v2
+name: multitenant-gateway
+description: Tenant-isolated HTTPS routes on one Azure Application Gateway for Containers
+type: application
+version: 1.0.0

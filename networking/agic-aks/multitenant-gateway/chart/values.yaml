@@ -1,0 +1,11 @@
+gatewayId: ""
+wafId: ""
+tenants:
+  tenant-a:
+    hostname: a.example.com
+    groupId: ""
+    tlsSecret: tenant-a-tls
+  tenant-b:
+    hostname: b.example.com
+    groupId: ""
+    tlsSecret: tenant-b-tls
