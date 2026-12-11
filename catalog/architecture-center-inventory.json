@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 100,
+      "catalog_mapped": 102,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 106
+      "planned": 104
     },
     "catalog_status": {
       "custom": 152,
@@ -2901,21 +2901,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-apim-developer-portal"
+      ],
       "id": "aac-c55f4eba-7057-a500-a770-2e20d0dda242",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/apim-api-scenario",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "web/api-management-developer-portal"
         ],
-        "assessment": "An API gateway or developer portal alone does not deploy the travel company's legacy web application modernization flow.",
-        "next_step": "Expose a legacy travel operation through a versioned API. Verify transformation of a representative booking, rejected input and a back-end failure."
+        "assessment": "A versioned API Management operation validates a JSON travel booking, calls a SOAP back end and translates its response. The gateway deployment, managed identity authorization and production legacy connectivity require a deployed environment.",
+        "verified_implementation": {
+          "catalog_id": "azure-apim-developer-portal",
+          "terraform": [
+            "web/api-management-developer-portal/terraform/travel.tf",
+            "web/api-management-developer-portal/travel/deployment.json"
+          ],
+          "bicep": [
+            "web/api-management-developer-portal/bicep/main.bicep",
+            "web/api-management-developer-portal/travel/policy.xml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b5520a1ed9cb6182a71f46d8762cef46c38a2b4f",
+          "terraform_test": "web/api-management-developer-portal/terraform/tests/travel.tftest.hcl",
+          "bicep_test": "web/api-management-developer-portal/travel/tests/validate.py",
+          "local_checks": "Six native and AVM Terraform plans, two configured Bicep snapshots and standard AVM parity passed. A loopback gateway compiled the shipped policy expressions, completed a valid booking, rejected four malformed requests and an unknown version, and returned 502 for four independent upstream failures.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
@@ -8187,21 +8208,41 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-front-door-waf"
+      ],
       "id": "aac-eaa3c9cf-b4ce-6f13-38c2-c46dbb89b32f",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/pattern-implementations/network-secure-ingress",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/front-door-waf"
         ],
-        "assessment": "Front Door and WAF provide edge protection. The article's tested health-based failover between independent origins is outside this starter.",
-        "next_step": "Configure independent origins and health probes at Front Door. Check failure and restoration of each origin with a synthetic endpoint."
+        "assessment": "Front Door Premium protects two independent regional App Service origins using Private Link, prevention-mode WAF and HTTPS health probes. The implementation uses web apps in place of the article's static storage origins. Private Link approvals, live TLS and WAF behavior and edge failover convergence need a target environment.",
+        "verified_implementation": {
+          "catalog_id": "networking-front-door-waf",
+          "terraform": [
+            "networking/front-door-waf/regional-private-origins/terraform/main.tf",
+            "networking/front-door-waf/regional-private-origins/origin.cjs"
+          ],
+          "bicep": [
+            "networking/front-door-waf/regional-private-origins/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "bb5bbb65c81facc0dc7aef42e331577319153be0",
+          "terraform_test": "networking/front-door-waf/regional-private-origins/terraform/tests/ingress.tftest.hcl",
+          "bicep_test": "networking/front-door-waf/regional-private-origins/tests/check_ingress.py",
+          "local_checks": "Two Terraform mock plans passed with both provider selections and two regional Bicep graphs were verified. Two real Node processes tested secondary outage, primary failure, failover and primary recovery under the configured three-of-four model.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns",
