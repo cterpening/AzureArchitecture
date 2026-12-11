@@ -675,12 +675,30 @@
     },
     "aac-78da4041-7d2e-b142-6071-19890dd75164": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/dataops-mdw",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/microsoft-fabric-analytics"
       ],
-      "assessment": "The capacity and storage are present. The Fabric medallion warehouse and its DataOps pipelines are absent.",
-      "next_step": "Promote versioned Fabric warehouse changes through two environments and run a data-quality gate. Reject an incompatible schema change before publication."
+      "assessment": "The governed Fabric Warehouse source supports a versioned bronze, silver and gold SQL release. A separate Azure DevOps pipeline binds release qualification to the SQL digest and targets distinct development and production environments. Hosted orchestration, Fabric COPY, OneLake and service identity need tenant validation.",
+      "verified_implementation": {
+        "catalog_id": "data-microsoft-fabric-analytics",
+        "terraform": [
+          "data/microsoft-fabric-analytics/terraform/warehouse.tf",
+          "data/microsoft-fabric-analytics/warehouse-medallion/promote.py"
+        ],
+        "bicep": [
+          "data/microsoft-fabric-analytics/bicep/main.bicep",
+          "data/microsoft-fabric-analytics/warehouse-medallion/azure-pipelines.yml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d88cabec9d4497727f1cd9408d01f95ed9db7b9e",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+        "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+        "local_checks": "Two independent TDS environments ran the transformations. The test qualified the release in development, then exercised production, replay, rejected schema change, rollback, malformed input and stale-pipeline rejection. Four production shipments included two on-time deliveries and 27 late minutes.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-a61907fa-f7a8-c8e2-f658-87e9976026ae": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
@@ -2133,12 +2151,29 @@
     },
     "aac-e46dc6e9-8c88-e7af-6a67-9a3c0976f99a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/iot-industrial-solution-architecture",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "industry/connected-factory-iiot"
       ],
-      "assessment": "Connected-factory Azure resources are related. The end-to-end industrial edge, connectivity and data architecture is broader than this starter.",
-      "next_step": "Connect a synthetic industrial data source through an edge gateway to the cloud pipeline. Verify offline buffering, replay order and measurements after reconnect."
+      "assessment": "An edge worker reads OPC UA, durably buffers during disconnection, then forwards over Kafka to a cloud archive with ordered deduplication. Target OPC UA trust, Event Hubs identity and Container Apps execution require the operator environment.",
+      "verified_implementation": {
+        "catalog_id": "industry-connected-factory-iiot",
+        "terraform": [
+          "industry/connected-factory-iiot/terraform/edge-telemetry.tf",
+          "industry/connected-factory-iiot/edge/telemetry.py"
+        ],
+        "bicep": [
+          "industry/connected-factory-iiot/bicep/edge-telemetry.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "2ffca7d60efe7d8cf11cd4d19f69433284a65d43",
+        "terraform_test": "industry/connected-factory-iiot/terraform/tests/edge-telemetry.tftest.hcl",
+        "bicep_test": "industry/connected-factory-iiot/edge/tests/validate.py",
+        "local_checks": "Two Terraform plans, two configured Bicep snapshots and standard AVM parity passed. A signed and encrypted OPC UA service generated three measurements while disconnected. On restart Kafka delivered sequences 1, 1, 2, 3 and Azurite archived three ordered observations.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-a8c53316-134c-5d15-839a-7b65f61aef59": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
