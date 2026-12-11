@@ -767,12 +767,31 @@
     },
     "aac-c236b176-0122-3677-61bf-a9153bac769f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/combine-relational-nosql",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "database/sql-database-security-module",
         "database/sql-managed-instance"
       ],
-      "assessment": "An individual relational database starter does not implement the routed SQL and Cosmos DB application data paths.",
-      "next_step": "Route a transactional write and a document lookup to their respective stores. Verify propagation, missing references and retry behavior against local data."
+      "assessment": "The product service reads a partitioned Cosmos catalog and the orders service stores transactional snapshots in SQL through two identity-authenticated API Management interfaces. Hosted identity grants, the gateway and database connectivity require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "database-sql-database-security-module",
+        "terraform": [
+          "database/sql-database-security-module/terraform/polyglot.tf",
+          "database/sql-database-security-module/polyglot/verify.py"
+        ],
+        "bicep": [
+          "database/sql-database-security-module/bicep/polyglot.bicep",
+          "database/sql-database-security-module/polyglot/check_gateway.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "9ecf539c10adbc5112d92cda2020e0a17c5ef81f",
+        "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+        "bicep_test": "database/sql-database-security-module/polyglot/check_gateway.py",
+        "local_checks": "Native and AVM Terraform each passed four full plans, and four Bicep snapshots exercised enabled and default profiles. A Cosmos emulator, Babelfish, two isolated application services and a proxy tested concurrent duplicate submissions, atomic rejection, a price change and repeatable order totals of 36 and 46 dollars.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e3b0cc81-5681-213d-8898-ca81b0007fc9": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
