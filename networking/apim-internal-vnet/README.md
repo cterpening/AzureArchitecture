@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+For public WAF routing, private API scopes and a private workload with credential and network-boundary tests, see [Protect public and internal APIs](protected-api/README.md).
+
 Pattern #249 — Deploy APIM in Internal VNet mode, exposing the gateway only within a private subnet (no public endpoint).
 
 ## Resources
