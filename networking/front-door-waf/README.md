@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Summary
 
+The [regional private origins companion](regional-private-origins/README.md) deploys a separate Front Door Premium endpoint, two regional App Service workloads and health-based failover behind Private Link and a prevention-mode WAF.
+
 Implements the [Azure Front Door with Web Application Firewall](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway) global ingress pattern — Azure Front Door Premium with WAF Prevention mode, origin health probing, HTTPS-only routing, Bot Manager rule set, custom rate-limit rules, and diagnostic logs to Log Analytics.
 
 ## Source
