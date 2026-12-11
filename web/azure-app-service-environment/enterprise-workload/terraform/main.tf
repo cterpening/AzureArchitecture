@@ -44,6 +44,11 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+variable "high_availability_enabled" {
+  type        = bool
+  default     = false
+  description = "Enable the single-region zonal deployment and private Azure Managed Redis cache."
+}
 locals {
   tags = merge({
     Environment        = "dev"
@@ -54,6 +59,8 @@ locals {
     DataClassification = "Internal"
   }, var.tags)
   start_command = "printf '%s' \"$APP_SOURCE_B64\" | base64 -d > /tmp/enterprise.cjs && exec node /tmp/enterprise.cjs"
+  cache_setup   = "printf '%s' \"$CACHE_SOURCE_B64\" | base64 -d > /tmp/cache.cjs && "
+  zones         = var.high_availability_enabled ? ["1", "2", "3"] : null
   networks      = { gateway = "10.68.0.0/24", AzureFirewallSubnet = "10.68.1.0/26", endpoints = "10.68.2.0/24" }
 }
 resource "azurerm_resource_group" "main" {
@@ -89,6 +96,7 @@ resource "azurerm_subnet" "ase" {
   }
 }
 resource "azurerm_public_ip" "main" {
+  zones               = local.zones
   for_each            = toset(["gateway", "firewall"])
   name                = "pip-${each.key}-${var.name}"
   location            = var.location
@@ -98,6 +106,7 @@ resource "azurerm_public_ip" "main" {
   tags                = local.tags
 }
 resource "azurerm_firewall" "egress" {
+  zones               = local.zones
   name                = "fw-${var.name}"
   location            = var.location
   resource_group_name = azurerm_resource_group.main.name
@@ -141,6 +150,7 @@ resource "azurerm_subnet_route_table_association" "ase" {
   route_table_id = azurerm_route_table.ase.id
 }
 resource "azurerm_app_service_environment_v3" "main" {
+  zone_redundant               = var.high_availability_enabled
   name                         = "ase-${var.name}"
   resource_group_name          = azurerm_resource_group.main.name
   subnet_id                    = azurerm_subnet.ase.id
@@ -173,7 +183,8 @@ resource "azurerm_service_plan" "main" {
   location                   = var.location
   os_type                    = "Linux"
   sku_name                   = "I1v2"
-  worker_count               = 2
+  worker_count               = var.high_availability_enabled ? 3 : 2
+  zone_balancing_enabled     = var.high_availability_enabled
   app_service_environment_id = azurerm_app_service_environment_v3.main.id
   tags                       = local.tags
 }
@@ -201,7 +212,7 @@ resource "azurerm_linux_web_app" "app" {
     always_on           = true
     ftps_state          = "Disabled"
     minimum_tls_version = "1.2"
-    app_command_line    = local.start_command
+    app_command_line    = each.key == "web" && var.high_availability_enabled ? "${local.cache_setup}${local.start_command}" : local.start_command
     application_stack { node_version = "24-lts" }
     ip_restriction_default_action = "Deny"
     scm_use_main_ip_restriction   = true
@@ -217,9 +228,13 @@ resource "azurerm_linux_web_app" "app" {
     APP_SOURCE_B64     = filebase64("${path.module}/../app.cjs")
     IDENTITY_CLIENT_ID = azurerm_user_assigned_identity.app[each.key].client_id
     }, each.key == "web" ? {
-    API_RESOURCE = "api://${var.app_registrations.api}"
-    API_URL      = "https://api-${var.name}.${azurerm_private_dns_zone.ase.name}"
-  } : { COSMOS_URL = azurerm_cosmosdb_account.data.endpoint })
+    API_RESOURCE          = "api://${var.app_registrations.api}"
+    API_URL               = "https://api-${var.name}.${azurerm_private_dns_zone.ase.name}"
+    } : { COSMOS_URL      = azurerm_cosmosdb_account.data.endpoint }, each.key == "web" && var.high_availability_enabled ? {
+    CACHE_SOURCE_B64      = filebase64("${path.module}/../cache.cjs")
+    REDIS_HOST            = azurerm_managed_redis.catalog[0].hostname
+    IDENTITY_PRINCIPAL_ID = azurerm_user_assigned_identity.app["web"].principal_id
+  } : {})
   auth_settings_v2 {
     auth_enabled           = true
     require_authentication = true

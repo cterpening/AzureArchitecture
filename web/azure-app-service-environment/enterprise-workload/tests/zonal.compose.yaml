@@ -1,0 +1,52 @@
+x-cache: &cache
+  image: redis@sha256:2bde1a2433be5f310d1be735ac9024348caee9e03de84e20f17bc324d8c04177
+  networks: [cache-cluster]
+  volumes: ["${ASE_FIXTURE_DIR:?}/users.acl:/fixture/users.acl:ro"]
+x-worker: &worker
+  image: mirror.gcr.io/library/node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+  command: ["node", "/src/app.cjs"]
+  volumes:
+    - ../app.cjs:/src/app.cjs:ro
+    - ../cache.cjs:/src/cache.cjs:ro
+    - ${ASE_FIXTURE_DIR:?}/tls.crt:/fixture/tls.crt:ro
+  environment:
+    NODE_EXTRA_CA_CERTS: /fixture/tls.crt
+    APP_ROLE: web
+    API_RESOURCE: api://api-registration
+    API_URL: https://api-gate:8443
+    IDENTITY_ENDPOINT: http://identity:8080/web
+    IDENTITY_CLIENT_ID: web-user-identity
+    IDENTITY_HEADER: ${ASE_WEB_HEADER:?}
+    REDIS_HOST: redis
+    IDENTITY_PRINCIPAL_ID: web-object-id
+  networks: [front, service, web-id, cache-private]
+services:
+  web: *worker
+  web2: *worker
+  web-gate:
+    environment: {WEB_WORKERS: "http://web:8080,http://web2:8080"}
+  identity:
+    environment: {REDIS_TOKEN: "${ASE_REDIS_TOKEN:?}"}
+  cache-primary:
+    <<: *cache
+    command: ["redis-server", "--aclfile", "/fixture/users.acl", "--save", "", "--appendonly", "no", "--masterauth", "${ASE_REDIS_ADMIN:?}"]
+  cache-replica:
+    <<: *cache
+    command: ["redis-server", "--aclfile", "/fixture/users.acl", "--save", "", "--appendonly", "no", "--replicaof", "cache-primary", "6379", "--masterauth", "${ASE_REDIS_ADMIN:?}", "--replica-announce-ip", "cache-replica"]
+    depends_on: [cache-primary]
+  cache-sentinel:
+    <<: *cache
+    deploy: {replicas: 3}
+    command: ["sh", "-c", "cp /fixture/sentinel.conf /tmp/sentinel.conf && exec redis-server /tmp/sentinel.conf --sentinel"]
+    volumes: ["${ASE_FIXTURE_DIR:?}/sentinel.conf:/fixture/sentinel.conf:ro"]
+    depends_on: [cache-primary, cache-replica]
+  redis:
+    image: mirror.gcr.io/library/haproxy@sha256:eafff59d618230cbbfac285637a1d4e8320b44f36d5fafde41926e86b2bb126e
+    volumes:
+      - ${ASE_FIXTURE_DIR:?}/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+      - ${ASE_FIXTURE_DIR:?}/redis-server.pem:/fixture/server.pem:ro
+    networks: [cache-private, cache-cluster]
+    depends_on: [cache-primary, cache-replica]
+networks:
+  cache-private: {internal: true}
+  cache-cluster: {internal: true}

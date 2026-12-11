@@ -8,6 +8,9 @@ param certificateSecretUri string
 type authApplications = { web: string, api: string }
 param appRegistrations authApplications
 param tags object = {}
+@description('Enable single-region zone redundancy and the private Azure Managed Redis cache.')
+param highAvailability bool = false
+var zones = highAvailability ? ['1', '2', '3'] : null
 var resourceTags = union({
   Environment: 'dev'
   Workload: 'enterprise-ase'
@@ -42,6 +45,7 @@ resource network 'Microsoft.Network/virtualNetworks/subnets@2024-05-01' = [for n
   properties: { addressPrefix: n.range }
 }]
 resource publicIps 'Microsoft.Network/publicIPAddresses@2024-05-01' = [for role in ['gateway', 'firewall']: {
+  zones: zones
   name: 'pip-${role}-${name}'
   location: location
   tags: resourceTags
@@ -49,6 +53,7 @@ resource publicIps 'Microsoft.Network/publicIPAddresses@2024-05-01' = [for role 
   properties: { publicIPAllocationMethod: 'Static' }
 }]
 resource firewall 'Microsoft.Network/azureFirewalls@2024-05-01' = {
+  zones: zones
   name: 'fw-${name}'
   location: location
   tags: resourceTags
@@ -86,7 +91,7 @@ resource ase 'Microsoft.Web/hostingEnvironments@2024-11-01' = {
   location: location
   tags: resourceTags
   kind: 'ASEV3'
-  properties: { internalLoadBalancingMode: 'Web, Publishing', virtualNetwork: { id: appSubnet.id } }
+  properties: { internalLoadBalancingMode: 'Web, Publishing', virtualNetwork: { id: appSubnet.id }, zoneRedundant: highAvailability }
 }
 resource aseZone 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: '${ase.name}.appserviceenvironment.net'
@@ -110,8 +115,8 @@ resource plan 'Microsoft.Web/serverfarms@2024-11-01' = {
   location: location
   tags: resourceTags
   kind: 'linux'
-  sku: { name: 'I1v2', tier: 'IsolatedV2', capacity: 2 }
-  properties: { reserved: true, hostingEnvironmentProfile: { id: ase.id } }
+  sku: { name: 'I1v2', tier: 'IsolatedV2', capacity: highAvailability ? 3 : 2 }
+  properties: { reserved: true, hostingEnvironmentProfile: { id: ase.id }, zoneRedundant: highAvailability }
 }
 resource identities 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = [for role in roles: {
   name: 'id-${name}-${role}'
@@ -130,7 +135,7 @@ resource cosmos 'Microsoft.DocumentDB/databaseAccounts@2024-11-15' = {
     disableKeyBasedMetadataWriteAccess: true
     minimalTlsVersion: 'Tls12'
     consistencyPolicy: { defaultConsistencyLevel: 'Session' }
-    locations: [{ locationName: location, failoverPriority: 0 }]
+    locations: [{ locationName: location, failoverPriority: 0, isZoneRedundant: highAvailability }]
   }
 }
 resource db 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases@2024-11-15' = {
@@ -193,7 +198,7 @@ resource apps 'Microsoft.Web/sites@2024-11-01' = [for (role, i) in roles: {
       linuxFxVersion: 'NODE|24-lts'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
-      appCommandLine: command
+      appCommandLine: i == 0 && highAvailability ? 'printf \'%s\' "$CACHE_SOURCE_B64" | base64 -d > /tmp/cache.cjs && ${command}' : command
       ipSecurityRestrictionsDefaultAction: 'Deny'
       scmIpSecurityRestrictionsUseMain: true
       ipSecurityRestrictions: [{ name: 'upstream', action: 'Allow', priority: 100, ipAddress: i == 0 ? networks[0].range : appRange }]
@@ -204,7 +209,11 @@ resource apps 'Microsoft.Web/sites@2024-11-01' = [for (role, i) in roles: {
       ], i == 0 ? [
         { name: 'API_RESOURCE', value: 'api://${appRegistrations.api}' }
         { name: 'API_URL', value: 'https://api-${name}.${aseZone.name}' }
-      ] : [{ name: 'COSMOS_URL', value: cosmos.properties.documentEndpoint }])
+      ] : [{ name: 'COSMOS_URL', value: cosmos.properties.documentEndpoint }], i == 0 && highAvailability ? [
+        { name: 'CACHE_SOURCE_B64', value: loadFileAsBase64('../cache.cjs') }
+        { name: 'REDIS_HOST', value: cache!.properties.hostName }
+        { name: 'IDENTITY_PRINCIPAL_ID', value: identities[0].properties.principalId }
+      ] : [])
     }
   }
 }]
@@ -247,6 +256,7 @@ resource waf 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies
   }
 }
 resource gw 'Microsoft.Network/applicationGateways@2024-05-01' = {
+  zones: zones
   name: gatewayName
   location: location
   tags: resourceTags
@@ -346,6 +356,54 @@ resource dataLogs 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
   scope: cosmos
   name: 'workload-logs'
   properties: logging
+}
+resource cache 'Microsoft.Cache/redisEnterprise@2025-07-01' = if (highAvailability) {
+  name: 'cache-${name}'
+  location: location
+  tags: resourceTags
+  sku: { name: 'Balanced_B3' }
+  properties: { highAvailability: 'Enabled', publicNetworkAccess: 'Disabled', minimumTlsVersion: '1.2' }
+}
+resource cacheDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' = if (highAvailability) {
+  parent: cache
+  name: 'default'
+  properties: { clientProtocol: 'Encrypted', clusteringPolicy: 'EnterpriseCluster', evictionPolicy: 'VolatileLRU', accessKeysAuthentication: 'Disabled', port: 10000 }
+}
+resource cacheUser 'Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01' = if (highAvailability) {
+  parent: cacheDb
+  name: 'web'
+  properties: { accessPolicyName: 'default', user: { objectId: identities[0].properties.principalId } }
+}
+resource cacheZone 'Microsoft.Network/privateDnsZones@2024-06-01' = if (highAvailability) {
+  name: 'privatelink.redis.azure.net'
+  location: 'global'
+  tags: resourceTags
+}
+resource cacheLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-01' = if (highAvailability) {
+  name: 'workload'
+  parent: cacheZone
+  location: 'global'
+  tags: resourceTags
+  properties: { registrationEnabled: false, virtualNetwork: { id: vnet.id } }
+}
+resource cachePe 'Microsoft.Network/privateEndpoints@2024-05-01' = if (highAvailability) {
+  name: 'pe-cache-${name}'
+  location: location
+  tags: resourceTags
+  properties: {
+    subnet: { id: network[2].id }
+    privateLinkServiceConnections: [{ name: 'cache', properties: { privateLinkServiceId: cache!.id, groupIds: ['redisEnterprise'] } }]
+  }
+}
+resource cacheRegistration 'Microsoft.Network/privateEndpoints/privateDnsZoneGroups@2024-05-01' = if (highAvailability) {
+  name: 'private'
+  parent: cachePe
+  properties: { privateDnsZoneConfigs: [{ name: 'cache', properties: { privateDnsZoneId: cacheZone!.id } }] }
+}
+resource cacheMetrics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (highAvailability) {
+  name: 'cache-metrics'
+  scope: cache
+  properties: { workspaceId: workspace.id, metrics: [{ category: 'AllMetrics', enabled: true }] }
 }
 output publicIp string = publicIps[0].properties.ipAddress
 output dataEndpoint string = cosmos.properties.documentEndpoint
