@@ -48,6 +48,8 @@ The accepted probe leaves one small document per run in the named database. Coor
 
 ## Local checks
 
+For endpoint traffic, inspect `PEBytesIn` and `PEBytesOut` in Azure Monitor Metrics. Management operations appear in the Azure activity log. Use Atlas monitoring and project alerts to track database members, connections, storage and backup health. The Azure private endpoint has no workload identity and its traffic metrics do not support export through diagnostic settings. The workload identity and database credential belong to the consuming application. [Azure endpoint schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.network/2024-05-01/privateendpoints) · [Private endpoint metric export support](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-metrics/microsoft-network-privateendpoints-metrics) · [Monitor Atlas clusters](https://www.mongodb.com/docs/atlas/monitor-cluster-performance/)
+
 | Command (from this directory) | Evidence |
 | --- | --- |
 | `terraform -chdir=terraform init -backend=false`, then `terraform -chdir=terraform test` | The official Atlas and AzureRM provider schemas validate a mocked three-member private cluster, backup settings, the partner service and Azure request. An unsupported region is rejected. |
