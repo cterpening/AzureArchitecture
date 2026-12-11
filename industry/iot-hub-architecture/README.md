@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 A production-ready Terraform implementation of the [Azure IoT Hub reference architecture](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/iot). Implements the full hot/warm/cold data path for device telemetry ingestion, real-time processing, and long-term archival.
 
+The [private upload example](private-upload/README.md) routes files from internet-connected devices through a TLS gateway and Blob private endpoint, then confirms the transfer with IoT Hub.
+
 ## Architecture
 
 ```

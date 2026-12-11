@@ -57,14 +57,20 @@ resource "azurerm_iothub" "main" {
     enabled        = true
   }
 
+  dynamic "identity" {
+    for_each = var.private_upload == null ? [] : [1]
+    content { type = "SystemAssigned" }
+  }
+
   file_upload {
-    connection_string  = azurerm_storage_account.main.primary_blob_connection_string
-    container_name     = azurerm_storage_container.iothub_uploads.name
-    sas_ttl            = "PT1H"
-    notifications      = true
-    lock_duration      = "PT1M"
-    default_ttl        = "PT1H"
-    max_delivery_count = 10
+    authentication_type = local.activate_private_upload ? "identityBased" : "keyBased"
+    connection_string   = local.activate_private_upload ? data.azurerm_storage_account.private_upload[0].primary_blob_connection_string : azurerm_storage_account.main.primary_blob_connection_string
+    container_name      = local.activate_private_upload ? "uploads" : azurerm_storage_container.iothub_uploads.name
+    sas_ttl             = local.activate_private_upload ? "PT15M" : "PT1H"
+    notifications       = true
+    lock_duration       = "PT1M"
+    default_ttl         = "PT1H"
+    max_delivery_count  = 10
   }
 
   tags = local.common_tags

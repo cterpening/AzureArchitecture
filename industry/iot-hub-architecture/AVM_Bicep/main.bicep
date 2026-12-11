@@ -26,6 +26,9 @@ param iotHubSku string = 'S1'
 @description('IoT Hub capacity units')
 param iotHubCapacity int = 1
 
+@description('Optional private upload configuration. Stage endpoints with activate false before switching the upload target.')
+param privateUpload object = {}
+
 @description('Event Hubs SKU')
 @allowed(['Basic', 'Standard', 'Premium'])
 param eventHubSku string = 'Standard'
@@ -119,6 +122,7 @@ module iotHub 'modules/iot-hub.bicep' = {
     eventHubConnectionString: eventHubs.outputs.iotHubSendConnectionString
     storageConnectionString: storage.outputs.primaryBlobConnectionString
     uploadContainerName: storage.outputs.uploadContainerName
+    privateUpload: privateUpload
     logAnalyticsWorkspaceId: logAnalytics.outputs.workspaceId
     tags: commonTags
   }
@@ -264,6 +268,24 @@ module functions '../bicep/modules/functions.bicep' = {
 // ---------------------------------------------------------------------------
 // Outputs
 // ---------------------------------------------------------------------------
+
+module privateUploadNetwork '../private-upload/network.json' = if (!empty(privateUpload)) {
+  name: 'private-device-uploads'
+  scope: rg
+  params: {
+    location: location
+    storageName: privateUpload.storageName
+    hubId: resourceId(subscription().subscriptionId, rg.name, 'Microsoft.Devices/IotHubs', iotHub.outputs.name)
+    hubPrincipalId: iotHub.outputs.principalId
+    virtualNetworkId: privateUpload.virtualNetworkId
+    endpointSubnetId: privateUpload.endpointSubnetId
+    gatewaySubnetId: privateUpload.gatewaySubnetId
+    gatewayHost: privateUpload.gatewayHost
+    gatewayIdentityId: privateUpload.gatewayIdentityId
+    certificateSecretId: privateUpload.certificateSecretId
+    tags: commonTags
+  }
+}
 
 output resourceGroupName string = rg.name
 output iotHubName string = iotHub.outputs.name

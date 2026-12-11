@@ -1,0 +1,400 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "storageName": {
+      "type": "string"
+    },
+    "hubId": {
+      "type": "string"
+    },
+    "hubPrincipalId": {
+      "type": "string"
+    },
+    "virtualNetworkId": {
+      "type": "string"
+    },
+    "endpointSubnetId": {
+      "type": "string"
+    },
+    "gatewaySubnetId": {
+      "type": "string"
+    },
+    "gatewayHost": {
+      "type": "string"
+    },
+    "gatewayIdentityId": {
+      "type": "string"
+    },
+    "certificateSecretId": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "gateway": "[concat(parameters('storageName'), '-ingress')]",
+    "ip": "[concat(parameters('storageName'), '-ip')]",
+    "blobHost": "[concat(parameters('storageName'), '.blob.core.windows.net')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[parameters('storageName')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "properties": {
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false,
+        "publicNetworkAccess": "Enabled",
+        "networkAcls": {
+          "defaultAction": "Deny",
+          "bypass": "None",
+          "resourceAccessRules": [
+            {
+              "tenantId": "[subscription().tenantId]",
+              "resourceId": "[parameters('hubId')]"
+            }
+          ],
+          "ipRules": [],
+          "virtualNetworkRules": []
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[concat(parameters('storageName'), '/default/uploads')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]"
+      ],
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', parameters('storageName')), parameters('hubPrincipalId'), 'upload-contributor')]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]"
+      ],
+      "properties": {
+        "principalType": "ServicePrincipal",
+        "principalId": "[parameters('hubPrincipalId')]",
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]"
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones",
+      "apiVersion": "2020-06-01",
+      "name": "privatelink.blob.core.windows.net",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "apiVersion": "2020-06-01",
+      "name": "privatelink.blob.core.windows.net/upload-vnet",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.blob.core.windows.net')]"
+      ],
+      "properties": {
+        "virtualNetwork": {
+          "id": "[parameters('virtualNetworkId')]"
+        },
+        "registrationEnabled": false
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('storageName'), '-blob-pe')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]"
+      ],
+      "properties": {
+        "subnet": {
+          "id": "[parameters('endpointSubnetId')]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "blob",
+            "properties": {
+              "privateLinkServiceId": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+              "groupIds": [
+                "blob"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(concat(parameters('storageName'), '-blob-pe'), '/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateEndpoints', concat(parameters('storageName'), '-blob-pe'))]",
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.blob.core.windows.net')]"
+      ],
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "blob",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.blob.core.windows.net')]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones",
+      "apiVersion": "2020-06-01",
+      "name": "privatelink.azure-devices.net",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "apiVersion": "2020-06-01",
+      "name": "privatelink.azure-devices.net/upload-vnet",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.azure-devices.net')]"
+      ],
+      "properties": {
+        "virtualNetwork": {
+          "id": "[parameters('virtualNetworkId')]"
+        },
+        "registrationEnabled": false
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('storageName'), '-hub-pe')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [],
+      "properties": {
+        "subnet": {
+          "id": "[parameters('endpointSubnetId')]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "hub",
+            "properties": {
+              "privateLinkServiceId": "[parameters('hubId')]",
+              "groupIds": [
+                "iotHub"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(concat(parameters('storageName'), '-hub-pe'), '/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateEndpoints', concat(parameters('storageName'), '-hub-pe'))]",
+        "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.azure-devices.net')]"
+      ],
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "hub",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', 'privatelink.azure-devices.net')]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2024-05-01",
+      "name": "[variables('ip')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-05-01",
+      "name": "[variables('gateway')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('gatewayIdentityId')]": {}
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', variables('ip'))]",
+        "[resourceId('Microsoft.Network/privateDnsZones/virtualNetworkLinks', 'privatelink.blob.core.windows.net', 'upload-vnet')]",
+        "[resourceId('Microsoft.Network/privateEndpoints/privateDnsZoneGroups', concat(parameters('storageName'), '-blob-pe'), 'default')]",
+        "[resourceId('Microsoft.Network/privateDnsZones/virtualNetworkLinks', 'privatelink.azure-devices.net', 'upload-vnet')]",
+        "[resourceId('Microsoft.Network/privateEndpoints/privateDnsZoneGroups', concat(parameters('storageName'), '-hub-pe'), 'default')]"
+      ],
+      "properties": {
+        "sku": {
+          "name": "Standard_v2",
+          "tier": "Standard_v2",
+          "capacity": 2
+        },
+        "sslPolicy": {
+          "policyType": "Predefined",
+          "policyName": "AppGwSslPolicy20220101S"
+        },
+        "gatewayIPConfigurations": [
+          {
+            "name": "gateway",
+            "properties": {
+              "subnet": {
+                "id": "[parameters('gatewaySubnetId')]"
+              }
+            }
+          }
+        ],
+        "frontendIPConfigurations": [
+          {
+            "name": "public",
+            "properties": {
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('ip'))]"
+              }
+            }
+          }
+        ],
+        "frontendPorts": [
+          {
+            "name": "https",
+            "properties": {
+              "port": 443
+            }
+          }
+        ],
+        "sslCertificates": [
+          {
+            "name": "ingress",
+            "properties": {
+              "keyVaultSecretId": "[parameters('certificateSecretId')]"
+            }
+          }
+        ],
+        "backendAddressPools": [
+          {
+            "name": "storage",
+            "properties": {
+              "backendAddresses": [
+                {
+                  "fqdn": "[variables('blobHost')]"
+                }
+              ]
+            }
+          }
+        ],
+        "probes": [
+          {
+            "name": "storage",
+            "properties": {
+              "protocol": "Https",
+              "pickHostNameFromBackendHttpSettings": true,
+              "path": "/",
+              "interval": 30,
+              "timeout": 20,
+              "unhealthyThreshold": 3,
+              "match": {
+                "statusCodes": [
+                  "200-399",
+                  "400",
+                  "403"
+                ]
+              }
+            }
+          }
+        ],
+        "backendHttpSettingsCollection": [
+          {
+            "name": "storage",
+            "properties": {
+              "port": 443,
+              "protocol": "Https",
+              "cookieBasedAffinity": "Disabled",
+              "pickHostNameFromBackendAddress": true,
+              "requestTimeout": 120,
+              "probe": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/probes/storage')]"
+              }
+            }
+          }
+        ],
+        "httpListeners": [
+          {
+            "name": "upload",
+            "properties": {
+              "frontendIPConfiguration": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/frontendIPConfigurations/public')]"
+              },
+              "frontendPort": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/frontendPorts/https')]"
+              },
+              "protocol": "Https",
+              "hostName": "[parameters('gatewayHost')]",
+              "requireServerNameIndication": true,
+              "sslCertificate": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/sslCertificates/ingress')]"
+              }
+            }
+          }
+        ],
+        "requestRoutingRules": [
+          {
+            "name": "upload",
+            "properties": {
+              "ruleType": "Basic",
+              "priority": 100,
+              "httpListener": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/httpListeners/upload')]"
+              },
+              "backendAddressPool": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/backendAddressPools/storage')]"
+              },
+              "backendHttpSettings": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways', variables('gateway')), '/backendHttpSettingsCollection/storage')]"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

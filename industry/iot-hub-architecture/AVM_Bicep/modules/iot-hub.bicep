@@ -14,6 +14,7 @@ param eventHubConnectionString string
 param storageConnectionString string
 
 param uploadContainerName string
+param privateUpload object = {}
 param logAnalyticsWorkspaceId string
 param tags object = {}
 
@@ -24,6 +25,7 @@ param enableAvmTelemetry bool = false
 module iotHubAvm 'br/public:avm/res/devices/iot-hub:0.4.0' = {
   name: 'avm-${uniqueString(deployment().name, name, 'iotHub')}'
   params: {
+    managedIdentities: empty(privateUpload) ? {} : { systemAssigned: true }
     disableDeviceSAS: false
     disableLocalAuth: false
     disableModuleSAS: false
@@ -70,9 +72,10 @@ module iotHubAvm 'br/public:avm/res/devices/iot-hub:0.4.0' = {
     }
     storageEndpoints: {
       '$default': {
-        sasTtlAsIso8601: 'PT1H'
-        connectionString: storageConnectionString
-        containerName: uploadContainerName
+        ...((privateUpload.?activate ?? false) ? { authenticationType: 'identityBased' } : {})
+        sasTtlAsIso8601: (privateUpload.?activate ?? false) ? 'PT15M' : 'PT1H'
+        connectionString: (privateUpload.?activate ?? false) ? 'DefaultEndpointsProtocol=https;AccountName=${privateUpload.storageName};AccountKey=${listKeys(resourceId('Microsoft.Storage/storageAccounts', privateUpload.storageName), '2023-05-01').keys[0].value};EndpointSuffix=${az.environment().suffixes.storage}' : storageConnectionString
+        containerName: (privateUpload.?activate ?? false) ? 'uploads' : uploadContainerName
       }
     }
     messagingEndpoints: {
@@ -181,6 +184,7 @@ resource dps 'Microsoft.Devices/provisioningServices@2022-02-05' = {
 
 output name string = iotHub.name
 output hostname string = iotHub.properties.hostName
+output principalId string = empty(privateUpload) ? '' : iotHub.identity.principalId
 output dpsName string = dps.name
 output dpsIdScope string = dps.properties.idScope
 
