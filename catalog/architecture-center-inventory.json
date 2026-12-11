@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 145,
+      "catalog_mapped": 146,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 61
+      "planned": 60
     },
     "catalog_status": {
       "custom": 152,
@@ -10264,21 +10264,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "backup-policy-vms"
+      ],
       "id": "aac-fd921dbe-ae3f-f789-a89e-9f79a62dfacc",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/security/ransomware-resilient-backup-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "disaster-recovery/backup-policy-vms"
         ],
-        "assessment": "A Recovery Services vault and VM policy do not implement immutable copies across subscriptions and regions or the recovery testing process.",
-        "next_step": "Model immutable backup copies across the required subscriptions and regions. Restore a synthetic dataset into an isolated environment and verify its checksum."
+        "assessment": "Two subscriptions and regions protect separate staging VMs using independent capture jobs, immutable Recovery Services vaults, vault-scoped operators and separately owned regional Resource Guards. Hosted backup, irreversible locking, multi-user authorization, restore isolation and measured production recovery objectives require an Azure pilot.",
+        "verified_implementation": {
+          "catalog_id": "backup-policy-vms",
+          "terraform": [
+            "disaster-recovery/backup-policy-vms/terraform/independent-copy.tf",
+            "disaster-recovery/backup-policy-vms/independent-copies/capture.py"
+          ],
+          "bicep": [
+            "disaster-recovery/backup-policy-vms/bicep/main.bicep",
+            "disaster-recovery/backup-policy-vms/independent-copies/guard.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "483a1d084c683857a06b8ff58144c6da8ce4891d",
+          "terraform_test": "disaster-recovery/backup-policy-vms/terraform/tests/independent-copy.tftest.hcl",
+          "bicep_test": "disaster-recovery/backup-policy-vms/independent-copies/tests/check_profiles.py",
+          "local_checks": "Five Terraform plans and evaluated regional Bicep vaults and guards verified retention, identities and protected VMs. Two real object stores rejected version-specific deletion under compliance retention and rejected the other store's credentials. Each pre-cutoff PostgreSQL restore recovered four rows, 11,000 cents and the owner's checksum. The second restore ran with the source and first store offline.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/security/security-get-started",
