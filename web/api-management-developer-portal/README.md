@@ -10,6 +10,8 @@ Azure API Management provides a managed API gateway, developer portal, and analy
 
 ## Resources Deployed
 
+The optional travel booking API exposes a versioned JSON operation backed by a managed-identity call to an existing SOAP service. [Deploy and test the booking operation](travel/README.md)
+
 | Resource | Type | Purpose |
 |---|---|---|
 | Resource Group | Container | `Microsoft.Resources/resourceGroups` |

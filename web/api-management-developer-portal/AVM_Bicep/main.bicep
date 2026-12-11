@@ -12,6 +12,14 @@ param costCenter string = 'CC-API-001'
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
+type travelBackend = {
+  legacyUrl: string
+  legacyAudience: string
+}
+
+@description('Authenticated legacy SOAP booking endpoint for the optional versioned travel API.')
+param travelBooking travelBackend?
+
 var tags = {
   Environment: environment
   Workload: 'apim-portal'
@@ -43,6 +51,17 @@ module apimAvm 'br/public:avm/res/api-management/service:0.16.0' = {
 
 resource apim 'Microsoft.ApiManagement/service@2023-03-01-preview' existing = {
   name: 'apim-portal-${environment}'
+}
+
+module travelDeployment '../travel/deployment.json' = if (travelBooking != null) {
+  name: 'travel-booking-v1'
+  params: {
+    apimName: apim.name
+    config: travelBooking!
+    apiDocument: loadJsonContent('../travel/api.json')
+    policy: loadTextContent('../travel/policy.xml')
+  }
+  dependsOn: [apimAvm]
 }
 
 output apimId string = apim.id

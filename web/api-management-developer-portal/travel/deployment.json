@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "apimName": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object"
+    },
+    "apiDocument": {
+      "type": "object"
+    },
+    "policy": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ApiManagement/service/apiVersionSets",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('apimName'),'/travel-bookings')]",
+      "properties": {
+        "displayName": "Travel bookings",
+        "versioningScheme": "Segment"
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('apimName'),'/travel-bookings-v1')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apiVersionSets',parameters('apimName'),'travel-bookings')]"
+      ],
+      "properties": {
+        "format": "openapi+json",
+        "value": "[string(parameters('apiDocument'))]",
+        "displayName": "Travel bookings",
+        "path": "travel",
+        "protocols": [
+          "https"
+        ],
+        "apiVersion": "v1",
+        "apiVersionSetId": "[resourceId('Microsoft.ApiManagement/service/apiVersionSets',parameters('apimName'),'travel-bookings')]",
+        "subscriptionRequired": true
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/policies",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('apimName'),'/travel-bookings-v1/policy')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis',parameters('apimName'),'travel-bookings-v1')]"
+      ],
+      "properties": {
+        "format": "rawxml",
+        "value": "[replace(replace(parameters('policy'), '__LEGACY_URL__', variables('legacyUrl')), '__LEGACY_AUDIENCE__', variables('legacyAudience'))]"
+      }
+    }
+  ],
+  "variables": {
+    "legacyUrl": "[if(and(startsWith(toLower(parameters('config').legacyUrl), 'https://'), not(contains(parameters('config').legacyUrl, '?')), not(contains(parameters('config').legacyUrl, '#')), not(contains(parameters('config').legacyUrl, '@')), not(contains(parameters('config').legacyUrl, ' '))), replace(replace(replace(replace(parameters('config').legacyUrl, '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '\"', '&quot;'), fail('Supply a fixed HTTPS SOAP endpoint without credentials, a query or a fragment.'))]",
+    "legacyAudience": "[if(not(empty(trim(parameters('config').legacyAudience))), replace(replace(replace(replace(parameters('config').legacyAudience, '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '\"', '&quot;'), fail('Supply the Entra token audience for the SOAP backend.'))]"
+  }
+}
