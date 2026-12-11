@@ -3291,7 +3291,7 @@
         "verified_implementation": {
           "catalog_id": "data-microsoft-fabric-analytics",
           "terraform": [
-            "data/microsoft-fabric-analytics/terraform/main.tf",
+            "data/microsoft-fabric-analytics/terraform/warehouse.tf",
             "data/microsoft-fabric-analytics/warehouse/load.py"
           ],
           "bicep": [
