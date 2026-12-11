@@ -79,6 +79,17 @@ class CafTests(unittest.TestCase):
         self.put("other/network/main.tf", source)
         self.assertFalse(caf.scan(self.root, report, True))
 
+    def test_atlas_private_endpoint_exceptions_follow_the_reviewed_types(self):
+        name = "compute/azure-container-apps-jobs/atlas-private-link"
+        diagnostic = json.loads(caf.EXCEPTIONS.read_text())[name]
+        identity = caf.IDENTITY_EXCEPTIONS[name]
+        actual = (caf.ROOT / name / "terraform" / "main.tf").read_text(encoding="utf-8")
+        file = self.put(f"{name}/terraform/main.tf", actual)
+        self.assertEqual(caf.starter_checks(file.parent, diagnostic, identity)[1:],
+                         ("Reviewed exception", "Reviewed exception"))
+        file.write_text(actual + '\nresource "azurerm_key_vault" "added" {}\n')
+        self.assertEqual(caf.starter_checks(file.parent, diagnostic, identity)[1:], ("Missing", "Missing"))
+
     def test_reviewed_exception_requires_current_workload(self):
         name = "storage/netapp-cross-region/enterprise-share"
         source = 'resource "azurerm_netapp_volume" "primary" {}\n' + DIAGNOSTIC

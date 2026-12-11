@@ -1,0 +1,74 @@
+x-node: &node
+  image: mirror.gcr.io/library/node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+  command: ["node", "/src/fixture.cjs"]
+  volumes:
+    - ./fixture.cjs:/src/fixture.cjs:ro
+    - ${ASE_FIXTURE_DIR:?}/tls.crt:/fixture/tls.crt:ro
+    - ${ASE_FIXTURE_DIR:?}/tls.key:/fixture/tls.key:ro
+x-env: &tls
+  NODE_EXTRA_CA_CERTS: /fixture/tls.crt
+x-auth: &auth
+  <<: *tls
+  SIGNING_KEY: ${ASE_FIXTURE_SIGNER:?}
+x-app: &app
+  image: mirror.gcr.io/library/node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+  command: ["node", "/src/app.cjs"]
+  volumes:
+    - ../app.cjs:/src/app.cjs:ro
+    - ${ASE_FIXTURE_DIR:?}/tls.crt:/fixture/tls.crt:ro
+services:
+  client:
+    <<: *node
+    command: ["sleep", "infinity"]
+    volumes: ["${ASE_FIXTURE_DIR:?}/tls.crt:/fixture/tls.crt:ro"]
+    environment: *tls
+    networks: [outside]
+  edge:
+    <<: *node
+    environment: {<<: *tls, ROLE: edge, UPSTREAM: "https://web-gate:8443"}
+    networks: {outside: {aliases: [catalog.example.test]}, listener: {}}
+  web-gate:
+    <<: *node
+    environment: {<<: *auth, ROLE: web, UPSTREAM: "http://web:8080"}
+    networks: [listener, front]
+  web:
+    <<: *app
+    environment: {<<: *tls, APP_ROLE: web, API_RESOURCE: "api://api-registration", API_URL: "https://api-gate:8443", IDENTITY_ENDPOINT: "http://identity:8080/web", IDENTITY_CLIENT_ID: web-user-identity, IDENTITY_HEADER: "${ASE_WEB_HEADER:?}"}
+    networks: [front, service, web-id]
+  api-gate:
+    <<: *node
+    environment: {<<: *auth, ROLE: api, UPSTREAM: "http://api:8080"}
+    networks: [service, api-local]
+  api:
+    <<: *app
+    environment: {<<: *tls, APP_ROLE: api, COSMOS_URL: "https://data:8443", IDENTITY_ENDPOINT: "http://identity:8080/api", IDENTITY_CLIENT_ID: api-user-identity, IDENTITY_HEADER: "${ASE_API_HEADER:?}"}
+    networks: [api-local, private-link, api-id]
+  identity:
+    <<: *node
+    environment: {ROLE: identity, SIGNING_KEY: "${ASE_FIXTURE_SIGNER:?}", WEB_HEADER: "${ASE_WEB_HEADER:?}", API_HEADER: "${ASE_API_HEADER:?}"}
+    volumes: [./fixture.cjs:/src/fixture.cjs:ro]
+    networks: [web-id, api-id]
+  data:
+    <<: *node
+    environment: {<<: *auth, ROLE: data}
+    volumes:
+      - ./fixture.cjs:/src/fixture.cjs:ro
+      - ${ASE_FIXTURE_DIR:?}/tls.crt:/fixture/tls.crt:ro
+      - ${ASE_FIXTURE_DIR:?}/tls.key:/fixture/tls.key:ro
+      - ${ASE_FIXTURE_DIR:?}/emulator.key:/fixture/emulator.key:ro
+    networks: [private-link, database]
+  db:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator@sha256:84c17aaea89478e4bad9a6136ef3980952c4e19d482d82306c8d756127082c37
+    command: ["--protocol", "http", "--key-file", "/fixture/emulator.key"]
+    volumes: ["${ASE_FIXTURE_DIR:?}/emulator.key:/fixture/emulator.key:ro"]
+    networks: [database]
+networks:
+  outside: {internal: true}
+  listener: {internal: true}
+  front: {internal: true}
+  service: {internal: true}
+  api-local: {internal: true}
+  private-link: {internal: true}
+  database: {internal: true}
+  web-id: {internal: true}
+  api-id: {internal: true}

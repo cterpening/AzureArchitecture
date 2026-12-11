@@ -1,4 +1,9 @@
 {
+  "compute/azure-container-apps-jobs/atlas-private-link": {
+    "resources": "azurerm_private_endpoint mongodbatlas_advanced_cluster mongodbatlas_privatelink_endpoint mongodbatlas_privatelink_endpoint_service",
+    "reason": "The only Azure resource is Microsoft.Network/privateEndpoints. Its two traffic metrics are available in Azure Monitor Metrics and neither supports diagnostic settings export. The cluster and both Atlas Private Link objects are monitored through Atlas.",
+    "source": "https://learn.microsoft.com/azure/azure-monitor/reference/supported-metrics/microsoft-network-privateendpoints-metrics"
+  },
   "compute/azure-kubernetes-fleet": {
     "resources": "azurerm_kubernetes_fleet_manager",
     "requires": "(?s)\\A(?!.*\\bhub_profile\\s*\\{)",

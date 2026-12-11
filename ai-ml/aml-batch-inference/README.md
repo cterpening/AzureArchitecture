@@ -6,6 +6,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
+See the [private Azure ML online inference release](online/README.md) for Kubernetes online scoring, model promotion and rollback.
+
 ## Overview
 
 Deploys an **Azure Machine Learning batch inference** platform for offline (asynchronous) model scoring at scale. This pattern provisions the AML workspace, a scale-to-zero CPU compute cluster for batch endpoints, ADLS Gen2 storage for input/output data, a Container Registry for model images, Key Vault, and Application Insights for monitoring.

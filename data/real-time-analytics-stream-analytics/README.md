@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 This implementation provides a production-ready real-time analytics solution using Azure Stream Analytics for processing streaming data from Azure Event Hubs.
 
+For Kubernetes-based processing of a Cosmos sensor stream through Kafka into PostgreSQL, follow the [AKS sensor pipeline and restart drill](sensor-stream/README.md).
+
 ## Source
 
 This implementation is based on the Azure Architecture Center reference architecture:

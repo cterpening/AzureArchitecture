@@ -1,0 +1,31 @@
+{
+  "name": "tierdemo",
+  "workloadSubscription": "00000000-0000-0000-0000-000000000001",
+  "location": "eastus2",
+  "zones": [
+    "1",
+    "2",
+    "3"
+  ],
+  "network": {
+    "spoke": "10.66.0.0/16",
+    "ingress": "10.66.1.0/24",
+    "front": "10.66.2.0/24",
+    "api": "10.66.3.0/24",
+    "gatewayIp": "10.66.1.20",
+    "backendIp": "10.66.3.20",
+    "clientPrefix": "10.66.8.0/24"
+  },
+  "publicHost": "orders.example.test",
+  "frontHost": "front.orders.example.test",
+  "apiHost": "api.orders.example.test",
+  "gatewaySecretUri": "https://example-tls.vault.azure.net/secrets/gateway",
+  "frontSecretUri": "https://example-tls.vault.azure.net/secrets/web",
+  "apiSecretUri": "https://example-tls.vault.azure.net/secrets/api",
+  "trustedRootBase64": "REPLACE_WITH_PUBLIC_DER_CA_IN_BASE64",
+  "adminSshKey": "REPLACE_WITH_YOUR_SSH_PUBLIC_KEY",
+  "vmSize": "Standard_D2s_v5",
+  "frontImage": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-images/providers/Microsoft.Compute/galleries/orders/images/front/versions/1.0.0",
+  "apiImage": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-images/providers/Microsoft.Compute/galleries/orders/images/api/versions/1.0.0",
+  "tlsVaultId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-security/providers/Microsoft.KeyVault/vaults/example-tls"
+}

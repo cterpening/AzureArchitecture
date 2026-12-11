@@ -7,6 +7,25 @@ targetScope = 'resourceGroup'
 @maxLength(10)
 param projectName string
 
+type privateInference = {
+  clusterResourceGroup: string
+  clusterName: string
+  privateFqdn: string
+  tlsSecret: string
+}
+@description('Optional private Azure Machine Learning inference extension on an existing AKS cluster.')
+param onlineInference privateInference?
+
+module privateRouter 'online-inference.bicep' = if (onlineInference != null) {
+  scope: resourceGroup(onlineInference!.clusterResourceGroup)
+  name: 'private-inference-router'
+  params: {
+    clusterName: onlineInference!.clusterName
+    privateFqdn: onlineInference!.privateFqdn
+    certificateName: onlineInference!.tlsSecret
+  }
+}
+
 @description('Environment name')
 @allowed(['dev', 'staging', 'prod'])
 param environment string = 'dev'

@@ -35,6 +35,15 @@ IDENTITY_EXCEPTIONS = {
         "modules": {"nsg_tier": {"source": "Azure/avm-res-network-networksecuritygroup/azurerm",
                                  "version": "0.7.0"}},
     },
+    "compute/azure-container-apps-jobs/atlas-private-link": {
+        "resources": {"azurerm_private_endpoint", "mongodbatlas_advanced_cluster",
+                      "mongodbatlas_privatelink_endpoint", "mongodbatlas_privatelink_endpoint_service"},
+        "modules": {},
+        "reason": "The Azure private endpoint has no managed identity property. The cluster and regional "
+                  "service binding are Atlas resources. The consuming job owns its database credential. "
+                  "[Private endpoint schema](https://learn.microsoft.com/azure/templates/microsoft.network/"
+                  "2024-05-01/privateendpoints)",
+    },
     "storage/netapp-cross-region/enterprise-share": {
         "resources": {"azurerm_netapp_volume", "azurerm_monitor_diagnostic_setting"},
         "modules": {},

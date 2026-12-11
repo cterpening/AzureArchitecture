@@ -38,6 +38,34 @@ variables {
   resource_suffix = "avm01"
 }
 
+run "private_scoring_router" {
+  command = plan
+  variables {
+    online_inference = {
+      cluster_resource_group = "rg-stage"
+      cluster_name           = "aks-stage"
+      private_fqdn           = "score.stage.example.org"
+      tls_secret             = "inference-tls"
+    }
+  }
+  override_data {
+    target          = data.azurerm_kubernetes_cluster.scoring[0]
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-stage/providers/Microsoft.ContainerService/managedClusters/aks-stage" }
+  }
+  assert {
+    condition = (azurerm_kubernetes_cluster_extension.scoring[0].extension_type == "Microsoft.AzureML.Kubernetes" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["enableInference"] == "True" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["enableTraining"] == "False" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["internalLoadBalancerProvider"] == "azure" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["inferenceRouterServiceType"] == "loadBalancer" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["allowInsecureConnections"] == "False" &&
+      azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["sslCname"] == var.online_inference.private_fqdn &&
+    azurerm_kubernetes_cluster_extension.scoring[0].configuration_settings["sslSecret"] == var.online_inference.tls_secret)
+    error_message = "Promoted models must use the internal TLS inference router."
+  }
+}
+
 run "default_workload" {
   command = plan
   assert {

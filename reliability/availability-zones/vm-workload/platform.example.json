@@ -1,0 +1,9 @@
+{
+  "hubId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/platform/providers/Microsoft.Network/virtualNetworks/hub",
+  "firewallIp": "10.80.1.4",
+  "dnsServers": [
+    "10.80.2.4"
+  ],
+  "sharedWorkspaceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/platform/providers/Microsoft.OperationalInsights/workspaces/workloads",
+  "policyAssignmentId": "/providers/Microsoft.Management/managementGroups/workloads/providers/Microsoft.Authorization/policyAssignments/allowed-regions"
+}

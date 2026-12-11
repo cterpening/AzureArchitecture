@@ -1,0 +1,21 @@
+[Unit]
+Description=Private VM tier HTTPS service
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/srv/vm-tiers
+ConditionPathIsMountPoint=/srv/vm-tiers
+
+[Service]
+User=vm-tiers
+Group=vm-tiers
+ExecStart=/opt/vm-tiers/venv/bin/python /opt/vm-tiers/service.py
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/vm-tiers
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

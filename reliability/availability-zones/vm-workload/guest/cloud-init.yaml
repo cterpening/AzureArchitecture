@@ -1,0 +1,22 @@
+#cloud-config
+write_files:
+  - path: /etc/vm-tiers.json
+    encoding: b64
+    permissions: '0644'
+    content: __CONFIG__
+disk_setup:
+  /dev/disk/azure/scsi1/lun0:
+    table_type: gpt
+    layout: true
+    overwrite: false
+fs_setup:
+  - label: tierdata
+    filesystem: ext4
+    device: /dev/disk/azure/scsi1/lun0
+    partition: auto
+mounts:
+  - [LABEL=tierdata, /srv/vm-tiers, ext4, "defaults,nofail", "0", "2"]
+runcmd:
+  - [mountpoint, -q, /srv/vm-tiers]
+  - [sh, -ec, "mountpoint -q /srv/vm-tiers && chown vm-tiers:vm-tiers /srv/vm-tiers && chmod 0750 /srv/vm-tiers"]
+  - [systemctl, enable, --now, vm-tiers.service]
