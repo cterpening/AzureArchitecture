@@ -17,6 +17,10 @@ Azure Site Recovery orchestrates replication, failover, and recovery of workload
 | Primary Vault | `Microsoft.RecoveryServices/vaults` | Primary ASR vault |
 | DR Vault | `Microsoft.RecoveryServices/vaults` | Secondary ASR vault |
 
+## Native Terraform vault protection
+
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
 ## Usage
 
 ```bash

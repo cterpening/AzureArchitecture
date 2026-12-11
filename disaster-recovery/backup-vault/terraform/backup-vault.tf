@@ -23,7 +23,7 @@ resource "azurerm_data_protection_backup_vault" "main" {
 }
 
 resource "azurerm_data_protection_backup_policy_blob_storage" "main" {
-  name               = "bkpol-blobs-${var.environment}"
-  vault_id           = azurerm_data_protection_backup_vault.main.id
-  retention_duration = "P30D"
+  name                                   = "bkpol-blobs-${var.environment}"
+  vault_id                               = azurerm_data_protection_backup_vault.main.id
+  operational_default_retention_duration = "P30D"
 }

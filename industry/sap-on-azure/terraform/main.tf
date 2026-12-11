@@ -1,10 +1,10 @@
 terraform {
-  required_version = ">= 1.3"
+  required_version = ">= 1.7.1"
 
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "= 4.81.0"
+      version = "= 5.16.0"
     }
     random = {
       source  = "hashicorp/random"
@@ -24,7 +24,6 @@ provider "azurerm" {
     }
     virtual_machine {
       delete_os_disk_on_deletion     = true
-      graceful_shutdown              = false
       skip_shutdown_and_force_delete = false
     }
   }

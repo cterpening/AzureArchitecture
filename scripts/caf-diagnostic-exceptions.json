@@ -11,7 +11,7 @@
     "source": "https://learn.microsoft.com/azure/service-fabric/monitor-service-fabric-reference"
   },
   "devops/azure-dashboard": {
-    "resources": "azurerm_dashboard",
+    "resources": "azurerm_portal_dashboard",
     "reason": "The Portal dashboard is Microsoft.Portal/dashboards. The resource-log index lists Microsoft.Dashboard/dashboards under a different provider."
   },
   "devops/azure-dashboard/AVM_Terraform": {

@@ -13,7 +13,6 @@ resource "azurerm_recovery_services_vault" "main" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Standard"
-  soft_delete_enabled = true
   tags                = local.tags
 
   identity {
@@ -45,4 +44,6 @@ resource "azurerm_backup_policy_vm" "daily" {
     weekdays = ["Sunday"]
     weeks    = ["First"]
   }
+
+  depends_on = [data.azapi_resource.backup_config]
 }

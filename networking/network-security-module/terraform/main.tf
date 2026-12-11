@@ -1,7 +1,7 @@
 terraform {
-  required_version = ">= 1.7.0"
+  required_version = ">= 1.11.0"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.58" }
+    azurerm = { source = "hashicorp/azurerm", version = "= 5.16.0" }
   }
 }
 
@@ -66,10 +66,14 @@ resource "azurerm_virtual_network" "main" {
   dynamic "subnet" {
     for_each = var.subnet_prefixes
     content {
-      name              = "${subnet.key}-subnet"
-      address_prefixes  = [subnet.value]
-      security_group    = azurerm_network_security_group.tier[subnet.key].id
-      service_endpoints = var.enable_service_endpoints ? local.service_endpoints[subnet.key] : []
+      name             = "${subnet.key}-subnet"
+      address_prefixes = [subnet.value]
+      security_group   = azurerm_network_security_group.tier[subnet.key].id
+
+      service_endpoint = [for service in local.service_endpoints[subnet.key] : {
+        service            = service
+        network_identifier = null
+      } if var.enable_service_endpoints]
     }
   }
 }

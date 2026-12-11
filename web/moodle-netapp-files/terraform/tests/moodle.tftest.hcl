@@ -23,6 +23,15 @@ variables {
 }
 run "paired_private_web_nodes" {
   command = plan
+  override_resource {
+    target          = azurerm_netapp_volume.data
+    override_during = plan
+    values          = { mount_target = [{ ip_address = "10.11.3.9", smb_server_fqdn = "" }] }
+  }
+  assert {
+    condition     = output.mount_source == "10.11.3.9:/moodledata"
+    error_message = "The Moodle nodes must mount the NFS volume by its single mount-target IP and existing export path."
+  }
   assert {
     condition = (
       length(azurerm_monitor_diagnostic_setting.mysql_metrics) == 0 &&

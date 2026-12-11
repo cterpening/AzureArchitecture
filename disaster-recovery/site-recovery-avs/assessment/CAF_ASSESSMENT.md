@@ -26,7 +26,7 @@
 ### ✅ Compliant
 - Full ASR fabric + container + mapping chain for VMware/AVS replication — complete replication topology
 - `SystemAssigned` MI on vault — secure credential-free vault operations
-- `soft_delete_enabled` on vault — accidental deletion recovery
+- Vault soft-delete verification — accidental deletion recovery
 - Dual-region resource group structure — primary and DR RGs correctly separated
 
 ### ❌ Gaps
@@ -39,7 +39,7 @@
 
 ### ✅ Compliant
 - `SystemAssigned` MI on vault — no stored credentials
-- `soft_delete_enabled` — backup data protected against deletion
+- Vault soft-delete verification — backup data protected against deletion
 - Dual-region RG structure — blast radius contained per region
 - ASR fabric chain — replication topology explicitly defined
 
@@ -68,7 +68,7 @@
 - Full ASR fabric + container + mapping chain — complete, testable replication topology
 - `SystemAssigned` MI — clean operational identity model
 - Dual-region RG structure — clear operational boundary between primary and DR
-- `soft_delete_enabled` — operational safety net for accidental deletion
+- Vault soft-delete verification — operational safety net for accidental deletion
 
 ### ❌ Gaps
 - **Critical:** Diagnostic setting reference `.main` — vault operational events not logged. **Fix `.main` → `.this`.**

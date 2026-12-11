@@ -6,7 +6,9 @@ Create a four-tier VNet in an existing resource group with a dedicated NSG on ev
 
 ## Terraform
 
-Use Terraform 1.7 or later and AzureRM 4.58.x or a compatible 4.x release. Configure the provider and its subscription ID in the calling root. For example, a root in the repository can use the following module block with an appropriate relative source path.
+Use Terraform 1.11.0 or later and AzureRM 5.16.0. Configure the provider and its subscription ID in the calling root. When upgrading from 4.x, save the state and lock file and review a refreshed plan. Check that all four inline subnet IDs, CIDRs, NSG bindings and service names match the deployment. The enabled profile has 4, 4, 3 and 1 service endpoints on the web, app, data and management subnets respectively. The disabled profile supplies an empty list on every subnet. [AzureRM VNet schema](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/virtual_network)
+
+A calling root can use this module block with a relative source path.
 
 ```hcl
 provider "azurerm" {

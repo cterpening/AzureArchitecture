@@ -2,16 +2,23 @@
 # Core workload resources
 # ---------------------------------------------------------------------------
 
-resource "azurerm_resource_group" "primary" {
-  name     = local.resource_group_name
-  location = var.location_primary
-  tags     = local.tags
+# Both old addresses named the same Azure group. Forget the duplicate without deleting the group.
+removed {
+  from = azurerm_resource_group.primary
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "azurerm_resource_group" "secondary" {
   name     = local.resource_group_name
   location = var.location_secondary
   tags     = local.tags
+
+  lifecycle {
+    # Resource group metadata location is immutable. Keep the existing group's location on adoption.
+    ignore_changes = [location]
+  }
 }
 
 resource "azurerm_recovery_services_vault" "asr" {
@@ -19,7 +26,6 @@ resource "azurerm_recovery_services_vault" "asr" {
   location            = var.location_secondary
   resource_group_name = azurerm_resource_group.secondary.name
   sku                 = "Standard"
-  soft_delete_enabled = true
   tags                = local.tags
 }
 
@@ -28,6 +34,8 @@ resource "azurerm_site_recovery_fabric" "primary" {
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.asr.name
   location            = var.location_primary
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_fabric" "secondary" {
@@ -35,6 +43,8 @@ resource "azurerm_site_recovery_fabric" "secondary" {
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.asr.name
   location            = var.location_secondary
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_protection_container" "primary" {
@@ -57,6 +67,8 @@ resource "azurerm_site_recovery_replication_policy" "policy" {
   recovery_vault_name                                  = azurerm_recovery_services_vault.asr.name
   recovery_point_retention_in_minutes                  = 1440 # 24 hours
   application_consistent_snapshot_frequency_in_minutes = 60
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_protection_container_mapping" "mapping" {
@@ -72,7 +84,7 @@ resource "azurerm_site_recovery_protection_container_mapping" "mapping" {
 resource "azurerm_virtual_network" "primary" {
   name                = "vnet-${local.prefix}-primary"
   location            = var.location_primary
-  resource_group_name = azurerm_resource_group.primary.name
+  resource_group_name = azurerm_resource_group.secondary.name
   address_space       = ["10.0.0.0/16"]
   tags                = local.tags
 }

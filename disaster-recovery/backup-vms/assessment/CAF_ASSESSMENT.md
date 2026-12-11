@@ -24,7 +24,7 @@
 ## Reliability
 
 ### ✅ Compliant
-- `soft_delete_enabled` on vault — accidental/malicious deletions are recoverable for 14 days
+- The vault checks its active soft-delete protection. Recovery uses the configured retention period.
 - Daily, weekly, and monthly retention tiers — multiple recovery points for varied RPO requirements
 - `SystemAssigned` managed identity — secure vault operations
 - CAF tags applied — resource attribution and lifecycle management
@@ -38,7 +38,7 @@
 ## Security
 
 ### ✅ Compliant
-- `soft_delete_enabled` — backup data protected against deletion for 14 days
+- Azure Backup preserves soft-deleted items for the configured retention period.
 - `SystemAssigned` MI — credential-free vault operations
 - CAF tags with DataClassification support
 
@@ -112,4 +112,4 @@ _Add a new row each time the assessment is updated. Do not edit previous rows._
 
 - The absence of `azurerm_backup_protected_vm` means this pattern deploys a vault with a policy but protects no VMs — it is functionally incomplete. This is likely the most impactful single fix.
 - The `.main` → `.this` reference bug is identical to the one in `backup-vault` — these patterns share a common origin and the same fix applies.
-- Soft delete is enabled but should be paired with immutability for production ransomware scenarios — soft delete can be disabled by a compromised admin; immutability cannot.
+- Azure Backup enforces soft delete in Azure public regions. Review vault immutability requirements separately before selecting an irreversible lock.

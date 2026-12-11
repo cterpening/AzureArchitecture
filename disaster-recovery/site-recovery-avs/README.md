@@ -8,13 +8,18 @@ Pattern #241 — Deploy Azure Site Recovery infrastructure (RSV, replication pol
 
 | Resource | Purpose |
 |---|---|
-| `azurerm_resource_group` (primary) | Primary region container |
-| `azurerm_resource_group` (secondary) | DR target region container |
+| `azurerm_resource_group.secondary` | Owns the recovery resources for both regions |
 | `azurerm_recovery_services_vault` | RSV in secondary region for ASR |
 | `azurerm_site_recovery_replication_policy` | VMware replication policy (24h retention, 1h app-consistent) |
 | `azurerm_site_recovery_fabric` × 2 | ASR fabric for primary and secondary regions |
 | `azurerm_site_recovery_protection_container` × 2 | Protection containers in each fabric |
 | `azurerm_site_recovery_protection_container_mapping` | Maps primary → secondary with replication policy |
+
+## Native Terraform vault protection
+
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
+Both Terraform variants keep a single owner for `rg-site-recovery-avs-<env>`. Before upgrading a deployed starter, compare both former resource-group bindings and confirm the vault and workspace regions. [State adoption for Site Recovery](../../devops/site-recovery/README.md#adopt-the-shared-resource-group)
 
 ## Usage
 

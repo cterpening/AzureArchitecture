@@ -1,5 +1,20 @@
 # Terraform provider compatibility review
 
+## December 11 remaining native migrations
+
+At `712f6195`, Terraform 1.13.5 ran the four candidate providers across all 283 native configurations. **279 validated and 277 passed their complete mock suites**, with 685 passing cases. The template validated and has no suite. Sixteen previous validation failures now pass, along with the five AKS suites that previously stopped before the registry assignment. [Per-root results and diagnostics](terraform-provider-compatibility.json)
+
+| Change | Verification and adoption |
+| --- | --- |
+| Defender for Cloud | Both subscription contacts keep the old default name `default1`, the recipient and existing notification flags. A synthetic 3.x contact kept its ARM ID on 5.16.0. Giving it another name requested replacement. Match the actual contact name and recipients in a refreshed plan. [Defender contact](../security/defender-for-cloud/README.md) · [Contact with phone](../security/microsoft-defender-for-cloud/README.md) |
+| Recovery Services | Seven starters retain nine vault declarations. AzureRM 5 removed the old soft-delete switch. An AzAPI read checks the effective vault policy before downstream protection setup. It accepts `Enabled` and `AlwaysON`. Fourteen mock plans and 28 mocked-state cases exercised the checks at their intended vault IDs. Existing installations need read access to the vault backup configuration. [Vault adoption and permissions](../devops/backup-recovery-vault/README.md) |
+| Portal dashboard and SAP | The dashboard uses the supported resource type. Adopt the existing ARM ID before upgrading. SAP retains OS disk deletion, its force-delete setting, both floating IPs and the HANA disk LUNs. The previous provider had already stopped using its graceful-shutdown switch. The old and new SAP plans contained the same 67 HA or 41 single-instance resource addresses. [Dashboard import](../devops/azure-dashboard/README.md#adopt-an-existing-dashboard) · [SAP on Azure](../industry/sap-on-azure/README.md) |
+| Private data and backup | Moodle reads its NFS mount IP from the volume's mount target. Redis/Cosmos keeps key authentication disabled and both private DNS links attached to the correct zones. The blob backup policy retains 30 days of operational retention. Review the mount, authentication, links and retention against existing state. [Moodle](../web/moodle-netapp-files/README.md) · [Redis/Cosmos](../database/event-driven-redis-cosmos/README.md) · [Blob backup](../disaster-recovery/backup-vault/README.md) |
+| Networking | The optional legacy NSG flow log retains its NSG ID, storage, version and Traffic Analytics settings. The subnet module preserves each tier's service endpoints and opt-out. Review existing flow logs and endpoint access on the actual network. [NAT egress](../networking/nat-gateway-secure-egress/README.md) · [Network security module](../networking/network-security-module/README.md) |
+| AKS registry access | Five full-graph test suites supply the missing Azure-generated kubelet identity in a disposable checkout. The production configurations still read the cluster's actual kubelet identity. All ten default and monitoring-off plans verified the principal, `AcrPull` role and registry scope. [Audit fixture](../scripts/README.md) |
+
+Four native configurations retain providers that expose their workload resource types. HPC Cache and Azure Orbital stay on 4.x. MariaDB and Lab Services stay on 3.x. Grafana + Prometheus validates on 5.16.0, but its Essential test requires the existing 4.76.0 pin. [Historical workload pins](#earlier-five-azurerm-migrations) · [Grafana tiers](../devops/grafana-prometheus/README.md)
+
 ## December 11 activity log alert migrations
 
 Five native Terraform activity log alerts now set `location = "global"` explicitly on AzureRM 5.16.0. AzureRM 3.117.1 supplied this location by default. The six mock plans passed at `0985a16f` with Terraform 1.11.0 and 1.13.5. Version 1.11.0 is the minimum for these starters because initialization parses their plan-time mock overrides. [Former provider default](https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/internal/services/monitor/monitor_activity_log_alert_resource.go#L63-L72) · [Terraform 1.11.0 release notes](https://github.com/hashicorp/terraform/releases/tag/v1.11.0)
@@ -12,7 +27,7 @@ Five native Terraform activity log alerts now set `location = "global"` explicit
 
 A provider plan with synthetic AzureRM 3.117.1 Advisor state preserved the alert ID, location, scope, criteria and action group on 5.16.0. Changing only the location to `westeurope` requested replacement. For each deployed alert, review a refreshed plan against its actual location, scope, criteria and action-group ID. Confirm delivery to the intended recipient in the target subscription. [AzureRM activity log alert schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/monitor_activity_log_alert.html.markdown)
 
-With the four candidate providers, **263 of 283 native roots validated** and **256 complete mock suites passed** (634 cases). The three migrated roots were rerun. The other 280 results were retained after verifying their input fingerprints, checker and provider versions. Twenty roots failed validation, six validated but failed their mock suites, and the template validated without a suite. [Per-root results](terraform-provider-compatibility.json)
+At `0985a16f`, **263 of 283 native roots validated** and **256 complete mock suites passed** (634 cases). The three migrated roots were rerun. The other 280 results were retained after verifying their input fingerprints, checker and provider versions. [Results for that revision](https://github.com/cterpening/AzureArchitecture/blob/dabdd510c736c48e046c758e4fbae238ab74c7a9/catalog/terraform-provider-compatibility.json)
 
 ## December 11 federated credential migrations
 

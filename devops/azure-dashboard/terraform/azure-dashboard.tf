@@ -8,7 +8,7 @@ resource "azurerm_resource_group" "main" {
   tags     = local.tags
 }
 
-resource "azurerm_dashboard" "main" {
+resource "azurerm_portal_dashboard" "main" {
   name                = "dash-ops-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location

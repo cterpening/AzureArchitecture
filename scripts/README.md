@@ -8,6 +8,8 @@ Use PowerShell 7 or Bash with Python 3, Terraform, and either the Bicep CLI or A
 
 The corresponding `validate-all.ps1` and `validate-all.sh` commands discover tracked starter entry points across categories, including single-language starters and nested custom folders. See the [starter checklist](../STARTER_VALIDATION.md) for the mock-plan and Bicep behavioral tests.
 
+For the five AKS starters that grant their generated kubelet identity registry access, run `python scripts/audit-terraform.py --root compute/aks-baseline --output audit.json` with Terraform 1.13.5 and python-hcl2 7.x. Substitute the other starter paths as needed. The audit validates the original configuration first. In its disposable mock checkout it supplies the missing kubelet output, keeps the dependency on the cluster, and checks the principal, AcrPull role and registry scope with monitoring on and off. Verifying an actual image pull requires the deployed cluster.
+
 ## Maintain starter monitoring
 
 Use `./scripts/caf-scan.ps1 -FailOnGap` to check the current Terraform starters. Choose a diagnostic target and categories for the deployed service, then run the starter's validation and mock plans. The [scope guide](diagnostic-setting-scopes.md) documents verified targets, resource-level exceptions and migration effects.

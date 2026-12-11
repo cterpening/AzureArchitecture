@@ -16,6 +16,10 @@ Azure Backup Vault is the newer backup infrastructure (distinct from Recovery Se
 | Backup Vault | `Microsoft.DataProtection/backupVaults` | Vault |
 | Blob Policy | `azurerm_data_protection_backup_policy_blob_storage` | Blob retention |
 
+## Upgrading native Terraform
+
+The native Terraform starter uses Terraform 1.11.0 or later and AzureRM 5.16.0. Its blob policy retains 30 days of operational backup in the source storage account. Set `ARM_SUBSCRIPTION_ID` for the target subscription. Before applying an upgrade, inspect a refreshed plan for the current vault ID, blob policy ID, 30-day operational rule, and any proposed replacement. Check the existing backup instances and available recovery points before changing a deployed policy. [Former retention argument](https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/website/docs/r/data_protection_backup_policy_blob_storage.html.markdown#arguments-reference) · [Provider upgrade steps](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ## References
 
 - [Azure Backup Vault overview](https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview)

@@ -37,12 +37,12 @@ resource "azurerm_private_dns_zone" "data" {
   tags                = local.tags
 }
 resource "azurerm_private_dns_zone_virtual_network_link" "link" {
-  for_each              = local.private_services
-  name                  = "cache-vnet"
-  resource_group_name   = local.rg
-  private_dns_zone_name = azurerm_private_dns_zone.data[each.key].name
-  virtual_network_id    = azurerm_virtual_network.main.id
-  tags                  = local.tags
+  for_each             = local.private_services
+  name                 = "cache-vnet"
+  private_dns_zone_id  = azurerm_private_dns_zone.data[each.key].id
+  registration_enabled = false
+  virtual_network_id   = azurerm_virtual_network.main.id
+  tags                 = local.tags
 }
 resource "azurerm_private_endpoint" "data" {
   for_each            = local.private_services

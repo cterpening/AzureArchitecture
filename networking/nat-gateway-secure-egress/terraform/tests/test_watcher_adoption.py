@@ -26,7 +26,7 @@ def main():
         (previous / "main.tf").write_text("""
 terraform {
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 3.0" }
+    azurerm = { source = "hashicorp/azurerm" }
   }
 }
 resource "azurerm_network_watcher" "main" {

@@ -40,9 +40,29 @@ Primary Region (eastus2)          Secondary Region (westus2)
 
 ## CAF Naming
 - Recovery Vault: `rsv-asr-<env>-asr`
-- Resource Groups: `rg-asr-<env>-primary` / `rg-asr-<env>-secondary`
+- Terraform resource group: `rg-site-recovery-<env>` owns the regional networks and recovery vault.
 - VNets: `vnet-asr-<env>-primary` / `vnet-asr-<env>-secondary`
 - Log Analytics: `law-asr-<env>-dr`
+
+## Native Terraform vault protection
+
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
+## Adopt the shared resource group
+
+Both Terraform variants manage the existing group at `azurerm_resource_group.secondary`. The group holds resources in both regions. The primary and secondary network locations remain independently configurable. Both legacy resource-group outputs return the same group name. The group keeps its deployed metadata location during adoption.
+
+Save a recoverable state backup, confirm the selected backend and subscription, and compare the IDs from `terraform state show azurerm_resource_group.primary`, `terraform state show azurerm_resource_group.secondary` and `az group show`.
+
+| Bindings before migration | Adoption |
+| --- | --- |
+| Both point to the same ARM ID | The saved plan should show the primary address being forgotten and the secondary address retaining the group. The shipped `removed` block sets `destroy = false`. |
+| Only the primary address owns the intended group | Run `terraform state mv azurerm_resource_group.primary azurerm_resource_group.secondary` in the existing state, then plan. |
+| Only the secondary address owns the group | Plan using the existing binding. |
+| The group exists without a binding | Import the existing ARM ID at `azurerm_resource_group.secondary` before planning. |
+| The addresses refer to different ARM IDs | Identify the owner of each customized group and its resources. Retain the primary group's ownership in the appropriate configuration before applying this consolidation. |
+
+Check the refreshed plan for group, network, vault, identity and workspace replacement. For a customized installation, match the actual regions and resource groups of existing child resources. The native and Azure Verified Modules variants have independent states. Apply the procedure within the variant that owns the resources. [Terraform resource removal without destruction](https://developer.hashicorp.com/terraform/language/state/remove)
 
 ## Deployment
 

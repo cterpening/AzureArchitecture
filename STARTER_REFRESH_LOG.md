@@ -326,6 +326,19 @@ A synthetic provider state check identified a potential credential replacement w
 ## December 11, 2026 — activity log alert locations
 
 At `0985a16f`, the five native alerts in Monitor Alerts, Service Health and Azure Advisor kept their former global locations on AzureRM 5.16.0. All six native mock plans passed on Terraform 1.11.0 and 1.13.5. The three native Bicep templates compiled. Across the six affected AVM variants, six Terraform mock plans and six Bicep comparisons passed. Existing deployments still need a refreshed plan and a delivery check. [Alert rules, state check and provider comparison](catalog/terraform-provider-review.md#december-11-activity-log-alert-migrations)
+
+## 2026-12-11 | Remaining Terraform provider migrations | Refreshed
+
+Sixteen native configurations now validate with the four candidate providers. Five AKS starters also exercise their full registry role assignment in both mock plans. The provider review records the resource and state checks for Defender, Recovery Services, SAP, portal dashboards, Moodle, Redis/Cosmos, blob backup and networking. [Migration and adoption notes](catalog/terraform-provider-review.md#december-11-remaining-native-migrations)
+
+At `712f6195`, all 283 roots passed formatting, initialization and validation on their selected providers. The 282 suites passed 697 cases, including two targeted suites. With the four candidate providers forced, 279 roots validated and 277 suites passed 685 cases. Four removed resource types and the Grafana Essential tier retain their tested pins. The reusable template has no suite. [Selected providers](catalog/terraform-audit.json) · [Candidate results](catalog/terraform-provider-compatibility.json)
+
+All 19 affected AVM Terraform checks and 19 AVM Bicep checks passed locally after formatting the backup vault variant. The CAF source scan passed for 497 native and AVM entries. Azure deployments, refreshed plans against existing resources and live service checks remain environment-specific.
+
+## 2026-12-11 | Site Recovery resource group ownership | Refreshed
+
+The native and AVM Terraform entry points for [Site Recovery](devops/site-recovery/README.md) and [AVS Site Recovery](disaster-recovery/site-recovery-avs/README.md) now keep a single state binding for the shared Azure resource group. At `143d6a35` all four roots passed formatting, initialization, validation and 12 full mock plans in total. Eight simulated upgrades kept the existing ARM ID and group location while forgetting the duplicate binding. The starter guides cover partial or customized state and the refreshed plan to review before applying in Azure. The change affects Terraform ownership only.
+
 ## 2026-12-11 | Six Architecture Center scenario mappings | Refreshed
 
 Six scenarios now have tested infrastructure in both Terraform and Bicep. Azure Data Explorer accepts IoT Hub telemetry into a typed table. Two Azure Files workflows cover AD DS and hybrid shares. Application Gateway sends backend traffic through Azure Firewall. An Azure NetApp Files companion covers cross-region enterprise shares. The Data Factory finance pipeline loads SQL data through Delta tables and publishes validated totals. The inventory now records 85 mapped scenarios and 121 open scenarios. [Article-level evidence](catalog/architecture-scenario-reviews.json)

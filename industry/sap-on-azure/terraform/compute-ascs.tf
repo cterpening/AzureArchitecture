@@ -71,7 +71,7 @@ resource "azurerm_lb_rule" "ascs" {
   frontend_ip_configuration_name = "ascs-frontend"
   backend_address_pool_ids       = [azurerm_lb_backend_address_pool.ascs[0].id]
   probe_id                       = azurerm_lb_probe.ascs[0].id
-  enable_floating_ip             = true
+  floating_ip_enabled            = true
   idle_timeout_in_minutes        = 30
 }
 

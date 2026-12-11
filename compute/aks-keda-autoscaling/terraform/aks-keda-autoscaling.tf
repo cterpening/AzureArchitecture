@@ -97,7 +97,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "workload" {
 resource "azurerm_role_assignment" "aks_acr_pull" {
   scope                = azurerm_container_registry.main.id
   role_definition_name = "AcrPull"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_servicebus_namespace" "main" {
@@ -125,7 +125,7 @@ resource "azurerm_servicebus_queue" "workload" {
 resource "azurerm_role_assignment" "aks_sb_receiver" {
   scope                = azurerm_servicebus_namespace.main.id
   role_definition_name = "Azure Service Bus Data Receiver"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_storage_account" "main" {
@@ -158,7 +158,7 @@ resource "azurerm_storage_container" "tasks" {
 resource "azurerm_role_assignment" "aks_storage_reader" {
   scope                = azurerm_storage_account.main.id
   role_definition_name = "Storage Blob Data Reader"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_key_vault" "main" {

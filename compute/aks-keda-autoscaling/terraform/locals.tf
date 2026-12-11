@@ -19,3 +19,7 @@ locals {
     DataClassification = "Internal"
   }, var.tags)
 }
+
+locals {
+  kubelet_identity = azurerm_kubernetes_cluster.main.kubelet_identity[0]
+}

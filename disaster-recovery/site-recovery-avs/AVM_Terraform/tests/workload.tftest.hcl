@@ -44,3 +44,17 @@ run "monitoring_off" {
     error_message = "Workspace creation must follow enable_monitoring."
   }
 }
+
+run "one_group_for_both_regions" {
+  command = plan
+  assert {
+    condition = (
+      azurerm_resource_group.secondary.name == "rg-site-recovery-avs-${var.environment}" &&
+      azurerm_site_recovery_fabric.primary.resource_group_name == azurerm_resource_group.secondary.name &&
+      azurerm_site_recovery_fabric.secondary.resource_group_name == azurerm_resource_group.secondary.name &&
+      azurerm_site_recovery_fabric.primary.location == var.location &&
+      azurerm_site_recovery_fabric.secondary.location == var.secondary_location
+    )
+    error_message = "Keep a single resource group owner and both regional workloads."
+  }
+}

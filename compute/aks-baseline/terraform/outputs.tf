@@ -52,12 +52,12 @@ output "cluster_identity_tenant_id" {
 
 output "kubelet_identity_object_id" {
   description = "Object ID of the kubelet managed identity"
-  value       = azurerm_kubernetes_cluster.aks.kubelet_identity[0].object_id
+  value       = local.kubelet_identity.object_id
 }
 
 output "kubelet_identity_client_id" {
   description = "Client ID of the kubelet managed identity"
-  value       = azurerm_kubernetes_cluster.aks.kubelet_identity[0].client_id
+  value       = local.kubelet_identity.client_id
 }
 
 output "node_resource_group" {

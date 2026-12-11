@@ -11,6 +11,29 @@ variables {
 }
 run "private_cache_and_feed" {
   command = plan
+  override_resource {
+    target          = azurerm_virtual_network.main
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-cache-test/providers/Microsoft.Network/virtualNetworks/cachetest-vnet" }
+  }
+  override_resource {
+    target          = azurerm_private_dns_zone.data["redis"]
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-cache-test/providers/Microsoft.Network/privateDnsZones/privatelink.redis.azure.net" }
+  }
+  override_resource {
+    target          = azurerm_private_dns_zone.data["cosmos"]
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-cache-test/providers/Microsoft.Network/privateDnsZones/privatelink.documents.azure.com" }
+  }
+  assert {
+    condition = alltrue([
+      for key, link in azurerm_private_dns_zone_virtual_network_link.link :
+      link.private_dns_zone_id == azurerm_private_dns_zone.data[key].id &&
+      link.virtual_network_id == azurerm_virtual_network.main.id && !link.registration_enabled
+    ])
+    error_message = "Keep the private zone IDs paired with their own VNet links for DNS resolution."
+  }
   assert {
     condition = (length(azurerm_monitor_diagnostic_setting.workload) == 4 &&
       one(azurerm_monitor_diagnostic_setting.workload["source"].enabled_log).category == "DataPlaneRequests" &&
@@ -28,7 +51,7 @@ run "private_cache_and_feed" {
     error_message = "Managed Redis must protect the persistent version fence and use private, Entra-authenticated TLS."
   }
   assert {
-    condition = (!azurerm_cosmosdb_account.source.public_network_access_enabled && azurerm_cosmosdb_account.source.local_authentication_disabled &&
+    condition = (!azurerm_cosmosdb_account.source.public_network_access_enabled && !azurerm_cosmosdb_account.source.local_authentication_enabled &&
       azurerm_cosmosdb_account.source.consistency_policy[0].consistency_level == "Strong" &&
       azurerm_cosmosdb_sql_container.containers["items"].partition_key_paths[0] == "/tenantId" &&
       azurerm_cosmosdb_sql_container.containers["leases"].partition_key_paths[0] == "/id" &&
