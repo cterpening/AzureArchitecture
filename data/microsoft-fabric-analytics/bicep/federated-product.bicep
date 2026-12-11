@@ -15,6 +15,7 @@ param producerGroupId string
 param publisherSubnetId string
 param workspaceResourceId string
 param warehouseIngest bool = false
+param recoveryArchive object?
 
 resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
@@ -67,6 +68,34 @@ resource audit 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 var delegator = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'db58b8e5-c6ad-4a2a-8342-4190687cbf4a')
 var reader = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
 var contributor = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
+
+resource checkpoints 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = if (recoveryArchive != null) {
+  parent: blobs
+  name: 'recovery-checkpoints'
+  properties: { publicAccess: 'None' }
+}
+
+resource retention 'Microsoft.Storage/storageAccounts/blobServices/containers/immutabilityPolicies@2023-05-01' = if (recoveryArchive != null) {
+  parent: checkpoints
+  name: 'default'
+  properties: { immutabilityPeriodSinceCreationInDays: recoveryArchive!.retentionDays }
+}
+
+resource checkpointWriter 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (recoveryArchive != null) {
+  scope: checkpoints
+  name: guid(checkpoints.id, contributor, recoveryArchive!.writerObjectId)
+  properties: {
+    principalId: toLower(recoveryArchive!.writerObjectId) == toLower(recoveryArchive!.readerObjectId) ? fail('Use separate archive writer and reader identities.') : recoveryArchive!.writerObjectId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: contributor
+  }
+}
+
+resource checkpointReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (recoveryArchive != null) {
+  scope: checkpoints
+  name: guid(checkpoints.id, reader, recoveryArchive!.readerObjectId)
+  properties: { principalId: recoveryArchive!.readerObjectId, principalType: 'ServicePrincipal', roleDefinitionId: reader }
+}
 
 resource warehouseLanding 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = if (warehouseIngest) {
   parent: blobs

@@ -38,6 +38,57 @@ variables {
   resource_suffix = "avm01"
 }
 
+run "protected_secondary_archive" {
+  command = plan
+  variables {
+    enable_monitoring = false
+    location          = "westus2"
+    federated_product = {
+      storage_account_name  = "meshproductexample"
+      workspace_id          = "00000000-0000-0000-0000-000000000011"
+      identity_principal_id = "00000000-0000-0000-0000-000000000022"
+      producer_group_id     = "00000000-0000-0000-0000-000000000033"
+      publisher_subnet_id   = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Network/virtualNetworks/test/subnets/publisher"
+      recovery_archive = {
+        writer_object_id = "00000000-0000-0000-0000-000000000055"
+        reader_object_id = "00000000-0000-0000-0000-000000000066"
+        retention_days   = 35
+      }
+    }
+  }
+  override_resource {
+    target          = azapi_resource.product
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample" }
+  }
+  override_resource {
+    target          = azapi_resource.published
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample/blobServices/default/containers/published" }
+  }
+  override_resource {
+    target          = azapi_resource.checkpoints
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample/blobServices/default/containers/recovery-checkpoints" }
+  }
+  assert {
+    condition = (
+      azapi_resource.checkpoints[0].body.properties.publicAccess == "None" &&
+      azapi_resource.checkpoint_retention[0].parent_id == azapi_resource.checkpoints[0].id &&
+      azapi_resource.checkpoint_retention[0].body.properties.immutabilityPeriodSinceCreationInDays == 35 &&
+      azurerm_role_assignment.checkpoint_writer[0].scope == azapi_resource.checkpoints[0].id &&
+      azurerm_role_assignment.checkpoint_writer[0].principal_id == var.federated_product.recovery_archive.writer_object_id &&
+      azurerm_role_assignment.checkpoint_writer[0].role_definition_name == "Storage Blob Data Contributor" &&
+      azurerm_role_assignment.checkpoint_reader[0].scope == azapi_resource.checkpoints[0].id &&
+      azurerm_role_assignment.checkpoint_reader[0].principal_id == var.federated_product.recovery_archive.reader_object_id &&
+      azurerm_role_assignment.checkpoint_reader[0].role_definition_name == "Storage Blob Data Reader" &&
+      output.recovery_contract.region == "westus2" &&
+      output.recovery_contract.archiveUrl == "https://meshproductexample.blob.core.windows.net/recovery-checkpoints"
+    )
+    error_message = "Require a private retained archive with separately scoped capture and recovery grants."
+  }
+}
+
 run "warehouse_ingest_permissions" {
   command = plan
   variables {
@@ -83,6 +134,10 @@ run "warehouse_ingest_permissions" {
 
 run "default_workload" {
   command = plan
+  assert {
+    condition     = output.recovery_contract == null && length(azapi_resource.checkpoints) == 0 && length(azapi_resource.checkpoint_retention) == 0 && length(azurerm_role_assignment.checkpoint_reader) == 0 && length(azurerm_role_assignment.checkpoint_writer) == 0
+    error_message = "Enable the recovery archive explicitly."
+  }
   assert {
     condition     = output.warehouse_contract == null && length(azapi_resource.warehouse_landing) == 0
     error_message = "Do not provision the warehouse staging container by default."

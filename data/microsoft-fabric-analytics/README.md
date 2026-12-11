@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 The [Fabric Warehouse scenario](warehouse/) stages a sales CSV in ADLS, loads it through the workspace identity, and reconciles product dimensions and order-line facts with independent source controls.
 
+The [regional warehouse recovery scenario](regional-recovery/) captures deployed SQL definitions and warehouse data in a second region. Its drill stops the primary, restores the approved watermark and measures elapsed time through the first verified report.
+
 The [enterprise BI scenario](enterprise-bi/) adds a Direct Lake semantic model and a Power BI report over those warehouse tables. Its DAX checks reconcile category totals and verify the sales lines visible to each reporting role.
 
 The [SQL-first warehouse medallion scenario](warehouse-medallion/) captures raw deliveries, validates source revisions and publishes carrier performance. Its development and production checks gate releases on schema compatibility and independent control totals.
