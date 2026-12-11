@@ -3,6 +3,8 @@ param environment string = 'dev'
 @description('Exact lowercase DNS names that workloads may reach over HTTPS. Omit wildcards, schemes, paths and ports.')
 param workloadHttpsHosts string[] = []
 param enableMonitoring bool = true
+@description('Create one dedicated NVIDIA T4 user node with AKS-installed drivers.')
+param enableGpuInference bool = false
 
 var prefix = 'aks-egress-${environment}'
 var nodePrefix = '10.61.1.0/24'
@@ -64,6 +66,15 @@ resource rules 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-05-
             fqdnTags: ['AzureKubernetesService']
             protocols: [{ protocolType: 'Http', port: 80 }, { protocolType: 'Https', port: 443 }]
           }
+          ...(enableGpuInference ? [
+            {
+              name: 'gpu-driver-https'
+              ruleType: 'ApplicationRule'
+              sourceAddresses: [nodePrefix]
+              targetFqdns: ['nvidia.github.io', 'us.download.nvidia.com', 'download.docker.com']
+              protocols: [{ protocolType: 'Https', port: 443 }]
+            }
+          ] : [])
           ...(empty(exactHosts) ? [] : [
             {
               name: 'workload-https'
@@ -211,6 +222,24 @@ resource cluster 'Microsoft.ContainerService/managedClusters@2025-02-01' = {
     }
   }
   dependsOn: [spokeToHub, rules, spokeRole, routeRole]
+}
+
+resource gpu 'Microsoft.ContainerService/managedClusters/agentPools@2025-08-01' = if (enableGpuInference) {
+  parent: cluster
+  name: 'gput4'
+  properties: {
+    count: 1
+    vmSize: 'Standard_NC4as_T4_v3'
+    type: 'VirtualMachineScaleSets'
+    mode: 'User'
+    osType: 'Linux'
+    osSKU: 'Ubuntu'
+    gpuProfile: { driver: 'Install' }
+    vnetSubnetID: '${spoke.id}/subnets/snet-aks'
+    nodeLabels: { accelerator: 'nvidia-gpu' }
+    nodeTaints: ['nvidia.com/gpu=true:NoSchedule']
+    tags: tags
+  }
 }
 
 resource workspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = if (enableMonitoring) {

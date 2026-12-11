@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Overview
 
+The [GPU inference example](../../compute/aks-baseline/firewall-egress/gpu-inference/README.md) uses the optional GPU pool's `accelerator=nvidia-gpu` label and `nvidia.com/gpu=true:NoSchedule` taint. Its standalone private-cluster profile includes a T4 pool, driver egress rules and a CUDA inference service.
+
 Deploys an AKS cluster integrated with **Azure AI Foundry** (Azure OpenAI + Azure AI Services) for running GenAI inference workloads on Kubernetes. The pattern supports CPU-based inference pods (calling Azure OpenAI endpoints via Workload Identity) and an optional GPU node pool for self-hosted model inference.
 
 **Source**: [Azure OpenAI chat baseline with AKS](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/azure-openai-baseline-landing-zone)

@@ -40,6 +40,12 @@ variable "enable_monitoring" {
   default     = true
 }
 
+variable "enable_gpu_inference" {
+  description = "Create one dedicated NVIDIA T4 user node with AKS-installed drivers."
+  type        = bool
+  default     = false
+}
+
 locals {
   prefix      = "aks-egress-${var.environment}"
   node_prefix = "10.61.1.0/24"
@@ -136,6 +142,18 @@ resource "azurerm_firewall_policy_rule_collection_group" "egress" {
       protocols {
         type = "Https"
         port = 443
+      }
+    }
+    dynamic "rule" {
+      for_each = var.enable_gpu_inference ? [1] : []
+      content {
+        name              = "gpu-driver-https"
+        source_addresses  = [local.node_prefix]
+        destination_fqdns = ["nvidia.github.io", "us.download.nvidia.com", "download.docker.com"]
+        protocols {
+          type = "Https"
+          port = 443
+        }
       }
     }
     dynamic "rule" {
@@ -256,6 +274,21 @@ resource "azurerm_log_analytics_workspace" "main" {
   sku                 = "PerGB2018"
   retention_in_days   = 30
   tags                = local.tags
+}
+
+resource "azurerm_kubernetes_cluster_node_pool" "inference" {
+  count                 = var.enable_gpu_inference ? 1 : 0
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.private.id
+  name                  = "gput4"
+  vm_size               = "Standard_NC4as_T4_v3"
+  mode                  = "User"
+  node_count            = 1
+  os_sku                = "Ubuntu"
+  gpu_driver            = "Install"
+  vnet_subnet_id        = azurerm_subnet.nodes.id
+  node_labels           = { accelerator = "nvidia-gpu" }
+  node_taints           = ["nvidia.com/gpu=true:NoSchedule"]
+  tags                  = local.tags
 }
 
 resource "azurerm_monitor_diagnostic_setting" "firewall" {

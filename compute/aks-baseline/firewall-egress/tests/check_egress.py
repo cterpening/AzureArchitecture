@@ -9,7 +9,7 @@ import tempfile
 STARTER = Path(__file__).resolve().parents[1]
 
 
-def verify(resources, hosts, monitoring):
+def verify(resources, hosts, monitoring, gpu_enabled):
     def by_type(kind):
         return [r for r in resources if r["type"].split("/")[-1] == kind]
 
@@ -24,6 +24,16 @@ def verify(resources, hosts, monitoring):
     node_prefix = nodes["properties"]["addressPrefix"]
     assert node_prefix == "10.61.1.0/24"
     assert props["agentPoolProfiles"][0]["vnetSubnetID"] == spoke["id"] + "/subnets/" + nodes["name"]
+    if gpu_enabled:
+        gpu, = by_type("agentPools")
+        assert gpu["id"] == cluster["id"] + "/agentPools/gput4"
+        pool = gpu["properties"]
+        assert (pool["vmSize"], pool["mode"], pool["count"]) == ("Standard_NC4as_T4_v3", "User", 1)
+        assert pool["gpuProfile"]["driver"] == "Install" and pool["osSKU"] == "Ubuntu"
+        assert pool["vnetSubnetID"] == props["agentPoolProfiles"][0]["vnetSubnetID"]
+        assert pool["nodeLabels"] == {"accelerator": "nvidia-gpu"} and pool["nodeTaints"] == ["nvidia.com/gpu=true:NoSchedule"]
+    else:
+        assert not by_type("agentPools")
     peers = by_type("virtualNetworkPeerings")
     assert {(p["id"].split("/virtualNetworkPeerings/")[0], p["properties"]["remoteVirtualNetwork"]["id"]) for p in peers} == {
         (hub["id"], spoke["id"]), (spoke["id"], hub["id"]),
@@ -56,7 +66,15 @@ def verify(resources, hosts, monitoring):
     collection, = group["properties"]["ruleCollections"]
     assert collection["action"]["type"] == "Allow"
     rules = {rule["name"]: rule for rule in collection["rules"]}
-    assert set(rules) == ({"aks-platform", "workload-https"} if hosts else {"aks-platform"})
+    expected_rules = {"aks-platform"}
+    if hosts:
+        expected_rules.add("workload-https")
+    if gpu_enabled:
+        expected_rules.add("gpu-driver-https")
+        driver = rules["gpu-driver-https"]
+        assert set(driver["targetFqdns"]) == {"nvidia.github.io", "us.download.nvidia.com", "download.docker.com"}
+        assert driver["protocols"] == [{"protocolType": "Https", "port": 443}]
+    assert set(rules) == expected_rules
     assert all(rule["ruleType"] == "ApplicationRule" and rule["sourceAddresses"] == [node_prefix] for rule in rules.values())
     platform = rules["aks-platform"]
     assert platform["fqdnTags"] == ["AzureKubernetesService"] and not platform.get("targetFqdns")
@@ -89,12 +107,14 @@ def main():
         subprocess.run([args.bicep, "build", str(STARTER / "bicep/main.bicep"), "--outfile", str(template)], check=True)
         command = [args.bicep, "snapshot", str(params), "--mode", "overwrite", "--location", "eastus2",
                    "--resource-group", "test", "--subscription-id", "00000000-0000-0000-0000-000000000001"]
-        for hosts, monitoring in [([], True), (["api.example.com"], False)]:
+        for hosts, monitoring, gpu in [([], True, False), (["api.example.com"], False, False), ([], True, True)]:
             values = "" if not hosts else "param workloadHttpsHosts = ['api.example.com']\nparam enableMonitoring = false\n"
+            if gpu:
+                values += "param enableGpuInference = true\n"
             params.write_text("using './template.json'\n" + values, encoding="utf-8")
             subprocess.run(command, check=True)
             predicted = json.loads((work / "egress.snapshot.json").read_text(encoding="utf-8-sig"))["predictedResources"]
-            verify(predicted, hosts, monitoring)
+            verify(predicted, hosts, monitoring, gpu)
         for invalid in ["*.example.com", "api..example.com", "Api.example.com"]:
             params.write_text(f"using './template.json'\nparam workloadHttpsHosts = ['{invalid}']\n", encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True)
