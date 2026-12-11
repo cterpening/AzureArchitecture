@@ -55,6 +55,24 @@ param enableMonitoring bool = true
 @description('Enable Azure Key Vault for secrets management')
 param enableKeyVault bool = true
 
+type dscCertificateReader = {
+  principalId: string
+  secretName: string
+}
+
+@description('Federated Azure DevOps service connection principal and its existing tenant certificate secret.')
+param m365CertificateReader dscCertificateReader?
+
+module m365Certificate './m365-dsc.bicep' = if (m365CertificateReader != null) {
+  name: 'm365-cert-${uniqueString(resourceGroup().id)}'
+  params: {
+    vaultName: enableKeyVault ? keyVault!.name : fail('The tenant configuration pipeline needs its environment Key Vault.')
+    readerId: m365CertificateReader!.principalId
+    secretName: m365CertificateReader!.secretName
+  }
+  dependsOn: [ keyVault ]
+}
+
 @description('Enable deployment slots for blue-green deployments')
 param enableDeploymentSlots bool = true
 

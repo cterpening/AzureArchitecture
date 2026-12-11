@@ -1,0 +1,39 @@
+parameters:
+  - {name: stage, type: string}
+  - {name: dependsOn, type: string}
+  - {name: environment, type: string}
+  - {name: serviceConnection, type: string}
+  - {name: variableGroup, type: string}
+  - {name: direction, type: string}
+stages:
+  - stage: ${{ parameters.stage }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    variables:
+      - group: ${{ parameters.variableGroup }}
+    jobs:
+      - deployment: ApplyTenantPolicy
+        environment: ${{ parameters.environment }}
+        pool:
+          name: M365-Disposable-Windows
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  clean: true
+                - download: current
+                  artifact: policy
+                - task: AzurePowerShell@5
+                  inputs:
+                    azureSubscription: ${{ parameters.serviceConnection }}
+                    ScriptType: FilePath
+                    ScriptPath: devops/cicd-pipeline-azure-devops/examples/m365-teams/Publish-Policy.ps1
+                    ScriptArguments: >-
+                      -ArtifactDirectory "$(Pipeline.Workspace)/policy"
+                      -Direction "${{ parameters.direction }}"
+                      -VaultName "$(vaultName)" -SecretName "$(certificateSecretName)"
+                      -ApplicationId "$(m365ApplicationId)" -TenantId "$(m365TenantId)"
+                      -CertificateThumbprint "$(certificateThumbprint)"
+                    azurePowerShellVersion: LatestVersion
+                    pwsh: false
