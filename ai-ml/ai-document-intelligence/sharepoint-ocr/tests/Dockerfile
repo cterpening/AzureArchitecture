@@ -1,0 +1,3 @@
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
+ENTRYPOINT ["tesseract", "stdin", "stdout", "-l", "eng", "--psm", "6"]
