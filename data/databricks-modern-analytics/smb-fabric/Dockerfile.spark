@@ -1,0 +1,10 @@
+FROM deltaio/delta-docker@sha256:af2cffa1db18363a3efc6f0adf42eb07f46c4d12b4cdbe2de7731f9a638aabb6
+ARG MAVEN=https://repo.maven.apache.org/maven2/io/delta
+RUN mkdir -p /tmp/smb-jars && cd /tmp/smb-jars \
+    && curl -fsSL "$MAVEN/delta-spark_4.1_2.13/4.3.0/delta-spark_4.1_2.13-4.3.0.jar" -o delta-spark.jar \
+    && curl -fsSL "$MAVEN/delta-storage/4.3.0/delta-storage-4.3.0.jar" -o delta-storage.jar \
+    && echo '35ae4164ee41bbfc8bdb52dcd3715ff4e1821a18c085e7a71a462e8e80e23ee5  delta-spark.jar' | sha256sum -c - \
+    && echo 'd765a7144289c292e256963f810c1a4b096a8c09bdb3b0370096393b6a02b3c5  delta-storage.jar' | sha256sum -c -
+COPY publish.py spark_check.py /tmp/smb/
+COPY fixtures /tmp/smb/fixtures
+ENTRYPOINT ["/opt/spark/bin/spark-submit","--master","local[2]","--driver-memory","2g","--jars","/tmp/smb-jars/delta-spark.jar,/tmp/smb-jars/delta-storage.jar","/tmp/smb/spark_check.py"]

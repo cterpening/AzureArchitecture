@@ -1,0 +1,7 @@
+order_id,revision,business_day,channel,net_cents,status
+A1,1,2026-05-01,shop,1200,paid
+A1,2,2026-05-01,shop,1350,paid
+A1,2,2026-05-01,shop,1350,paid
+A2,1,2026-05-01,shop,500,paid
+A2,2,2026-05-01,shop,500,void
+A3,1,2026-05-02,shop,2000,paid
