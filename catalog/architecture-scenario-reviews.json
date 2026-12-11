@@ -1951,12 +1951,30 @@
     },
     "aac-12546588-d518-a5ce-83e5-b07c3c2e7c4d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-global-http-ingress",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/front-door-private-link"
       ],
-      "assessment": "The private origin configuration does not deploy the complete mission-critical global HTTP ingress and redundant deployment stamps.",
-      "next_step": "Place two independently deployable origin stamps behind the global ingress. Verify health-based removal, recovered traffic and session behavior."
+      "assessment": "Two independently deployed regional resource groups each own a private stateless app and an autoscaling HTTPS WAF gateway. Front Door Premium and nested Traffic Manager profiles provide edge, canary and gateway-only ingress. Private endpoint approval, live TLS and WAF rules, DNS convergence and regional capacity require an Azure environment.",
+      "verified_implementation": {
+        "catalog_id": "networking-front-door-private-link",
+        "terraform": [
+          "networking/front-door-private-link/mission-critical-http/regional/terraform/main.tf",
+          "networking/front-door-private-link/mission-critical-http/global/terraform/main.tf"
+        ],
+        "bicep": [
+          "networking/front-door-private-link/mission-critical-http/regional/bicep/main.bicep",
+          "networking/front-door-private-link/mission-critical-http/global/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "01a4e2a5da7ef47ed1c425f8de3d267f4a7be2f5",
+        "terraform_test": "networking/front-door-private-link/mission-critical-http/global/terraform/tests/ingress.tftest.hcl",
+        "bicep_test": "networking/front-door-private-link/mission-critical-http/tests/check_ingress.py",
+        "local_checks": "Six native mock plans exercised the regional and global entry points. Five positive and two negative Bicep snapshots checked the deployment graphs. Two real HTTP origins demonstrated readiness failure and restoration with a retained client cookie.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fdf95a78-b354-11c7-de36-2bc0787c930c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-internet-inbound-outbound",
