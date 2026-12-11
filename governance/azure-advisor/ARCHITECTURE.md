@@ -12,7 +12,7 @@ Azure Advisor (built-in)
 Activity Log
        │
        ▼
-Activity Log Alert ──▶ Action Group ──▶ Email / Webhook
+Activity Log Alert ──▶ Action Group ──▶ Email
 ```
 
 ## Recommendation Categories
@@ -27,9 +27,9 @@ Activity Log Alert ──▶ Action Group ──▶ Email / Webhook
 
 ## Key Design Decisions
 
-1. **Activity Log Alert** on `category=Recommendation` — fires for all Advisor items
-2. **Action Group** routes to email; extend with webhook/PagerDuty for production
-3. **Log Analytics** stores alert history for trend analysis
+1. The global **Activity Log alert** matches all `Recommendation` events in the starter's resource group.
+2. The **action group** sends each matching alert to the configured email receiver.
+3. The native Terraform starter provisions a **Log Analytics workspace**. Storing subscription Activity Log events there requires a separate export.
 
 ## Security
 
