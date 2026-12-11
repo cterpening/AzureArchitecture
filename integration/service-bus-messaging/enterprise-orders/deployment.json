@@ -1,0 +1,193 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "config": {
+      "type": "object"
+    },
+    "namespaceName": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "apiDocument": {
+      "type": "object"
+    },
+    "policy": {
+      "type": "string"
+    },
+    "workflow": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "sendUrl": "[format('https://{0}.servicebus.windows.net/orders/messages', parameters('namespaceName'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.EventGrid/topics",
+      "apiVersion": "2022-06-15",
+      "name": "[parameters('config').eventTopicName]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "inputSchema": "EventGridSchema",
+        "disableLocalAuth": true
+      }
+    },
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2019-05-01",
+      "name": "[parameters('config').workflowName]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "state": "Enabled",
+        "definition": "[parameters('workflow')]",
+        "parameters": {
+          "peekUrl": {
+            "value": "[concat(variables('sendUrl'), '/head?timeout=2')]"
+          },
+          "backendUrl": {
+            "value": "[parameters('config').backendUrl]"
+          },
+          "backendAudience": {
+            "value": "[parameters('config').backendAudience]"
+          },
+          "eventUrl": {
+            "value": "[reference(resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName),'2022-06-15').endpoint]"
+          },
+          "orderSchema": {
+            "value": "[parameters('apiDocument').components.schemas.Order]"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName)]"
+      ]
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('config').apimName, '/enterprise-orders')]",
+      "properties": {
+        "format": "openapi+json",
+        "value": "[string(parameters('apiDocument'))]",
+        "displayName": "Enterprise orders",
+        "path": "enterprise",
+        "protocols": [
+          "https"
+        ],
+        "subscriptionRequired": true
+      }
+    },
+    {
+      "type": "Microsoft.ApiManagement/service/apis/policies",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(parameters('config').apimName, '/enterprise-orders/policy')]",
+      "properties": {
+        "format": "rawxml",
+        "value": "[replace(parameters('policy'), '__SEND_URL__', variables('sendUrl'))]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.ApiManagement/service/apis', parameters('config').apimName, 'enterprise-orders')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'orders'),resourceId('Microsoft.ApiManagement/service', parameters('config').apimName),'69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+      "scope": "[format('Microsoft.ServiceBus/namespaces/{0}/queues/{1}', parameters('namespaceName'), 'orders')]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+        "principalType": "ServicePrincipal",
+        "principalId": "[reference(resourceId('Microsoft.ApiManagement/service', parameters('config').apimName), '2024-05-01', 'Full').identity.principalId]"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'orders'),resourceId('Microsoft.Logic/workflows', parameters('config').workflowName),'4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0')]",
+      "scope": "[format('Microsoft.ServiceBus/namespaces/{0}/queues/{1}', parameters('namespaceName'), 'orders')]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','4f6d3b9b-027b-4f4c-9142-0e5a2a2247e0')]",
+        "principalType": "ServicePrincipal",
+        "principalId": "[reference(resourceId('Microsoft.Logic/workflows', parameters('config').workflowName), '2019-05-01','Full').identity.principalId]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Logic/workflows', parameters('config').workflowName)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName),resourceId('Microsoft.Logic/workflows', parameters('config').workflowName),'d5a91429-5739-47e2-a06b-3470a27159e7')]",
+      "scope": "[format('Microsoft.EventGrid/topics/{0}', parameters('config').eventTopicName)]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','d5a91429-5739-47e2-a06b-3470a27159e7')]",
+        "principalType": "ServicePrincipal",
+        "principalId": "[reference(resourceId('Microsoft.Logic/workflows', parameters('config').workflowName), '2019-05-01','Full').identity.principalId]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Logic/workflows', parameters('config').workflowName)]",
+        "[resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'notifications'),resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName),'69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+      "scope": "[format('Microsoft.ServiceBus/namespaces/{0}/queues/{1}', parameters('namespaceName'), 'notifications')]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','69a216fc-b8fb-44d8-bc22-1f3c2cd27a39')]",
+        "principalType": "ServicePrincipal",
+        "principalId": "[reference(resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName), '2022-06-15','Full').identity.principalId]"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName)]"
+      ]
+    },
+    {
+      "type": "Microsoft.EventGrid/topics/eventSubscriptions",
+      "apiVersion": "2022-06-15",
+      "name": "[concat(parameters('config').eventTopicName, '/completed-orders')]",
+      "properties": {
+        "deliveryWithResourceIdentity": {
+          "identity": {
+            "type": "SystemAssigned"
+          },
+          "destination": {
+            "endpointType": "ServiceBusQueue",
+            "properties": {
+              "resourceId": "[resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'notifications')]"
+            }
+          }
+        },
+        "filter": {
+          "includedEventTypes": [
+            "Enterprise.OrderCompleted"
+          ]
+        },
+        "eventDeliverySchema": "EventGridSchema",
+        "retryPolicy": {
+          "maxDeliveryAttempts": 30,
+          "eventTimeToLiveInMinutes": 1440
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName)]",
+        "[extensionResourceId(resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'notifications'),'Microsoft.Authorization/roleAssignments',guid(resourceId('Microsoft.ServiceBus/namespaces/queues', parameters('namespaceName'), 'notifications'),resourceId('Microsoft.EventGrid/topics', parameters('config').eventTopicName),'69a216fc-b8fb-44d8-bc22-1f3c2cd27a39'))]"
+      ]
+    }
+  ]
+}

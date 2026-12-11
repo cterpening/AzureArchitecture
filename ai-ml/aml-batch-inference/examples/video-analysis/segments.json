@@ -1,0 +1,6 @@
+[
+  {"id":"start","start_ms":0,"end_ms":180},
+  {"id":"gap","start_ms":180,"end_ms":250},
+  {"id":"restart","start_ms":250,"end_ms":400},
+  {"id":"steady","start_ms":400,"end_ms":500}
+]

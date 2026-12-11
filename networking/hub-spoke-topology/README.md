@@ -5,6 +5,8 @@ This implementation provides a reusable hub-spoke network topology for Azure bas
 
 ## Choose a starter
 
+All four entry points support an optional [spoke-to-spoke connection](SPOKE_CONNECTIVITY.md). Connect a named pair directly, or send their traffic through Azure Firewall with a directional HTTPS rule.
+
 Choose one row below for your deployment. Start with the native Terraform or Bicep folder if you want to read the resource declarations directly. The Azure Verified Modules (AVM) folders build the same topology with reusable modules. The two Terraform configurations manage their own resource group and use different state addresses for the virtual networks and subnets. For a side-by-side trial, give the AVM variant its own state and a dedicated resource group.
 
 | Implementation | Run from | Local verification |

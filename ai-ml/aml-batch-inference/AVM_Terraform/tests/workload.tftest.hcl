@@ -57,3 +57,20 @@ run "monitoring_disabled" {
     error_message = "The ml_main module must preserve the starter workload configuration."
   }
 }
+
+run "video_analysis_stores" {
+  command = plan
+  variables {
+    enable_video_analysis = true
+  }
+  assert {
+    condition = (
+      toset(keys(azurerm_machine_learning_datastore_datalake_gen2.forecast)) == toset(["videosource", "videoresults"]) &&
+      azurerm_storage_container.forecast["videosource"].container_access_type == "private" &&
+      azurerm_storage_container.forecast["videoresults"].container_access_type == "private" &&
+      azurerm_role_assignment.forecast_compute["videosource"].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.forecast_compute["videoresults"].role_definition_name == "Storage Blob Data Contributor"
+    )
+    error_message = "The batch cluster must read private videos and write predictions to a separate results store."
+  }
+}

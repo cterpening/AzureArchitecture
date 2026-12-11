@@ -1,0 +1,254 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "peekUrl": {
+      "type": "String"
+    },
+    "backendUrl": {
+      "type": "String"
+    },
+    "backendAudience": {
+      "type": "String"
+    },
+    "eventUrl": {
+      "type": "String"
+    },
+    "orderSchema": {
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "Poll": {
+      "type": "Recurrence",
+      "recurrence": {
+        "frequency": "Minute",
+        "interval": 1
+      },
+      "runtimeConfiguration": {
+        "concurrency": {
+          "runs": 1
+        }
+      }
+    }
+  },
+  "actions": {
+    "Peek_order": {
+      "type": "Http",
+      "inputs": {
+        "method": "POST",
+        "uri": "@parameters('peekUrl')",
+        "authentication": {
+          "type": "ManagedServiceIdentity",
+          "audience": "https://servicebus.azure.net/"
+        },
+        "retryPolicy": {
+          "type": "none"
+        }
+      },
+      "runAfter": {},
+      "operationOptions": "DisableAsyncPattern"
+    },
+    "When_locked": {
+      "type": "If",
+      "expression": {
+        "equals": [
+          "@outputs('Peek_order')['statusCode']",
+          201
+        ]
+      },
+      "runAfter": {
+        "Peek_order": [
+          "Succeeded"
+        ]
+      },
+      "actions": {
+        "Process_order": {
+          "type": "Scope",
+          "actions": {
+            "Validate_order": {
+              "type": "ParseJson",
+              "runAfter": {},
+              "inputs": {
+                "content": "@body('Peek_order')",
+                "schema": "@parameters('orderSchema')"
+              }
+            },
+            "Apply_order": {
+              "type": "Http",
+              "inputs": {
+                "method": "PUT",
+                "uri": "@parameters('backendUrl')",
+                "authentication": {
+                  "type": "ManagedServiceIdentity",
+                  "audience": "@parameters('backendAudience')"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "headers": {
+                  "Content-Type": "application/json",
+                  "Idempotency-Key": "@body('Validate_order')['orderId']"
+                },
+                "body": "@body('Validate_order')"
+              },
+              "runAfter": {
+                "Validate_order": [
+                  "Succeeded"
+                ]
+              },
+              "operationOptions": "DisableAsyncPattern"
+            },
+            "Validate_receipt": {
+              "type": "ParseJson",
+              "runAfter": {
+                "Apply_order": [
+                  "Succeeded"
+                ]
+              },
+              "inputs": {
+                "content": {
+                  "status": "@outputs('Apply_order')['statusCode']",
+                  "receipt": "@body('Apply_order')"
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "receipt"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        200,
+                        201
+                      ]
+                    },
+                    "receipt": {
+                      "type": "object",
+                      "required": [
+                        "orderId",
+                        "receiptId",
+                        "completedAt"
+                      ],
+                      "properties": {
+                        "orderId": {
+                          "enum": [
+                            "@body('Validate_order')['orderId']"
+                          ]
+                        },
+                        "receiptId": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "completedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Publish_completion": {
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "@parameters('eventUrl')",
+                "authentication": {
+                  "type": "ManagedServiceIdentity",
+                  "audience": "https://eventgrid.azure.net/"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                },
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": [
+                  {
+                    "id": "@body('Validate_order')['orderId']",
+                    "subject": "@concat('orders/', body('Validate_order')['orderId'])",
+                    "eventType": "Enterprise.OrderCompleted",
+                    "eventTime": "@body('Validate_receipt')['receipt']['completedAt']",
+                    "dataVersion": "1.0",
+                    "data": "@body('Validate_receipt')['receipt']"
+                  }
+                ]
+              },
+              "runAfter": {
+                "Validate_receipt": [
+                  "Succeeded"
+                ]
+              },
+              "operationOptions": "DisableAsyncPattern"
+            },
+            "Complete_order": {
+              "type": "Http",
+              "inputs": {
+                "method": "DELETE",
+                "uri": "@outputs('Peek_order')['headers']['Location']",
+                "authentication": {
+                  "type": "ManagedServiceIdentity",
+                  "audience": "https://servicebus.azure.net/"
+                },
+                "retryPolicy": {
+                  "type": "none"
+                }
+              },
+              "runAfter": {
+                "Publish_completion": [
+                  "Succeeded"
+                ]
+              },
+              "operationOptions": "DisableAsyncPattern"
+            }
+          },
+          "runAfter": {}
+        },
+        "Abandon_order": {
+          "type": "Http",
+          "inputs": {
+            "method": "PUT",
+            "uri": "@outputs('Peek_order')['headers']['Location']",
+            "authentication": {
+              "type": "ManagedServiceIdentity",
+              "audience": "https://servicebus.azure.net/"
+            },
+            "retryPolicy": {
+              "type": "none"
+            }
+          },
+          "runAfter": {
+            "Process_order": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "operationOptions": "DisableAsyncPattern"
+        },
+        "Report_failure": {
+          "type": "Terminate",
+          "runAfter": {
+            "Abandon_order": [
+              "Succeeded",
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "OrderProcessingFailed",
+              "message": "The message was not completed. Inspect the workflow and the orders dead-letter queue."
+            }
+          }
+        }
+      },
+      "else": {
+        "actions": {}
+      }
+    }
+  }
+}

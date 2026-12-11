@@ -22,6 +22,19 @@ param sharedServicesSubnetPrefix string = '10.0.10.0/24'
 @description('Deploy Azure Firewall in the hub')
 param enableFirewall bool = true
 
+@description('Optional object with source and destination spoke names and mode direct or firewall.')
+param spokeConnection object = {}
+
+var spokeNames = map(spokes, s => s.name)
+var spokeByName = toObject(spokes, s => s.name)
+var knownPair = contains(spokeNames, spokeConnection.?source) && contains(spokeNames, spokeConnection.?destination) && spokeConnection.?source != spokeConnection.?destination
+var validMode = spokeConnection.?mode == 'direct' || (spokeConnection.?mode == 'firewall' && enableFirewall)
+var connectionMode = empty(spokeConnection) ? 'none' : (knownPair && validMode ? string(spokeConnection.mode) : fail('Select two distinct existing spokes and mode direct or firewall. Firewall mode requires enableFirewall.'))
+var peers = connectionMode == 'none' ? {} : {
+  '${spokeConnection.source}': spokeByName[spokeConnection.destination]
+  '${spokeConnection.destination}': spokeByName[spokeConnection.source]
+}
+
 @description('Azure Firewall name')
 param firewallName string = 'afw-hub-prod'
 
@@ -154,6 +167,22 @@ resource firewall 'Microsoft.Network/azureFirewalls@2023-05-01' = if (enableFire
   zones: firewallZones
   tags: tags
   properties: {
+    ...(connectionMode == 'firewall' ? {
+      networkRuleCollections: [{
+        name: 'inter-spoke-https'
+        properties: {
+          priority: 200
+          action: { type: 'Allow' }
+          rules: [{
+            name: 'workload-https'
+            sourceAddresses: [spokeByName[spokeConnection.source].subnetPrefix]
+            destinationAddresses: [spokeByName[spokeConnection.destination].subnetPrefix]
+            destinationPorts: ['443']
+            protocols: ['TCP']
+          }]
+        }
+      }]
+    } : {})
     sku: {
       name: 'AZFW_VNet'
       tier: firewallSkuTier
@@ -222,6 +251,14 @@ resource spokeRouteTables 'Microsoft.Network/routeTables@2023-05-01' = [for spok
           nextHopIpAddress: firewall!.properties.ipConfigurations[0].properties.privateIPAddress
         }
       }
+      ...(connectionMode == 'firewall' && contains(peers, spoke.name) ? [{
+        name: 'inspect-to-${peers[spoke.name].name}'
+        properties: {
+          addressPrefix: peers[spoke.name].addressSpace
+          nextHopType: 'VirtualAppliance'
+          nextHopIpAddress: firewall!.properties.ipConfigurations[0].properties.privateIPAddress
+        }
+      }] : [])
     ]
   }
 }]
@@ -253,6 +290,17 @@ resource spokeToHubPeerings 'Microsoft.Network/virtualNetworks/virtualNetworkPee
     useRemoteGateways: allowGatewayTransitToSpokes
   }
 }]
+
+module direct '../direct-peering.bicep' = if (connectionMode == 'direct') {
+  name: 'direct-${uniqueString(deployment().name)}'
+  params: {
+    sourceVnetName: spokeByName[spokeConnection.source].vnetName
+    targetVnetName: spokeByName[spokeConnection.destination].vnetName
+    sourceSpokeName: spokeConnection.source
+    targetSpokeName: spokeConnection.destination
+  }
+  dependsOn: [hubToSpokePeerings, spokeToHubPeerings]
+}
 
 resource resourceGroupLock 'Microsoft.Authorization/locks@2020-05-01' = if (enableResourceLock) {
   name: 'lock-network-topology'

@@ -91,7 +91,9 @@ def main():
     args = ap.parse_args()
     sample = json.loads((ROOT / "parameters.example.json").read_text(encoding="utf-8-sig"))
     with tempfile.TemporaryDirectory(prefix="hub-spoke-bicep-") as tmp:
-        d = Path(tmp)
+        d = Path(tmp) / "bicep"
+        d.mkdir()
+        shutil.copyfile(ROOT.parent / "direct-peering.bicep", d.parent / "direct-peering.bicep")
         shutil.copyfile(ROOT / "main.bicep", d / "main.bicep")
         template = d / "main.json"
         cli(args.bicep, "build", d / "main.bicep", "--no-restore", "--outfile", template)

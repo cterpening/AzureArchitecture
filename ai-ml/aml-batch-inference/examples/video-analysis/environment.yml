@@ -1,0 +1,9 @@
+name: video-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - av==19.0.2
+      - Pillow==13.0.0

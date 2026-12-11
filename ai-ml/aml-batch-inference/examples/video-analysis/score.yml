@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+display_name: score-video-segments
+experiment_name: video-analysis
+code: .
+compute: azureml:cpu-batch-amlbatch
+environment:
+  image: mcr.microsoft.com/azureml/curated/sklearn-1.5@sha256:27a81b7a71fccc912422036ed60d9817e0b468d0436d3b28defb56376840af10
+  conda_file: environment.yml
+identity:
+  type: managed
+command: >-
+  python video_analysis.py score --video "${{inputs.video}}" --segments "${{inputs.segments}}"
+  --model "${{inputs.model}}" --output "${{outputs.analysis}}"
+inputs:
+  model:
+    type: custom_model
+    path: azureml:line-status-rgb:1
+    mode: download
+  video:
+    type: uri_file
+    path: azureml://datastores/videosource/paths/demo/clip.mkv
+    mode: download
+  segments:
+    type: uri_file
+    path: azureml://datastores/videosource/paths/demo/segments.json
+    mode: download
+outputs:
+  analysis:
+    type: uri_folder
+    mode: upload
+    path: azureml://datastores/videoresults/paths/${{name}}/analysis/

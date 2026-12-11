@@ -26,6 +26,7 @@ def load(path):
 
 def compile_starter(binary, source, directory):
     directory.mkdir()
+    shutil.copyfile(source.parent / "direct-peering.bicep", directory.parent / "direct-peering.bicep")
     for bicep in source.glob("*.bicep"):
         shutil.copyfile(bicep, directory / bicep.name)
     main = directory / "main.bicep"
@@ -71,6 +72,50 @@ def network_contract(snapshot_result):
     return normalized
 
 
+def check_spoke_path(result, mode, spokes):
+    resources = result["predictedResources"]
+    source, target, isolated = spokes
+
+    def kind(suffix):
+        return [r for r in resources if r["type"].endswith("/" + suffix)]
+
+    edges = {(
+        r["id"].split("/virtualNetworks/")[-1].split("/")[0],
+        r["properties"]["remoteVirtualNetwork"]["id"].split("/")[-1],
+    ) for r in kind("virtualNetworkPeerings")}
+    pair = {(source["vnetName"], target["vnetName"]), (target["vnetName"], source["vnetName"])}
+    direct = {edge for edge in edges if all(name in {s["vnetName"] for s in spokes} for name in edge)}
+    assert direct == (pair if mode == "direct" else set())
+    if mode == "direct":
+        assert all(not r["properties"]["allowForwardedTraffic"] for r in kind("virtualNetworkPeerings")
+                   if "/direct-to-" in r["id"])
+    firewall, = kind("azureFirewalls")
+    tables = {r["name"]: r for r in kind("routeTables")}
+    contract = network_contract(result)
+    for spoke, remote in [(source, target), (target, source), (isolated, None)]:
+        table = tables[spoke["vnetName"] + "-rt"]
+        subnet = contract[(SUBNET, spoke["vnetName"] + "/" + spoke["subnetName"])]
+        assert subnet["routeTable"]["id"] == table["id"]
+        assert not table["properties"]["disableBgpRoutePropagation"]
+        routes = [r["properties"] for r in table["properties"]["routes"]]
+        destinations = {"0.0.0.0/0"}
+        if mode == "firewall" and remote:
+            destinations.add(remote["addressSpace"])
+        assert {r["addressPrefix"] for r in routes} == destinations
+        assert all(r["nextHopType"] == "VirtualAppliance" and firewall["id"] in r["nextHopIpAddress"] for r in routes)
+    collections = firewall["properties"].get("networkRuleCollections", [])
+    if mode == "firewall":
+        collection, = collections
+        assert collection["properties"]["action"]["type"] == "Allow"
+        rule, = collection["properties"]["rules"]
+        assert rule == {
+            "name": "workload-https", "sourceAddresses": [source["subnetPrefix"]],
+            "destinationAddresses": [target["subnetPrefix"]], "destinationPorts": ["443"], "protocols": ["TCP"],
+        }
+    else:
+        assert not collections
+
+
 def check_modules(original, avm):
     original_defaults = {k: v["defaultValue"] for k, v in original["parameters"].items()}
     avm_defaults = {k: v["defaultValue"] for k, v in avm["parameters"].items()}
@@ -113,8 +158,14 @@ def main():
         base = compile_starter(args.bicep, ORIGINAL, base_dir)
         avm = compile_starter(args.bicep, VARIANT, avm_dir)
         check_modules(base, avm)
-        for label, values, telemetry in (("defaults", {}, False), ("shipped sample", sample, False),
-                                         ("custom spoke, firewall off, telemetry on", custom, True)):
+        spokes = sample["spokes"] + [dict(name="isolated", vnetName="spoke-isolated", addressSpace="10.63.0.0/16",
+                                          subnetName="workload", subnetPrefix="10.63.1.0/24", tags={})]
+        scenarios = [("defaults", {}, False), ("shipped sample", sample, False),
+                     ("custom spoke, firewall off, telemetry on", custom, True)]
+        for mode in ("direct", "firewall"):
+            pair = dict(source=spokes[0]["name"], destination=spokes[1]["name"], mode=mode)
+            scenarios.append((mode, dict(sample, spokes=spokes, spokeConnection=pair), False))
+        for label, values, telemetry in scenarios:
             original_snapshot = snapshot(args.bicep, base_dir, values)
             avm_values = dict(values, enableAvmTelemetry=True) if telemetry else values
             avm_snapshot = snapshot(args.bicep, avm_dir, avm_values)
@@ -123,6 +174,9 @@ def main():
             for key in expected:
                 assert actual[key] == expected[key], f"{label}: {key} differs: {actual[key]} versus {expected[key]}"
             assert original_snapshot["outputs"] == avm_snapshot["outputs"], f"{label}: output values differ"
+            if "spokeConnection" in values:
+                check_spoke_path(original_snapshot, label, spokes)
+                check_spoke_path(avm_snapshot, label, spokes)
             assert not any(k[0].lower() in {"microsoft.insights/diagnosticsettings", "microsoft.operationalinsights/workspaces"}
                            for k in actual), f"{label}: workload monitoring was enabled"
             print(f"{label}: {len(actual)} resources and all six outputs matched the original")

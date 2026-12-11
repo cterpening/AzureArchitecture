@@ -17,6 +17,17 @@ param logRetentionDays int = 30
 @allowed(['Standard', 'Premium'])
 param serviceBusSku string = 'Standard'
 
+type enterpriseOrderTarget = {
+  apimName: string
+  eventTopicName: string
+  workflowName: string
+  backendUrl: string
+  backendAudience: string
+}
+
+@description('Existing API Management gateway and idempotent order fulfilment API for the optional message workflow.')
+param enterpriseOrders enterpriseOrderTarget?
+
 var suffix = resourceSuffix != '' ? resourceSuffix : uniqueString(resourceGroup().id)
 var shortSuffix = take(suffix, 6)
 var sbName = 'sb-${projectName}-${environment}-${shortSuffix}'
@@ -141,6 +152,20 @@ resource sbDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview
       }
     ]
   }
+}
+
+module orderFlow '../enterprise-orders/deployment.json' = if (enterpriseOrders != null) {
+  name: 'enterprise-orders'
+  params: {
+    config: enterpriseOrders!
+    location: location
+    tags: commonTags
+    namespaceName: sbName
+    workflow: loadJsonContent('../enterprise-orders/workflow.json')
+    apiDocument: loadJsonContent('../enterprise-orders/api.json')
+    policy: loadTextContent('../enterprise-orders/gateway.xml')
+  }
+  dependsOn: [ordersQueue, notificationsQueue]
 }
 
 output serviceBusEndpoint string = sbNamespace.properties.serviceBusEndpoint
