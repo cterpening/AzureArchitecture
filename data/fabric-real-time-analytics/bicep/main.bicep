@@ -1,5 +1,12 @@
 @description('Azure region for all resources')
 param location string = resourceGroup().location
+
+type retailSourceSettings = {
+  namespaceName: string
+  producerId: string
+}
+@description('Dedicated Service Bus namespace and sender identity for optional Fabric retail inventory.')
+param retailServiceBus retailSourceSettings?
 param environment string = 'dev'
 param workload string = 'fabric-rta'
 param owner string = 'platform-team'
@@ -143,6 +150,16 @@ resource fabricCapacity 'Microsoft.Fabric/capacities@2023-11-01' = {
     administration: {
       members: capacityAdministrators
     }
+  }
+}
+
+module retailBus 'retail-service-bus.bicep' = if (retailServiceBus != null) {
+  name: 'retail-service-bus'
+  params: {
+    namespaceName: retailServiceBus!.namespaceName
+    producerId: retailServiceBus!.producerId
+    location: location
+    tags: tags
   }
 }
 

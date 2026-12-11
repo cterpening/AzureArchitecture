@@ -1,0 +1,6 @@
+RetailInventoryRaw
+| where isnotempty(EventId) and isnotempty(StoreId) and isnotempty(Sku) and isnotnull(Delta) and isnotnull(OccurredAt)
+| distinct EventId, StoreId, Sku, Delta, OccurredAt
+| summarize Variants=count(), StoreId=take_any(StoreId), Sku=take_any(Sku), Delta=take_any(Delta), OccurredAt=take_any(OccurredAt) by EventId
+| where Variants == 1
+| project EventId, StoreId, Sku, Delta, OccurredAt
