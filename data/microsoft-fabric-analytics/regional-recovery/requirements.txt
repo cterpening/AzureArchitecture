@@ -1,0 +1,2 @@
+-r ../warehouse/requirements.txt
+azure-storage-blob==12.26.0

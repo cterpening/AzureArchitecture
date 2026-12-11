@@ -1,0 +1,4 @@
+azure-identity==1.27.1
+azure-kusto-data==6.0.6
+azure-servicebus==7.15.0
+requests>=2.32,<3

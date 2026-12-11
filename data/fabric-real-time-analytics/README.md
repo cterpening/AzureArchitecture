@@ -10,6 +10,8 @@ Real-time analytics pipeline using Microsoft Fabric, Azure Event Hubs for stream
 
 For playback instrumentation, Eventstream routing, Eventhouse KQL, dashboard tiles and alerting, see the [media observability guide](MEDIA_OBSERVABILITY.md).
 
+For a Service Bus topic routed through Fabric Eventstream to replay-safe inventory queries, see the [retail inventory deployment and drill](retail/README.md).
+
 ## Architecture
 
 ```

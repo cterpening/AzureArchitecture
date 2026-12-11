@@ -73,3 +73,29 @@ run "reject_unpinned_oracle_image" {
   }
   expect_failures = [var.oracle_target]
 }
+
+
+run "exadata_on_delegated_client_subnet" {
+  command = plan
+  variables {
+    exadata_target = jsondecode(file("../oracle/exadata.example.json"))
+  }
+  assert {
+    condition = (
+      jsondecode(azurerm_resource_group_template_deployment.exadata_target[0].template_content).resources[0].type == "Oracle.Database/cloudVmClusters" &&
+      jsondecode(azurerm_resource_group_template_deployment.exadata_target[0].parameters_content).cluster.value.subnetId == var.exadata_target.subnetId &&
+      jsondecode(azurerm_resource_group_template_deployment.exadata_target[0].parameters_content).cluster.value.licenseModel == "BringYourOwnLicense"
+    )
+    error_message = "The cluster should bind the supplied client network and explicit licensing choice."
+  }
+}
+
+run "reject_mismatched_exadata_network" {
+  command = plan
+  variables {
+    exadata_target = merge(jsondecode(file("../oracle/exadata.example.json")), {
+      subnetId = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-ora/providers/Microsoft.Network/virtualNetworks/other/subnets/ora-client"
+    })
+  }
+  expect_failures = [var.exadata_target]
+}

@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 118,
+      "catalog_mapped": 124,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 88
+      "planned": 82
     },
     "catalog_status": {
       "custom": 152,
@@ -1980,21 +1980,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-bb83b09d-45a0-06ca-2816-851910cce57a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "A capacity and companion storage do not implement regional recovery of the data platform landing zone and workloads.",
-        "next_step": "Recover a synthetic dataset and its processing configuration into a second-region profile. Record recovery time, latest consistent watermark and duplicate counts."
+        "assessment": "Customer-managed recovery captures warehouse data and deployed SQL modules into a private archive in a second region. An independently approved ticket selects the recovery point. Fabric capacity, Azure identity and retention enforcement, production timing and consumer cutover require an authorized environment.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/regional-recovery.tf",
+            "data/microsoft-fabric-analytics/regional-recovery/checkpoint.py"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/regional-recovery/checkpoint.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "4f44853ba31fc5e6efea63943f7595415714233c",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/regional-recovery/check_archive.py",
+          "local_checks": "Two independent TDS instances and Azurite exercised a stopped primary and recovery into a standby. The approved snapshot preserved four facts, 5,750 cents and the customized reporting view. The drill measured 7.2843 seconds from outage initiation through a verified query. Replay produced zero duplicates. A partial snapshot, corrupted configuration and divergent target were rejected.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-overview",
@@ -2473,21 +2494,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-78da4041-7d2e-b142-6071-19890dd75164",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/dataops-mdw",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The capacity and storage are present. The Fabric medallion warehouse and its DataOps pipelines are absent.",
-        "next_step": "Promote versioned Fabric warehouse changes through two environments and run a data-quality gate. Reject an incompatible schema change before publication."
+        "assessment": "The governed Fabric Warehouse source supports a versioned bronze, silver and gold SQL release. A separate Azure DevOps pipeline binds release qualification to the SQL digest and targets distinct development and production environments. Hosted orchestration, Fabric COPY, OneLake and service identity need tenant validation.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/warehouse.tf",
+            "data/microsoft-fabric-analytics/warehouse-medallion/promote.py"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/warehouse-medallion/azure-pipelines.yml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d88cabec9d4497727f1cd9408d01f95ed9db7b9e",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+          "local_checks": "Two independent TDS environments ran the transformations. The test qualified the release in development, then exercised production, replay, rejected schema change, rollback, malformed input and stale-pipeline rejection. Four production shipments included two on-time deliveries and 27 late minutes.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/event-driven-cache-updates-azure-managed-redis-cosmos-db",
@@ -2806,19 +2848,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-migrate"
+      ],
       "id": "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Exadata or Oracle Database@Azure migration implementation was located.",
-        "next_step": "Run the release-specific ZDM evaluation from the Oracle migration rehearsal. On an authorized Exadata target repeat the application transaction and compare schema, totals and interruption time against the restored test source."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "hybrid/azure-migrate"
+        ],
+        "assessment": "The profile binds an Oracle Database@Azure VM cluster to existing Exadata infrastructure and a delegated subnet. A ZDM 26.1 logical offline evaluation helper checks the job and response file. Live evaluation, licensed target database creation, actual application interruption and rollback require the migration owner.",
+        "verified_implementation": {
+          "catalog_id": "azure-migrate",
+          "terraform": [
+            "hybrid/azure-migrate/terraform/exadata.tf",
+            "hybrid/azure-migrate/oracle/check_evaluation.py"
+          ],
+          "bicep": [
+            "hybrid/azure-migrate/bicep/main.bicep",
+            "hybrid/azure-migrate/oracle/exadata.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "312d9e8b62217e9ab6a6a7d43c4cdc450af25c5b",
+          "terraform_test": "hybrid/azure-migrate/terraform/tests/project.tftest.hcl",
+          "bicep_test": "hybrid/azure-migrate/oracle/check_cluster.py",
+          "local_checks": "Selected and candidate Terraform suites passed. Three Bicep graphs checked baseline, cluster configuration and a mismatched subnet. ZDM query fixtures exercised job type, phase, status and response-file mismatches. Real Oracle Database Free Data Pump exported and restored two tables into a different schema, matched five column definitions and four key-column entries, recovered 13,005 cents and verified a new 375-cent transaction after reconnect.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
@@ -5968,21 +6033,41 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "industry-connected-factory-iiot"
+      ],
       "id": "aac-e46dc6e9-8c88-e7af-6a67-9a3c0976f99a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/iot-industrial-solution-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "industry/connected-factory-iiot"
         ],
-        "assessment": "Connected-factory Azure resources are related. The end-to-end industrial edge, connectivity and data architecture is broader than this starter.",
-        "next_step": "Connect a synthetic industrial data source through an edge gateway to the cloud pipeline. Verify offline buffering, replay order and measurements after reconnect."
+        "assessment": "An edge worker reads OPC UA, durably buffers during disconnection, then forwards over Kafka to a cloud archive with ordered deduplication. Target OPC UA trust, Event Hubs identity and Container Apps execution require the operator environment.",
+        "verified_implementation": {
+          "catalog_id": "industry-connected-factory-iiot",
+          "terraform": [
+            "industry/connected-factory-iiot/terraform/edge-telemetry.tf",
+            "industry/connected-factory-iiot/edge/telemetry.py"
+          ],
+          "bicep": [
+            "industry/connected-factory-iiot/bicep/edge-telemetry.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "2ffca7d60efe7d8cf11cd4d19f69433284a65d43",
+          "terraform_test": "industry/connected-factory-iiot/terraform/tests/edge-telemetry.tftest.hcl",
+          "bicep_test": "industry/connected-factory-iiot/edge/tests/validate.py",
+          "local_checks": "Two Terraform plans, two configured Bicep snapshots and standard AVM parity passed. A signed and encrypted OPC UA service generated three measurements while disconnected. On restart Kafka delivered sequences 1, 1, 2, 3 and Azurite archived three ordered observations.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
@@ -8145,26 +8230,45 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-private-endpoint-hub"
+      ],
       "id": "aac-67d3ee06-3a31-f15d-050a-6dc615b3f54d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/cross-tenant-secure-access-private-endpoints",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/private-endpoint-hub"
         ],
-        "assessment": "The private endpoint hub does not establish resource approval and DNS across two independent Entra tenants.",
+        "assessment": "A consuming tenant requests a manual private endpoint for an independently owned App Service. The provider validates the site and group before approval. Platform approval, DNS propagation and Azure TLS require two authorized tenants.",
         "upstream_example": {
           "url": "https://github.com/Azure/Secure-Cross-Tenant-Azure-App-Access-with-Private-Endpoints/blob/1dea1924347be5341048b931b44f862ea184b6cb/deploy/consumer.bicep",
           "scope": "Consumer-side private endpoint deployment for cross-tenant access.",
           "reviewed_on": "2026-12-09"
         },
-        "next_step": "Separate provider and consumer deployment inputs. Test manual connection approval, consumer-side private DNS and denied access before approval."
+        "verified_implementation": {
+          "catalog_id": "networking-private-endpoint-hub",
+          "terraform": [
+            "networking/private-endpoint-hub/cross-tenant-app/terraform/main.tf"
+          ],
+          "bicep": [
+            "networking/private-endpoint-hub/cross-tenant-app/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b773bd97e0ba5886a89ee10e8eba00fbc48e3b79",
+          "terraform_test": "networking/private-endpoint-hub/cross-tenant-app/terraform/tests/connection.tftest.hcl",
+          "bicep_test": "networking/private-endpoint-hub/cross-tenant-app/tests/check_connection.py",
+          "local_checks": "Ten Terraform plans and evaluated tenant templates exercised distinct tenant and subscription bindings. Six approval-state cases and three local DNS/TLS paths covered pending, approved, public and revoked access, including a stale DNS response.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/internet-protocol-version-4-exhaustion",
@@ -10108,21 +10212,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-fabric-real-time-analytics"
+      ],
       "id": "aac-b311fd7a-d21c-959a-885a-903d9bbea286",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-service-bus",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/fabric-real-time-analytics"
         ],
-        "assessment": "The Fabric starter uses Event Hubs. It does not deploy the Service Bus-to-Fabric production flow in this article.",
-        "next_step": "Ingest a Service Bus message into Fabric using the source connector or consumer described in the article. Verify retained event identity and redelivery behavior."
+        "assessment": "A retail Service Bus topic and subscription feed a Fabric Eventstream and Kusto inventory projection. Registering the SAS connection in the hosted workspace and measuring delivery latency require the Fabric operator.",
+        "verified_implementation": {
+          "catalog_id": "data-fabric-real-time-analytics",
+          "terraform": [
+            "data/fabric-real-time-analytics/terraform/retail-service-bus.tf",
+            "data/fabric-real-time-analytics/retail/inventory.py"
+          ],
+          "bicep": [
+            "data/fabric-real-time-analytics/bicep/retail-service-bus.bicep",
+            "data/fabric-real-time-analytics/retail/effective.kql"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c8a26609504a52ba14f9155f3ba80f20c9f84040",
+          "terraform_test": "data/fabric-real-time-analytics/terraform/tests/media.tftest.hcl",
+          "bicep_test": "data/fabric-real-time-analytics/retail/test_infrastructure.py",
+          "local_checks": "The Service Bus emulator redelivered an abandoned AMQP message. Microsoft Kusto processed six deliveries, excluded a conflicting movement identifier and counted two effective movements for a net inventory change of five. Native and AVM templates exercised configured and default paths.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",

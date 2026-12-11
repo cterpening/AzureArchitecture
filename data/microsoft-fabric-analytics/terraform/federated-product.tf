@@ -38,6 +38,11 @@ variable "federated_product" {
     producer_group_id     = string
     publisher_subnet_id   = string
     warehouse_ingest      = optional(bool, false)
+    recovery_archive = optional(object({
+      writer_object_id = string
+      reader_object_id = string
+      retention_days   = number
+    }))
   })
   default = null
   validation {
@@ -49,6 +54,16 @@ variable "federated_product" {
       can(regex("(?i)^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft.Network/virtualNetworks/[^/]+/subnets/[^/]+$", var.federated_product.publisher_subnet_id))
     )
     error_message = "Provide the product storage name, distinct workspace, identity and group GUIDs, and the publisher subnet resource ID."
+  }
+  validation {
+    condition = try(var.federated_product.recovery_archive, null) == null ? true : (
+      lower(var.federated_product.recovery_archive.writer_object_id) != lower(var.federated_product.recovery_archive.reader_object_id) &&
+      alltrue([for id in [var.federated_product.recovery_archive.writer_object_id, var.federated_product.recovery_archive.reader_object_id] :
+      can(regex("(?i)^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", id))]) &&
+      floor(var.federated_product.recovery_archive.retention_days) == var.federated_product.recovery_archive.retention_days &&
+      var.federated_product.recovery_archive.retention_days >= 1 && var.federated_product.recovery_archive.retention_days <= 146000
+    )
+    error_message = "Supply distinct checkpoint workload identity GUIDs and a valid whole-day retention period."
   }
 }
 

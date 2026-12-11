@@ -1,0 +1,20 @@
+services:
+  development:
+    extends:
+      file: ../warehouse/compose.yaml
+      service: sql
+  production:
+    extends:
+      file: ../warehouse/compose.yaml
+      service: sql
+  verify:
+    build: ../warehouse
+    command: ["python","/scenario/warehouse-medallion/verify.py"]
+    depends_on:
+      development: {condition: service_healthy}
+      production: {condition: service_healthy}
+    volumes:
+      - .:/scenario/warehouse-medallion:ro
+      - ../warehouse:/scenario/warehouse:ro
+    environment:
+      FIXTURE_SQL_PASSWORD: "${FIXTURE_SQL_PASSWORD:?Set a disposable test password}"

@@ -1,7 +1,42 @@
 mock_provider "azurerm" {}
 
+run "retail_inventory" {
+  command = plan
+  variables {
+    retail_service_bus = {
+      namespace_name = "sb-retail-demo"
+      producer_id    = "00000000-0000-0000-0000-000000000023"
+    }
+  }
+  override_resource {
+    target          = azurerm_servicebus_topic.retail[0]
+    override_during = plan
+    values = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000010/resourceGroups/demo/providers/Microsoft.ServiceBus/namespaces/sb-retail-demo/topics/retail-events"
+    }
+  }
+  assert {
+    condition = (azurerm_servicebus_namespace.retail[0].sku == "Standard" &&
+      azurerm_servicebus_topic.retail[0].name == "retail-events" &&
+      azurerm_servicebus_subscription.retail[0].name == "fabric-inventory" &&
+      azurerm_servicebus_subscription.retail[0].topic_id == azurerm_servicebus_topic.retail[0].id &&
+      azurerm_servicebus_subscription.retail[0].dead_lettering_on_message_expiration &&
+      azurerm_servicebus_namespace_authorization_rule.fabric_listen[0].listen &&
+      !azurerm_servicebus_namespace_authorization_rule.fabric_listen[0].send &&
+      !azurerm_servicebus_namespace_authorization_rule.fabric_listen[0].manage &&
+      azurerm_role_assignment.retail_sender[0].scope == azurerm_servicebus_topic.retail[0].id &&
+      azurerm_role_assignment.retail_sender[0].principal_id == var.retail_service_bus.producer_id &&
+    azurerm_role_assignment.retail_sender[0].role_definition_name == "Azure Service Bus Data Sender")
+    error_message = "Inventory needs an isolated subscription, listen-only Fabric credentials and a topic-scoped sender."
+  }
+}
+
 run "baseline" {
   command = plan
+  assert {
+    condition     = length(azurerm_servicebus_namespace.retail) == 0
+    error_message = "Retail ingestion is opt-in."
+  }
   assert {
     condition = (length(azurerm_eventhub_consumer_group.media) == 0 &&
       length(azurerm_role_assignment.media_sender) == 0 && length(azurerm_role_assignment.media_receiver) == 0 &&

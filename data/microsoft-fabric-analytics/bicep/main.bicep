@@ -33,6 +33,13 @@ type productConfig = {
   producerGroupId: string
   publisherSubnetId: string
   warehouseIngest: bool?
+  recoveryArchive: {
+    writerObjectId: string
+    readerObjectId: string
+    @minValue(1)
+    @maxValue(146000)
+    retentionDays: int
+  }?
 }
 
 @description('Optional governed ADLS product and authorized Fabric workspace in this tenant.')
@@ -140,6 +147,7 @@ module product 'federated-product.bicep' = if (federatedProduct != null) {
     producerGroupId: federatedProduct!.producerGroupId
     publisherSubnetId: federatedProduct!.publisherSubnetId
     warehouseIngest: federatedProduct!.?warehouseIngest ?? false
+    recoveryArchive: federatedProduct!.?recoveryArchive
     workspaceResourceId: logAnalytics.id
     location: location
     tags: commonTags
@@ -153,6 +161,12 @@ output shortcutContract object = federatedProduct != null ? {
   storageAccountName: federatedProduct!.storageAccountName
 } : {}
 output fabricCapacityId string = deployFabricCapacity ? fabricCapacity.id : ''
+output recoveryContract object = federatedProduct.?recoveryArchive != null ? {
+  region: location
+  workspaceId: federatedProduct!.workspaceId
+  identityPrincipalId: federatedProduct!.identityPrincipalId
+  archiveUrl: 'https://${federatedProduct!.storageAccountName}.blob.${az.environment().suffixes.storage}/recovery-checkpoints'
+} : {}
 output warehouseContract object = (federatedProduct.?warehouseIngest ?? false) ? {
   workspaceId: federatedProduct!.workspaceId
   identityPrincipalId: federatedProduct!.identityPrincipalId
