@@ -390,9 +390,26 @@ resource batchAccount 'Microsoft.Batch/batchAccounts@2024-02-01' = {
 }
 
 // Batch Pool
+@description('Configure a Linux Batch identity and private input and control containers for fixed-record reconciliation.')
+param enableMainframeBatch bool = false
+
+var ledgerIdentityName = 'id-ledger-${projectName}-${environment}'
+module ledgerAccess './ledger-access.bicep' = if (enableMainframeBatch) {
+  name: 'ledger-access'
+  params: {
+    storageName: storageAccount.name
+    identityName: toLower(osType) == 'linux' ? ledgerIdentityName : fail('Use a Linux Batch pool for reconciliation.')
+    location: location
+    tags: commonTags
+  }
+}
 resource batchPool 'Microsoft.Batch/batchAccounts/pools@2024-02-01' = {
   parent: batchAccount
   name: poolName
+  identity: enableMainframeBatch ? {
+    type: 'UserAssigned'
+    userAssignedIdentities: { '${resourceId('Microsoft.ManagedIdentity/userAssignedIdentities', ledgerIdentityName)}': {} }
+  } : null
   properties: {
     vmSize: vmSize
     deploymentConfiguration: {
@@ -427,6 +444,7 @@ resource batchPool 'Microsoft.Batch/batchAccounts/pools@2024-02-01' = {
       }
     } : null
   }
+  dependsOn: [ledgerAccess]
 }
 
 // Diagnostic Settings for Batch Account
@@ -479,6 +497,13 @@ resource storageDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
 
 // Outputs
 output batchAccountId string = batchAccount.id
+output mainframeBatch object? = enableMainframeBatch ? {
+  pool: batchPool.name
+  identity_id: ledgerAccess!.outputs.identityId
+  client_id: ledgerAccess!.outputs.clientId
+  input_url: '${storageAccount.properties.primaryEndpoints.blob}ledger-input'
+  control_url: '${storageAccount.properties.primaryEndpoints.blob}ledger-control'
+} : null
 output batchAccountName string = batchAccount.name
 output batchAccountEndpoint string = batchAccount.properties.accountEndpoint
 output batchPoolId string = batchPool.id

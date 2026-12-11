@@ -352,12 +352,31 @@
     },
     "aac-8866b26b-b0e7-494e-48cf-491db44b3aeb": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "compute/functions-flex-consumption",
         "ai-ml/multimodal-vision-language"
       ],
-      "assessment": "Image-capable model infrastructure does not deploy the image processing application and its orchestration.",
-      "next_step": "Submit a test image, persist its processing result and replay the same upload. Verify a deterministic result and a recoverable processing failure."
+      "assessment": "A BlobCreated event queues a pinned image revision for a Functions worker, which submits the image to Content Understanding and persists the classification in Cosmos DB. Live inference, managed identity and Event Grid delivery require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "compute-functions-flex-consumption",
+        "terraform": [
+          "compute/functions-flex-consumption/terraform/content.tf",
+          "compute/functions-flex-consumption/examples/content-processing/app/processing.py"
+        ],
+        "bicep": [
+          "compute/functions-flex-consumption/bicep/main.bicep",
+          "compute/functions-flex-consumption/examples/content-processing/deployment.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "5653acacdad0123c6e0fc321f8a7846b5e9676a6",
+        "terraform_test": "compute/functions-flex-consumption/terraform/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "compute/functions-flex-consumption/examples/content-processing/tests/validate.py",
+        "local_checks": "Seven Terraform plans and configured native and AVM Bicep graphs passed. Azurite Blob and Queue and a Cosmos DB emulator exercised PNG processing with a local HTTP inference fixture, HTTP 503 retry without resubmission, replay of a completed revision, an obsolete ETag and invalid content.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-7cdfbee6-00a3-2863-8c57-42eca6e754e8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
@@ -443,12 +462,30 @@
     },
     "aac-fd191850-4b7e-5d96-1989-dcc1871ca9c5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/databricks-delta-lake"
       ],
-      "assessment": "The lakehouse configuration does not orchestrate the training, tracking and deployment of machine learning workloads.",
-      "next_step": "Track a reproducible training run, register its artifact and compare a promoted model with the prior version using held-out data."
+      "assessment": "A three-task Databricks job trains a candidate, evaluates it against the registered champion and scores with the promoted Unity Catalog model. Workspace identity, Unity Catalog grants, distributed Delta I/O and online serving require a target workspace.",
+      "verified_implementation": {
+        "catalog_id": "data-databricks-delta-lake",
+        "terraform": [
+          "data/databricks-delta-lake/terraform/mlops.tf",
+          "data/databricks-delta-lake/mlops/model_workflow.py"
+        ],
+        "bicep": [
+          "data/databricks-delta-lake/bicep/main.bicep",
+          "data/databricks-delta-lake/mlops/job.example.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d2a0bc22271995e6fb3566bdba417fc6b9e77111",
+        "terraform_test": "data/databricks-delta-lake/terraform/tests/taxi-job.tftest.hcl",
+        "bicep_test": "data/databricks-delta-lake/bicep/tests/validate.py",
+        "local_checks": "Native and AVM Terraform each passed three plans. Both Bicep variants passed three job registration scenarios. A local MLflow registry and scikit-learn exercised promotion, rejection, retry and scoring of 40 shipments with the retained model.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-224ebd0f-aadf-8285-f9e2-7c8130c0cbc5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
@@ -821,12 +858,30 @@
     },
     "aac-c55f4eba-7057-a500-a770-2e20d0dda242": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/apim-api-scenario",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "web/api-management-developer-portal"
       ],
-      "assessment": "An API gateway or developer portal alone does not deploy the travel company's legacy web application modernization flow.",
-      "next_step": "Expose a legacy travel operation through a versioned API. Verify transformation of a representative booking, rejected input and a back-end failure."
+      "assessment": "A versioned API Management operation validates a JSON travel booking, calls a SOAP back end and translates its response. The gateway deployment, managed identity authorization and production legacy connectivity require a deployed environment.",
+      "verified_implementation": {
+        "catalog_id": "azure-apim-developer-portal",
+        "terraform": [
+          "web/api-management-developer-portal/terraform/travel.tf",
+          "web/api-management-developer-portal/travel/deployment.json"
+        ],
+        "bicep": [
+          "web/api-management-developer-portal/bicep/main.bicep",
+          "web/api-management-developer-portal/travel/policy.xml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "b5520a1ed9cb6182a71f46d8762cef46c38a2b4f",
+        "terraform_test": "web/api-management-developer-portal/terraform/tests/travel.tftest.hcl",
+        "bicep_test": "web/api-management-developer-portal/travel/tests/validate.py",
+        "local_checks": "Six native and AVM Terraform plans, two configured Bicep snapshots and standard AVM parity passed. A loopback gateway compiled the shipped policy expressions, completed a valid booking, rejected four malformed requests and an unknown version, and returned 502 for four independent upstream failures.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ae921d2e-18ae-0073-1103-8ecdc81ebb0d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/deploy-ibm-maximo-application-suite",
@@ -1567,10 +1622,30 @@
     },
     "aac-b34aeac4-a5d6-4e30-9cc6-8294001eb9c4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located.",
-      "next_step": "Choose a batch job with known inputs, outputs and restart points. Reproduce its results on the target and test interruption before the next checkpoint."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "compute/batch-processing-azure-batch"
+      ],
+      "assessment": "An Azure Batch worker reconciles fixed-length CP037 ledger records into a Blob-backed checkpoint and result, using a pool identity with container-scoped roles. Production JES and copybook equivalence and execution on hosted Batch require the case owner's source system and Azure environment.",
+      "verified_implementation": {
+        "catalog_id": "compute-batch-processing-azure-batch",
+        "terraform": [
+          "compute/batch-processing-azure-batch/terraform/mainframe-batch.tf",
+          "compute/batch-processing-azure-batch/mainframe-batch/reconcile.py"
+        ],
+        "bicep": [
+          "compute/batch-processing-azure-batch/bicep/ledger-access.bicep",
+          "compute/batch-processing-azure-batch/mainframe-batch/ledger.cob"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "1e3f1056369b64b01daeb3dc9131b977b56eba27",
+        "terraform_test": "compute/batch-processing-azure-batch/terraform/tests/pool.tftest.hcl",
+        "bicep_test": "compute/batch-processing-azure-batch/mainframe-batch/verify_access.py",
+        "local_checks": "Four native and three AVM Terraform plans and four Bicep cases passed. GnuCOBOL and a Blob SDK worker independently reconciled six records and 1,000,000,064 net cents. Azurite exercised interrupted execution, competing resumptions, duplicate completion, replaced input and malformed records.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-93776990-59ed-d2e5-bfab-b6977f6ab87c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
@@ -1915,12 +1990,30 @@
     },
     "aac-12546588-d518-a5ce-83e5-b07c3c2e7c4d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-global-http-ingress",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/front-door-private-link"
       ],
-      "assessment": "The private origin configuration does not deploy the complete mission-critical global HTTP ingress and redundant deployment stamps.",
-      "next_step": "Place two independently deployable origin stamps behind the global ingress. Verify health-based removal, recovered traffic and session behavior."
+      "assessment": "Two independently deployed regional resource groups each own a private stateless app and an autoscaling HTTPS WAF gateway. Front Door Premium and nested Traffic Manager profiles provide edge, canary and gateway-only ingress. Private endpoint approval, live TLS and WAF rules, DNS convergence and regional capacity require an Azure environment.",
+      "verified_implementation": {
+        "catalog_id": "networking-front-door-private-link",
+        "terraform": [
+          "networking/front-door-private-link/mission-critical-http/regional/terraform/main.tf",
+          "networking/front-door-private-link/mission-critical-http/global/terraform/main.tf"
+        ],
+        "bicep": [
+          "networking/front-door-private-link/mission-critical-http/regional/bicep/main.bicep",
+          "networking/front-door-private-link/mission-critical-http/global/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "01a4e2a5da7ef47ed1c425f8de3d267f4a7be2f5",
+        "terraform_test": "networking/front-door-private-link/mission-critical-http/global/terraform/tests/ingress.tftest.hcl",
+        "bicep_test": "networking/front-door-private-link/mission-critical-http/tests/check_ingress.py",
+        "local_checks": "Six native mock plans exercised the regional and global entry points. Five positive and two negative Bicep snapshots checked the deployment graphs. Two real HTTP origins demonstrated readiness failure and restoration with a retained client cookie.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fdf95a78-b354-11c7-de36-2bc0787c930c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-internet-inbound-outbound",
@@ -2385,12 +2478,29 @@
     },
     "aac-eaa3c9cf-b4ce-6f13-38c2-c46dbb89b32f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/pattern-implementations/network-secure-ingress",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/front-door-waf"
       ],
-      "assessment": "Front Door and WAF provide edge protection. The article's tested health-based failover between independent origins is outside this starter.",
-      "next_step": "Configure independent origins and health probes at Front Door. Check failure and restoration of each origin with a synthetic endpoint."
+      "assessment": "Front Door Premium protects two independent regional App Service origins using Private Link, prevention-mode WAF and HTTPS health probes. The implementation uses web apps in place of the article's static storage origins. Private Link approvals, live TLS and WAF behavior and edge failover convergence need a target environment.",
+      "verified_implementation": {
+        "catalog_id": "networking-front-door-waf",
+        "terraform": [
+          "networking/front-door-waf/regional-private-origins/terraform/main.tf",
+          "networking/front-door-waf/regional-private-origins/origin.cjs"
+        ],
+        "bicep": [
+          "networking/front-door-waf/regional-private-origins/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "bb5bbb65c81facc0dc7aef42e331577319153be0",
+        "terraform_test": "networking/front-door-waf/regional-private-origins/terraform/tests/ingress.tftest.hcl",
+        "bicep_test": "networking/front-door-waf/regional-private-origins/tests/check_ingress.py",
+        "local_checks": "Two Terraform mock plans passed with both provider selections and two regional Bicep graphs were verified. Two real Node processes tested secondary outage, primary failure, failover and primary recovery under the configured three-of-four model.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ee474b78-4f66-bf85-33cc-59addf5e0c3d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",

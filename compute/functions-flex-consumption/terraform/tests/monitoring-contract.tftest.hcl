@@ -75,3 +75,19 @@ run "monitoring_opt_out" {
     error_message = "Unexpected Log Analytics workspace plan for monitoring_opt_out."
   }
 }
+
+run "image_classification" {
+  command = plan
+  variables {
+    content_foundry_account = "catalog-foundry"
+  }
+  assert {
+    condition = (
+      azurerm_function_app_flex_consumption.main.runtime_name == "python" &&
+      local.content_settings.CONTENT_FOUNDRY_URL == "https://catalog-foundry.cognitiveservices.azure.com" &&
+      length(azurerm_resource_group_template_deployment.content) == 1 &&
+      jsondecode(azurerm_resource_group_template_deployment.content[0].template_content).resources[0].properties.publicAccess == "None"
+    )
+    error_message = "The optional content worker requires a Python host, Foundry endpoint and private ingestion."
+  }
+}

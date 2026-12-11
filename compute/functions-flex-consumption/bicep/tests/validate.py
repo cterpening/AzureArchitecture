@@ -13,7 +13,10 @@ def check(template):
     assert plan["properties"]["reserved"] and site["identity"]["type"] == "SystemAssigned"
     assert template["parameters"]["dotnetVersion"]["defaultValue"] == "11.0"
     config = site["properties"]["functionAppConfig"]
-    assert config["runtime"] == {"name": "dotnet-isolated", "version": "[parameters('dotnetVersion')]"}
+    assert config["runtime"] == {
+        "name": "[if(empty(parameters('contentFoundryAccount')), 'dotnet-isolated', 'python')]",
+        "version": "[if(empty(parameters('contentFoundryAccount')), parameters('dotnetVersion'), '3.12')]",
+    }
     assert config["scaleAndConcurrency"] == {"maximumInstanceCount": 100, "instanceMemoryMB": 2048}
     storage = config["deployment"]["storage"]
     assert storage["type"] == "blobContainer" and storage["authentication"] == {"type": "SystemAssignedIdentity"}
@@ -32,7 +35,7 @@ def check(template):
     assert "parameters('enableMonitoring')" in settings
     assert template["parameters"]["sciStorageAccountName"]["defaultValue"] == ""
     assert "SCI_STORAGE_BLOB_ENDPOINT" in settings and "sciStorageAccountName" in settings
-    nested = resources["Microsoft.Resources/deployments"]
+    nested = next(r for r in template["resources"] if r["name"] == "sci-storage")
     assert "not(empty(parameters('sciStorageAccountName')))" in nested["condition"]
     lake_template = nested["properties"]["template"]
     storage = next(r for r in lake_template["resources"] if r["type"] == "Microsoft.Storage/storageAccounts")

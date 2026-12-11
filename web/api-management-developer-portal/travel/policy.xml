@@ -1,0 +1,82 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-content unspecified-content-type-action="prevent" max-size="4096" size-exceeded-action="prevent">
+      <content type="application/json" validate-as="json" action="prevent" />
+    </validate-content>
+    <set-variable name="validJourney" value="@{
+      var b = context.Request.Body.As&lt;JObject&gt;(preserveContent: true);
+      var date = (string)b[&quot;departureDate&quot;];
+      try {
+        var year = int.Parse(date.Substring(0, 4));
+        var month = int.Parse(date.Substring(5, 2));
+        var day = int.Parse(date.Substring(8, 2));
+        return (string)b[&quot;origin&quot;] != (string)b[&quot;destination&quot;] &amp;&amp; day &gt; 0 &amp;&amp; day &lt;= DateTime.DaysInMonth(year, month);
+      } catch { return false; }
+    }" />
+    <choose>
+      <when condition="@(!(bool)context.Variables[&quot;validJourney&quot;])">
+        <return-response><set-status code="400" reason="Invalid itinerary" /></return-response>
+      </when>
+    </choose>
+    <send-request mode="new" response-variable-name="legacy" timeout="10" ignore-error="true">
+      <set-url>__LEGACY_URL__</set-url>
+      <set-method>POST</set-method>
+      <set-header name="Content-Type" exists-action="override"><value>text/xml; charset=utf-8</value></set-header>
+      <set-header name="SOAPAction" exists-action="override"><value>"urn:contoso:travel:SubmitBooking"</value></set-header>
+      <set-body><![CDATA[@{
+        var b = context.Request.Body.As<JObject>(preserveContent: true);
+        XNamespace soap = "http://schemas.xmlsoap.org/soap/envelope/";
+        XNamespace travel = "urn:contoso:travel:booking:v1";
+        var operation = new XElement(travel + "SubmitBooking",
+          new XElement(travel + "ClientReference", (string)b["bookingId"]),
+          new XElement(travel + "FromAirport", (string)b["origin"]),
+          new XElement(travel + "ToAirport", (string)b["destination"]),
+          new XElement(travel + "Departure", (string)b["departureDate"]),
+          new XElement(travel + "NumberOfTravellers", (int)b["passengers"]));
+        return new XElement(soap + "Envelope", new XAttribute(XNamespace.Xmlns + "s", soap),
+          new XElement(soap + "Body", operation)).ToString();
+      }]]></set-body>
+      <authentication-managed-identity resource="__LEGACY_AUDIENCE__" />
+    </send-request>
+    <set-variable name="confirmation" value="@{
+      var response = context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;legacy&quot;);
+      if (response == null || response.StatusCode != 200) { return &quot;&quot;; }
+      try {
+        var raw = response.Body.As&lt;string&gt;();
+        if (raw.Length &gt; 65536 || raw.Contains(&quot;&lt;!DOCTYPE&quot;)) { return &quot;&quot;; }
+        XNamespace soap = &quot;http://schemas.xmlsoap.org/soap/envelope/&quot;;
+        XNamespace travel = &quot;urn:contoso:travel:booking:v1&quot;;
+        var envelope = XElement.Parse(raw);
+        var body = envelope.Element(soap + &quot;Body&quot;);
+        if (envelope.Name != soap + &quot;Envelope&quot; || body == null || body.Element(soap + &quot;Fault&quot;) != null) { return &quot;&quot;; }
+        var result = body.Element(travel + &quot;SubmitBookingResponse&quot;);
+        if (result == null) { return &quot;&quot;; }
+        var reference = (string)result.Element(travel + &quot;ClientReference&quot;);
+        var confirmation = (string)result.Element(travel + &quot;Locator&quot;);
+        var currency = (string)result.Element(travel + &quot;Currency&quot;);
+        long cents;
+        if (reference != (string)context.Request.Body.As&lt;JObject&gt;(preserveContent: true)[&quot;bookingId&quot;] ||
+            !Regex.IsMatch(confirmation ?? &quot;&quot;, &quot;^[A-Z0-9-]{1,32}$&quot;) || !Regex.IsMatch(currency ?? &quot;&quot;, &quot;^[A-Z]{3}$&quot;) ||
+            !long.TryParse((string)result.Element(travel + &quot;TotalCents&quot;), out cents) || cents &lt; 0) { return &quot;&quot;; }
+        return new JObject(new JProperty(&quot;bookingId&quot;, reference), new JProperty(&quot;confirmation&quot;, confirmation),
+          new JProperty(&quot;totalCents&quot;, cents), new JProperty(&quot;currency&quot;, currency)).ToString(Newtonsoft.Json.Formatting.None);
+      } catch { return &quot;&quot;; }
+    }" />
+    <choose>
+      <when condition="@((string)context.Variables[&quot;confirmation&quot;] == &quot;&quot;)">
+        <return-response><set-status code="502" reason="Legacy booking unavailable" /></return-response>
+      </when>
+      <otherwise>
+        <return-response>
+          <set-status code="200" reason="Booking confirmed" />
+          <set-header name="Content-Type" exists-action="override"><value>application/json</value></set-header>
+          <set-body>@((string)context.Variables["confirmation"])</set-body>
+        </return-response>
+      </otherwise>
+    </choose>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

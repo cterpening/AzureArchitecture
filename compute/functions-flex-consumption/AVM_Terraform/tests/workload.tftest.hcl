@@ -64,3 +64,19 @@ run "monitoring_disabled" {
     error_message = "Workspace creation must follow the workload monitoring input."
   }
 }
+
+run "image_classification" {
+  command = plan
+  variables {
+    content_foundry_account = "catalog-foundry"
+  }
+  assert {
+    condition = (
+      module.function_main.resource.body.properties.functionAppConfig.runtime.name == "python" &&
+      local.content_settings.CONTENT_FOUNDRY_URL == "https://catalog-foundry.cognitiveservices.azure.com" &&
+      length(azurerm_resource_group_template_deployment.content) == 1 &&
+      jsondecode(azurerm_resource_group_template_deployment.content[0].template_content).resources[0].properties.publicAccess == "None"
+    )
+    error_message = "The optional content worker requires a Python host, Foundry endpoint and private ingestion."
+  }
+}

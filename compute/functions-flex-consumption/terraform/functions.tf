@@ -48,8 +48,8 @@ resource "azurerm_function_app_flex_consumption" "main" {
   storage_container_type      = "blobContainer"
   storage_container_endpoint  = "${azurerm_storage_account.main.primary_blob_endpoint}${azurerm_storage_container.releases.name}"
   storage_authentication_type = "SystemAssignedIdentity"
-  runtime_name                = "dotnet-isolated"
-  runtime_version             = var.dotnet_version
+  runtime_name                = var.content_foundry_account == null ? "dotnet-isolated" : "python"
+  runtime_version             = var.content_foundry_account == null ? var.dotnet_version : "3.12"
   maximum_instance_count      = 100
   instance_memory_in_mb       = 2048
   https_only                  = true
@@ -69,7 +69,7 @@ resource "azurerm_function_app_flex_consumption" "main" {
     AzureWebJobsStorage__accountName = azurerm_storage_account.main.name
     }, var.sci_storage_account_name == null ? {} : {
     SCI_STORAGE_BLOB_ENDPOINT = azurerm_storage_account.sci[0].primary_blob_endpoint
-  })
+  }, local.content_settings)
 }
 
 resource "azurerm_role_assignment" "host_storage" {

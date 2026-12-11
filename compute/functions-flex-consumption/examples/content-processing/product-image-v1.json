@@ -1,0 +1,29 @@
+{
+  "baseAnalyzerId": "prebuilt-image",
+  "description": "Classify a product photograph for a retail catalog.",
+  "models": {
+    "completion": "gpt-4.1"
+  },
+  "fieldSchema": {
+    "fields": {
+      "Category": {
+        "type": "string",
+        "method": "generate",
+        "description": "Short retail product category. Return Unknown when no product is identifiable."
+      },
+      "Caption": {
+        "type": "string",
+        "method": "generate",
+        "description": "One sentence describing what is visible."
+      },
+      "Tags": {
+        "type": "array",
+        "method": "generate",
+        "description": "Short visual search tags for the visible product and attributes.",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

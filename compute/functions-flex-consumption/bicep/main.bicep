@@ -28,6 +28,16 @@ param enableMonitoring bool = true
 @description('Globally unique ADLS account name for the Software Carbon Intensity example. Empty keeps the host-only configuration.')
 param sciStorageAccountName string = ''
 
+@description('Existing same-group Foundry account and custom subdomain. Enables the Python content worker in Azure public cloud.')
+param contentFoundryAccount string = ''
+
+var contentSettings = empty(contentFoundryAccount) ? [] : [
+  { name: 'CONTENT_FOUNDRY_URL', value: 'https://${contentFoundryAccount}.cognitiveservices.azure.com' }
+  { name: 'CONTENT_BLOB_URL', value: storage.properties.primaryEndpoints.blob }
+  { name: 'CONTENT_TOPIC', value: storage.id }
+  { name: 'CONTENT_COSMOS_URL', value: 'https://${storageName}-cu.documents.azure.com:443/' }
+]
+
 @minValue(30)
 @maxValue(730)
 param logRetentionDays int = 30
@@ -124,8 +134,8 @@ resource funcApp 'Microsoft.Web/sites@2024-04-01' = {
     httpsOnly: true
     functionAppConfig: {
       runtime: {
-        name: 'dotnet-isolated'
-        version: dotnetVersion
+        name: empty(contentFoundryAccount) ? 'dotnet-isolated' : 'python'
+        version: empty(contentFoundryAccount) ? dotnetVersion : '3.12'
       }
       deployment: {
         storage: {
@@ -144,7 +154,7 @@ resource funcApp 'Microsoft.Web/sites@2024-04-01' = {
     siteConfig: {
       appSettings: concat([
         { name: 'AzureWebJobsStorage__accountName', value: storage.name }
-      ], !empty(sciStorageAccountName) ? [
+      ], contentSettings, !empty(sciStorageAccountName) ? [
         { name: 'SCI_STORAGE_BLOB_ENDPOINT', value: 'https://${sciStorageAccountName}.blob.${az.environment().suffixes.storage}' }
       ] : [], enableMonitoring ? [
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights!.properties.ConnectionString }
@@ -176,6 +186,17 @@ resource funcDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-previ
 }
 
 output functionAppHostname string = funcApp.properties.defaultHostName
+
+module contentPipeline '../examples/content-processing/deployment.json' = if (!empty(contentFoundryAccount)) {
+  name: 'content-processing'
+  params: {
+    location: location
+    storageName: storage.name
+    foundryName: empty(sciStorageAccountName) ? contentFoundryAccount : fail('Use separate hosts for the Python content worker and the .NET carbon app.')
+    workerPrincipalId: funcApp.identity.principalId
+    tags: tags
+  }
+}
 
 module sciStorage './sci-storage.bicep' = if (!empty(sciStorageAccountName)) {
   name: 'sci-storage'

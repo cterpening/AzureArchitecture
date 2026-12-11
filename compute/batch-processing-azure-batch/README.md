@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Overview
 
+The [mainframe batch reconciliation example](mainframe-batch/README.md) moves one fixed-record COBOL computation to a managed-identity Batch task. Its local integration test compares COBOL and Blob results after process termination, concurrent restart and duplicate delivery.
+
 This solution implements a scalable batch processing architecture using Azure Batch for running large-scale parallel and high-performance computing (HPC) workloads efficiently in the cloud. The architecture provides automatic scaling, job scheduling, and resource management for compute-intensive batch jobs.
 
 **Source**: [Batch processing with Azure Batch](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/batch/batch-processing)

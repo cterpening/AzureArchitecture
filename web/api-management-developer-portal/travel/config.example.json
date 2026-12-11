@@ -1,0 +1,4 @@
+{
+  "legacyUrl": "https://travel.example.org/legacy/BookingService.svc",
+  "legacyAudience": "api://legacy-travel"
+}

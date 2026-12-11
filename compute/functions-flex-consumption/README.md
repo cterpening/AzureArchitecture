@@ -21,6 +21,8 @@ A Flex Consumption Function App is provisioned on a Linux FC1 plan. Application 
 
 The [Software Carbon Intensity example](examples/carbon-intensity/README.md) adds an optional ADLS Gen2 measurement lake and a .NET 11 scoring function. The generic host works without the example. Both infrastructure formats expose the storage option, and the worker is published separately.
 
+The [image classification worker](examples/content-processing/README.md) processes product uploads with Azure Content Understanding and indexes their categories, captions and tags in Cosmos DB.
+
 | Resource | Description |
 |---|---|
 | `azurerm_service_plan` (FC1) | Flex Consumption plan |
