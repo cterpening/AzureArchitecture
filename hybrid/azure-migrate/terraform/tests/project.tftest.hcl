@@ -38,3 +38,38 @@ run "monitoring_off" {
     error_message = "The optional monitoring workspace must be absent."
   }
 }
+
+
+run "private_oracle_standby_target" {
+  command = plan
+  variables {
+    oracle_target = jsondecode(file("../oracle/target.example.json"))
+  }
+  override_data {
+    target = data.azurerm_virtual_network.oracle_hub["target"]
+    values = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/hub" }
+  }
+  assert {
+    condition = (
+      azurerm_linux_virtual_machine.oracle["target"].source_image_id == var.oracle_target.imageId &&
+      azurerm_linux_virtual_machine.oracle["target"].disable_password_authentication &&
+      one(azurerm_network_interface.oracle["target"].ip_configuration).private_ip_address == var.oracle_target.targetAddress &&
+      azurerm_virtual_machine_data_disk_attachment.oracle["recovery"].lun == 1 &&
+      azurerm_virtual_machine_data_disk_attachment.oracle["data"].lun == 0 &&
+      one(azurerm_route_table.oracle["target"].route).next_hop_in_ip_address == var.oracle_target.hubApplianceIp &&
+      azurerm_virtual_network_peering.oracle_to_hub["target"].allow_forwarded_traffic &&
+      azurerm_virtual_network_peering.hub_to_oracle["target"].allow_forwarded_traffic
+    )
+    error_message = "The standby needs its private address, routed source network, pinned image and separate data and recovery disks."
+  }
+}
+
+run "reject_unpinned_oracle_image" {
+  command = plan
+  variables {
+    oracle_target = merge(jsondecode(file("../oracle/target.example.json")), {
+      imageId = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/gallery/providers/Microsoft.Compute/galleries/approved/images/oracle/versions/latest"
+    })
+  }
+  expect_failures = [var.oracle_target]
+}

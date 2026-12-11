@@ -53,3 +53,9 @@ Set `enable_utility_blob_logs` (Terraform) or `enableUtilityBlobLogs` (Bicep) to
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Migrate/migrateProjects.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Migrate/migrateProjects.
+
+## Private Oracle migration target
+
+Terraform input `oracle_target` and Bicep parameter `oracleTarget` add a private standby VM with two data disks and a route through an existing hub appliance. Supply the approved gallery image version, public SSH key, subnet ranges and hub routing details in the [target profile](oracle/target.example.json). The two directions of hub peering are included. The database owner sizes the disks, configures the hybrid route, restores the source and prepares the physical standby.
+
+Install the [Oracle driver requirements](oracle/requirements.txt) and run `python oracle/rehearse.py --help` for the observation and receipt commands. Supply the application or monitoring connection through `ORACLE_PROOF_DSN`, `ORACLE_PROOF_USER` and `ORACLE_PROOF_PASSWORD`. Set up the [receipt tables](oracle/schema.sql) in a dedicated test schema. Use `observe` twice and `check` to compare lag readings, then `put` and `read` to reconcile one synthetic transaction across an operator-controlled switchover. [Migration rehearsal](../../catalog/oracle-migration-rehearsal.md)
