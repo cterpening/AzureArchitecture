@@ -2233,10 +2233,30 @@
     },
     "aac-a8c53316-134c-5d15-839a-7b65f61aef59": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located.",
-      "next_step": "Package a small model as an edge module and test a model-version change, disconnected inference and delivery of buffered telemetry after reconnection."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "industry/iot-hub-dps"
+      ],
+      "assessment": "Versioned Blob-hosted ONNX models run locally on an IoT Edge camera module. The module persists its active version through disconnection, rejects damaged updates and buffers inference results. Target device performance, edgeHub and IoT Hub twin synchronization remain live checks.",
+      "verified_implementation": {
+        "catalog_id": "industry-iot-hub-dps",
+        "terraform": [
+          "industry/iot-hub-dps/terraform/edge-models.tf",
+          "industry/iot-hub-dps/inference/module.py"
+        ],
+        "bicep": [
+          "industry/iot-hub-dps/bicep/edge-models.bicep",
+          "industry/iot-hub-dps/inference/deployment.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "bf28fed1c890b7f900bba9e486f559f9463671da",
+        "terraform_test": "industry/iot-hub-dps/terraform/tests/edge-models.tftest.hcl",
+        "bicep_test": "industry/iot-hub-dps/inference/test_store.py",
+        "local_checks": "An Azure Blob SDK client and Azurite exercised versioned model distribution. Two real ONNX graphs processed three PNGs, including an offline restart and a damaged replacement. The Azure IoT Module SDK emitted three buffered MQTT/TLS messages. The Linux runtime image built and the native and AVM infrastructure checks passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ab3eff74-b7b9-d89d-0534-2492c0ddab8d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/networking/global-web-applications/mission-critical-content-delivery",
@@ -3428,13 +3448,31 @@
     },
     "aac-96b59760-8d32-f185-6573-8f5b4f46951d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/microsoft-fabric-analytics",
         "data/databricks-modern-analytics"
       ],
-      "assessment": "The separate candidates do not implement the integrated Fabric and Databricks data platform for small and medium businesses.",
-      "next_step": "Move one fixture through Databricks and Fabric, record the boundary schema and check the reporting totals after repeated ingestion."
+      "assessment": "An Azure Databricks publication and selective Fabric catalog mirror expose a governed sales table through the SQL endpoint. Live mirroring, Azure and tenant permissions, capacity and Power BI rendering need the target workspace.",
+      "verified_implementation": {
+        "catalog_id": "data-databricks-modern-analytics",
+        "terraform": [
+          "data/databricks-modern-analytics/terraform/fabric-catalog.tf",
+          "data/databricks-modern-analytics/smb-fabric/publish.py"
+        ],
+        "bicep": [
+          "data/databricks-modern-analytics/bicep/fabric-publication.bicep",
+          "data/databricks-modern-analytics/smb-fabric/mirror.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c9a5d372767a448882b23679f2a0970148d2e7a3",
+        "terraform_test": "data/databricks-modern-analytics/terraform/tests/taxi-job.tftest.hcl",
+        "bicep_test": "data/databricks-modern-analytics/smb-fabric/check_profile.py",
+        "local_checks": "Two shop and web sources were processed by Spark/Delta, independently read with delta-rs and DuckDB, and reconciled through TDS. Four reporting groups covered five paid orders and 5,450 cents. Replay kept Delta version zero, and outdated or conflicting revisions failed. The mirror definition satisfied Microsoft's published JSON schema.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-4e4ef771-18cb-0e06-5574-d4c4a3cb9fb1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/windows-365-azure-network-connection",
