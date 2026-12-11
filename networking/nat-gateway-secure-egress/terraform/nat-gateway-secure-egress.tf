@@ -63,10 +63,11 @@ resource "azurerm_virtual_network" "main" {
 }
 
 resource "azurerm_subnet" "workload" {
-  name                 = "snet-workload"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = [var.workload_subnet_prefix]
+  name                              = "snet-workload"
+  resource_group_name               = azurerm_resource_group.main.name
+  virtual_network_name              = azurerm_virtual_network.main.name
+  address_prefixes                  = [var.workload_subnet_prefix]
+  private_endpoint_network_policies = "Enabled"
 }
 
 resource "azurerm_subnet_nat_gateway_association" "workload" {
@@ -75,10 +76,11 @@ resource "azurerm_subnet_nat_gateway_association" "workload" {
 }
 
 resource "azurerm_subnet" "bastion" {
-  name                 = "AzureBastionSubnet"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = [var.bastion_subnet_prefix]
+  name                              = "AzureBastionSubnet"
+  resource_group_name               = azurerm_resource_group.main.name
+  virtual_network_name              = azurerm_virtual_network.main.name
+  address_prefixes                  = [var.bastion_subnet_prefix]
+  private_endpoint_network_policies = "Enabled"
 }
 
 resource "azurerm_network_security_group" "workload" {
@@ -155,13 +157,15 @@ data "azurerm_network_watcher" "legacy" {
 }
 
 resource "azurerm_storage_account" "flow_logs" {
-  name                     = local.flow_storage_name
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                             = local.flow_storage_name
+  resource_group_name              = azurerm_resource_group.main.name
+  location                         = azurerm_resource_group.main.location
+  account_tier                     = "Standard"
+  account_replication_type         = "LRS"
+  min_tls_version                  = "TLS1_2"
+  allow_nested_items_to_be_public  = true
+  cross_tenant_replication_enabled = true
+  tags                             = local.common_tags
 }
 
 resource "azurerm_network_watcher_flow_log" "workload" {
@@ -171,10 +175,10 @@ resource "azurerm_network_watcher_flow_log" "workload" {
   resource_group_name  = data.azurerm_network_watcher.legacy[0].resource_group_name
   name                 = "fl-workload-${local.resource_suffix}"
 
-  network_security_group_id = azurerm_network_security_group.workload.id
-  storage_account_id        = azurerm_storage_account.flow_logs.id
-  enabled                   = true
-  version                   = 2
+  target_resource_id = azurerm_network_security_group.workload.id
+  storage_account_id = azurerm_storage_account.flow_logs.id
+  enabled            = true
+  version            = 2
 
   retention_policy {
     enabled = true
