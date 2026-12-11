@@ -1281,10 +1281,30 @@
     },
     "aac-e7b130b0-a3fd-3fd7-900f-7bc900e23ef2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No evidence collection and chain-of-custody implementation matching the cloud forensics workflow was located.",
-      "next_step": "Use a synthetic disk image to test collection, independent digest verification and append-only custody records. The evidence owner must verify retention and handoff for the actual case."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "storage/azure-storage-account-secure"
+      ],
+      "assessment": "A private Blob container with configurable retention and separate writer and reader roles receives a supplied disk image and signed, create-only custody receipts. The verifier rehashes the image and validates the handoff against an independently retained head and public-key roster. Azure retention locking, role enforcement and real case handoff require the evidence owner.",
+      "verified_implementation": {
+        "catalog_id": "azure-storage-account-secure",
+        "terraform": [
+          "storage/azure-storage-account-secure/terraform/custody.tf",
+          "storage/azure-storage-account-secure/custody/receipts.py"
+        ],
+        "bicep": [
+          "storage/azure-storage-account-secure/bicep/main.bicep",
+          "storage/azure-storage-account-secure/custody/resources.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "db15354d0c65562031368b8e6ad803059cff12a6",
+        "terraform_test": "storage/azure-storage-account-secure/terraform/tests/custody.tftest.hcl",
+        "bicep_test": "storage/azure-storage-account-secure/custody/verify_template.py",
+        "local_checks": "The storage root passed selected and candidate Terraform suites and both AVM checks. Native and AVM Bicep evaluated baseline and configured retention, scoped roles and access logs. Four Azurite tests used a synthetic two-MiB image to verify the original digest, competing offers, recipient acceptance, altered evidence and signatures, and removal of the last receipt.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-bb4e04dc-fc84-e958-89a8-e144ed5564b0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/gateway/firewall-application-gateway",
