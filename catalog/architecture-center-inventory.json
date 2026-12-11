@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 113,
+      "catalog_mapped": 114,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 93
+      "planned": 92
     },
     "catalog_status": {
       "custom": 152,
@@ -8007,21 +8007,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-9e2b8ca3-9ed8-532a-6ce6-3550c04d6c88",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "The starter provisions a virtual hub and connections. The integrated inspection and performance-optimized paths in the article are absent.",
-        "next_step": "Evaluate which traffic traverses the inspection path in each routing policy. Verify expected routes and latency for representative branch and spoke flows."
+        "assessment": "The Virtual WAN profile gives industrial and IT spokes distinct forwarding and inspection paths, with private ExpressRoute peering as an option. The example uses self-hosted appliances. Carrier BGP, live Azure latency and capacity, and production appliance redundancy require operator testing.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/department-routing/terraform/main.tf",
+            "networking/virtual-wan/department-routing/topology.json"
+          ],
+          "bicep": [
+            "networking/virtual-wan/department-routing/bicep/main.bicep",
+            "networking/virtual-wan/department-routing/appliance.cloud-config"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "3616d9aa641f60b0285353226a498f0d1cce2407",
+          "terraform_test": "networking/virtual-wan/department-routing/terraform/tests/department.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/department-routing/tests/check_routes.py",
+          "local_checks": "Three selected and candidate Terraform plans and three Bicep settings passed. Eight isolated Linux containers tested real packet forwarding, permitted routes and two benign requests blocked by the deployed inspection rules. The direct branch-to-IT route preserved the permitted traffic.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
