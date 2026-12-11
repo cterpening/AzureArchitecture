@@ -9,6 +9,13 @@ param owner string = 'security-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-SEC-001'
 
+@description('Optional configuration for certificate issuance and renewal on a Windows hybrid worker.')
+param certificateLifecycle object = {}
+
+@secure()
+@description('Automation webhook for certificate near-expiry events. The scheduled reconciliation works independently.')
+param certificateExpiryWebhookUrl string = ''
+
 var kvName = 'kv-adv-${environment}-${take(uniqueString(resourceGroup().id), 6)}'
 
 var tags = {
@@ -39,6 +46,19 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {
       defaultAction: 'Deny'
       bypass: 'AzureServices'
     }
+  }
+}
+
+module certificateWorker '../certificate-lifecycle/deployment.json' = if (!empty(certificateLifecycle)) {
+  name: 'certificate-lifecycle'
+  params: {
+    location: location
+    tags: tags
+    vaultId: keyVault.id
+    vaultUri: keyVault.properties.vaultUri
+    worker: loadFileAsBase64('../certificate-lifecycle/renew.py')
+    expiryWebhookUrl: certificateExpiryWebhookUrl
+    profile: startsWith(certificateLifecycle.launcherUri, 'https://') ? certificateLifecycle : fail('The launcher requires an HTTPS URI.')
   }
 }
 
