@@ -911,6 +911,7 @@
     "azurerm_orbital_spacecraft": "Microsoft.Orbital/spacecrafts",
     "azurerm_policy_definition": "Microsoft.Authorization/policyDefinitions",
     "azurerm_policy_set_definition": "Microsoft.Authorization/policySetDefinitions",
+    "azurerm_portal_dashboard": "Microsoft.Portal/dashboards",
     "azurerm_postgresql_flexible_server": "Microsoft.DBforPostgreSQL/flexibleServers",
     "azurerm_postgresql_flexible_server_active_directory_administrator": "Microsoft.DBforPostgreSQL/flexibleServers/administrators",
     "azurerm_postgresql_flexible_server_configuration": "Microsoft.DBforPostgreSQL/flexibleServers/configurations",
