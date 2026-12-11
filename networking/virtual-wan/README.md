@@ -113,3 +113,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py networking/virtual-wan/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/virtual-wan 0.4.3](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-wan/0.4.3/avm/res/network/virtual-wan). Virtual WAN uses branch-to-branch connectivity when the original omits this setting.
+
+## Resolve private endpoints from branches and spokes
+
+The [Private Link DNS companion](private-link-dns/README.md) connects a workload and an operations spoke to a secured hub. Use one or two regional resolver extensions for on-premises forwarding to Azure Blob private endpoints.
