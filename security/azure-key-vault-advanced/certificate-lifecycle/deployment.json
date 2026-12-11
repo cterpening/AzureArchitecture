@@ -1,0 +1,199 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "vaultId": {
+      "type": "string"
+    },
+    "vaultUri": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "expiryWebhookUrl": { "type": "securestring", "defaultValue": "" },
+    "worker": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "profile": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "automation": "[concat('certlc-', uniqueString(parameters('vaultId')))]",
+    "endpoint": "[concat(variables('automation'), '-vault-pe')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Automation/automationAccounts/variables",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(variables('automation'), '/certificate-lifecycle-worker')]",
+      "dependsOn": ["[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"],
+      "properties": { "isEncrypted": false, "value": "[format('\"{0}\"', parameters('worker'))]" }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/variables",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(variables('automation'), '/certificate-lifecycle-config')]",
+      "dependsOn": ["[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"],
+      "properties": { "isEncrypted": false, "value": "[format('\"{0}\"', base64(string(union(parameters('profile').certificate, createObject('vaultUri', parameters('vaultUri'), 'vaultId', parameters('vaultId'))))))]" }
+    },
+    {
+      "condition": "[and(parameters('profile').activate, not(empty(parameters('expiryWebhookUrl'))))]",
+      "type": "Microsoft.EventGrid/eventSubscriptions",
+      "apiVersion": "2022-06-15",
+      "name": "certificate-near-expiry",
+      "scope": "[parameters('vaultId')]",
+      "properties": {
+        "destination": { "endpointType": "WebHook", "properties": { "endpointUrl": "[parameters('expiryWebhookUrl')]" } },
+        "eventDeliverySchema": "EventGridSchema",
+        "filter": {
+          "includedEventTypes": ["Microsoft.KeyVault.CertificateNearExpiry"],
+          "advancedFilters": [{ "operatorType": "StringIn", "key": "data.ObjectName", "values": ["[parameters('profile').certificate.certificateName]"] }]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts",
+      "apiVersion": "2023-11-01",
+      "name": "[variables('automation')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "sku": {
+          "name": "Basic"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2024-05-01",
+      "name": "[variables('endpoint')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "subnet": {
+          "id": "[parameters('profile').endpointSubnetId]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "vault",
+            "properties": {
+              "privateLinkServiceId": "[parameters('vaultId')]",
+              "groupIds": [
+                "vault"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2024-05-01",
+      "name": "[concat(variables('endpoint'), '/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateEndpoints', variables('endpoint'))]"
+      ],
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "vault",
+            "properties": {
+              "privateDnsZoneId": "[parameters('profile').privateDnsZoneId]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(parameters('vaultId'), resourceId('Microsoft.Automation/automationAccounts', variables('automation')), 'certificates-officer')]",
+      "scope": "[parameters('vaultId')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions','a4417e6f-fecd-4de8-b567-7b0420556985')]",
+        "principalId": "[reference(resourceId('Microsoft.Automation/automationAccounts', variables('automation')), '2023-11-01', 'Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/hybridRunbookWorkerGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(variables('automation'), '/certificate-workers')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"
+      ],
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/runbooks",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(variables('automation'), '/renew-certificate')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"
+      ],
+      "properties": {
+        "runbookType": "PowerShell",
+        "logProgress": false,
+        "logVerbose": false,
+        "description": "Reconcile the configured Key Vault TLS certificate through the Windows issuing CA.",
+        "publishContentLink": {
+          "uri": "[parameters('profile').launcherUri]",
+          "contentHash": {
+            "algorithm": "SHA256",
+            "value": "[parameters('profile').launcherSha256]"
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/schedules",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(variables('automation'), '/check-certificates')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts', variables('automation'))]"
+      ],
+      "properties": {
+        "description": "Check the active certificate and retry pending external CA enrollment.",
+        "startTime": "[parameters('profile').scheduleStartUtc]",
+        "timeZone": "Etc/UTC",
+        "frequency": "Hour",
+        "interval": 1,
+        "isEnabled": "[parameters('profile').activate]"
+      }
+    },
+    {
+      "type": "Microsoft.Automation/automationAccounts/jobSchedules",
+      "apiVersion": "2023-11-01",
+      "name": "[format('{0}/{1}', variables('automation'), guid(resourceId('Microsoft.Automation/automationAccounts', variables('automation')), 'certificate-reconciliation'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Automation/automationAccounts/runbooks', variables('automation'), 'renew-certificate')]",
+        "[resourceId('Microsoft.Automation/automationAccounts/hybridRunbookWorkerGroups', variables('automation'), 'certificate-workers')]",
+        "[resourceId('Microsoft.Automation/automationAccounts/schedules', variables('automation'), 'check-certificates')]",
+        "[resourceId('Microsoft.Automation/automationAccounts/variables', variables('automation'), 'certificate-lifecycle-worker')]",
+        "[resourceId('Microsoft.Automation/automationAccounts/variables', variables('automation'), 'certificate-lifecycle-config')]"
+      ],
+      "properties": {
+        "schedule": {
+          "name": "check-certificates"
+        },
+        "runbook": {
+          "name": "renew-certificate"
+        },
+        "runOn": "certificate-workers"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+services:
+  sql:
+    extends:
+      file: ../warehouse/compose.yaml
+      service: sql
+  extract:
+    build: ../warehouse
+    command: ["python","/work/verify_extract.py"]
+    depends_on:
+      sql: {condition: service_healthy}
+    volumes:
+      - ./extract_sales.py:/work/extract_sales.py:ro
+      - ./verify_extract.py:/work/verify_extract.py:ro
+      - ../warehouse/sales-001.csv:/work/fixture.csv:ro
+    environment:
+      FIXTURE_SQL_PASSWORD: "${FIXTURE_SQL_PASSWORD:?Set a disposable test password}"

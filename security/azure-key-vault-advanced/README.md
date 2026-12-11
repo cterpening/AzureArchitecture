@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 Pattern #183 — Production-grade Key Vault with Premium SKU, private access, and RBAC authorization.
 
+The [certificate lifecycle example](certificate-lifecycle/README.md) enrolls and renews TLS certificates with a nonintegrated Windows CA. It includes private vault access, a hybrid Automation runbook, near-expiry events and scheduled reconciliation.
+
 ## Overview
 
 This pattern deploys a hardened Key Vault: Premium SKU (HSM-backed keys), purge protection, 90-day soft delete, RBAC authorization, and network-deny-all with private endpoint.

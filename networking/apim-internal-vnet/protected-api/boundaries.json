@@ -1,0 +1,94 @@
+{
+  "subnets": {
+    "gateway": "10.40.0.0/24",
+    "apim": "10.40.1.0/24",
+    "privateEndpoints": "10.40.2.0/24",
+    "clients": "10.40.3.0/24"
+  },
+  "services": [
+    "external",
+    "internal"
+  ],
+  "edgePath": "/external/*",
+  "probe": "/status-0123456789abcdef",
+  "allowedFrom": {
+    "gateway": {
+      "https": {
+        "priority": 100,
+        "source": "Internet",
+        "ports": [
+          "443"
+        ],
+        "access": "Allow"
+      },
+      "management": {
+        "priority": 110,
+        "source": "GatewayManager",
+        "ports": [
+          "65200-65535"
+        ],
+        "access": "Allow"
+      }
+    },
+    "apim": {
+      "gateway": {
+        "priority": 100,
+        "source": "10.40.0.0/24",
+        "ports": [
+          "443"
+        ],
+        "access": "Allow"
+      },
+      "clients": {
+        "priority": 110,
+        "source": "10.40.3.0/24",
+        "ports": [
+          "443"
+        ],
+        "access": "Allow"
+      },
+      "management": {
+        "priority": 120,
+        "source": "ApiManagement",
+        "ports": [
+          "3443"
+        ],
+        "access": "Allow"
+      },
+      "health": {
+        "priority": 130,
+        "source": "AzureLoadBalancer",
+        "ports": [
+          "6390"
+        ],
+        "access": "Allow"
+      },
+      "other": {
+        "priority": 140,
+        "source": "*",
+        "ports": [
+          "443"
+        ],
+        "access": "Deny"
+      }
+    },
+    "privateEndpoints": {
+      "apim": {
+        "priority": 100,
+        "source": "10.40.1.0/24",
+        "ports": [
+          "443"
+        ],
+        "access": "Allow"
+      },
+      "other": {
+        "priority": 110,
+        "source": "*",
+        "ports": [
+          "443"
+        ],
+        "access": "Deny"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "launcherUri": "https://artifacts.example.net/certlc/v1/Invoke-CertificateLifecycle.ps1",
+  "launcherSha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "scheduleStartUtc": "2027-01-01T09:15:00Z",
+  "activate": false,
+  "endpointSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/certs/subnets/endpoints",
+  "privateDnsZoneId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net",
+  "certificate": {
+    "certificateName": "portal-tls",
+    "dnsName": "portal.example.net",
+    "renewDays": 30,
+    "authority": "ca01.example.net\\Example Issuing CA",
+    "template": "ServerTLS",
+    "trustedRootPem": "C:\\CertificateLifecycle\\root.pem"
+  }
+}

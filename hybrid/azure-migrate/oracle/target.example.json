@@ -1,0 +1,18 @@
+{
+  "name": "ora-standby",
+  "imageId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/gallery/providers/Microsoft.Compute/galleries/approved/images/oracle-linux/versions/1.0.0",
+  "sshPublicKey": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCgx6Bg1vC5/8H/mNx19C3vBEgeTQ3fNt+jMTmX5eNpXtvtWi9Fh01eXLiDh3nt8pdVYz8jF6/ZIePxDMZYbxl5u+8oBqdDBeTut5p0nSliKQ5kDLAcXP0NHR9lSU5rkUJ8eJbBhZEk95NIvJ48mkvyCVGZeRmDvHCqwm6OBOJO3YbhW0KUf2oa6On6LoI2G1FZPqQAna5wjMMgQyyGshpsyMANS6umpGFr0T5UXIepUkdvd+2WrozEzShQNm5wU9vi8xizWpeIVsaVHjKmQfNcII64NaBrgJFvBwxi/Oc0IY1KXJNM9sN3pDv13Axzp9Wb20hXBBPNEib5alATZ9zp",
+  "vmSize": "Standard_E8ds_v5",
+  "zone": "1",
+  "hubResourceGroup": "rg-hub",
+  "hubVnet": "hub",
+  "hubApplianceIp": "10.0.0.5",
+  "targetVnetCidr": "10.42.0.0/16",
+  "targetSubnetCidr": "10.42.1.0/24",
+  "targetAddress": "10.42.1.10",
+  "sourceCidr": "192.168.0.0/16",
+  "managementCidr": "10.0.3.0/24",
+  "listenerPort": 1521,
+  "dataDiskGiB": 256,
+  "recoveryDiskGiB": 128
+}

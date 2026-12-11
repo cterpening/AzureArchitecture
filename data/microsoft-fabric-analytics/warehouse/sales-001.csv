@@ -1,0 +1,5 @@
+order_no,line_no,sku,category,units,unit_cents
+O100,1,HAMMER,Tools,2,1800
+O100,2,NAIL,Hardware,10,15
+O101,1,HAMMER,Tools,1,1800
+O102,1,SCREW,Hardware,5,40

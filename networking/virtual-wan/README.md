@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+For separate operational and IT department routes, self-hosted inspection and direct branch-to-IT traffic, see [Department-specific Virtual WAN routing](department-routing/README.md).
+
 ## Summary
 This pattern deploys an Azure Virtual WAN with a Standard-tier hub, VPN Gateway, optional ExpressRoute Gateway, and two spoke virtual networks connected to the hub. It implements the Microsoft Azure Architecture Center hub-spoke-vWAN reference architecture, providing fully managed transit routing between spokes and into on-premises networks.
 

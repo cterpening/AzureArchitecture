@@ -1,0 +1,59 @@
+#cloud-config
+package_update: true
+packages:
+  - nftables
+  - suricata
+write_files:
+  - path: /etc/department.nft
+    permissions: '0644'
+    content: |
+      add table inet department_filter
+      delete table inet department_filter
+      add table ip department_nat
+      delete table ip department_nat
+      table inet department_filter {
+        chain forward {
+          type filter hook forward priority filter; policy drop;
+          ct state invalid drop
+          ct state established,related accept
+          tcp dport { 80, 443 } ct state new accept
+          ip protocol icmp icmp type echo-request accept
+        }
+        chain inspect {
+          type filter hook forward priority 10; policy accept;
+          queue num 0
+        }
+      }
+      table ip department_nat {
+        chain postrouting {
+          type nat hook postrouting priority srcnat; policy accept;
+          ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } masquerade
+        }
+      }
+  - path: /etc/department.rules
+    permissions: '0644'
+    content: |
+      drop http any any -> any any (msg:"Department benign acceptance URI"; flow:established,to_server; http.uri; content:"/inspection-check"; startswith; sid:1000001; rev:1;)
+  - path: /etc/systemd/system/department-ips.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Department inline forwarded-traffic inspection
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      ExecStartPre=/usr/sbin/nft -f /etc/department.nft
+      ExecStartPre=/usr/bin/suricata -T -c /etc/suricata/suricata.yaml -S /etc/department.rules
+      ExecStart=/usr/bin/suricata -c /etc/suricata/suricata.yaml -S /etc/department.rules --set stream.inline=yes -q 0
+      ExecStartPost=/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+      ExecStopPost=/usr/sbin/sysctl -w net.ipv4.ip_forward=0
+      Restart=on-failure
+      RestartSec=3
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [systemctl, disable, --now, suricata.service]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, department-ips.service]

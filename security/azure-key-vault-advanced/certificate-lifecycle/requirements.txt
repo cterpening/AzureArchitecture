@@ -1,0 +1,2 @@
+cryptography>=45,<52
+requests>=2.32.3,<3

@@ -813,10 +813,30 @@
     },
     "aac-e3b0cc81-5681-213d-8898-ca81b0007fc9": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located.",
-      "next_step": "Use the Oracle migration rehearsal to collect two standby lag observations and a synthetic receipt. On a licensed test pair verify role reversal, application reconnect and recovery."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "hybrid/azure-migrate"
+      ],
+      "assessment": "Azure Migrate can provision a private Oracle Linux standby host from an explicit gallery image with zonal data and recovery disks, restricted ingress, a source route through the hub appliance and bidirectional peering. The DBA supplies the restored source, entitlements and physical Data Guard pair to verify real transport, role reversal and interruption.",
+      "verified_implementation": {
+        "catalog_id": "azure-migrate",
+        "terraform": [
+          "hybrid/azure-migrate/terraform/oracle-target.tf",
+          "hybrid/azure-migrate/oracle/rehearse.py"
+        ],
+        "bicep": [
+          "hybrid/azure-migrate/bicep/oracle-target.bicep",
+          "hybrid/azure-migrate/bicep/oracle-hub-peer.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d99a099028b5ed9ce05a3d65270adee88efd347c",
+        "terraform_test": "hybrid/azure-migrate/terraform/tests/project.tftest.hcl",
+        "bicep_test": "hybrid/azure-migrate/oracle/verify_target.py",
+        "local_checks": "Native Terraform planned the private target and rejected an unpinned image. Three Bicep evaluations checked the default, configured configuration and rejection. A real Oracle Database Free 23.26.4 instance committed the synthetic receipt, converged two concurrent retries at 350 cents and recovered the same details after client reconnection. Synthetic Data Guard samples exercised lag, age, role and advancing source data checks.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
@@ -879,12 +899,30 @@
     },
     "aac-2581991e-753b-4512-b5cf-aab7bb5e28f5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/enterprise-bi-microsoft-fabric",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/microsoft-fabric-analytics"
       ],
-      "assessment": "The starter creates capacity and companion storage. It does not deploy the enterprise BI workloads and semantic models.",
-      "next_step": "Build a semantic model and report on a small Fabric dataset. Reconcile measures with source totals and verify row-level visibility for two roles."
+      "assessment": "Both infrastructure entry points provision the governed source for a retail warehouse. An additional Fabric publishing step connects the Direct Lake model and report to the workspace. The SQL extraction, relationship, measures and role filters have local evidence. Authenticated Fabric viewers, hosted refresh and rendering need a tenant.",
+      "verified_implementation": {
+        "catalog_id": "data-microsoft-fabric-analytics",
+        "terraform": [
+          "data/microsoft-fabric-analytics/terraform/warehouse.tf",
+          "data/microsoft-fabric-analytics/enterprise-bi/RetailMetrics.SemanticModel/model.bim"
+        ],
+        "bicep": [
+          "data/microsoft-fabric-analytics/bicep/main.bicep",
+          "data/microsoft-fabric-analytics/enterprise-bi/RetailOverview.Report/definition.pbir"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "298dd47ce8d9b73e9f5af2fbe0886f4eb56773fc",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+        "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+        "local_checks": "A TDS source returned four sales totaling 5,750 cents for one date and currency selection. Microsoft Tabular Object Model loaded two partitions, two roles and the model relationship, seven schemas validated, and independently evaluated DAX returned 5,400 cents for Tools and 350 for Hardware. The base infrastructure passed Terraform plans and Bicep snapshots.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-80e8fb2e-77aa-76d2-baf3-40ecb4ce8c06": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/sync-mongodb-atlas-fabric-analytics",
@@ -1031,26 +1069,62 @@
     },
     "aac-24723e7c-725f-b1d0-559b-2c23cfc98c31": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/certificate-lifecycle",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/azure-key-vault-advanced"
       ],
-      "assessment": "Vault infrastructure does not automate renewal with the article's nonintegrated certificate authority.",
+      "assessment": "A hybrid worker reconciles a Key Vault certificate with an external CA after a scheduled run or expiry event. Local tests verify the key, chain and stable consumer URI. The actual CA enrollment policy, managed identity, private routing, hosted Event Grid delivery and application reload require a target environment.",
       "upstream_example": {
         "url": "https://github.com/Azure/certlc/blob/042b69a7a4602bfe24550999c5aa0ef2f40d7aee/.runbook/runbook_v3.ps1",
         "scope": "PowerShell runbook for certificate lifecycle processing.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Exercise issuance, renewal and version handoff against a local test CA, including a failed renewal. Check actual issuance policy with an authorized nonintegrated CA."
+      "verified_implementation": {
+        "catalog_id": "azure-key-vault-advanced",
+        "terraform": [
+          "security/azure-key-vault-advanced/terraform/certificate-lifecycle.tf",
+          "security/azure-key-vault-advanced/certificate-lifecycle/renew.py"
+        ],
+        "bicep": [
+          "security/azure-key-vault-advanced/bicep/main.bicep",
+          "security/azure-key-vault-advanced/certificate-lifecycle/deployment.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3f5cf8518eb8a29eebdf8a7846739abc505f706a",
+        "terraform_test": "security/azure-key-vault-advanced/terraform/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "security/azure-key-vault-advanced/certificate-lifecycle/tests/validate.py",
+        "local_checks": "Six Terraform plans and four configured Bicep snapshots passed. A local CA and real TLS handshakes exercised issuance, renewal failure, mismatched-key rejection and successful rollover using the pending CSR. The worker rejected foreign expiry events and cross-tenant settings.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-0e4f4c7c-f268-b75b-2486-5c4418e5b24e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/data-warehouse",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/microsoft-fabric-analytics"
       ],
-      "assessment": "The starter builds Azure platform resources, without the Fabric ingestion, warehouse and analytics workload in the article.",
-      "next_step": "Load a small Fabric warehouse from staged source files. Reconcile facts and dimensions and rerun the load to check idempotency."
+      "assessment": "A governed ADLS landing container and Fabric Warehouse item support transactional loads into a dimensional sales schema. Hosted Fabric identity, COPY INTO permissions, the Fabric SQL endpoint and service-level performance require a target workspace.",
+      "verified_implementation": {
+        "catalog_id": "data-microsoft-fabric-analytics",
+        "terraform": [
+          "data/microsoft-fabric-analytics/terraform/warehouse.tf",
+          "data/microsoft-fabric-analytics/warehouse/load.py"
+        ],
+        "bicep": [
+          "data/microsoft-fabric-analytics/bicep/main.bicep",
+          "data/microsoft-fabric-analytics/warehouse/check_landing.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "b477d5c4e7dc2bc0a20ae194273554b6fbcf61cf",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+        "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+        "local_checks": "Five native and three AVM Terraform plans, four Bicep graphs and five Fabric client fixtures passed. Two loads against a real TDS endpoint using Babelfish produced four products, five facts and 5,850 cents after concurrent replay. Five rejection cases rolled back.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-0323e95c-e1cd-78f4-d622-6790d2ecd257": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
@@ -2485,12 +2559,30 @@
     },
     "aac-9e2b8ca3-9ed8-532a-6ce6-3550c04d6c88": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/virtual-wan"
       ],
-      "assessment": "The starter provisions a virtual hub and connections. The integrated inspection and performance-optimized paths in the article are absent.",
-      "next_step": "Evaluate which traffic traverses the inspection path in each routing policy. Verify expected routes and latency for representative branch and spoke flows."
+      "assessment": "The Virtual WAN profile gives industrial and IT spokes distinct forwarding and inspection paths, with private ExpressRoute peering as an option. The example uses self-hosted appliances. Carrier BGP, live Azure latency and capacity, and production appliance redundancy require operator testing.",
+      "verified_implementation": {
+        "catalog_id": "virtual-wan",
+        "terraform": [
+          "networking/virtual-wan/department-routing/terraform/main.tf",
+          "networking/virtual-wan/department-routing/topology.json"
+        ],
+        "bicep": [
+          "networking/virtual-wan/department-routing/bicep/main.bicep",
+          "networking/virtual-wan/department-routing/appliance.cloud-config"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3616d9aa641f60b0285353226a498f0d1cce2407",
+        "terraform_test": "networking/virtual-wan/department-routing/terraform/tests/department.tftest.hcl",
+        "bicep_test": "networking/virtual-wan/department-routing/tests/check_routes.py",
+        "local_checks": "Three selected and candidate Terraform plans and three Bicep settings passed. Eight isolated Linux containers tested real packet forwarding, permitted routes and two benign requests blocked by the deployed inspection rules. The direct branch-to-IT route preserved the permitted traffic.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-436fd1f1-044d-d8c4-59b4-d95590050ef4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
@@ -3193,12 +3285,30 @@
     },
     "aac-d61c0c47-bb1e-5bd4-55ed-92058c3c1e2b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/api-management/architectures/protect-apis",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/apim-internal-vnet"
       ],
-      "assessment": "The internal API gateway supplies part of the network path. The complete API protection topology and its ingress controls are outside this starter.",
-      "next_step": "Join the article’s ingress controls to the private API gateway and backend. Verify authorized requests and rejected traffic at each boundary."
+      "assessment": "Application Gateway and API Management protect separate public and internal routes, scope subscriptions and isolate the private application. Deployed WAF behavior, APIM throttling, DNS, certificate permissions and regional capacity require a target tenant.",
+      "verified_implementation": {
+        "catalog_id": "apim-internal-vnet",
+        "terraform": [
+          "networking/apim-internal-vnet/protected-api/terraform/main.tf",
+          "networking/apim-internal-vnet/protected-api/api-policy.xml"
+        ],
+        "bicep": [
+          "networking/apim-internal-vnet/protected-api/bicep/main.bicep",
+          "networking/apim-internal-vnet/protected-api/boundaries.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "7cb2e516e09f8f33a1172539fd9d765e87196f16",
+        "terraform_test": "networking/apim-internal-vnet/protected-api/terraform/tests/boundaries.tftest.hcl",
+        "bicep_test": "networking/apim-internal-vnet/protected-api/tests/check_api.py",
+        "local_checks": "Three native Terraform mock plans and three Bicep settings passed. Six isolated containers exercised TLS, missing and scoped subscription keys, credential removal before forwarding, rejected requests and denial of direct backend connections.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-dd8ae5cf-3461-6229-e832-bde110ad8b17": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",

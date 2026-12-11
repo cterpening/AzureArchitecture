@@ -9,6 +9,13 @@ param owner string = 'security-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-SEC-001'
 
+@description('Optional configuration for certificate issuance and renewal on a Windows hybrid worker.')
+param certificateLifecycle object = {}
+
+@secure()
+@description('Automation webhook for certificate near-expiry events. The scheduled reconciliation works independently.')
+param certificateExpiryWebhookUrl string = ''
+
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
@@ -51,6 +58,20 @@ module keyVaultAvm 'br/public:avm/res/key-vault/vault:0.15.0' = {
 
 resource keyVault 'Microsoft.KeyVault/vaults@2023-07-01' existing = {
   name: kvName
+}
+
+module certificateWorker '../certificate-lifecycle/deployment.json' = if (!empty(certificateLifecycle)) {
+  name: 'certificate-lifecycle'
+  params: {
+    location: location
+    tags: tags
+    vaultId: keyVault.id
+    vaultUri: keyVault.properties.vaultUri
+    worker: loadFileAsBase64('../certificate-lifecycle/renew.py')
+    expiryWebhookUrl: certificateExpiryWebhookUrl
+    profile: startsWith(certificateLifecycle.launcherUri, 'https://') ? certificateLifecycle : fail('The launcher requires an HTTPS URI.')
+  }
+  dependsOn: [keyVaultAvm]
 }
 
 output keyVaultId string = keyVault.id

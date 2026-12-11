@@ -1,0 +1,151 @@
+{
+  "name": "RetailMetrics",
+  "compatibilityLevel": 1604,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "expressions": [
+      {
+        "name": "Warehouse",
+        "kind": "m",
+        "expression": "Sql.Database(\"example.datawarehouse.fabric.microsoft.com\", \"RetailDW\")"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "SKU",
+            "sourceColumn": "sku",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "Category",
+            "sourceColumn": "category",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Product",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "RetailProduct",
+              "schemaName": "dbo",
+              "expressionSource": "Warehouse"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Order",
+            "sourceColumn": "order_no",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Line",
+            "sourceColumn": "line_no",
+            "dataType": "int64",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SKU",
+            "sourceColumn": "sku",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Units",
+            "sourceColumn": "units",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Unit cents",
+            "sourceColumn": "unit_cents",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Gross cents",
+            "expression": "SUMX('Sales', 'Sales'[Units] * 'Sales'[Unit cents])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Units sold",
+            "expression": "SUM('Sales'[Units])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order lines",
+            "expression": "COUNTROWS('Sales')",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "RetailSale",
+              "schemaName": "dbo",
+              "expressionSource": "Warehouse"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "sales-product",
+        "fromTable": "Sales",
+        "fromColumn": "SKU",
+        "toTable": "Product",
+        "toColumn": "SKU",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "securityFilteringBehavior": "oneDirection"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Tools readers",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Product",
+            "filterExpression": "'Product'[Category] = \"Tools\""
+          }
+        ]
+      },
+      {
+        "name": "Hardware readers",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "Product",
+            "filterExpression": "'Product'[Category] = \"Hardware\""
+          }
+        ]
+      }
+    ]
+  }
+}

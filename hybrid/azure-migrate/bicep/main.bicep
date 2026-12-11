@@ -1,3 +1,5 @@
+import { oracleProfile } from './oracle-target.bicep'
+
 @description('Location for all resources')
 param location string = 'eastus2'
 
@@ -18,6 +20,18 @@ param additionalProjectTags object = {}
 
 @description('Export read, write and delete operations on the utility Blob service to Log Analytics.')
 param enableUtilityBlobLogs bool = false
+
+@description('Optional private Oracle standby target and network connection to the migration hub.')
+param oracleTarget oracleProfile?
+
+module oracleLanding 'oracle-target.bicep' = if (oracleTarget != null) {
+  name: 'oracle-standby-target'
+  params: {
+    target: oracleTarget!
+    location: location
+    tags: tags
+  }
+}
 
 var migrateProjectName = 'migproject-${workload}-${environment}'
 var logWorkspaceName = 'log-${workload}-${environment}'
