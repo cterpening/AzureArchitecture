@@ -1778,10 +1778,30 @@
     },
     "aac-6cf87174-bde3-8399-28a1-124fbb2bb14b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe application refactoring and workload migration implementation was located.",
-      "next_step": "Choose one representative transaction and record expected outputs. Refactor the application path and compare replayed transactions against the source before any cutover."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "database/sql-database-security-module"
+      ],
+      "assessment": "A fixed-record COBOL pricing function is refactored to Java, with TDS receipts, a protected Azure SQL target and a Kubernetes cutover manifest. Production records, a z/OS compiler and Azure SQL identity and AKS rollout require the target environment.",
+      "verified_implementation": {
+        "catalog_id": "database-sql-database-security-module",
+        "terraform": [
+          "database/sql-database-security-module/terraform/mainframe-refactor.tf",
+          "database/sql-database-security-module/mainframe-refactor/reference/pricing.cob"
+        ],
+        "bicep": [
+          "database/sql-database-security-module/bicep/main.bicep",
+          "database/sql-database-security-module/mainframe-refactor/reconcile.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "90ba629a18c9d0b4bff5e0d91cbf97823f199af8",
+        "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+        "bicep_test": "database/sql-database-security-module/mainframe-refactor/tests/check_profile.py",
+        "local_checks": "GnuCOBOL and Java agreed on eight receipts totalling 9,260,033 cents. Replay preserved every receipt, five invalid batches produced no partial writes, and a deliberately changed result failed reconciliation. Terraform plans, evaluated Bicep profiles and manifest checks passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-5a5981a3-296d-f0cd-a651-ba93af56d35d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
@@ -2821,12 +2841,31 @@
     },
     "aac-9bab6a90-43a3-3d83-d680-26683a3d833d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/network-virtual-appliance-high-availability",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "networking/azure-route-server",
         "networking/firewall-premium"
       ],
-      "assessment": "A managed Azure Firewall is a different design from a highly available pair of third-party network virtual appliances.",
-      "next_step": "Model a redundant NVA pair with health probes and symmetric return paths. Validate deterministic routing in fixtures, then test an actual licensed appliance failover."
+      "assessment": "Two separately zoned, forwarding-enabled NVAs peer with Azure Route Server. Each advertises an explicit set of prefixes over an encrypted tunnel, with AS-path prepending on the standby. Actual Azure convergence, appliance support and preservation of established stateful sessions need the target network.",
+      "verified_implementation": {
+        "catalog_id": "azure-route-server",
+        "terraform": [
+          "networking/azure-route-server/routed-appliances/terraform/main.tf",
+          "networking/azure-route-server/routed-appliances/guest/routing.py"
+        ],
+        "bicep": [
+          "networking/azure-route-server/routed-appliances/bicep/main.bicep",
+          "networking/azure-route-server/routed-appliances/bicep/peers.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "380fc0d055b104fbb0e4bd976f4ac8f596539d6e",
+        "terraform_test": "networking/azure-route-server/routed-appliances/terraform/tests/edge.tftest.hcl",
+        "bicep_test": "networking/azure-route-server/routed-appliances/tests/check_graph.py",
+        "local_checks": "Four Terraform plans and Bicep snapshots checked peer addresses, zones, credentials and forwarding. Real FRRouting and WireGuard forwarded spoke and branch traffic in both directions, filtered an extra prefix and selected the standby after primary loss. Bidirectional reachability returned in about three seconds locally with accelerated lab timers.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-a102a6ff-0b1b-e5f8-64c6-a40adca614d8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide",
@@ -2912,10 +2951,30 @@
     },
     "aac-7fe8f655-c305-688c-2536-da4aadc2eab1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located.",
-      "next_step": "Select a supported SD-WAN edge and topology. Exercise route advertisement, withdrawal and failover between a test branch and spoke."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "networking/azure-route-server"
+      ],
+      "assessment": "Two regional hubs use reserved underlay addresses, authenticated UDP overlay tunnels and BGP to exchange approved branch and spoke prefixes. Each region has its own edge ASN and Route Server. Azure route propagation, underlay capacity, commercial appliance support and managed connectivity require a live environment.",
+      "verified_implementation": {
+        "catalog_id": "azure-route-server",
+        "terraform": [
+          "networking/azure-route-server/routed-appliances/terraform/main.tf",
+          "networking/azure-route-server/routed-appliances/mesh.py"
+        ],
+        "bicep": [
+          "networking/azure-route-server/routed-appliances/bicep/main.bicep",
+          "networking/azure-route-server/routed-appliances/guest/tunnel.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "380fc0d055b104fbb0e4bd976f4ac8f596539d6e",
+        "terraform_test": "networking/azure-route-server/routed-appliances/terraform/tests/edge.tftest.hcl",
+        "bicep_test": "networking/azure-route-server/routed-appliances/tests/check_graph.py",
+        "local_checks": "Both generated regional templates were evaluated and all mesh peers matched their reciprocal advertised prefixes. Six local routers carried real site-to-site and spoke traffic over encrypted links. Disconnecting the inter-hub tunnel withdrew remote routes while retaining both local branch paths. Reconnection restored cross-region traffic.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-eaa3c9cf-b4ce-6f13-38c2-c46dbb89b32f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/pattern-implementations/network-secure-ingress",
