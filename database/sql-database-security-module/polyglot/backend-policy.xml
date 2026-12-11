@@ -1,0 +1,9 @@
+<policies>
+  <inbound>
+    <base />
+    <authentication-managed-identity resource="api://{application-id}" />
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

@@ -3,6 +3,9 @@ mock_provider "modtm" {}
 mock_provider "random" {}
 mock_provider "time" {}
 mock_provider "azurerm" {
+  mock_data "azurerm_client_config" {
+    defaults = { subscription_id = "00000000-0000-0000-0000-000000000001" }
+  }
   mock_resource "azurerm_mssql_server" {
     defaults = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Sql/servers/sql-test" }
   }
@@ -20,6 +23,10 @@ variables {
 
 run "private_defaults" {
   command = plan
+  assert {
+    condition     = length(azurerm_cosmosdb_sql_database.commerce) == 0 && length(azurerm_api_management_api.commerce) == 0
+    error_message = "Existing SQL deployments must retain their resource set."
+  }
   assert {
     condition = (
       !nonsensitive(module.sql_main.resource.public_network_access_enabled) && nonsensitive(module.sql_main.resource.minimum_tls_version) == "1.2" &&
@@ -76,5 +83,33 @@ run "public_basic_and_security_opt_outs" {
       length(azurerm_mssql_server_security_alert_policy.main) == 0 && length(azurerm_monitor_diagnostic_setting.database) == 0
     )
     error_message = "Use the Basic seven-day limit and create only the explicitly selected public-mode firewall."
+  }
+}
+
+run "polyglot_storage_and_gateway" {
+  command = plan
+  variables {
+    polyglot = {
+      cosmos_account       = "commerce-test"
+      apim_service         = "apim-test"
+      catalog_principal_id = "00000000-0000-0000-0000-000000000003"
+      catalog_host         = "catalog.example.org"
+      orders_host          = "orders.example.org"
+      catalog_app_id       = "00000000-0000-0000-0000-000000000004"
+      orders_app_id        = "00000000-0000-0000-0000-000000000005"
+    }
+  }
+  assert {
+    condition = (
+      azurerm_cosmosdb_sql_container.products[0].partition_key_paths[0] == "/sku" &&
+      endswith(azurerm_cosmosdb_sql_role_assignment.catalog[0].scope, "/dbs/commerce/colls/products") &&
+      endswith(azurerm_cosmosdb_sql_role_assignment.catalog[0].role_definition_id, "/00000000-0000-0000-0000-000000000001") &&
+      azurerm_cosmosdb_sql_role_assignment.catalog[0].principal_id == var.polyglot.catalog_principal_id &&
+      azurerm_api_management_api.commerce["orders"].path == "shop/orders" &&
+      azurerm_api_management_api.commerce["catalog"].service_url == "https://catalog.example.org" &&
+      alltrue([for api in azurerm_api_management_api.commerce : api.subscription_required]) &&
+      strcontains(azurerm_api_management_api_policy.commerce["orders"].xml_content, "api://${var.polyglot.orders_app_id}")
+    )
+    error_message = "Each authenticated route must reach its own service, with catalog read access restricted to its container."
   }
 }
