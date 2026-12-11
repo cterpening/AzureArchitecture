@@ -6,6 +6,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 Deploys an **Industrial IoT (IIoT) connected factory architecture** integrating Azure IoT Hub for device telemetry ingestion, Azure Digital Twins for spatial/physical model representation, Event Hubs for downstream event streaming, and Blob Storage for raw telemetry archival.
 
+The [OPC UA gateway](edge/README.md) reads industrial measurements, buffers them on disk while disconnected, and replays them to Event Hubs and a private Blob archive.
+
 ## Resources Deployed
 
 | Resource | Name Pattern | Purpose |

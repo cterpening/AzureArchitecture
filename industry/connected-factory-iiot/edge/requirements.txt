@@ -1,0 +1,4 @@
+asyncua==2.2.0
+confluent-kafka==2.16.2
+azure-identity==1.27.1
+azure-storage-blob==12.31.1

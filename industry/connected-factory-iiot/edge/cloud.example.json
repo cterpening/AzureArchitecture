@@ -1,0 +1,11 @@
+{
+  "publisherId": "00000000-0000-0000-0000-000000000001",
+  "archiverId": "00000000-0000-0000-0000-000000000002",
+  "cloudArchiver": {
+    "environmentId": "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/factory/providers/Microsoft.App/managedEnvironments/operations",
+    "identityId": "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/factory/providers/Microsoft.ManagedIdentity/userAssignedIdentities/archiver",
+    "clientId": "00000000-0000-0000-0000-000000000004",
+    "registry": "factory.azurecr.io",
+    "image": "factory.azurecr.io/opc-archive@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

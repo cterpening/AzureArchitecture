@@ -1,0 +1,19 @@
+{
+  "asset": "press-17",
+  "namespace": "YOUR-NAMESPACE.servicebus.windows.net",
+  "blobUrl": "https://YOUR-STORAGE.blob.core.windows.net",
+  "opcUrl": "opc.tcp://press.example.net:4840",
+  "applicationUri": "urn:example:factory:press-17-gateway",
+  "clientCertificate": "/pki/client.der",
+  "clientKey": "/pki/client-key.pem",
+  "serverCertificate": "/pki/approved-server.der",
+  "sampleSeconds": 1,
+  "outbox": "/var/lib/opc/outbox.db",
+  "tags": [
+    {
+      "namespaceUri": "urn:example:press",
+      "identifier": "DriveTemperature",
+      "unit": "Cel"
+    }
+  ]
+}

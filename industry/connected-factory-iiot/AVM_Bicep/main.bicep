@@ -21,6 +21,9 @@ param costCenter string
 @description('Additional tags.')
 param tags object = {}
 
+@description('Optional publisherId and archiverId service principal object IDs for OPC UA edge telemetry.')
+param edgeTelemetry object = {}
+
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
@@ -182,6 +185,21 @@ resource diagnosticSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-pr
         enabled: true
       }
     ]
+  }
+}
+
+module edgeTelemetryAccess '../bicep/edge-telemetry.bicep' = if (!empty(edgeTelemetry)) {
+  name: 'edge-telemetry-access'
+  params: {
+    namespaceName: eventHubNamespace.name
+    hubName: iotEventsHub.name
+    storageName: storageAccount.name
+    publisherId: edgeTelemetry.publisherId
+    archiverId: edgeTelemetry.archiverId
+    cloudArchiver: edgeTelemetry.?cloudArchiver ?? {}
+    name: 'archive-${projectName}-${resourceSuffix}'
+    location: location
+    tags: commonTags
   }
 }
 
