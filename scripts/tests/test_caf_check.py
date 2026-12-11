@@ -81,7 +81,7 @@ class CafTests(unittest.TestCase):
 
     def test_reviewed_exception_requires_current_workload(self):
         name = "devops/azure-dashboard"
-        file = self.put(f"{name}/main.tf", 'resource "azurerm_dashboard" "main" {}\n' + IDENTITY)
+        file = self.put(f"{name}/main.tf", 'resource "azurerm_portal_dashboard" "main" {}\n' + IDENTITY)
         exceptions = json.loads(caf.EXCEPTIONS.read_text())
         self.assertEqual(caf.starter_checks(file.parent, exceptions[name])[2], "Reviewed exception")
         self.assertEqual(caf.starter_checks(file.parent, None)[2], "Missing")
