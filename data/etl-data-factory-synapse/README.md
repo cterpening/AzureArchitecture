@@ -30,7 +30,7 @@ Source Systems → ADF Pipelines (Extract)
 
 ## Finance landing-zone baseline
 
-The native Terraform and Bicep starters also support an independent finance landing-zone pipeline. It uses a self-hosted integration runtime to extract SQL Server batches, Databricks to maintain bronze, silver and gold Delta layers, and Azure SQL to publish a daily account snapshot. [Finance deployment, permissions and workload test](finance-baseline/README.md)
+The Terraform and Bicep starters, including their Azure Verified Modules variants, support an independent finance landing-zone pipeline. It uses a self-hosted integration runtime to extract SQL Server batches, Databricks to maintain bronze, silver and gold Delta layers, and Azure SQL to publish a daily account snapshot. [Finance deployment, permissions and workload test](finance-baseline/README.md)
 
 ## Optional sales warehouse
 

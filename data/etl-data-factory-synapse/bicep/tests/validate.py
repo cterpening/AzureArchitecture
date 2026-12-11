@@ -23,13 +23,12 @@ def main():
         (folder.parent / "warehouse").mkdir()
         shutil.copyfile(template, folder / "main.bicep")
         shutil.copyfile(BICEP.parent / "warehouse/activities.json", folder.parent / "warehouse/activities.json")
-        if not args.avm:
-            finance = folder.parent / "finance-baseline"
-            finance.mkdir()
-            for name in ("factory.json", "config.example.json"):
-                shutil.copyfile(BICEP.parent / "finance-baseline" / name, finance / name)
+        finance = folder.parent / "finance-baseline"
+        finance.mkdir()
+        for name in ("factory.json", "config.example.json"):
+            shutil.copyfile(BICEP.parent / "finance-baseline" / name, finance / name)
         subprocess.run([args.bicep, "build", str(template), "--outfile", str(folder / "main.json")], check=True)
-        cases = ["default", "warehouse"] if args.avm else ["default", "warehouse", "finance"]
+        cases = ["default", "warehouse", "finance"]
         for case in cases:
             params = folder / "warehouse.bicepparam"
             source = "using 'main.bicep'\nparam sqlAdministratorLoginPassword = 'Temporary-fixture-123'\n"
