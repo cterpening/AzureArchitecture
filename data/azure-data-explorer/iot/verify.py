@@ -7,7 +7,6 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "bicep/main.bicep"
 SUBSCRIPTION = "00000000-0000-0000-0000-000000000001"
 
 
@@ -25,10 +24,10 @@ def snapshot(cli, template, values):
     return {r["type"].lower(): r for r in result["predictedResources"]}
 
 
-def check(cli):
+def check(cli, source_file):
     with tempfile.TemporaryDirectory() as directory:
         template = Path(directory) / "main.json"
-        subprocess.run([cli, "build", str(SOURCE), "--no-restore", "--outfile", str(template)], check=True)
+        subprocess.run([cli, "build", str(source_file), "--no-restore", "--outfile", str(template)], check=True)
         resources = json.loads(template.read_text(encoding="utf-8-sig"))["resources"]
         assert {"iotConsumer", "telemetrySchema"} <= set(resources["telemetryConnection"]["dependsOn"])
         standalone = snapshot(cli, template, {})
@@ -66,5 +65,7 @@ def check(cli):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bicep", default="bicep")
-    check(parser.parse_args().bicep)
-    print("Default and connected ARM snapshots and the four mapped telemetry fields passed.")
+    cli = parser.parse_args().bicep
+    for variant in ("bicep", "AVM_Bicep"):
+        check(cli, HERE.parent / variant / "main.bicep")
+    print("Native and AVM default and connected ARM snapshots and the four mapped telemetry fields passed.")
