@@ -29,6 +29,8 @@ def check(cli):
     with tempfile.TemporaryDirectory() as directory:
         template = Path(directory) / "main.json"
         subprocess.run([cli, "build", str(SOURCE), "--no-restore", "--outfile", str(template)], check=True)
+        resources = json.loads(template.read_text(encoding="utf-8-sig"))["resources"]
+        assert {"iotConsumer", "telemetrySchema"} <= set(resources["telemetryConnection"]["dependsOn"])
         standalone = snapshot(cli, template, {})
         assert set(standalone) == {"microsoft.kusto/clusters", "microsoft.kusto/clusters/databases"}
         source = {"hubName": "plant-telemetry", "resourceGroupName": "rg-devices", "policyName": "adx-service"}
