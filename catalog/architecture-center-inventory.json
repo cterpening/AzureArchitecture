@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 94,
+      "catalog_mapped": 95,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 112
+      "planned": 111
     },
     "catalog_status": {
       "custom": 152,
@@ -3294,7 +3294,9 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "scope_mismatch_ids": [
         "data-synapse-analytics-end-to-end"
       ],
@@ -3302,16 +3304,36 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "data/microsoft-fabric-analytics",
           "data/synapse-analytics-end-to-end"
         ],
-        "assessment": "The historical source now describes end-to-end Fabric analytics. The existing implementation creates Synapse resources.",
-        "next_step": "Follow one dataset from Fabric ingestion to its curated table and report. Verify lineage and matching totals across the stages."
+        "assessment": "The Fabric capacity supports a lakehouse notebook that ingests order revisions. A paginated Power BI report executes a SQL analytics endpoint query across bronze, silver and gold and shows counts, net totals and lineage or aggregation differences. Tenant publication, SQL endpoint synchronization and reader permissions remain live checks.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/federated-product.tf",
+            "data/microsoft-fabric-analytics/greenfield/medallion.py"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/reporting/OrderReconciliation.rdl"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "bcc5232850ad3e734667b4263a1d2052812c599c",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
+          "local_checks": "The capacity passed four Terraform plans, Bicep snapshots and a firewall negative control. Actual Spark/Delta tables returned two regions totaling 850 cents to the RDL query. The query detected a one-order and 20-cent discrepancy plus a broken source reference. Microsoft ScriptDom parsed the query and ReportViewer rendered both actual rows and their six fields.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
@@ -8766,7 +8788,7 @@
           "evidence_commit": "a45beca762e5b9d5b2213b3db44c14b7a8537ef9",
           "terraform_test": "compute/aks-baseline/firewall-egress/terraform/tests/egress.tftest.hcl",
           "bicep_test": "compute/aks-baseline/firewall-egress/tests/check_egress.py",
-          "local_checks": "Four full Terraform plans passed with each provider selection. Three Bicep workload shapes and three rejected inputs passed. A kind cluster with simulated GPU capacity scheduled the model on the accelerator node and refused a pod that lacked the toleration.",
+          "local_checks": "Four full Terraform plans passed with each provider selection. Three Bicep workload shapes and three rejected inputs passed. A kind cluster with simulated GPU capacity scheduled the model on the accelerator node and refused a pod that lacked the toleration. The pinned Linux image also ran on a physical NVIDIA RTX 4060 Laptop GPU. Its HTTP service returned four expected predictions and rejected three malformed requests.",
           "sandbox_deployment": "not_verified"
         }
       },

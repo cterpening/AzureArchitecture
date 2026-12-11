@@ -667,7 +667,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b9b685519d8b5a8ad09ccf25f42576d4bbd1443989c589c0eac1e5ba570e2ccc",
+      "input_sha256": "477595ae669db31f24e69eb85c3d9d6482a39887c723c361cdd5d651e27b4129",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -677,7 +677,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 3,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -1801,17 +1801,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "1fccab8c95c5a32c3e52e9afe06b1bdb7400089b1a7d218dc63fde9aa5e7d213",
+      "input_sha256": "d433a1f3165b47ed6c8668390cf85fdf2e1b45234e513938c4e059d61e9646cc",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6570,9 +6571,9 @@
       }
     }
   ],
-  "commit": "e15558d12b4df7f1be77bfce8bf0bea6b1d3b43d",
+  "commit": "ec55ae03af7abb634a0d9be1452a484febbf1c6c",
   "verification": {
     "previous_full_sweep": "712f619539ca089f9f41e893635bae65f69379d5",
-    "method": "Reran 6 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
+    "method": "Reran 3 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
   }
 }
