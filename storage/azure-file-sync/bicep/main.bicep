@@ -13,17 +13,37 @@ param cloudEndpointMode 'disabled' | 'prepareIdentity' | 'enabled' = 'disabled'
 @description('Use the existing endpoint name when adopting an endpoint for this share.')
 param cloudEndpointName string = 'cloud-endpoint'
 
+@sealed()
+type resourceAccessRule = {
+  resourceId: string
+  tenantId: string
+}
+
+@sealed()
+type accessBaseline = {
+  publicNetworkAccess: 'Enabled' | 'Disabled'
+  defaultAction: 'Allow' | 'Deny'
+  bypass: ('AzureServices' | 'Logging' | 'Metrics')[]
+  ipRules: string[]
+  subnetIds: string[]
+  resourceAccessRules: resourceAccessRule[]
+  incomingTrafficPolicy: 'AllowAllTraffic' | 'AllowVirtualNetworksOnly'
+}
+
+@sealed()
 type privateNetworkConfig = {
   subnetId: string
   fileZoneId: string
   syncZoneId: string
+  baseline: accessBaseline
   restrictPublicAccess: bool?
 }
 
-@description('Existing same-region endpoint subnet and linked private DNS zone IDs. Set restrictPublicAccess after verifying the private routes.')
+@description('Endpoint subnet, linked DNS zones and the current storage and sync service access policy. Set restrictPublicAccess after verifying the private routes.')
 param privateNetwork privateNetworkConfig?
 
 var restrictPublicAccess = privateNetwork.?restrictPublicAccess ?? false
+var baseline = privateNetwork.?baseline
 
 var tags = {
   Environment: environment
@@ -44,10 +64,14 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   properties: {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
-    ...(privateNetwork != null ? {
+    ...(baseline != null ? {
+      publicNetworkAccess: baseline!.publicNetworkAccess
       networkAcls: {
-        defaultAction: restrictPublicAccess ? 'Deny' : 'Allow'
-        bypass: 'AzureServices'
+        defaultAction: restrictPublicAccess ? 'Deny' : baseline!.defaultAction
+        bypass: empty(baseline!.bypass) ? 'None' : join(baseline!.bypass, ',')
+        ipRules: map(restrictPublicAccess ? [] : baseline!.ipRules, ip => { value: ip, action: 'Allow' })
+        virtualNetworkRules: map(restrictPublicAccess ? [] : baseline!.subnetIds, subnet => { id: subnet, action: 'Allow' })
+        resourceAccessRules: baseline!.resourceAccessRules
       }
     } : {})
   }
@@ -72,7 +96,7 @@ resource storageSync 'Microsoft.StorageSync/storageSyncServices@2025-12-01' = {
   tags: tags
   identity: cloudEndpointMode != 'disabled' ? { type: 'SystemAssigned' } : null
   properties: {
-    incomingTrafficPolicy: restrictPublicAccess ? 'AllowVirtualNetworksOnly' : 'AllowAllTraffic'
+    incomingTrafficPolicy: restrictPublicAccess ? 'AllowVirtualNetworksOnly' : (baseline.?incomingTrafficPolicy ?? 'AllowAllTraffic')
     ...(cloudEndpointMode == 'enabled' ? { useIdentity: true } : {})
   }
 }

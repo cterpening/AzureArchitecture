@@ -15,14 +15,24 @@ resource "azurerm_storage_account" "main" {
   account_tier                    = "Standard"
   account_replication_type        = "LRS"
   allow_nested_items_to_be_public = true
+  public_network_access           = try(local.access_baseline.public_network_access, null)
   min_tls_version                 = "TLS1_2"
   tags                            = local.tags
 
   dynamic "network_rules" {
-    for_each = var.private_network == null ? [] : [1]
+    for_each = local.access_baseline[*]
     content {
-      default_action = local.restrict_public_access ? "Deny" : "Allow"
-      bypass         = ["AzureServices"]
+      default_action             = local.restrict_public_access ? "Deny" : network_rules.value.default_action
+      bypass                     = length(network_rules.value.bypass) == 0 ? ["None"] : network_rules.value.bypass
+      ip_rules                   = local.restrict_public_access ? [] : network_rules.value.ip_rules
+      virtual_network_subnet_ids = local.restrict_public_access ? [] : network_rules.value.subnet_ids
+      dynamic "private_link_access" {
+        for_each = network_rules.value.resource_access_rules
+        content {
+          endpoint_resource_id = private_link_access.value.resource_id
+          endpoint_tenant_id   = private_link_access.value.tenant_id
+        }
+      }
     }
   }
 
@@ -41,7 +51,7 @@ resource "azurerm_storage_sync" "main" {
   name                    = "storagesync-${var.environment}"
   resource_group_name     = azurerm_resource_group.main.name
   location                = azurerm_resource_group.main.location
-  incoming_traffic_policy = local.restrict_public_access ? "AllowVirtualNetworksOnly" : "AllowAllTraffic"
+  incoming_traffic_policy = local.restrict_public_access ? "AllowVirtualNetworksOnly" : try(local.access_baseline.incoming_traffic_policy, "AllowAllTraffic")
   tags                    = local.tags
 }
 

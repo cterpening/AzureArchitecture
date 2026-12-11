@@ -1,4 +1,5 @@
 locals {
+  access_baseline        = try(var.private_network.baseline, null)
   restrict_public_access = try(var.private_network.restrict_public_access, false)
   private_endpoints = var.private_network == null ? {} : {
     file = {

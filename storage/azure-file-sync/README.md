@@ -33,11 +33,20 @@ A sync group supports one cloud endpoint. When adopting an existing endpoint, ve
 
 Both native templates can put the file share and Storage Sync Service behind private endpoints in an existing subnet. Supply a subnet in the starter's region with at least five free private IPs for the two endpoints, and the IDs of the existing DNS zones linked to the client or resolver VNet. In Azure public cloud these zones are `privatelink.file.core.windows.net` and `privatelink.afs.azure.net`. The endpoint zone groups register the names in those zones. The two endpoints incur Private Link charges. [Microsoft's endpoint configuration](https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-networking-endpoints)
 
-The preparation and rollback settings explicitly select the starter's original public-access policy. If the account already has custom firewall or IP rules, incorporate them into the template and review the plan before using either setting.
+Before opting in on an existing deployment, save the storage account's public-network setting, complete firewall policy and the Storage Sync Service's incoming traffic policy. These read-only commands return the values to map to `baseline`.
 
-1. **Prepare the routes.** Supply the network object below with public access restrictions off. For Bicep, use `privateNetwork` with `subnetId`, `fileZoneId`, `syncZoneId` and `restrictPublicAccess`. The network option works alongside the cloud endpoint identity stages above. Preview the Terraform plan or Bicep what-if before deploying. For hybrid clients, route to the subnet over VPN or ExpressRoute and forward the public service suffixes to a resolver that can see the private zones.
+```sh
+az storage account show --ids "$STORAGE_ACCOUNT_ID" --query '{publicNetworkAccess:publicNetworkAccess,networkRuleSet:networkRuleSet}' --output json
+az resource show --ids "$STORAGE_SYNC_ID" --api-version 2025-12-01 --query properties.incomingTrafficPolicy --output tsv
+```
+
+Supply every IP rule, allowed subnet, trusted-service bypass and resource-instance rule, including its tenant ID. Use an empty bypass list for `None`. Keep this baseline for subsequent deployments. Both templates manage the complete firewall policy, including incremental Bicep deployments. For a perimeter-managed account or rules outside this input, such as IPv6 ranges, extend the template to represent the existing policy before adoption. If a separate firewall resource already manages the rules, reconcile ownership before using this option. [Storage network security](https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security)
+
+1. **Prepare the routes.** Supply the endpoint IDs and baseline with the restriction flag set to false. The templates apply the declared baseline while creating both endpoints. Review the Terraform plan or Bicep what-if against the saved settings. For hybrid clients, route to the subnet over VPN or ExpressRoute and forward the public service suffixes to a resolver that can see the private zones.
 2. **Test from a registered Windows file server.** Confirm both endpoint connections show Approved. Compare the A records for the Files hostname and the four Sync hostnames (management, syncp, syncs and monitoring) on the endpoint NIC with their assigned private IPs. Use `Test-NetConnection <host> -Port 443` for agent traffic to both services and `Test-NetConnection <account>.file.core.windows.net -Port 445` for direct SMB. From a client with share and file permissions, read a known test file from the UNC share. Write a uniquely named test file to the server endpoint and compare its SHA-256 with the copy on the share after sync.
-3. **Restrict public clients.** Keep the same endpoint and zone settings and switch the restriction flag to true. File Sync accepts private endpoints only. The storage firewall denies ordinary public clients and retains the trusted Azure services exception needed by File Sync. Repeat the private read and sync checks, then verify that the same authorized SMB client cannot read the share from outside the private network. To reopen the previous client path during rollback, set the flag to false and retain both endpoints.
+3. **Restrict public clients.** Set the restriction flag to true with the same baseline. The storage firewall changes to `Deny`, removes IP and subnet exceptions and retains the declared trusted-service and resource-instance exceptions. The storage public endpoint retains its original enabled or disabled setting. File Sync accepts private endpoints only. Verify that your access exceptions permit service-to-storage sync before cutover. Repeat the private read and sync checks and verify that the same authorized SMB client cannot read from outside the private network. To roll back, set the flag to false with the same baseline and endpoint IDs.
+
+This Terraform example shows an account with a deny-by-default firewall and one allowed IP. Replace the sample with the actual policy. Bicep uses the same structure with camel-case names, for example `privateNetwork`, `baseline.publicNetworkAccess`, `baseline.resourceAccessRules` and `baseline.incomingTrafficPolicy`.
 
 ```hcl
 private_network = {
@@ -45,6 +54,15 @@ private_network = {
   file_zone_id           = "<Azure Files private DNS zone resource ID>"
   sync_zone_id           = "<File Sync private DNS zone resource ID>"
   restrict_public_access = false
+  baseline = {
+    public_network_access   = "Enabled"
+    default_action          = "Deny"
+    bypass                  = ["AzureServices"]
+    ip_rules                = ["203.0.113.10"]
+    subnet_ids              = []
+    resource_access_rules   = [] # Each entry has resource_id and tenant_id.
+    incoming_traffic_policy = "AllowVirtualNetworksOnly"
+  }
 }
 ```
 
