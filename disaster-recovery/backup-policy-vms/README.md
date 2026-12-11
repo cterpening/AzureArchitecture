@@ -2,11 +2,13 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
-Terraform and Bicep create a geo-redundant Recovery Services vault, enable cross-region restore and soft delete, and schedule a standard VM backup at 02:00 in the configured time zone (UTC by default). The policy retains seven daily points, four Sunday weekly points and 12 first-Sunday monthly points. Monitoring sends vault logs to Log Analytics. Both templates initially enroll zero VMs.
+Terraform and Bicep create a geo-redundant Recovery Services vault, enable cross-region restore and retain soft-delete protection, and schedule a standard VM backup at 02:00 in the configured time zone (UTC by default). The policy retains seven daily points, four Sunday weekly points and 12 first-Sunday monthly points. Monitoring sends vault logs to Log Analytics. Both templates initially enroll zero VMs.
 
 ## Terraform
 
-Terraform creates the vault resource group. Authenticate to the intended subscription and preview the default empty enrollment using Terraform 1.3 or later and the AzureRM 3.x provider in [main.tf](terraform/main.tf).
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
+Terraform creates the vault resource group. Authenticate to the intended subscription and preview the default empty enrollment with the versions pinned in [main.tf](terraform/main.tf).
 
 ```sh
 terraform -chdir=terraform init

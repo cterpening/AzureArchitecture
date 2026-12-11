@@ -21,7 +21,6 @@ resource "azurerm_recovery_services_vault" "main" {
   resource_group_name          = azurerm_resource_group.main.name
   location                     = azurerm_resource_group.main.location
   sku                          = "Standard"
-  soft_delete_enabled          = true
   immutability                 = var.immutability_state
   storage_mode_type            = "GeoRedundant"
   cross_region_restore_enabled = true
@@ -57,6 +56,8 @@ resource "azurerm_backup_policy_vm" "main" {
     weeks    = ["First"]
     weekdays = ["Sunday"]
   }
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_backup_policy_file_share" "main" {
@@ -72,4 +73,6 @@ resource "azurerm_backup_policy_file_share" "main" {
   retention_daily {
     count = 30
   }
+
+  depends_on = [data.azapi_resource.backup_config]
 }

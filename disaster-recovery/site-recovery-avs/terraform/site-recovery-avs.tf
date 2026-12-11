@@ -19,7 +19,6 @@ resource "azurerm_recovery_services_vault" "main" {
   resource_group_name = azurerm_resource_group.secondary.name
   location            = azurerm_resource_group.secondary.location
   sku                 = "Standard"
-  soft_delete_enabled = true
   tags                = local.tags
 
   identity {
@@ -33,6 +32,8 @@ resource "azurerm_site_recovery_replication_policy" "main" {
   recovery_vault_name                                  = azurerm_recovery_services_vault.main.name
   recovery_point_retention_in_minutes                  = 1440
   application_consistent_snapshot_frequency_in_minutes = 60
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_fabric" "primary" {
@@ -40,6 +41,8 @@ resource "azurerm_site_recovery_fabric" "primary" {
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.main.name
   location            = local.location
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_fabric" "secondary" {
@@ -47,6 +50,8 @@ resource "azurerm_site_recovery_fabric" "secondary" {
   resource_group_name = azurerm_resource_group.secondary.name
   recovery_vault_name = azurerm_recovery_services_vault.main.name
   location            = var.secondary_location
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_site_recovery_protection_container" "primary" {

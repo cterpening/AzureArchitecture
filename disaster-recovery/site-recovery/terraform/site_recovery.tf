@@ -13,7 +13,6 @@ resource "azurerm_recovery_services_vault" "primary" {
   resource_group_name = azurerm_resource_group.this.name
   location            = azurerm_resource_group.this.location
   sku                 = "Standard"
-  soft_delete_enabled = true
 
   identity {
     type = "SystemAssigned"
@@ -28,7 +27,6 @@ resource "azurerm_recovery_services_vault" "dr" {
   resource_group_name = azurerm_resource_group.dr.name
   location            = azurerm_resource_group.dr.location
   sku                 = "Standard"
-  soft_delete_enabled = true
 
   identity {
     type = "SystemAssigned"

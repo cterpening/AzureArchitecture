@@ -51,6 +51,10 @@ compliance reports and alerting on job failures.
 - Resource group created before deployment
 - VMs and Storage Accounts to protect must be created separately; this pattern creates policies only
 
+## Native Terraform vault protection
+
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
 ## Usage
 
 ```bash
