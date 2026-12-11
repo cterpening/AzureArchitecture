@@ -95,3 +95,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py governance/enterprise-scale-landing-zone/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/virtual-network 0.10.2](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/virtual-network/0.10.2/avm/res/network/virtual-network). The hub VNet module deploys GatewaySubnet and AzureFirewallSubnet as child ARM resources with the original resource IDs and CIDRs. Azure Firewall waits for the module.
+
+## Private VM workload
+
+[The VM workload landing-zone profile](../../reliability/availability-zones/vm-workload/README.md) binds a workload subscription to platform DNS, firewall egress, shared diagnostics and an inherited region policy. The acceptance check verifies both VNet peerings and both scale sets’ compliance states.

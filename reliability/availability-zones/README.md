@@ -67,3 +67,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py reliabi
 ## AVM compatibility
 
 **Bicep.** The load balancer AVM retains the zonal public IP. The scale set stays native to preserve zoneBalance=true.
+
+## Private VM workload
+
+[The two-tier VM workload](vm-workload/README.md) adds private HTTPS ingress, zone-spanning front-end and API scale sets, a per-instance data disk and an optional shared platform hub.

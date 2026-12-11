@@ -1,0 +1,779 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "profile": {
+      "type": "object"
+    },
+    "platform": {
+      "type": "object"
+    },
+    "identityIds": {
+      "type": "object"
+    },
+    "guestConfigs": {
+      "type": "object"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-ingress-nsg')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "client-https",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "443",
+              "sourceAddressPrefix": "[parameters('profile').network.clientPrefix]",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "gateway-control",
+            "properties": {
+              "priority": 110,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "65200-65535",
+              "sourceAddressPrefix": "GatewayManager",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "platform-probes",
+            "properties": {
+              "priority": 120,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "*",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "AzureLoadBalancer",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "deny-other-https",
+            "properties": {
+              "priority": 150,
+              "direction": "Inbound",
+              "access": "Deny",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "443",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-front-nsg')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "gateway-https",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "8443",
+              "sourceAddressPrefix": "[parameters('profile').network.ingress]",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "deny-remaining-inbound",
+            "properties": {
+              "priority": 4000,
+              "direction": "Inbound",
+              "access": "Deny",
+              "protocol": "*",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/networkSecurityGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-api-nsg')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "securityRules": [
+          {
+            "name": "front-https",
+            "properties": {
+              "priority": 100,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "8443",
+              "sourceAddressPrefix": "[parameters('profile').network.front]",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "lb-health",
+            "properties": {
+              "priority": 110,
+              "direction": "Inbound",
+              "access": "Allow",
+              "protocol": "Tcp",
+              "sourcePortRange": "*",
+              "destinationPortRange": "8443",
+              "sourceAddressPrefix": "AzureLoadBalancer",
+              "destinationAddressPrefix": "*"
+            }
+          },
+          {
+            "name": "deny-remaining-inbound",
+            "properties": {
+              "priority": 4000,
+              "direction": "Inbound",
+              "access": "Deny",
+              "protocol": "*",
+              "sourcePortRange": "*",
+              "destinationPortRange": "*",
+              "sourceAddressPrefix": "*",
+              "destinationAddressPrefix": "*"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-egress-ip')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "condition": "[empty(parameters('platform'))]",
+      "sku": {
+        "name": "Standard"
+      },
+      "properties": {
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "type": "Microsoft.Network/natGateways",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-egress')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "condition": "[empty(parameters('platform'))]",
+      "sku": {
+        "name": "Standard"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses',concat(parameters('profile').name,'-egress-ip'))]"
+      ],
+      "properties": {
+        "publicIpAddresses": [
+          {
+            "id": "[resourceId('Microsoft.Network/publicIPAddresses',concat(parameters('profile').name,'-egress-ip'))]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/routeTables",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-to-hub')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "condition": "[not(empty(parameters('platform')))]",
+      "properties": {
+        "routes": [
+          {
+            "name": "default-to-platform",
+            "properties": {
+              "addressPrefix": "0.0.0.0/0",
+              "nextHopType": "VirtualAppliance",
+              "nextHopIpAddress": "[parameters('platform').firewallIp]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-spoke')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-front-nsg'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-api-nsg'))]",
+        "[resourceId('Microsoft.Network/routeTables',concat(parameters('profile').name,'-to-hub'))]",
+        "[resourceId('Microsoft.Network/natGateways',concat(parameters('profile').name,'-egress'))]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-ingress-nsg'))]"
+      ],
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('profile').network.spoke]"
+          ]
+        },
+        "dhcpOptions": {
+          "dnsServers": "[if(empty(parameters('platform')),json('[]'),parameters('platform').dnsServers)]"
+        },
+        "subnets": [
+          {
+            "name": "ingress",
+            "properties": {
+              "addressPrefix": "[parameters('profile').network.ingress]",
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-ingress-nsg'))]"
+              }
+            }
+          },
+          {
+            "name": "front",
+            "properties": {
+              "addressPrefix": "[parameters('profile').network.front]",
+              "defaultOutboundAccess": false,
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-front-nsg'))]"
+              },
+              "natGateway": "[if(empty(parameters('platform')),createObject('id',resourceId('Microsoft.Network/natGateways',concat(parameters('profile').name,'-egress'))),null())]",
+              "routeTable": "[if(empty(parameters('platform')),null(),createObject('id',resourceId('Microsoft.Network/routeTables',concat(parameters('profile').name,'-to-hub'))))]"
+            }
+          },
+          {
+            "name": "api",
+            "properties": {
+              "addressPrefix": "[parameters('profile').network.api]",
+              "defaultOutboundAccess": false,
+              "networkSecurityGroup": {
+                "id": "[resourceId('Microsoft.Network/networkSecurityGroups',concat(parameters('profile').name,'-api-nsg'))]"
+              },
+              "natGateway": "[if(empty(parameters('platform')),createObject('id',resourceId('Microsoft.Network/natGateways',concat(parameters('profile').name,'-egress'))),null())]",
+              "routeTable": "[if(empty(parameters('platform')),null(),createObject('id',resourceId('Microsoft.Network/routeTables',concat(parameters('profile').name,'-to-hub'))))]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('profile').name,'-spoke'),'/to-platform')]",
+      "condition": "[not(empty(parameters('platform')))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('profile').name,'-spoke'))]"
+      ],
+      "properties": {
+        "remoteVirtualNetwork": {
+          "id": "[parameters('platform').hubId]"
+        },
+        "allowVirtualNetworkAccess": true,
+        "allowForwardedTraffic": true,
+        "allowGatewayTransit": false,
+        "useRemoteGateways": false
+      }
+    },
+    {
+      "type": "Microsoft.Network/loadBalancers",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-api-lb')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('profile').name,'-spoke'))]"
+      ],
+      "properties": {
+        "frontendIPConfigurations": [
+          {
+            "name": "internal",
+            "zones": "[parameters('profile').zones]",
+            "properties": {
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets',concat(parameters('profile').name,'-spoke'),'api')]"
+              },
+              "privateIPAllocationMethod": "Static",
+              "privateIPAddress": "[parameters('profile').network.backendIp]"
+            }
+          }
+        ],
+        "backendAddressPools": [
+          {
+            "name": "api"
+          }
+        ],
+        "probes": [
+          {
+            "name": "health",
+            "properties": {
+              "protocol": "Https",
+              "port": 8443,
+              "requestPath": "/health",
+              "intervalInSeconds": 5,
+              "numberOfProbes": 2
+            }
+          }
+        ],
+        "loadBalancingRules": [
+          {
+            "name": "private-api",
+            "properties": {
+              "protocol": "Tcp",
+              "frontendPort": 8443,
+              "backendPort": 8443,
+              "disableOutboundSnat": true,
+              "frontendIPConfiguration": {
+                "id": "[concat(resourceId('Microsoft.Network/loadBalancers',concat(parameters('profile').name,'-api-lb')),'/frontendIPConfigurations/internal')]"
+              },
+              "backendAddressPool": {
+                "id": "[concat(resourceId('Microsoft.Network/loadBalancers',concat(parameters('profile').name,'-api-lb')),'/backendAddressPools/api')]"
+              },
+              "probe": {
+                "id": "[concat(resourceId('Microsoft.Network/loadBalancers',concat(parameters('profile').name,'-api-lb')),'/probes/health')]"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/publicIPAddresses",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-gateway-ip')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "sku": {
+        "name": "Standard"
+      },
+      "zones": "[parameters('profile').zones]",
+      "properties": {
+        "publicIPAllocationMethod": "Static"
+      }
+    },
+    {
+      "type": "Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-waf')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "policySettings": {
+          "state": "Enabled",
+          "mode": "Prevention"
+        },
+        "managedRules": {
+          "managedRuleSets": [
+            {
+              "ruleSetType": "OWASP",
+              "ruleSetVersion": "3.2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('profile').name,'-gateway')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "zones": "[parameters('profile').zones]",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('identityIds').gateway]": {}
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses',concat(parameters('profile').name,'-gateway-ip'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('profile').name,'-spoke'))]",
+        "[resourceId('Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies',concat(parameters('profile').name,'-waf'))]"
+      ],
+      "properties": {
+        "sku": {
+          "name": "WAF_v2",
+          "tier": "WAF_v2",
+          "capacity": 2
+        },
+        "firewallPolicy": {
+          "id": "[resourceId('Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies',concat(parameters('profile').name,'-waf'))]"
+        },
+        "gatewayIPConfigurations": [
+          {
+            "name": "ingress",
+            "properties": {
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets',concat(parameters('profile').name,'-spoke'),'ingress')]"
+              }
+            }
+          }
+        ],
+        "frontendIPConfigurations": [
+          {
+            "name": "private",
+            "properties": {
+              "privateIPAllocationMethod": "Static",
+              "privateIPAddress": "[parameters('profile').network.gatewayIp]",
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets',concat(parameters('profile').name,'-spoke'),'ingress')]"
+              }
+            }
+          },
+          {
+            "name": "public-address",
+            "properties": {
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses',concat(parameters('profile').name,'-gateway-ip'))]"
+              }
+            }
+          }
+        ],
+        "frontendPorts": [
+          {
+            "name": "https",
+            "properties": {
+              "port": 443
+            }
+          }
+        ],
+        "sslCertificates": [
+          {
+            "name": "listener",
+            "properties": {
+              "keyVaultSecretId": "[parameters('profile').gatewaySecretUri]"
+            }
+          }
+        ],
+        "trustedRootCertificates": [
+          {
+            "name": "internal-ca",
+            "properties": {
+              "data": "[parameters('profile').trustedRootBase64]"
+            }
+          }
+        ],
+        "sslPolicy": {
+          "policyType": "Predefined",
+          "policyName": "AppGwSslPolicy20220101S"
+        },
+        "backendAddressPools": [
+          {
+            "name": "front",
+            "properties": {
+              "backendAddresses": []
+            }
+          }
+        ],
+        "probes": [
+          {
+            "name": "health",
+            "properties": {
+              "protocol": "Https",
+              "host": "[parameters('profile').frontHost]",
+              "path": "/health",
+              "interval": 20,
+              "timeout": 10,
+              "unhealthyThreshold": 3
+            }
+          }
+        ],
+        "backendHttpSettingsCollection": [
+          {
+            "name": "front-https",
+            "properties": {
+              "protocol": "Https",
+              "port": 8443,
+              "hostName": "[parameters('profile').frontHost]",
+              "cookieBasedAffinity": "Disabled",
+              "requestTimeout": 30,
+              "probe": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/probes/health')]"
+              },
+              "trustedRootCertificates": [
+                {
+                  "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/trustedRootCertificates/internal-ca')]"
+                }
+              ]
+            }
+          }
+        ],
+        "httpListeners": [
+          {
+            "name": "private-https",
+            "properties": {
+              "frontendIPConfiguration": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/frontendIPConfigurations/private')]"
+              },
+              "frontendPort": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/frontendPorts/https')]"
+              },
+              "protocol": "Https",
+              "hostName": "[parameters('profile').publicHost]",
+              "sslCertificate": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/sslCertificates/listener')]"
+              }
+            }
+          }
+        ],
+        "requestRoutingRules": [
+          {
+            "name": "front",
+            "properties": {
+              "ruleType": "Basic",
+              "priority": 100,
+              "httpListener": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/httpListeners/private-https')]"
+              },
+              "backendAddressPool": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/backendAddressPools/front')]"
+              },
+              "backendHttpSettings": {
+                "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/backendHttpSettingsCollection/front-https')]"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-11-01",
+      "name": "[concat(parameters('profile').name,'-front')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "sku": {
+        "name": "[parameters('profile').vmSize]",
+        "tier": "Standard",
+        "capacity": "[length(parameters('profile').zones)]"
+      },
+      "zones": "[parameters('profile').zones]",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('identityIds').front]": {}
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('profile').name,'-spoke'))]",
+        "[resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway'))]"
+      ],
+      "properties": {
+        "orchestrationMode": "Flexible",
+        "platformFaultDomainCount": 1,
+        "singlePlacementGroup": false,
+        "zoneBalance": true,
+        "upgradePolicy": {
+          "mode": "Manual"
+        },
+        "virtualMachineProfile": {
+          "osProfile": {
+            "computerNamePrefix": "front",
+            "adminUsername": "azureuser",
+            "customData": "[parameters('guestConfigs').front]",
+            "linuxConfiguration": {
+              "disablePasswordAuthentication": true,
+              "ssh": {
+                "publicKeys": [
+                  {
+                    "path": "/home/azureuser/.ssh/authorized_keys",
+                    "keyData": "[parameters('profile').adminSshKey]"
+                  }
+                ]
+              }
+            }
+          },
+          "storageProfile": {
+            "imageReference": {
+              "id": "[parameters('profile').frontImage]"
+            },
+            "osDisk": {
+              "createOption": "FromImage",
+              "managedDisk": {
+                "storageAccountType": "Premium_LRS"
+              },
+              "caching": "ReadWrite"
+            },
+            "dataDisks": [
+              {
+                "lun": 0,
+                "createOption": "Empty",
+                "diskSizeGB": 32,
+                "managedDisk": {
+                  "storageAccountType": "Premium_LRS"
+                },
+                "caching": "None"
+              }
+            ]
+          },
+          "networkProfile": {
+            "networkApiVersion": "2022-11-01",
+            "networkInterfaceConfigurations": [
+              {
+                "name": "front-nic",
+                "properties": {
+                  "primary": true,
+                  "ipConfigurations": [
+                    {
+                      "name": "private",
+                      "properties": {
+                        "primary": true,
+                        "subnet": {
+                          "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets',concat(parameters('profile').name,'-spoke'),'front')]"
+                        },
+                        "applicationGatewayBackendAddressPools": [
+                          {
+                            "id": "[concat(resourceId('Microsoft.Network/applicationGateways',concat(parameters('profile').name,'-gateway')),'/backendAddressPools/front')]"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "diagnosticsProfile": {
+            "bootDiagnostics": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Compute/virtualMachineScaleSets",
+      "apiVersion": "2024-11-01",
+      "name": "[concat(parameters('profile').name,'-api')]",
+      "location": "[parameters('profile').location]",
+      "tags": "[parameters('tags')]",
+      "sku": {
+        "name": "[parameters('profile').vmSize]",
+        "tier": "Standard",
+        "capacity": "[length(parameters('profile').zones)]"
+      },
+      "zones": "[parameters('profile').zones]",
+      "identity": {
+        "type": "UserAssigned",
+        "userAssignedIdentities": {
+          "[parameters('identityIds').api]": {}
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('profile').name,'-spoke'))]",
+        "[resourceId('Microsoft.Network/loadBalancers',concat(parameters('profile').name,'-api-lb'))]"
+      ],
+      "properties": {
+        "orchestrationMode": "Flexible",
+        "platformFaultDomainCount": 1,
+        "singlePlacementGroup": false,
+        "zoneBalance": true,
+        "upgradePolicy": {
+          "mode": "Manual"
+        },
+        "virtualMachineProfile": {
+          "osProfile": {
+            "computerNamePrefix": "api",
+            "adminUsername": "azureuser",
+            "customData": "[parameters('guestConfigs').api]",
+            "linuxConfiguration": {
+              "disablePasswordAuthentication": true,
+              "ssh": {
+                "publicKeys": [
+                  {
+                    "path": "/home/azureuser/.ssh/authorized_keys",
+                    "keyData": "[parameters('profile').adminSshKey]"
+                  }
+                ]
+              }
+            }
+          },
+          "storageProfile": {
+            "imageReference": {
+              "id": "[parameters('profile').apiImage]"
+            },
+            "osDisk": {
+              "createOption": "FromImage",
+              "managedDisk": {
+                "storageAccountType": "Premium_LRS"
+              },
+              "caching": "ReadWrite"
+            },
+            "dataDisks": [
+              {
+                "lun": 0,
+                "createOption": "Empty",
+                "diskSizeGB": 32,
+                "managedDisk": {
+                  "storageAccountType": "Premium_ZRS"
+                },
+                "caching": "None"
+              }
+            ]
+          },
+          "networkProfile": {
+            "networkApiVersion": "2022-11-01",
+            "networkInterfaceConfigurations": [
+              {
+                "name": "api-nic",
+                "properties": {
+                  "primary": true,
+                  "ipConfigurations": [
+                    {
+                      "name": "private",
+                      "properties": {
+                        "primary": true,
+                        "subnet": {
+                          "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets',concat(parameters('profile').name,'-spoke'),'api')]"
+                        },
+                        "loadBalancerBackendAddressPools": [
+                          {
+                            "id": "[concat(resourceId('Microsoft.Network/loadBalancers',concat(parameters('profile').name,'-api-lb')),'/backendAddressPools/api')]"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "diagnosticsProfile": {
+            "bootDiagnostics": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}
