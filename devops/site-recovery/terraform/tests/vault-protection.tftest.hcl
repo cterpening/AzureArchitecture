@@ -37,3 +37,18 @@ run "vault_checks_without_monitoring" {
     error_message = "Keep checking the vault backup configuration when monitoring is disabled."
   }
 }
+
+run "one_group_for_both_regions" {
+  command = plan
+  assert {
+    condition = (
+      azurerm_resource_group.secondary.name == "rg-site-recovery-${var.environment}" &&
+      azurerm_virtual_network.primary.resource_group_name == azurerm_resource_group.secondary.name &&
+      azurerm_virtual_network.secondary.resource_group_name == azurerm_resource_group.secondary.name &&
+      azurerm_virtual_network.primary.location == var.location_primary &&
+      azurerm_virtual_network.secondary.location == var.location_secondary &&
+      output.primary_resource_group == output.secondary_resource_group
+    )
+    error_message = "Keep a single resource group owner and both regional workloads."
+  }
+}

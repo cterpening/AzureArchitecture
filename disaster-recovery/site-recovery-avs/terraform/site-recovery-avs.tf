@@ -2,16 +2,23 @@
 # Core workload resources
 # ---------------------------------------------------------------------------
 
-resource "azurerm_resource_group" "primary" {
-  name     = local.resource_group_name
-  location = local.location
-  tags     = local.tags
+# Both old addresses named the same Azure group. Forget the duplicate without deleting the group.
+removed {
+  from = azurerm_resource_group.primary
+  lifecycle {
+    destroy = false
+  }
 }
 
 resource "azurerm_resource_group" "secondary" {
   name     = local.resource_group_name
   location = var.secondary_location
   tags     = local.tags
+
+  lifecycle {
+    # Resource group metadata location is immutable. Keep the existing group's location on adoption.
+    ignore_changes = [location]
+  }
 }
 
 resource "azurerm_recovery_services_vault" "main" {

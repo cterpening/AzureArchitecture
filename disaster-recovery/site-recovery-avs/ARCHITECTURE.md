@@ -10,7 +10,7 @@ Azure Site Recovery (ASR) combined with VMware Site Recovery Manager (SRM) provi
 ┌──────────────────────────────────────────┐     ┌────────────────────────────────────────────┐
 │  Primary Region (East US)                │     │  Secondary / DR Region (West US 2)         │
 │                                          │     │                                            │
-│  rg-asr-avs-primary-dev                  │     │  rg-asr-avs-secondary-dev                  │
+│  source fabric                  │     │  recovery fabric                  │
 │  ┌──────────────────────────────────┐    │     │  ┌──────────────────────────────────────┐  │
 │  │  AVS Private Cloud               │    │     │  │  Recovery Services Vault             │  │
 │  │  (VMware vSphere + NSX-T)        │    │     │  │  rsv-asr-avs-dev                     │  │
@@ -25,6 +25,8 @@ Azure Site Recovery (ASR) combined with VMware Site Recovery Manager (SRM) provi
                                                      AVS Private Cloud (DR)
                                                      (Separate AVS in westus2)
 ```
+
+The native Terraform and AVM Terraform configurations deploy the recovery infrastructure into one resource group. Each fabric records the region it represents.
 
 ## Components
 
