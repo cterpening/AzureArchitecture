@@ -42,6 +42,29 @@ type privateNetworkConfig = {
 @description('Endpoint subnet, linked DNS zones and the current storage and sync service access policy. Set restrictPublicAccess after verifying the private routes.')
 param privateNetwork privateNetworkConfig?
 
+@sealed()
+type smbGroups = {
+  readers: string
+  contributors: string
+  aclAdmins: string
+}
+
+@sealed()
+type joinedDomain = {
+  domainName: string
+  netBiosDomainName: string
+  forestName: string
+  domainGuid: string
+  domainSid: string
+  azureStorageSid: string
+  samAccountName: string
+  accountType: 'Computer' | 'User'
+  groups: smbGroups
+}
+
+@description('Metadata from the joined AD DS storage identity and three synchronized Entra groups for share-level access.')
+param adDs joinedDomain?
+
 var restrictPublicAccess = privateNetwork.?restrictPublicAccess ?? false
 var baseline = privateNetwork.?baseline
 
@@ -64,6 +87,22 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   properties: {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
+    ...(adDs != null ? {
+      azureFilesIdentityBasedAuthentication: {
+        directoryServiceOptions: 'AD'
+        defaultSharePermission: 'None'
+        activeDirectoryProperties: {
+          domainName: adDs!.domainName
+          netBiosDomainName: adDs!.netBiosDomainName
+          forestName: adDs!.forestName
+          domainGuid: adDs!.domainGuid
+          domainSid: adDs!.domainSid
+          azureStorageSid: adDs!.azureStorageSid
+          samAccountName: adDs!.samAccountName
+          accountType: adDs!.accountType
+        }
+      }
+    } : {})
     ...(baseline != null ? {
       publicNetworkAccess: baseline!.publicNetworkAccess
       networkAcls: {
@@ -87,6 +126,15 @@ resource fileShare 'Microsoft.Storage/storageAccounts/fileServices/shares@2023-0
   name: 'share-sync'
   properties: {
     shareQuota: 50
+  }
+}
+
+module smbAccess './hybrid-access.bicep' = if (adDs != null) {
+  name: 'smb-groups-${uniqueString(fileShare.id)}'
+  params: {
+    accountName: storageAccount.name
+    shareName: fileShare.name
+    groups: adDs!.groups
   }
 }
 

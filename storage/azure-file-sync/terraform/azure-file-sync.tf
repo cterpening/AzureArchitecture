@@ -19,6 +19,22 @@ resource "azurerm_storage_account" "main" {
   min_tls_version                 = "TLS1_2"
   tags                            = local.tags
 
+  dynamic "azure_files_authentication" {
+    for_each = var.ad_ds[*]
+    content {
+      directory_type                 = "AD"
+      default_share_level_permission = "None"
+      active_directory {
+        domain_name         = azure_files_authentication.value.domain_name
+        netbios_domain_name = azure_files_authentication.value.netbios_domain_name
+        forest_name         = azure_files_authentication.value.forest_name
+        domain_guid         = azure_files_authentication.value.domain_guid
+        domain_sid          = azure_files_authentication.value.domain_sid
+        storage_sid         = azure_files_authentication.value.storage_sid
+      }
+    }
+  }
+
   dynamic "network_rules" {
     for_each = local.access_baseline[*]
     content {
