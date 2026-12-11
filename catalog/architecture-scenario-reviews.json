@@ -1086,12 +1086,30 @@
     },
     "aac-a20d261a-2d5e-3a35-42ef-f7438e3dc015": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/sql-server-azure-netapp-files",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/azure-netapp-files"
       ],
-      "assessment": "The NetApp Files starter does not define SQL Server layout and integration for the article's workload.",
-      "next_step": "Map SQL data and log paths to the NetApp shares and define required identities. Verify database creation, backup and restore on a permitted SQL instance."
+      "assessment": "The profile creates separate continuously available data and log shares for SQL Server on a Windows VM. Operators configure AD and NTFS service access and perform a checksum backup and restore rehearsal. Effective service access, SMB failover and database recovery need a licensed target SQL Server and AD-connected storage.",
+      "verified_implementation": {
+        "catalog_id": "catalog-storage-azure-netapp-files",
+        "terraform": [
+          "storage/azure-netapp-files/terraform/sql-server.tf",
+          "storage/azure-netapp-files/sql-server/build_restore_rehearsal.py"
+        ],
+        "bicep": [
+          "storage/azure-netapp-files/bicep/sql-server-layout.bicep",
+          "storage/azure-netapp-files/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "0ab10389006315d58b60f9e871b9affd710661c3",
+        "terraform_test": "storage/azure-netapp-files/terraform/tests/sql-server.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/bicep/tests/validate_sql.py",
+        "local_checks": "Fourteen full Terraform plans and the configured native and AVM Bicep snapshots passed. Two SQL-generation tests passed and Microsoft ScriptDom parsed all eight generated SQL batches. The local checks did not execute recovery on a SQL Server VM.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e7b130b0-a3fd-3fd7-900f-7bc900e23ef2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/forensics",
