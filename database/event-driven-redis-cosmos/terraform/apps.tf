@@ -101,10 +101,9 @@ resource "azurerm_cosmosdb_sql_role_assignment" "apps" {
   principal_id        = local.identities[each.value.app]
 }
 resource "azapi_resource" "redis_user" {
-  for_each                  = local.identities
-  type                      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
-  name                      = each.key
-  parent_id                 = "${azurerm_managed_redis.cache.id}/databases/default"
-  schema_validation_enabled = false
-  body                      = jsonencode({ properties = { accessPolicyName = "default", user = { objectId = each.value } } })
+  for_each  = local.identities
+  type      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
+  name      = each.key
+  parent_id = "${azurerm_managed_redis.cache.id}/databases/default"
+  body      = { properties = { accessPolicyName = "default", user = { objectId = each.value } } }
 }

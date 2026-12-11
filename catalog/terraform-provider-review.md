@@ -1,6 +1,32 @@
 # Terraform provider compatibility review
 
-## Five AzureRM migrations
+## December 11 Synapse Link and Event Grid migrations
+
+The two Cosmos DB Synapse Link starters and two Event Grid starters now pin AzureRM 5.16.0. Terraform 1.13.5 validated all four and passed nine mock plans. The four native Bicep entry points also compiled with Bicep 0.49.2.
+
+| Resource | Behavior to confirm in an existing-state plan |
+| --- | --- |
+| Cosmos DB SQL containers | `telemetry` retains one Hash key at `/deviceId` and 400 RU/s. `container-items` retains its single `/id` Hash key and its existing throughput policy. Both retain unlimited analytical storage TTL and leave the partition key version unspecified. Check for any proposed container replacement. [Telemetry](../data/cosmos-db-synapse-link/README.md) · [Synapse Link](../data/synapse-link-cosmos/README.md) |
+| Event Grid subscriptions | The topic delivery path keeps the existing `events` destination and blob dead letters. The domain delivery path keeps the `inventory-updates` queue and its two inventory event types. Both keep 30 delivery attempts over 1,440 minutes. Check the destination IDs, identity selection and archive setting when upgrading deployed subscriptions. [Topic delivery](../integration/event-driven-architecture/README.md) · [Queue delivery](../integration/event-grid-driven/README.md) |
+
+At `51bc5f23`, the full comparison against AzureRM 5.16.0, AzAPI 2.14.0, AzureAD 3.10.0 and Random 3.9.1 validated **258 of 283** roots. **251 passed complete mock suites** (621 cases). All four migrated roots moved from candidate validation failures to passing suites. Of the remainder, 25 failed candidate validation, five AKS mocks still lack a generated kubelet identity, and the Grafana Essential case uses its own 4.x provider. The template validated and has no suite. [Per-root results](terraform-provider-compatibility.json)
+
+## December 11 native provider migrations
+
+At `e885d482`, Terraform 1.13.5 passed formatting, backend-disabled initialization and validation for 22 distinct native roots. The 88 passing mock plans include the separate create/adopt fixtures for subscription vending and both registry authorization cases for cross-region AKS. Two Redis starters appear in both the DNS and AzAPI groups below.
+
+| Migration | Local result and adoption check |
+| --- | --- |
+| Private DNS | Seven AzureRM 5.16.0 roots use the zone's ARM ID for private records or VNet links. The 20 mock plans include multi-zone linking, the public/private resolver split, Redis, SQL and WordPress. Compare the deployed zone, link and record IDs in an existing-state plan. |
+| Retail Personalization | AzureRM 5.16.0 declares one unit of the regional Standard deployment SKU. Both mock plans retained the model deployment and the Cosmos container's partition key and throughput. |
+| Managed Grafana | Two Standard starters use AzureRM 5.16.0 and accept majors 12 and 13. Grafana + Prometheus pins 4.76.0 to retain the Essential option for existing workspaces on major 12. Six mock plans passed across the three roots. Verify the target workspace's tier, major, dashboards and plugins before adoption. The Bicep and AVM Terraform variants still specify earlier majors. [Grafana + Prometheus adoption](../devops/grafana-prometheus/README.md#terraform) |
+| AzAPI | Thirteen native roots use 2.14.0. Twelve use typed request bodies and the cross-region AKS root reads object outputs directly. The 66 mock cases include subscription adoption and both AKS registry permission modes. For runners that relied on the 1.x managed-identity default, set `ARM_USE_MSI=true` and verify the intended identity. [AzAPI 2 upgrade guide](https://github.com/Azure/terraform-provider-azapi/blob/v2.14.0/docs/guides/2.0-upgrade-guide.md#breaking-changes) |
+
+At `e885d482`, with AzureRM 5.16.0, AzAPI 2.14.0, AzureAD 3.10.0 and Random 3.9.1 forced together, **254 of 283 roots validated** and **247 passed their full mock suites** (609 cases). The previous sweep recorded 236 and 228 respectively. Six roots validated but errored during a mock plan. Five AKS mocks lack a service-created kubelet identity, and the Grafana + Prometheus Essential case requires its selected 4.x provider. The template validated and has no suite. [Comparison at that revision](https://github.com/cterpening/AzureArchitecture/blob/164f20c37c966ce7a41a583ece9b6560b847dea4/catalog/terraform-provider-compatibility.json)
+
+At this revision, the 29 candidate validation failures included the four Synapse Link and Event Grid configurations migrated above. Seven other roots explicitly configured Recovery Services soft delete. Check the deployed vault protection policy before changing those roots.
+
+## Earlier five AzureRM migrations
 
 The five migration families affected **196 original Terraform roots**. Of these, 190 now pin AzureRM 5.16.0. Four use a 4.x release that supports the new configuration syntax and their existing workload. Two retain AzureRM 3.x. Each exception below has local validation and mock-plan evidence. [Tests with each starter’s own providers](terraform-audit.json)
 
@@ -17,9 +43,7 @@ The configuration comparison checked the scope, destination and category selecti
 
 Using each affected starter’s own providers, all **196** passed formatting, backend-disabled initialization and validation. **453 mock-plan cases passed** across those roots. Of the 196, 189 passed full-graph suites, two use targeted suites by design, and five AKS roots passed targeted replays because the mock omits the kubelet identity that Azure creates. The diagnostic discovery harness separately passed 12 cases across five starters. [Repository audit and reproduction commands](repository-audit.md)
 
-At `bc6e5920`, **236 of 283 roots validated** with all four candidate releases together, up from 55. **228 passed their mock suites** (518 cases), seven validated but failed their mock suite, and the template passed validation. The other 47 failed candidate validation. A repeat at `985e0cafdc`, after moving native configurations to `terraform/`, reproduced all 283 per-root outcomes and mock case counts. This comparison overrides companion providers as well as AzureRM. For example, the native NetApp Files suite passes on its declared AzAPI version, while the AzAPI 2 candidate rejects a string request body. [Per-root candidate results](terraform-provider-compatibility.json)
-
-Among the next three AzureRM families, seven roots still report missing private DNS zone IDs, Retail Personalization still needs a Cognitive Services deployment SKU, and three Grafana roots require a supported explicit major. The report retains the other provider diagnostics as well.
+At `bc6e5920`, **236 of 283 roots validated** with all four candidate releases together, up from 55. **228 passed their mock suites** (518 cases), seven validated but failed their mock suite, and the template passed validation. The other 47 failed candidate validation. A repeat at `985e0cafdc`, after moving native configurations to `terraform/`, reproduced all 283 per-root outcomes and mock case counts. [Historical comparison](https://github.com/cterpening/AzureArchitecture/blob/f43a7f7c485a787272acb1e12e2494f3dc5979c4/catalog/terraform-provider-compatibility.json)
 
 ## Upgrading an existing installation
 
@@ -102,12 +126,12 @@ In a disposable copy of `data/stream-analytics`, replacing its single enabled `A
 
 The six roots that first failed at mock-plan time exposed three distinct issues. Azure Video Indexer, Chaos Studio, Azure Sentinel and Static Web Apps API tests read the removed diagnostic metric attribute. Functions Flex Consumption reads the removed container `resource_manager_id` for its role assignment. The subscription-vending Terraform companion supplied AzAPI with a JSON-encoded string.
 
-## Isolated AzAPI and AzureAD comparison
+## Earlier isolated AzAPI and AzureAD comparison
 
 A second run kept AzureRM at the checked 3.117.1 or 4.58.0 version and Random at 3.9.1. It tested the 15 roots that use or declare AzAPI or AzureAD.
 
 - Of 14 AzAPI roots, seven failed validation and another three failed their mock plans. Nine failures involved string request bodies. The AKS cross-region starter also supplied the removed `enable_hcl_output_for_data_source` argument. AzAPI 2 expects native HCL objects for request bodies and returns objects for outputs. [AzAPI 2 upgrade guide](https://github.com/Azure/terraform-provider-azapi/blob/v2.14.0/docs/guides/2.0-upgrade-guide.md)
-- The three Redis database starters passed their isolated mock plans but still call `jsonencode` on request bodies containing computed principal IDs. Their mocks cannot prove those computed payloads can be sent successfully. The fourth passing root, `industry/azure-arc`, declares AzAPI without using an AzAPI resource.
+- The three Redis database starters passed their isolated mock plans but at that revision called `jsonencode` on request bodies containing computed principal IDs. Their mocks cannot prove those computed payloads can be sent successfully. The fourth passing root, `industry/azure-arc`, declared AzAPI without using an AzAPI resource.
 - AzureAD 3.10.0 passed both mock plans for the two group resources in `security/pim-conditional-access`. Updating a deployed directory requires checking tenant permissions and existing state. [AzureAD 3 upgrade guide](https://github.com/hashicorp/terraform-provider-azuread/blob/v3.10.0/docs/guides/3.0-upgrade-guide.md)
 
 ## Reproduce the comparison

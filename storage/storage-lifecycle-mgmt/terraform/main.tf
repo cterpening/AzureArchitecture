@@ -7,9 +7,13 @@ terraform {
     }
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 1.15"
+      version = "= 2.14.0"
     }
   }
+}
+
+provider "azapi" {
+  disable_default_output = true
 }
 
 provider "azurerm" {

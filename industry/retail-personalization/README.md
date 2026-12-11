@@ -29,6 +29,8 @@ Deploys an **AI-powered retail personalization engine** combining Azure OpenAI (
 
 ## Usage — Terraform
 
+Native Terraform pins AzureRM 5.16.0. The `gpt-4o` deployment uses one unit of Standard capacity for model version `2024-11-20`. The Cosmos container uses the single hash partition path `/userId` with 400 RU/s. For an existing deployment, set `ARM_SUBSCRIPTION_ID`, initialize with `terraform init -upgrade` and inspect a state-backed plan for model, capacity or container replacement before applying. [Provider upgrade and adoption](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ```hcl
 module "retail_personalization" {
   source       = "./industry/retail-personalization/terraform"

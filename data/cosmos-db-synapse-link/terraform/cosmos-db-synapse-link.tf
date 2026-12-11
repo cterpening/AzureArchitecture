@@ -17,12 +17,14 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  is_hns_enabled           = true
+  name                             = "st${var.project_name}${local.resource_suffix}"
+  resource_group_name              = azurerm_resource_group.main.name
+  location                         = azurerm_resource_group.main.location
+  account_tier                     = "Standard"
+  account_replication_type         = "LRS"
+  is_hns_enabled                   = true
+  allow_nested_items_to_be_public  = true
+  cross_tenant_replication_enabled = true
 
   identity {
     type = "SystemAssigned"
@@ -76,7 +78,8 @@ resource "azurerm_cosmosdb_sql_container" "telemetry" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.main.name
-  partition_key_path  = "/deviceId"
+  partition_key_paths = ["/deviceId"]
+  partition_key_kind  = "Hash"
   throughput          = 400
 
   analytical_storage_ttl = -1

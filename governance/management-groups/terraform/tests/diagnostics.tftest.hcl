@@ -45,8 +45,8 @@ run "management_group_activity_logs" {
     condition = alltrue([for group, setting in azapi_resource.activity_logs :
       setting.type == "Microsoft.Insights/diagnosticSettings@2020-01-01-preview" &&
       setting.parent_id == "/providers/Microsoft.Management/managementGroups/mg-contoso-${group}" &&
-      jsondecode(setting.body).properties.workspaceId == azurerm_log_analytics_workspace.main[0].id &&
-      toset([for log in jsondecode(setting.body).properties.logs : log.category if log.enabled]) == toset(["Administrative", "Policy"])
+      setting.body.properties.workspaceId == azurerm_log_analytics_workspace.main[0].id &&
+      toset([for log in setting.body.properties.logs : log.category if log.enabled]) == toset(["Administrative", "Policy"])
     ])
     error_message = "Each child must export Administrative and Policy events to the workspace using the management group API."
   }

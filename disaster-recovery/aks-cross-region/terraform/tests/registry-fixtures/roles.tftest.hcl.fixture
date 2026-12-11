@@ -6,17 +6,17 @@ run "LegacyRegistryPermissions" {
 
   override_data {
     target = data.azapi_resource.registry_access
-    values = { output = "{\"properties\":{\"roleAssignmentMode\":\"LegacyRegistryPermissions\"}}" }
+    values = { output = { properties = { roleAssignmentMode = "LegacyRegistryPermissions" } } }
   }
 
   override_data {
     target = data.azapi_resource.cluster_access["primary"]
-    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000001\"}}}}" }
+    values = { output = { properties = { identityProfile = { kubeletidentity = { objectId = "00000000-0000-0000-0000-000000000001" } } } } }
   }
 
   override_data {
     target = data.azapi_resource.cluster_access["secondary"]
-    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000002\"}}}}" }
+    values = { output = { properties = { identityProfile = { kubeletidentity = { objectId = "00000000-0000-0000-0000-000000000002" } } } } }
   }
 
   assert {
@@ -34,17 +34,17 @@ run "AbacRepositoryPermissions" {
 
   override_data {
     target = data.azapi_resource.registry_access
-    values = { output = "{\"properties\":{\"roleAssignmentMode\":\"AbacRepositoryPermissions\"}}" }
+    values = { output = { properties = { roleAssignmentMode = "AbacRepositoryPermissions" } } }
   }
 
   override_data {
     target = data.azapi_resource.cluster_access["primary"]
-    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000001\"}}}}" }
+    values = { output = { properties = { identityProfile = { kubeletidentity = { objectId = "00000000-0000-0000-0000-000000000001" } } } } }
   }
 
   override_data {
     target = data.azapi_resource.cluster_access["secondary"]
-    values = { output = "{\"properties\":{\"identityProfile\":{\"kubeletidentity\":{\"objectId\":\"00000000-0000-0000-0000-000000000002\"}}}}" }
+    values = { output = { properties = { identityProfile = { kubeletidentity = { objectId = "00000000-0000-0000-0000-000000000002" } } } } }
   }
 
   assert {

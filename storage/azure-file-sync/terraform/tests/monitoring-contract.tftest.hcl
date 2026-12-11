@@ -10,6 +10,11 @@ run "default_monitoring" {
   command = plan
 
   assert {
+    condition     = length(azurerm_private_endpoint.main) == 0 && azurerm_storage_sync.main.incoming_traffic_policy == "AllowAllTraffic"
+    error_message = "The default deployment must preserve the original client access path."
+  }
+
+  assert {
     condition     = azurerm_storage_account.main.allow_nested_items_to_be_public
     error_message = "The provider upgrade must preserve the account's existing allowance for container access policies."
   }

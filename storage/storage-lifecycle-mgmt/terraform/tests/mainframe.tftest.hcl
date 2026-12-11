@@ -30,10 +30,10 @@ run "binary_archive_isolated_from_expiry" {
   assert {
     condition = (
       azapi_resource.mainframe[0].name == "archiveonlysample" &&
-      !jsondecode(azapi_resource.mainframe[0].body).properties.allowSharedKeyAccess &&
-      jsondecode(azapi_resource.mainframe_blobs[0].body).properties.isVersioningEnabled &&
+      !azapi_resource.mainframe[0].body.properties.allowSharedKeyAccess &&
+      azapi_resource.mainframe_blobs[0].body.properties.isVersioningEnabled &&
       toset(keys(azapi_resource.mainframe_container)) == toset(["mainframe-raw", "mainframe-records"]) &&
-      alltrue([for c in azapi_resource.mainframe_container : jsondecode(c.body).properties.publicAccess == "None"]) &&
+      alltrue([for c in azapi_resource.mainframe_container : c.body.properties.publicAccess == "None"]) &&
       alltrue([for g in azurerm_role_assignment.mainframe_transfer : g.principal_id == var.mainframe_archive.principal_id && g.role_definition_name == "Storage Blob Data Contributor"])
     )
     error_message = "Keep binary and converted data private and grant access to the designated transfer identity."

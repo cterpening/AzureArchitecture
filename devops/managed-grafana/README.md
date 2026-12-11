@@ -4,7 +4,7 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Overview
 
-Deploys an **Azure Managed Grafana** workspace (Standard SKU, Grafana v10) with system-assigned managed identity, integrated monitoring permissions, and a Log Analytics workspace for backend data sourcing.
+Deploys an **Azure Managed Grafana** workspace (Standard SKU) with system-assigned managed identity, integrated monitoring permissions, and a Log Analytics workspace for backend data sourcing.
 
 ## Resources Deployed
 
@@ -24,6 +24,8 @@ Deploys an **Azure Managed Grafana** workspace (Standard SKU, Grafana v10) with 
 ## Usage
 
 ### Terraform
+
+Native Terraform pins AzureRM 5.16.0 and defaults to Grafana 12. Set `grafana_major_version = "13"` for a workspace already on 13. The Bicep and AVM Terraform variants specify Grafana 10. Set `ARM_SUBSCRIPTION_ID` before running a state-backed plan. Review the workspace and role assignments for replacement, and test exported dashboards, data sources, plugins and alert rules on the target major before upgrading. [AzureRM Grafana schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/dashboard_grafana.html.markdown) · [Dashboard export and import](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate)
 
 ```hcl
 module "grafana" {

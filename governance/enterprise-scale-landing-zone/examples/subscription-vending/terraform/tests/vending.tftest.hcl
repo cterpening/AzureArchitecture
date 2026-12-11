@@ -32,8 +32,8 @@ run "approved_request" {
       azurerm_management_group_subscription_association.placement.management_group_id == "/providers/Microsoft.Management/managementGroups/${var.request.managementGroup}" &&
       azurerm_management_group_subscription_association.placement.subscription_id == local.subscription_id &&
       azapi_resource_action.tags.resource_id == "${local.subscription_id}/providers/Microsoft.Resources/tags/default" &&
-      azapi_resource_action.tags.method == "PATCH" && jsondecode(azapi_resource_action.tags.body).operation == "Merge" &&
-      jsondecode(azapi_resource_action.tags.body).properties.tags.CostCenter == var.request.tags.CostCenter &&
+      azapi_resource_action.tags.method == "PATCH" && azapi_resource_action.tags.body.operation == "Merge" &&
+      azapi_resource_action.tags.body.properties.tags.CostCenter == var.request.tags.CostCenter &&
       azurerm_consumption_budget_subscription.baseline.subscription_id == local.subscription_id &&
       azurerm_consumption_budget_subscription.baseline.amount == var.request.budgetAmount &&
       one(azurerm_consumption_budget_subscription.baseline.notification).threshold == 80 &&

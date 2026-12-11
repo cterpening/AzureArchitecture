@@ -375,7 +375,9 @@ This implementation is provided as-is for reference and learning purposes.
 
 ## Flex worker deployment and cutover
 
-The Event Grid and Service Bus workers each have a Linux FC1 plan, private package container and system-assigned identity with Storage Blob Data Owner on the storage account. Both run .NET 11 isolated. Terraform requires AzureRM 4 and `ARM_SUBSCRIPTION_ID`. Use unique resource names and an isolated state for an existing deployment. Applying this version to the old state may remove the shared plan and both existing hosts.
+The Event Grid and Service Bus workers each have a Linux FC1 plan, private package container and system-assigned identity with Storage Blob Data Owner on the storage account. Both run .NET 11 isolated. Native Terraform pins AzureRM 5.16.0 and requires `ARM_SUBSCRIPTION_ID`. Use unique resource names and an isolated state for an existing deployment. Applying this version to the old state may remove the shared plan and both existing hosts.
+
+When upgrading an existing AzureRM 4 deployment, review the state-backed plan for the same Event Grid scope, `events` topic ARM ID, 30 delivery attempts, 1,440-minute lifetime and private dead-letter container. The storage account retains the 4.x setting that allows individual containers to opt into public access. All containers declared here are private. [AzureRM upgrade notes](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 
 1. Create a separate environment with `configure_archive_subscription = false` in Terraform or `configureArchiveSubscription=false` in Bicep. Keep the existing event routes and production consumers active. The deployment identity needs permission to create the configured role assignments and write the existing Key Vault secrets.
 2. Wait for storage and messaging grants to propagate, then publish the [two worker packages](examples/README.md) to their matching Flex apps with OneDeploy. Use isolated broker subscriptions for validation to avoid consuming production messages twice.

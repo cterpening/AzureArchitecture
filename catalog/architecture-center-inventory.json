@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 78,
+      "catalog_mapped": 79,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 128
+      "planned": 127
     },
     "catalog_status": {
       "custom": 152,
@@ -6705,21 +6705,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-file-sync"
+      ],
       "id": "aac-227aedba-d11a-8b7e-3454-bccc71afe451",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "storage/azure-file-sync"
         ],
-        "assessment": "The starter covers the cloud sync endpoint. The enterprise private design also needs private endpoints, private DNS and the file-server access paths.",
-        "next_step": "Add private DNS and the Files and Sync endpoints required by the workflow. Check sync and SMB access from a private file server with public access disabled."
+        "assessment": "Azure Files and Storage Sync have separate private endpoints and DNS zone groups in an existing hybrid network. Preparation and rollback retain the supplied storage firewall and sync ingress settings. Cutover restricts public clients. Windows server registration, domain permissions, backup, SMB access and observed file replication require the target environment.",
+        "verified_implementation": {
+          "catalog_id": "azure-file-sync",
+          "terraform": [
+            "storage/azure-file-sync/terraform/private-network.tf",
+            "storage/azure-file-sync/terraform/azure-file-sync.tf"
+          ],
+          "bicep": [
+            "storage/azure-file-sync/bicep/main.bicep",
+            "storage/azure-file-sync/bicep/private-endpoint.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "51bc5f234f962eb44b5fb42a268433fbc3601226",
+          "terraform_test": "storage/azure-file-sync/terraform/tests/private-network.tftest.hcl",
+          "bicep_test": "storage/azure-file-sync/bicep/tests/validate.py",
+          "local_checks": "Seven Terraform mock plans and five Bicep network snapshots covered endpoint preparation, restricted access and baseline policy handling. The Bicep suite compiled the deployment sample and rejected endpoint IDs without the required access baseline.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "source_catalog_ids": [],
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present"
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-baseline",

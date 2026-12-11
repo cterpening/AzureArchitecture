@@ -140,8 +140,8 @@ data "azapi_resource" "cluster_access" {
 resource "azurerm_role_assignment" "kubelet_pull" {
   for_each             = data.azapi_resource.cluster_access
   scope                = azurerm_container_registry.main.id
-  role_definition_name = try(jsondecode(data.azapi_resource.registry_access.output).properties.roleAssignmentMode, null) == "AbacRepositoryPermissions" ? "Container Registry Repository Reader" : "AcrPull"
-  principal_id         = jsondecode(each.value.output).properties.identityProfile.kubeletidentity.objectId
+  role_definition_name = try(data.azapi_resource.registry_access.output.properties.roleAssignmentMode, null) == "AbacRepositoryPermissions" ? "Container Registry Repository Reader" : "AcrPull"
+  principal_id         = each.value.output.properties.identityProfile.kubeletidentity.objectId
   principal_type       = "ServicePrincipal"
 }
 

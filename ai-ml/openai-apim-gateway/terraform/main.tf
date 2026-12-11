@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azapi = {
       source  = "azure/azapi"
-      version = "= 1.15.0"
+      version = "= 2.14.0"
     }
     random = {
       source  = "hashicorp/random"

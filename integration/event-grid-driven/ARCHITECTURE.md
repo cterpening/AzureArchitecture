@@ -31,7 +31,7 @@ Event Producers
 │  domain topic: inventory        │
 └───────────────┬─────────────────┘
                 │ Event Subscription (SB endpoint)
-                │ Filtered: inventory.*
+                │ Filtered: inventory.updated, inventory.low
                 │ Retry: 30 attempts, 1440 min TTL
                 ▼
 ┌─────────────────────────────────┐

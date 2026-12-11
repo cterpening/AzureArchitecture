@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
@@ -45,6 +46,79 @@ def verify(template, sample):
         assert "parameters('syncPrincipalId')" in role["name"]
 
 
+def verify_private_routes(cli, dest):
+    for source in ROOT.glob("*.bicep"):
+        shutil.copy(source, dest)
+    network = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network"
+    subnet = f"{network}/virtualNetworks/hub/subnets/endpoints"
+    file_zone = f"{network}/privateDnsZones/privatelink.file.core.windows.net"
+    sync_zone = f"{network}/privateDnsZones/privatelink.afs.azure.net"
+    params = dest / "routes.bicepparam"
+    baseline = {
+        "publicNetworkAccess": "Enabled", "defaultAction": "Deny", "bypass": ["AzureServices", "Logging"],
+        "ipRules": ["203.0.113.10"], "subnetIds": [f"{network}/virtualNetworks/client/subnets/allowed"],
+        "resourceAccessRules": [{
+            "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-file-sync/providers/Microsoft.StorageSync/storageSyncServices/storagesync-prod",
+            "tenantId": "00000000-0000-0000-0000-000000000002",
+        }],
+        "incomingTrafficPolicy": "AllowAllTraffic",
+    }
+    routes = {"subnetId": subnet, "fileZoneId": file_zone, "syncZoneId": sync_zone}
+    config_file = dest / "routes.json"
+    for stage in ("default", "prepare", "restrict", "privateOnly", "public"):
+        config = "using './main.bicep'\n"
+        policy = baseline
+        if stage == "privateOnly":
+            policy = dict(baseline, publicNetworkAccess="Disabled", bypass=[], ipRules=[], subnetIds=[],
+                          resourceAccessRules=[], incomingTrafficPolicy="AllowVirtualNetworksOnly")
+        if stage == "public":
+            policy = dict(baseline, defaultAction="Allow", ipRules=[], subnetIds=[], resourceAccessRules=[])
+        if stage != "default":
+            config_file.write_text(json.dumps(dict(routes, baseline=policy, restrictPublicAccess=stage == "restrict")))
+            config += "param privateNetwork = loadJsonContent('./routes.json')\n"
+        params.write_text(config, encoding="utf-8")
+        subprocess.run([cli, "snapshot", str(params), "--mode", "overwrite",
+                        "--subscription-id", "00000000-0000-0000-0000-000000000001",
+                        "--resource-group", "rg-file-sync"], check=True)
+        plan = json.loads(params.with_suffix(".snapshot.json").read_text(encoding="utf-8-sig"))
+        assert not plan["diagnostics"], plan["diagnostics"]
+        resources = plan["predictedResources"]
+        account, = [r for r in resources if r["type"] == "Microsoft.Storage/storageAccounts"]
+        sync, = [r for r in resources if r["type"] == "Microsoft.StorageSync/storageSyncServices"]
+        restricted = stage == "restrict"
+        assert sync["properties"]["incomingTrafficPolicy"] == ("AllowVirtualNetworksOnly" if restricted else policy["incomingTrafficPolicy"])
+        if stage == "default":
+            assert "networkAcls" not in account["properties"] and "publicNetworkAccess" not in account["properties"]
+        else:
+            assert account["properties"]["publicNetworkAccess"] == policy["publicNetworkAccess"]
+            assert account["properties"]["networkAcls"] == {
+                "defaultAction": "Deny" if restricted else policy["defaultAction"], "bypass": ",".join(policy["bypass"]) or "None",
+                "ipRules": [] if restricted else [{"value": ip, "action": "Allow"} for ip in policy["ipRules"]],
+                "virtualNetworkRules": [] if restricted else [{"id": sid, "action": "Allow"} for sid in policy["subnetIds"]],
+                "resourceAccessRules": policy["resourceAccessRules"],
+            }
+        endpoints = {r["id"]: r for r in resources if r["type"] == "Microsoft.Network/privateEndpoints"}
+        groups = {r["id"].rsplit("/privateDnsZoneGroups/", 1)[0]: r for r in resources if r["type"].endswith("/privateDnsZoneGroups")}
+        assert endpoints.keys() == groups.keys()
+        if stage == "default":
+            assert not endpoints
+            continue
+        expected = {"file": (account["id"], file_zone), "Afs": (sync["id"], sync_zone)}
+        assert len(endpoints) == 2
+        for endpoint_id, endpoint in endpoints.items():
+            assert endpoint["properties"]["subnet"]["id"] == subnet
+            connection, = endpoint["properties"]["privateLinkServiceConnections"]
+            group, = connection["properties"]["groupIds"]
+            dns, = groups[endpoint_id]["properties"]["privateDnsZoneConfigs"]
+            assert (connection["properties"]["privateLinkServiceId"], dns["properties"]["privateDnsZoneId"]) == expected.pop(group)
+        assert not expected
+    config_file.write_text(json.dumps(routes))
+    missing = subprocess.run([cli, "build-params", str(params), "--outfile", str(dest / "missing.json")],
+                             capture_output=True, text=True)
+    assert missing.returncode != 0 and "baseline" in missing.stderr, missing.stderr
+
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bicep", default="bicep")
@@ -57,7 +131,8 @@ def main():
         template = json.loads((dest / "main.json").read_text(encoding="utf-8-sig"))
         sample = json.loads((dest / "params.json").read_text(encoding="utf-8-sig"))["parameters"]
         verify(template, sample)
-    print("Compiled template and deployment sample passed.")
+        verify_private_routes(cli, dest)
+    print("Compiled template, deployment sample and five networking snapshots passed. Missing access baseline rejected.")
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ resource "azurerm_mssql_server_extended_auditing_policy" "main" {
   server_id                       = azurerm_mssql_server.main.id
   enabled                         = true
   log_monitoring_enabled          = local.audit_to_monitor
-  storage_endpoint                = local.audit_to_storage ? var.audit_storage.blob_endpoint : null
+  blob_storage_endpoint           = local.audit_to_storage ? var.audit_storage.blob_endpoint : null
   storage_account_subscription_id = local.audit_to_storage ? split("/", var.audit_storage.id)[2] : null
   retention_in_days               = local.audit_to_storage ? var.backup_retention_days : null
   audit_actions_and_groups = [
@@ -24,13 +24,13 @@ resource "azurerm_mssql_server_extended_auditing_policy" "main" {
 }
 
 resource "azurerm_mssql_server_security_alert_policy" "main" {
-  count                = var.enable_threat_detection ? 1 : 0
-  resource_group_name  = var.resource_group_name
-  server_name          = azurerm_mssql_server.main.name
-  state                = "Enabled"
-  email_account_admins = true
-  email_addresses      = var.threat_detection_email == null ? [] : [var.threat_detection_email]
-  retention_days       = 30
+  count                        = var.enable_threat_detection ? 1 : 0
+  resource_group_name          = var.resource_group_name
+  server_name                  = azurerm_mssql_server.main.name
+  state                        = "Enabled"
+  email_account_admins_enabled = true
+  email_addresses              = var.threat_detection_email == null ? [] : [var.threat_detection_email]
+  retention_days               = 30
 }
 
 resource "azurerm_monitor_diagnostic_setting" "master_audit" {

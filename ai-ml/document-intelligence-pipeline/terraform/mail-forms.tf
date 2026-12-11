@@ -43,7 +43,7 @@ resource "azapi_resource" "forms_container" {
   type      = "Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01"
   name      = each.key
   parent_id = "${azurerm_storage_account.forms[0].id}/blobServices/default"
-  body      = jsonencode({ properties = { publicAccess = "None" } })
+  body      = { properties = { publicAccess = "None" } }
 }
 
 resource "azurerm_cosmosdb_account" "forms" {
@@ -143,7 +143,7 @@ resource "azapi_resource" "mail_intake" {
   parent_id = azurerm_resource_group.main.id
   tags      = local.forms_tags
   identity { type = "SystemAssigned" }
-  body = jsonencode({ properties = {
+  body = { properties = {
     state      = var.pdf_mail.start_intake ? "Enabled" : "Disabled"
     definition = jsondecode(file("${path.module}/../workflows/mail-intake.json"))
     parameters = {
@@ -155,7 +155,7 @@ resource "azapi_resource" "mail_intake" {
       trustedSender = { value = var.pdf_mail.trusted_sender }
       blobEndpoint  = { value = azurerm_storage_account.forms[0].primary_blob_endpoint }
     }
-  } })
+  } }
 }
 resource "azurerm_role_assignment" "mail_inbox" {
   count                = local.forms_enabled ? 1 : 0

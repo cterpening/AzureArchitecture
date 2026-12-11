@@ -46,7 +46,7 @@ run "staged_mail_processing" {
   }
   assert {
     condition = (
-      jsondecode(azapi_resource.mail_intake[0].body).properties.state == "Disabled" && var.pdf_mail.model_id == "prebuilt-invoice" &&
+      azapi_resource.mail_intake[0].body.properties.state == "Disabled" && var.pdf_mail.model_id == "prebuilt-invoice" &&
       azurerm_storage_account.forms[0].is_hns_enabled && !azurerm_storage_account.forms[0].shared_access_key_enabled &&
       !azurerm_storage_account.forms[0].allow_nested_items_to_be_public &&
       toset(keys(azapi_resource.forms_container)) == toset(["pdf-pages", "pdf-inbox", "pdf-results"]) &&
@@ -76,10 +76,10 @@ run "active_mail_intake" {
   }
   assert {
     condition = (
-      jsondecode(azapi_resource.mail_intake[0].body).properties.state == "Enabled" &&
-      jsondecode(azapi_resource.mail_intake[0].body).properties.definition.actions.Attachments.actions.Pdf.actions.Store.inputs.headers["x-ms-date"] == "@utcNow('r')" &&
-      jsondecode(azapi_resource.mail_intake[0].body).properties.parameters.trustedSender.value == "forms@example.org" &&
-      endswith(jsondecode(azapi_resource.mail_intake[0].body).properties.parameters["$connections"].value.office365.connectionId, "/Microsoft.Web/connections/mail-test") &&
+      azapi_resource.mail_intake[0].body.properties.state == "Enabled" &&
+      azapi_resource.mail_intake[0].body.properties.definition.actions.Attachments.actions.Pdf.actions.Store.inputs.headers["x-ms-date"] == "@utcNow('r')" &&
+      azapi_resource.mail_intake[0].body.properties.parameters.trustedSender.value == "forms@example.org" &&
+      endswith(azapi_resource.mail_intake[0].body.properties.parameters["$connections"].value.office365.connectionId, "/Microsoft.Web/connections/mail-test") &&
       azurerm_linux_function_app.forms[0].app_settings["DI_MODEL"] == "approved-model"
     )
     error_message = "Activate only the chosen mailbox, trusted sender and recognition model."

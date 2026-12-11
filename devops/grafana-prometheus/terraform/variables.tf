@@ -35,7 +35,7 @@ variable "data_classification" {
 }
 
 variable "grafana_sku" {
-  description = "Azure Managed Grafana SKU (Standard or Essential)."
+  description = "Azure Managed Grafana SKU. Use Standard for new workspaces. Essential is available for existing workspaces only."
   type        = string
   default     = "Standard"
 }

@@ -1,11 +1,12 @@
 # Storage Account for Functions and Event Archive
 resource "azurerm_storage_account" "main" {
-  name                     = "st${var.project_name}${var.environment}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = var.storage_replication_type
-  min_tls_version          = "TLS1_2"
+  name                            = "st${var.project_name}${var.environment}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = var.storage_replication_type
+  min_tls_version                 = "TLS1_2"
+  allow_nested_items_to_be_public = true
 
   blob_properties {
     versioning_enabled = true

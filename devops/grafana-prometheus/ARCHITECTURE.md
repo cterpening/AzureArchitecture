@@ -11,8 +11,8 @@ Both Grafana and Prometheus are fully managed by Azure:
 ### System-Assigned Identity for Data Source Access
 Grafana uses its system-assigned managed identity with the `Monitoring Reader` role to query Azure Monitor, Azure Resource Graph, and Log Analytics without API keys or service principals.
 
-### Grafana Version 10
-Grafana 10 introduces improved navigation, correlation panels, and native alerting. The `grafana_major_version = 10` parameter pins to Grafana 10 to avoid automatic upgrades breaking dashboards.
+### Grafana version
+Native Terraform pins Grafana 12. The Bicep and AVM Terraform configurations specify Grafana 10. The [starter README](README.md#terraform) describes the dashboard and Prometheus checks for a workspace upgrade.
 
 ### Azure Monitor Workspace vs Prometheus Server
 Azure Monitor managed Prometheus (`Microsoft.Monitor/accounts`) is a PromQL-compatible metrics store backed by Azure infrastructure. It replaces the need for a self-hosted Prometheus server for Azure workloads.

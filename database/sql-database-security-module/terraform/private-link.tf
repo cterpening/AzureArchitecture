@@ -6,12 +6,11 @@ resource "azurerm_private_dns_zone" "sql" {
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "sql" {
-  count                 = length(azurerm_private_dns_zone.sql)
-  name                  = "link-${var.environment}"
-  resource_group_name   = var.resource_group_name
-  private_dns_zone_name = azurerm_private_dns_zone.sql[0].name
-  virtual_network_id    = var.vnet_id
-  registration_enabled  = false
+  count                = length(azurerm_private_dns_zone.sql)
+  name                 = "link-${var.environment}"
+  private_dns_zone_id  = azurerm_private_dns_zone.sql[0].id
+  virtual_network_id   = var.vnet_id
+  registration_enabled = false
 }
 
 resource "azurerm_private_endpoint" "sql" {

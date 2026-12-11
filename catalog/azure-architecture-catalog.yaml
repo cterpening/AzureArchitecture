@@ -6972,6 +6972,17 @@ entries:
     name: Azure File Sync
     category: storage
     path: storage/azure-file-sync
+    verification:
+      terraform:
+        status: offline_passed
+        checks: Terraform 1.13.5 validated the configuration and passed seven mock plans with AzureRM 5.16.0, including existing firewall rules and a private-only baseline
+        test_path: storage/azure-file-sync/terraform/tests/private-network.tftest.hcl
+        evidence_commit: 51bc5f234f962eb44b5fb42a268433fbc3601226
+      bicep:
+        status: offline_passed
+        checks: Bicep 0.49.2 compiled the template and sample and evaluated five network snapshots and rejected an endpoint configuration without the required access baseline
+        test_path: storage/azure-file-sync/bicep/tests/validate.py
+        evidence_commit: 51bc5f234f962eb44b5fb42a268433fbc3601226
     source: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction
     description: Azure File Sync for cloud tiering and multi-site file synchronization.
     tags: [file-sync, storage, hybrid, terraform, bicep, caf]

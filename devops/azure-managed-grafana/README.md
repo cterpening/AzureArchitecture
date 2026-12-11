@@ -13,6 +13,8 @@ Pattern #225 — Azure Managed Grafana (Standard SKU) with Azure Monitor Workspa
 
 ## Usage
 
+Native Terraform pins AzureRM 5.16.0 and defaults to Grafana 12. Set `grafana_major_version = "13"` for a workspace already on 13. Bicep specifies Grafana 10 and the AVM Terraform variant specifies Grafana 9. For an existing workspace, export its dashboards, check the installed plugins and exercise panels, data sources and alert rules on the target major. Set `ARM_SUBSCRIPTION_ID` and inspect a state-backed plan for workspace replacement before applying. [AzureRM Grafana schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/dashboard_grafana.html.markdown) · [Dashboard export and import](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate)
+
 ```bash
 terraform -chdir=terraform init -backend=false
 terraform -chdir=terraform validate

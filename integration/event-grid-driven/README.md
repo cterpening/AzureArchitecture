@@ -24,7 +24,7 @@ Implements the [Azure Event Grid event-driven architecture](https://learn.micros
 
 - **Event Grid Custom Topic** (CloudEvents v1.0) — `orders` topic for producer publishing
 - **Event Grid Domain** — `inventory` domain topic for fan-out to multiple consumers
-- **Event Grid Event Subscription** — routes `inventory.*` events to Service Bus queue with 30 retry attempts
+- **Event Grid Event Subscription** — native Terraform routes `inventory.updated` and `inventory.low` from the domain to the Service Bus queue with a maximum of 30 delivery attempts
 - **Service Bus Standard** — `inventory-updates` queue as reliable delivery target
 - **Azure Function App** (Linux/Node 22, Consumption Y1) — serverless event processor
 - **Log Analytics** — Event Grid domain delivery failure logs and metrics
@@ -57,8 +57,7 @@ terraform apply -var="project_name=myevg" -var="environment=dev"
 
 ## Security Considerations
 
-- Event Grid Domain uses system-assigned MI; RBAC `Azure Service Bus Data Sender` on SB namespace
-- Event delivery uses managed identity authentication
+- Native Terraform grants the domain's system-assigned identity `Azure Service Bus Data Sender` on the namespace. The event subscription configures the queue destination and leaves `delivery_identity` unset.
 - Service Bus queue with dead-letter after 10 failed deliveries
 
 ## Cost Considerations
@@ -73,7 +72,9 @@ terraform apply -var="project_name=myevg" -var="environment=dev"
 - Private endpoint for Event Grid and Service Bus not included
 - Event Grid push delivery vs pull (MQTT) not demonstrated
 
-The Linux Consumption plan uses Node.js 22, the last supported major on Y1. Set `ARM_SUBSCRIPTION_ID` for AzureRM 4. Test the function package on Node 22 before updating an existing host. See [Functions language support](https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages).
+The Linux Consumption plan uses Node.js 22, the last supported major on Y1. Set `ARM_SUBSCRIPTION_ID` for the native AzureRM 5.16.0 provider. Test the function package on Node 22 before updating an existing host. See [Functions language support](https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages).
+
+When upgrading from AzureRM 4, review a state-backed plan for the same domain scope, `inventory-updates` queue ARM ID, event filters and 1,440-minute lifetime. The Function storage account retains the 4.x setting that allows individual containers to opt into public access. [AzureRM upgrade notes](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 
 ## Terraform with Azure Verified Modules
 

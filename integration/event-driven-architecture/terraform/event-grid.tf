@@ -44,7 +44,7 @@ resource "azurerm_eventgrid_event_subscription" "servicebus" {
   name  = "servicebus-subscription"
   scope = azurerm_eventgrid_topic.main.id
 
-  service_bus_topic_endpoint_id = azurerm_servicebus_topic.events.id
+  service_bus_topic_id = azurerm_servicebus_topic.events.id
 
   storage_blob_dead_letter_destination {
     storage_account_id          = azurerm_storage_account.main.id

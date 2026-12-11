@@ -24,7 +24,7 @@ run "private_defaults" {
       one(azurerm_mssql_database.main.short_term_retention_policy).retention_days == 30 &&
       length(azurerm_mssql_database.main.long_term_retention_policy) == 0 &&
       length(azurerm_mssql_firewall_rule.azure_services) == 0 && length(azurerm_private_endpoint.sql) == 0 &&
-      length(azurerm_mssql_server_extended_auditing_policy.main) == 0 && length(azurerm_mssql_server_security_alert_policy.main) == 1
+      length(azurerm_mssql_server_extended_auditing_policy.main) == 0 && azurerm_mssql_server_security_alert_policy.main[0].email_account_admins_enabled
     )
     error_message = "Use encrypted, private S0 defaults and create an audit policy only with a destination."
   }
@@ -46,7 +46,7 @@ run "production_private_connectivity_and_audit" {
       azurerm_mssql_database.main.zone_redundant && one(azurerm_mssql_database.main.long_term_retention_policy).yearly_retention == "P7Y" &&
       one(azurerm_private_endpoint.sql[0].private_service_connection).subresource_names[0] == "sqlServer" &&
       length(azurerm_private_endpoint.sql[0].private_dns_zone_group) == 1 && azurerm_private_dns_zone_virtual_network_link.sql[0].virtual_network_id == var.vnet_id &&
-      azurerm_mssql_server_extended_auditing_policy.main[0].storage_endpoint == var.audit_storage.blob_endpoint &&
+      azurerm_mssql_server_extended_auditing_policy.main[0].blob_storage_endpoint == var.audit_storage.blob_endpoint &&
       azurerm_mssql_server_extended_auditing_policy.main[0].log_monitoring_enabled && azurerm_role_assignment.audit_storage[0].scope == var.audit_storage.id &&
       one(azurerm_monitor_diagnostic_setting.master_audit[0].enabled_log).category == "SQLSecurityAuditEvents" &&
       length(azurerm_monitor_diagnostic_setting.database[0].enabled_log) == 9

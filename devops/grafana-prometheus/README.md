@@ -4,7 +4,7 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Summary
 
-Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor managed Prometheus workspace for cloud-native observability. Grafana provides rich dashboarding and alerting, Prometheus provides metrics collection and querying via PromQL, and Log Analytics provides log correlation — all managed by Azure with no infrastructure to operate.
+Azure Managed Grafana (Standard SKU) integrated with Azure Monitor managed Prometheus workspace for cloud-native observability. Grafana provides rich dashboarding and alerting, Prometheus provides metrics collection and querying via PromQL, and Log Analytics provides log correlation — all managed by Azure with no infrastructure to operate.
 
 ## Source
 
@@ -24,7 +24,7 @@ Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor m
 ┌────────────────────────────────────────────────────────────────────────┐
 │  Resource Group: rg-grafana-dev                                         │
 │                                                                         │
-│  Azure Managed Grafana: amg-grafana-dev (Standard, Grafana 10)         │
+│  Azure Managed Grafana: amg-grafana-dev (Standard)                     │
 │   ├─ System-Assigned Identity → Monitoring Reader (RG scope)           │
 │   └─ Integration: Azure Monitor Workspace (Prometheus)                  │
 │                                                                         │
@@ -41,7 +41,7 @@ Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor m
 | Resource | Name Pattern | Notes |
 |---|---|---|
 | Resource Group | `rg-{workload}-{env}` | All resources container |
-| Azure Managed Grafana | `amg-{workload}-{env}` | Standard SKU, Grafana 10 |
+| Azure Managed Grafana | `amg-{workload}-{env}` | Standard SKU |
 | Azure Monitor Workspace | `amp-{workload}-{env}` | Prometheus metrics store |
 | Log Analytics Workspace | `log-{workload}-{env}` | Log data source |
 
@@ -54,6 +54,10 @@ Azure Managed Grafana (Standard SKU, Grafana 10) integrated with Azure Monitor m
 ## Usage
 
 ### Terraform
+
+Native Terraform requests Grafana 12 and pins AzureRM 4.76.0, which accepts both Standard and existing Essential workspaces. Use Standard for new workspaces. Microsoft has scheduled Essential tier retirement for March 31, 2027. Bicep and the AVM Terraform variant specify Grafana 10. [AzureRM 4.76.0 Grafana schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.76.0/website/docs/r/dashboard_grafana.html.markdown) · [Essential tier migration](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate-essential-service-tier)
+
+Before upgrading an existing workspace, confirm its current major and tier, export its dashboards and check panel rendering, PromQL queries and alert rules in a Grafana 12 test workspace with the same plugins. Review the state-backed plan for workspace replacement or a downgrade. Set `ARM_SUBSCRIPTION_ID` to the deployment subscription for AzureRM. [Dashboard export and import](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate)
 
 ```bash
 cd devops/grafana-prometheus
@@ -93,7 +97,6 @@ az aks update \
 ## Customization
 
 - Set `grafana_admin_object_ids` to assign Grafana Admin role to specific users/groups
-- Switch to `Essential` SKU for cost savings (limited features, no SLA)
 - Add additional Azure Monitor workspace integrations for multi-cluster Prometheus collection
 - Import community dashboards (Kubernetes, Node Exporter) via Grafana UI or API
 
@@ -109,7 +112,6 @@ az aks update \
 - Managed Grafana Standard: ~\$60/month/instance
 - Azure Monitor workspace: ~\$0.30/million samples/month
 - Log Analytics: ~\$2.76/GB ingested
-- Essential SKU: ~\$0/month (limited features, preview)
 
 ## Security Considerations
 

@@ -33,3 +33,38 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "private_network" {
+  description = "Endpoint subnet, linked DNS zones and the current account and sync service access policy. Enable restrict_public_access after verifying the private routes."
+  type = object({
+    subnet_id              = string
+    file_zone_id           = string
+    sync_zone_id           = string
+    restrict_public_access = optional(bool, false)
+    baseline = object({
+      public_network_access = string
+      default_action        = string
+      bypass                = set(string)
+      ip_rules              = set(string)
+      subnet_ids            = set(string)
+      resource_access_rules = set(object({
+        resource_id = string
+        tenant_id   = string
+      }))
+      incoming_traffic_policy = string
+    })
+  })
+  default = null
+  validation {
+    condition = var.private_network == null ? true : try(
+      contains(["Enabled", "Disabled"], var.private_network.baseline.public_network_access) &&
+      contains(["Allow", "Deny"], var.private_network.baseline.default_action) &&
+      contains(["AllowAllTraffic", "AllowVirtualNetworksOnly"], var.private_network.baseline.incoming_traffic_policy) &&
+      alltrue([for bypass in var.private_network.baseline.bypass : contains(["Logging", "Metrics", "AzureServices"], bypass)]) &&
+      var.private_network.baseline.ip_rules != null && var.private_network.baseline.subnet_ids != null &&
+      alltrue([for rule in var.private_network.baseline.resource_access_rules : rule.resource_id != null && rule.tenant_id != null]),
+      false
+    )
+    error_message = "Supply the current storage public access setting, firewall action, bypasses (empty for None), IP, subnet and resource-instance rules, and the Storage Sync Service incoming traffic policy."
+  }
+}

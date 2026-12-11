@@ -1,4 +1,6 @@
-provider "azapi" {}
+provider "azapi" {
+  disable_default_output = true
+}
 
 locals {
   http_log_settings = jsondecode(file("${path.module}/../http-log-settings.json"))
@@ -18,10 +20,9 @@ resource "azapi_resource" "monitor_logger" {
   type      = "Microsoft.ApiManagement/service/loggers@2024-05-01"
   name      = "azuremonitor"
   parent_id = azurerm_api_management.main.id
-  body = jsonencode({
+  body = {
     properties = { loggerType = "azureMonitor", isBuffered = false }
-  })
-  schema_validation_enabled = false
+  }
 }
 
 resource "azapi_resource" "llm_diagnostic" {
@@ -29,9 +30,7 @@ resource "azapi_resource" "llm_diagnostic" {
   type      = "Microsoft.ApiManagement/service/apis/diagnostics@2025-03-01-preview"
   name      = "azuremonitor"
   parent_id = azurerm_api_management_api.openai.id
-  # AzureRM 3.x does not expose largeLanguageModel on API diagnostics.
-  schema_validation_enabled = false
-  body = jsonencode({
+  body = {
     properties = {
       loggerId           = azapi_resource.monitor_logger[0].id
       alwaysLog          = "allErrors"
@@ -42,7 +41,7 @@ resource "azapi_resource" "llm_diagnostic" {
       backend            = local.http_log_settings
       largeLanguageModel = local.llm_log_settings
     }
-  })
+  }
 }
 
 resource "azurerm_log_analytics_saved_search" "gateway" {

@@ -49,13 +49,13 @@ run "token_metadata_without_message_content" {
     condition = (
       azurerm_monitor_diagnostic_setting.apim_diag[0].log_analytics_destination_type == "Dedicated" &&
       toset([for l in azurerm_monitor_diagnostic_setting.apim_diag[0].enabled_log : l.category]) == toset(["GatewayLogs", "GatewayLlmLogs"]) &&
-      jsondecode(azapi_resource.llm_diagnostic[0].body).properties.largeLanguageModel == { logs = "enabled" } &&
-      jsondecode(azapi_resource.llm_diagnostic[0].body).properties.sampling.percentage == 100 &&
-      jsondecode(azapi_resource.llm_diagnostic[0].body).properties.loggerId == azapi_resource.monitor_logger[0].id &&
+      azapi_resource.llm_diagnostic[0].body.properties.largeLanguageModel == { logs = "enabled" } &&
+      azapi_resource.llm_diagnostic[0].body.properties.sampling.percentage == 100 &&
+      azapi_resource.llm_diagnostic[0].body.properties.loggerId == azapi_resource.monitor_logger[0].id &&
       alltrue([for direction in ["frontend", "backend"] :
         alltrue([for flow in ["request", "response"] :
-          jsondecode(azapi_resource.llm_diagnostic[0].body).properties[direction][flow].body.bytes == 0 &&
-          length(jsondecode(azapi_resource.llm_diagnostic[0].body).properties[direction][flow].headers) == 0
+          azapi_resource.llm_diagnostic[0].body.properties[direction][flow].body.bytes == 0 &&
+          length(azapi_resource.llm_diagnostic[0].body.properties[direction][flow].headers) == 0
         ])
       ]) &&
       toset(keys(azurerm_log_analytics_saved_search.gateway)) == toset(["usage", "gateway-health"]) &&
@@ -175,7 +175,7 @@ run "approved_bounded_content_audit" {
   assert {
     condition = (
       alltrue([for flow in ["requests", "responses"] :
-        jsondecode(azapi_resource.llm_diagnostic[0].body).properties.largeLanguageModel[flow] == { messages = "all", maxSizeInBytes = 4096 }
+        azapi_resource.llm_diagnostic[0].body.properties.largeLanguageModel[flow] == { messages = "all", maxSizeInBytes = 4096 }
       ]) && azurerm_log_analytics_workspace.main[0].retention_in_days == 90 &&
       azurerm_api_management_api_policy.token_limit.xml_content == replace(file("../gateway-policy.xml"), "__TOKEN_LIMIT__", "2500")
     )

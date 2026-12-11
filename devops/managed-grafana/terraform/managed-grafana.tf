@@ -26,7 +26,7 @@ resource "azurerm_dashboard_grafana" "main" {
   deterministic_outbound_ip_enabled = true
   public_network_access_enabled     = true
   sku                               = "Standard"
-  grafana_major_version             = 10
+  grafana_major_version             = var.grafana_major_version
 
   identity {
     type = "SystemAssigned"

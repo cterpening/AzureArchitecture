@@ -7,7 +7,7 @@ terraform {
     }
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 1.15"
+      version = "= 2.14.0"
     }
   }
 }
@@ -17,7 +17,9 @@ provider "azurerm" {
   resource_provider_registrations = "none"
 }
 
-provider "azapi" {}
+provider "azapi" {
+  disable_default_output = true
+}
 
 variable "request" {
   description = "Normalized, platform-approved parameter file produced by request.py."
@@ -71,10 +73,10 @@ resource "azapi_resource_action" "tags" {
   type        = "Microsoft.Resources/tags@2021-04-01"
   resource_id = "${local.subscription_id}/providers/Microsoft.Resources/tags/default"
   method      = "PATCH"
-  body = jsonencode({
+  body = {
     operation  = "Merge"
     properties = { tags = var.request.tags }
-  })
+  }
   depends_on = [azurerm_management_group_subscription_association.placement]
 }
 

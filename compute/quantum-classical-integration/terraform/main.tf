@@ -1,7 +1,7 @@
 terraform {
   required_version = ">= 1.9.0, < 2.0.0"
   required_providers {
-    azapi   = { source = "Azure/azapi", version = "~> 1.15.0" }
+    azapi   = { source = "Azure/azapi", version = "= 2.14.0" }
     azurerm = { source = "hashicorp/azurerm", version = "~> 4.58.0" }
   }
 }
@@ -9,7 +9,9 @@ terraform {
 provider "azurerm" {
   features {}
 }
-provider "azapi" {}
+provider "azapi" {
+  disable_default_output = true
+}
 
 locals {
   name = "${var.project_name}-${var.environment}"
@@ -36,7 +38,7 @@ resource "azapi_resource" "storage" {
   parent_id = azurerm_resource_group.this.id
   location  = var.location
   tags      = local.tags
-  body = jsonencode({
+  body = {
     kind = "StorageV2"
     sku  = { name = "Standard_LRS" }
     properties = {
@@ -46,7 +48,7 @@ resource "azapi_resource" "storage" {
       allowBlobPublicAccess    = false
       publicNetworkAccess      = "Enabled"
     }
-  })
+  }
 }
 
 resource "azapi_resource" "workspace" {
@@ -58,24 +60,22 @@ resource "azapi_resource" "workspace" {
   identity {
     type = "SystemAssigned"
   }
-  # The pinned provider's bundled schema predates this Quantum preview API.
-  schema_validation_enabled = false
-  response_export_values    = ["identity.principalId"]
-  body = jsonencode({
+  response_export_values = ["identity.principalId"]
+  body = {
     properties = {
       workspaceKind  = "V1"
       apiKeyEnabled  = false
       storageAccount = azapi_resource.storage.id
       providers      = [{ providerId = "ionq", providerSku = var.provider_sku }]
     }
-  })
+  }
 }
 
 resource "azurerm_role_assignment" "workspace_storage" {
   for_each                         = local.storage_roles
   scope                            = azapi_resource.storage.id
   role_definition_name             = each.key
-  principal_id                     = jsondecode(azapi_resource.workspace.output).identity.principalId
+  principal_id                     = azapi_resource.workspace.output.identity.principalId
   principal_type                   = "ServicePrincipal"
   skip_service_principal_aad_check = true
 }

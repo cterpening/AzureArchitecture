@@ -48,19 +48,17 @@ resource "azurerm_private_dns_zone" "private_app" {
 resource "azurerm_private_dns_a_record" "private_app" {
   for_each            = local.split_dns
   name                = "@"
-  zone_name           = azurerm_private_dns_zone.private_app[each.key].name
-  resource_group_name = azurerm_resource_group.main.name
+  private_dns_zone_id = azurerm_private_dns_zone.private_app[each.key].id
   ttl                 = 300
   records             = [each.value.gateway_private_ipv4]
   tags                = local.common_tags
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "resolver" {
-  for_each              = local.split_dns
-  name                  = "resolver-hub"
-  private_dns_zone_name = azurerm_private_dns_zone.private_app[each.key].name
-  resource_group_name   = azurerm_resource_group.main.name
-  virtual_network_id    = azurerm_virtual_network.main.id
-  registration_enabled  = false
-  tags                  = local.common_tags
+  for_each             = local.split_dns
+  name                 = "resolver-hub"
+  private_dns_zone_id  = azurerm_private_dns_zone.private_app[each.key].id
+  virtual_network_id   = azurerm_virtual_network.main.id
+  registration_enabled = false
+  tags                 = local.common_tags
 }

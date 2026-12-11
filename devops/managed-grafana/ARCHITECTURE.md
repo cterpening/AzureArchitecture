@@ -15,7 +15,7 @@ This pattern deploys a production-ready Grafana monitoring plane on Azure. The m
 │  │                                              │    │
 │  │  ┌──────────────────────┐                   │    │
 │  │  │  Azure Managed       │◄── Grafana Admin  │    │
-│  │  │  Grafana (AMG v10)   │    (deployer)     │    │
+│  │  │  Managed Grafana     │    (deployer)     │    │
 │  │  │  SystemAssigned MSI  │                   │    │
 │  │  └──────────┬───────────┘                   │    │
 │  │             │                               │    │
@@ -40,7 +40,7 @@ This pattern deploys a production-ready Grafana monitoring plane on Azure. The m
 
 ## Key Design Decisions
 
-- **Grafana v10**: Latest major version with alerting improvements and dashboards-as-code support.
+- Native Terraform defaults to Grafana 12 and accepts Grafana 13. Bicep and AVM Terraform specify Grafana 10. See the [starter README](README.md#terraform) for upgrade checks.
 - **Standard SKU**: Required for enterprise features (API keys, SMTP, team sync).
 - **MSI + role assignment**: Grafana queries Azure Monitor without storing credentials.
 - **Log Analytics as data source**: Can be added as a data source directly from the Grafana UI post-deploy.

@@ -81,11 +81,11 @@ run "publish_read_only" {
       one(azurerm_netapp_volume.main.export_policy_rule).allowed_clients == toset([var.producer_export.client_cidr]) &&
       !one(azurerm_netapp_volume.main.export_policy_rule).root_access_enabled &&
       azapi_resource.object_bucket[0].parent_id == azurerm_netapp_volume.main.id &&
-      jsondecode(azapi_resource.object_bucket[0].body).properties.permissions == "ReadOnly" &&
-      jsondecode(azapi_resource.object_bucket[0].body).properties.path == "/published" &&
-      jsondecode(azapi_resource.object_bucket[0].body).properties.fileSystemUser.nfsUser == { userId = 1500, groupId = 1501 } &&
-      jsondecode(azapi_resource.object_bucket[0].body).properties.server == { fqdn = "objects.example.test", onCertificateConflictAction = "Fail" } &&
-      jsondecode(azapi_resource.object_bucket[0].body).properties.akvDetails.credentialsAkvDetails.secretName == "published-bucket" &&
+      azapi_resource.object_bucket[0].body.properties.permissions == "ReadOnly" &&
+      azapi_resource.object_bucket[0].body.properties.path == "/published" &&
+      azapi_resource.object_bucket[0].body.properties.fileSystemUser.nfsUser == { userId = 1500, groupId = 1501 } &&
+      azapi_resource.object_bucket[0].body.properties.server == { fqdn = "objects.example.test", onCertificateConflictAction = "Fail" } &&
+      azapi_resource.object_bucket[0].body.properties.akvDetails.credentialsAkvDetails.secretName == "published-bucket" &&
       output.object_shortcut_contract.bucket == "published-files"
     )
     error_message = "The bucket must be read-only and scoped to the source volume, directory, identity and named vault references."

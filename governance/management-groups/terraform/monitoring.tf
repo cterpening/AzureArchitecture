@@ -31,7 +31,7 @@ resource "azapi_resource" "activity_logs" {
   type      = "Microsoft.Insights/diagnosticSettings@2020-01-01-preview"
   name      = "management-group-activity"
   parent_id = each.value
-  body = jsonencode({
+  body = {
     properties = {
       workspaceId = azurerm_log_analytics_workspace.main[0].id
       logs = [
@@ -39,5 +39,5 @@ resource "azapi_resource" "activity_logs" {
         { category = "Policy", enabled = true }
       ]
     }
-  })
+  }
 }

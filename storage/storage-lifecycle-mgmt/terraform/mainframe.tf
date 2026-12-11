@@ -21,7 +21,7 @@ resource "azapi_resource" "mainframe" {
   name      = var.mainframe_archive.account_name
   location  = azurerm_resource_group.main.location
   tags      = local.tags
-  body = jsonencode({
+  body = {
     kind = "StorageV2"
     sku  = { name = "Standard_GRS" }
     properties = {
@@ -30,7 +30,7 @@ resource "azapi_resource" "mainframe" {
       allowSharedKeyAccess     = false
       allowBlobPublicAccess    = false
     }
-  })
+  }
   lifecycle {
     precondition {
       condition     = var.mainframe_archive.account_name != local.storage_name
@@ -44,11 +44,11 @@ resource "azapi_resource" "mainframe_blobs" {
   type      = "Microsoft.Storage/storageAccounts/blobServices@2023-05-01"
   parent_id = azapi_resource.mainframe[0].id
   name      = "default"
-  body = jsonencode({ properties = {
+  body = { properties = {
     isVersioningEnabled            = true
     deleteRetentionPolicy          = { enabled = true, days = 30 }
     containerDeleteRetentionPolicy = { enabled = true, days = 30 }
-  } })
+  } }
 }
 
 resource "azapi_resource" "mainframe_container" {
@@ -56,7 +56,7 @@ resource "azapi_resource" "mainframe_container" {
   type      = "Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01"
   parent_id = azapi_resource.mainframe_blobs[0].id
   name      = each.value
-  body      = jsonencode({ properties = { publicAccess = "None" } })
+  body      = { properties = { publicAccess = "None" } }
 }
 
 resource "azurerm_role_assignment" "mainframe_transfer" {

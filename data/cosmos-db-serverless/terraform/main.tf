@@ -7,7 +7,7 @@ terraform {
     }
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 1.15.0"
+      version = "= 2.14.0"
     }
   }
 }
@@ -15,7 +15,9 @@ terraform {
 provider "azurerm" {
   features {}
 }
-provider "azapi" {}
+provider "azapi" {
+  disable_default_output = true
+}
 
 resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
