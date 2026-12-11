@@ -1,0 +1,21 @@
+{
+  "owner": "recovery-team@example.com",
+  "regions": {
+    "primary": {
+      "location": "eastus2",
+      "subscription": "00000000-0000-0000-0000-000000000001",
+      "vmGroup": "rg-primary-copy",
+      "vmName": "backup-primary",
+      "operatorGroup": "10000000-0000-0000-0000-000000000001",
+      "guardId": "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/rg-security/providers/Microsoft.DataProtection/resourceGuards/guard-primary"
+    },
+    "secondary": {
+      "location": "westus2",
+      "subscription": "00000000-0000-0000-0000-000000000002",
+      "vmGroup": "rg-secondary-copy",
+      "vmName": "backup-secondary",
+      "operatorGroup": "10000000-0000-0000-0000-000000000002",
+      "guardId": "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/rg-security/providers/Microsoft.DataProtection/resourceGuards/guard-secondary"
+    }
+  }
+}
