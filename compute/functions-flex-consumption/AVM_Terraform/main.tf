@@ -28,4 +28,11 @@ resource "azurerm_resource_group" "main" {
   name     = local.resource_group_name
   location = var.location
   tags     = local.tags
+
+  lifecycle {
+    precondition {
+      condition     = var.content_mapping_deployment == "" || var.content_foundry_account != null
+      error_message = "Supply the Foundry account when enabling document and audio mapping."
+    }
+  }
 }

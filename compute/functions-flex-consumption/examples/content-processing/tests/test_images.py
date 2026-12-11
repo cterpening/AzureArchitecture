@@ -105,13 +105,13 @@ class EmulatorCase(unittest.TestCase):
         return {"id": str(uuid.uuid4()), "eventType": "Microsoft.Storage.BlobCreated", "topic": TOPIC,
                 "subject": SUBJECT + name, "data": {"eTag": props["etag"].strip('"'), "url": blob.url}}
 
-    def deliver(self, event, ai, encoded=False):
+    def deliver(self, event, ai, encoded=False, intake=None):
         body = json.dumps(event)
         self.queue.send_message(base64.b64encode(body.encode()).decode() if encoded else body)
         msg = self.queue.receive_message()
         try:
             with patch.dict(os.environ, {"CONTENT_BLOB_URL": BLOB_URL, "CONTENT_TOPIC": TOPIC}), patch.object(
-                function_app, "services", return_value=(BlobSource(self.storage), CosmosIndex(self.catalog), ai)
+                function_app, "services", return_value=(BlobSource(self.storage), CosmosIndex(self.catalog), ai, intake)
             ):
                 function_app.classify(func.QueueMessage(body=msg.content))
         finally:
