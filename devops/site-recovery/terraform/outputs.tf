@@ -1,5 +1,5 @@
 output "primary_resource_group" {
-  value = azurerm_resource_group.primary.name
+  value = azurerm_resource_group.secondary.name
 }
 
 output "secondary_resource_group" {
