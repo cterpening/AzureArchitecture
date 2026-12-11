@@ -1,5 +1,9 @@
 import { BucketSettings } from './object-bucket.bicep'
 import { OracleLayout } from './oracle-layout.bicep'
+import { SqlServerLayout } from './sql-server-layout.bicep'
+
+@description('Optional SQL Server SMB shares in an existing AD-connected NetApp account and Premium pool.')
+param sqlServerLayout SqlServerLayout?
 
 @description('Optional Oracle volumes in the zone of the database host, with independent quotas and throughput.')
 param oracleLayout OracleLayout?
@@ -161,6 +165,13 @@ module oracleVolumes './oracle-layout.bicep' = if (oracleLayout != null) {
     tags: tags
   }
 }
+
+module sqlServerShares './sql-server-layout.bicep' = if (sqlServerLayout != null) {
+  scope: resourceGroup(sqlServerLayout!.resourceGroup)
+  name: 'sql-smb-${uniqueString(sqlServerLayout!.account, sqlServerLayout!.pool, sqlServerLayout!.prefix)}'
+  params: { layout: sqlServerLayout!, tags: tags }
+}
+output sqlServerVolumeIds object = sqlServerLayout == null ? {} : sqlServerShares!.outputs.volumeIds
 
 output resourceGroupName string = resourceGroupName
 output netappAccountName string = netappAccount.name

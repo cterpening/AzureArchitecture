@@ -57,6 +57,8 @@ An optional [read-only Object REST API and Fabric shortcut](OBJECT_ACCESS.md) ma
 
 For Oracle on a Linux VM, the native templates can add a same-zone application volume group with independent data, redo, mirrored redo and recovery volumes. The setup includes single-host export rules, an NFS mount checker and an RMAN restore rehearsal. [Oracle database placement and recovery](oracle/README.md)
 
+For SQL Server on Windows, the native templates can add separate continuously available SMB data and log volumes to an existing AD-connected ANF pool. The guide covers service identities, share and folder ACLs, and a SQLCMD backup and restore rehearsal. [SQL Server storage and recovery](sql-server/README.md)
+
 ### Terraform
 
 ```bash
