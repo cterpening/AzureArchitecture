@@ -38,6 +38,15 @@ type SplitDns = {
 }
 param splitDns SplitDns?
 
+@sealed()
+type HybridDns = {
+  zoneName: string
+  recordName: string
+  ipv4Address: string
+  workloadVnetId: string
+}
+param hybridDns HybridDns?
+
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
@@ -200,6 +209,26 @@ output dnsResolverId string = dnsResolver.id
 output inboundEndpointId string = inboundEndpoint.id
 output forwardingRulesetId string = forwardingRuleset.id
 output logAnalyticsWorkspaceId string = logAnalytics.id
+
+module hybridZone '../bicep/hybrid-zone.bicep' = if (hybridDns != null) {
+  name: 'hybrid-zone-${uniqueString(resourceGroup().id, hybridDns!.zoneName)}'
+  params: {
+    zoneName: hybridDns!.zoneName
+    recordName: hybridDns!.recordName
+    ipv4Address: hybridDns!.ipv4Address
+    resolverVnetId: vnet.id
+    workloadVnetId: hybridDns!.workloadVnetId
+    tags: commonTags
+  }
+}
+
+resource workloadRulesetLink 'Microsoft.Network/dnsForwardingRulesets/virtualNetworkLinks@2022-07-01' = if (hybridDns != null) {
+  name: 'vnetlink-workload'
+  parent: forwardingRuleset
+  properties: {
+    virtualNetwork: { id: hybridDns!.workloadVnetId }
+  }
+}
 
 module appDns '../bicep/./split-dns.bicep' = if (splitDns != null) {
   name: 'app-dns-${uniqueString(resourceGroup().id, splitDns!.recordLabel, splitDns!.publicZoneName)}'

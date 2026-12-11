@@ -87,3 +87,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py networking/dns-private-resolver/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/dns-resolver 0.5.8](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/dns-resolver/0.5.8/avm/res/network/dns-resolver).
+
+## Hybrid DNS between Azure and on-premises
+
+Use the optional private zone, VNet links and outbound ruleset association to resolve application names from either side of an existing VPN or ExpressRoute connection. The example includes on-premises conditional forwarding and client checks in each network. [Hybrid DNS configuration and tests](examples/hybrid-dns/README.md)
