@@ -3,6 +3,25 @@ targetScope = 'resourceGroup'
 @description('Azure region for resources')
 param location string = resourceGroup().location
 
+type sensorSettings = {
+  resourceGroup: string
+  cosmosAccount: string
+  postgresServer: string
+  workloadPrincipalId: string
+}
+@description('Databases for the optional Kubernetes sensor pipeline within existing data servers.')
+param sensorServices sensorSettings?
+
+module sensorDatabases 'sensor-services.bicep' = if (sensorServices != null) {
+  scope: resourceGroup(sensorServices!.resourceGroup)
+  name: 'sensor-databases'
+  params: {
+    cosmosAccountName: sensorServices!.cosmosAccount
+    postgresServerName: sensorServices!.postgresServer
+    workloadPrincipalId: sensorServices!.workloadPrincipalId
+  }
+}
+
 @description('Environment name (dev, staging, prod)')
 @allowed(['dev', 'staging', 'prod'])
 param environment string = 'dev'
