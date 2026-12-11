@@ -22,6 +22,34 @@ param adminPassword string
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
+type researchProfile = {
+  releaseSubnetId: string
+  blobDnsZoneId: string
+  auditWorkspaceId: string
+  principals: {
+    owner: string
+    researcher: string
+    reviewer: string
+    publisher: string
+    consumer: string
+  }
+}
+
+@description('Optional controlled analysis and release stores, network settings and five Entra object IDs.')
+param researchExport researchProfile?
+
+var principalIds = map(items(researchExport.?principals ?? {}), pair => toLower(pair.value))
+
+module controlledExport '../research/deployment.json' = if (researchExport != null) {
+  name: 'controlled-research-export'
+  params: {
+    settings: length(union(principalIds, principalIds)) == 5 ? researchExport! : fail('Use five different identities for the research roles.')
+    researchSubnetId: '${vnet.id}/subnets/snet-confidential'
+    location: location
+    tags: tags
+  }
+}
+
 var tags = {
   Environment: environment
   Workload: workload
