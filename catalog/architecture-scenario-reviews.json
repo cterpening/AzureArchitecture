@@ -858,10 +858,30 @@
     },
     "aac-352c39a6-d61b-1ed9-27cb-ab0ea8c0fb7c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Exadata or Oracle Database@Azure migration implementation was located.",
-      "next_step": "Run the release-specific ZDM evaluation from the Oracle migration rehearsal. On an authorized Exadata target repeat the application transaction and compare schema, totals and interruption time against the restored test source."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "hybrid/azure-migrate"
+      ],
+      "assessment": "The profile binds an Oracle Database@Azure VM cluster to existing Exadata infrastructure and a delegated subnet. A ZDM 26.1 logical offline evaluation helper checks the job and response file. Live evaluation, licensed target database creation, actual application interruption and rollback require the migration owner.",
+      "verified_implementation": {
+        "catalog_id": "azure-migrate",
+        "terraform": [
+          "hybrid/azure-migrate/terraform/exadata.tf",
+          "hybrid/azure-migrate/oracle/check_evaluation.py"
+        ],
+        "bicep": [
+          "hybrid/azure-migrate/bicep/main.bicep",
+          "hybrid/azure-migrate/oracle/exadata.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "312d9e8b62217e9ab6a6a7d43c4cdc450af25c5b",
+        "terraform_test": "hybrid/azure-migrate/terraform/tests/project.tftest.hcl",
+        "bicep_test": "hybrid/azure-migrate/oracle/check_cluster.py",
+        "local_checks": "Selected and candidate Terraform suites passed. Three Bicep graphs checked baseline, cluster configuration and a mismatched subnet. ZDM query fixtures exercised job type, phase, status and response-file mismatches. Real Oracle Database Free Data Pump exported and restored two tables into a different schema, matched five column definitions and four key-column entries, recovered 13,005 cents and verified a new 375-cent transaction after reconnect.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-0baf5435-35b3-cbbe-5bfb-781cdfefbaed": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/minimal-storage-change-feed-replicate-data",
