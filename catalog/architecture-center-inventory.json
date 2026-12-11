@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 130,
+      "catalog_mapped": 131,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 76
+      "planned": 75
     },
     "catalog_status": {
       "custom": 152,
@@ -10423,21 +10423,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-real-time-analytics-stream-analytics"
+      ],
       "id": "aac-31e15f1b-74fe-f944-2cef-2202c7771e72",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/data-streaming-scenario",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/real-time-analytics-stream-analytics"
         ],
-        "assessment": "The starter uses a managed Stream Analytics job. The article processes the sensor stream with a Kubernetes-based workload.",
-        "next_step": "Run the sensor-stream processor as a Kubernetes workload and restart it during processing. Reconcile event time, checkpoints and output counts."
+        "assessment": "Three Kubernetes services ingest sensor readings, consume Kafka and persist event-time results in PostgreSQL, with a Cosmos source and a checkpoint for resumption. AKS identity, cloud Kafka permissions, APIM and optional downstream dashboards require the target environment.",
+        "verified_implementation": {
+          "catalog_id": "data-real-time-analytics-stream-analytics",
+          "terraform": [
+            "data/real-time-analytics-stream-analytics/terraform/sensor-services.tf",
+            "data/real-time-analytics-stream-analytics/sensor-stream/sensor.py"
+          ],
+          "bicep": [
+            "data/real-time-analytics-stream-analytics/bicep/sensor-services.bicep",
+            "data/real-time-analytics-stream-analytics/sensor-stream/deploy.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "437f64aced3f0d7ce0b87a0e5d6849e9048912ab",
+          "terraform_test": "data/real-time-analytics-stream-analytics/terraform/tests/sql-credentials.tftest.hcl",
+          "bicep_test": "data/real-time-analytics-stream-analytics/sensor-stream/test_data_resources.py",
+          "local_checks": "A real kind cluster, Apache Kafka, the Cosmos emulator and PostgreSQL exercised a processor restart during a blocked insert, duplicate delivery and a late event. The final checkpoint was four, with three distinct source documents, three PostgreSQL readings and two result windows.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/devsecops-infrastructure-as-code",
