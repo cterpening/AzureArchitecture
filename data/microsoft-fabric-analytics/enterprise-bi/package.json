@@ -1,0 +1,8 @@
+{
+  "name": "retail-model-validation",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "dax-sql": "0.3.0"
+  }
+}

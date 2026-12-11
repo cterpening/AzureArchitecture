@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 The [Fabric Warehouse scenario](warehouse/) stages a sales CSV in ADLS, loads it through the workspace identity, and reconciles product dimensions and order-line facts with independent source controls.
 
+The [enterprise BI scenario](enterprise-bi/) adds a Direct Lake semantic model and a Power BI report over those warehouse tables. Its DAX checks reconcile category totals and verify the sales lines visible to each reporting role.
+
 **Category** `data`. **Local status** Terraform, Bicep and the Fabric REST client have offline test coverage. The starter supports a producer-owned ADLS Gen2 data product read through a consuming domain’s Fabric lakehouse. The producer controls the data, network exceptions and Azure roles. The consuming domain controls the workspace, connection, shortcut and downstream readers. [Microsoft’s federated access architecture](https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access) · [Topology and ownership](ARCHITECTURE.md)
 
 | Setting | Terraform | Bicep |

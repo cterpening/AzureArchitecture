@@ -1,0 +1,4 @@
+{
+  "totals": "EVALUATE SUMMARIZECOLUMNS('Product'[Category], \"Units\", [Units sold], \"Lines\", [Order lines], \"Cents\", [Gross cents]) ORDER BY 'Product'[Category]",
+  "details": "EVALUATE SELECTCOLUMNS('Sales', \"Order\", 'Sales'[Order], \"Line\", 'Sales'[Line], \"SKU\", 'Sales'[SKU]) ORDER BY [Order], [Line]"
+}
