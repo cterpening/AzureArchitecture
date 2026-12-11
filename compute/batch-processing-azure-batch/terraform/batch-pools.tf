@@ -87,10 +87,8 @@ resource "azurerm_batch_pool" "main" {
 
   # Identity configuration
   identity {
-    type = "UserAssigned"
-    identity_ids = [
-      azurerm_user_assigned_identity.batch_pool.id
-    ]
+    type         = "UserAssigned"
+    identity_ids = concat([azurerm_user_assigned_identity.batch_pool.id], azurerm_user_assigned_identity.ledger[*].id)
   }
 
   depends_on = [

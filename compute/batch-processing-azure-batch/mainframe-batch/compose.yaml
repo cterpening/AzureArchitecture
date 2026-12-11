@@ -1,0 +1,11 @@
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    command: azurite-blob --blobHost 0.0.0.0 --inMemoryPersistence --skipApiVersionCheck
+    environment:
+      AZURITE_ACCOUNTS: "ledgerfixture:bGVkZ2VyLWZpeHR1cmUta25vd24tdGVzdC1rZXk="
+  proof:
+    build: .
+    depends_on: [azurite]
+    environment:
+      BLOB_TEST_CONNECTION: "DefaultEndpointsProtocol=http;AccountName=ledgerfixture;AccountKey=bGVkZ2VyLWZpeHR1cmUta25vd24tdGVzdC1rZXk=;BlobEndpoint=http://azurite:10000/ledgerfixture"
