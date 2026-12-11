@@ -18,6 +18,7 @@ resource "azurerm_security_center_workspace" "main" {
 }
 
 resource "azurerm_security_center_contact" "main" {
+  name                = "default1"
   email               = var.owner
   phone               = "+1-555-000-0001"
   alert_notifications = true
