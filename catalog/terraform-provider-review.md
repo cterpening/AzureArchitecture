@@ -1,12 +1,26 @@
 # Terraform provider compatibility review
 
+## December 11 activity log alert migrations
+
+Five native Terraform activity log alerts now set `location = "global"` explicitly on AzureRM 5.16.0. AzureRM 3.117.1 supplied this location by default. The six mock plans passed at `0985a16f` with Terraform 1.11.0 and 1.13.5. Version 1.11.0 is the minimum for these starters because initialization parses their plan-time mock overrides. [Former provider default](https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/internal/services/monitor/monitor_activity_log_alert_resource.go#L63-L72) · [Terraform 1.11.0 release notes](https://github.com/hashicorp/terraform/releases/tag/v1.11.0)
+
+| Starter | What the mock plans verified |
+| --- | --- |
+| [Monitor Alerts and Action Groups](../devops/monitor-alerts-action-groups/README.md) | The global alert matches the resource-group delete operation in its own resource group and routes to the operations action group. The CPU and query alerts keep their regional settings. |
+| [Service Health Alerts](../devops/service-health-alerts/README.md) | Three subscription-scoped rules route incidents, planned maintenance and advisories to one email action group. The advisory rule includes both `Informational` and `ActionRequired`. Changing the monitored services or regions keeps the rule locations global. |
+| [Azure Advisor](../governance/azure-advisor/README.md) | The alert matches all `Recommendation` events in its resource group and routes them to the configured recipient. The workspace remains regional. |
+
+A provider plan with synthetic AzureRM 3.117.1 Advisor state preserved the alert ID, location, scope, criteria and action group on 5.16.0. Changing only the location to `westeurope` requested replacement. For each deployed alert, review a refreshed plan against its actual location, scope, criteria and action-group ID. Confirm delivery to the intended recipient in the target subscription. [AzureRM activity log alert schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/monitor_activity_log_alert.html.markdown)
+
+With the four candidate providers, **263 of 283 native roots validated** and **256 complete mock suites passed** (634 cases). The three migrated roots were rerun. The other 280 results were retained after verifying their input fingerprints, checker and provider versions. Twenty roots failed validation, six validated but failed their mock suites, and the template validated without a suite. [Per-root results](terraform-provider-compatibility.json)
+
 ## December 11 federated credential migrations
 
 The native Management Groups and Managed Identity Federation starters now pin AzureRM 5.16.0. Each credential uses the ARM ID of the same user-assigned identity. Seven mock plans passed at `7ca2adce`. They cover the optional GitHub reporting credential, its Workloads Reader assignment, and the AKS credential with default and alternate issuer and service account settings. The AKS identity retains Storage Blob Data Reader at subscription scope. [Management Groups](../governance/management-groups/README.md) · [Managed Identity Federation](../security/managed-identity-federation/README.md)
 
 **Upgrading existing state.** Keep the normal refresh enabled when saving the first plan. With synthetic AzureRM 3.117.1 state for each credential, 5.16.0 dropped the old `parent_id` during state decoding. Planning without a refresh then proposed replacement. The 5.16.0 resource read reconstructs `user_assigned_identity_id` from the credential's ARM ID. Synthetic state containing both parent fields as written by a 4.81.0 refresh retained the original parent and planned no replacement. Changing the parent produced a replacement in both test cases. Before applying, confirm that the refreshed plan preserves the credential ID, parent identity, issuer, subject, audience and role assignment. [AzureRM 5.16 resource read](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/internal/services/managedidentity/resources/federated_identity_credential/r_flatten.go) · [AzureRM 4.81 resource read](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.81.0/internal/services/managedidentity/federated_identity_credential_resource.go)
 
-The four-provider comparison now records **260 of 283 roots validated** and **253 complete mock suites passed** (628 cases). The two changed roots were rerun. The other 281 retained their previous results after their input fingerprints, provider candidates and checker were verified. [Per-root results](terraform-provider-compatibility.json)
+At `7ca2adce`, the four-provider comparison recorded **260 of 283 roots validated** and **253 complete mock suites passed** (628 cases). The two changed roots were rerun. The other 281 retained their previous results after their input fingerprints, provider candidates and checker were verified. [Per-root results for the credential migration](https://github.com/cterpening/AzureArchitecture/blob/76177aee237f47fc2db29258a58e496191a3848b/catalog/terraform-provider-compatibility.json)
 
 ## December 11 Synapse Link and Event Grid migrations
 
