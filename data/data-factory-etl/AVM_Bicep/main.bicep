@@ -35,6 +35,19 @@ param costCenter string = 'DataEngineering'
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
+type regionalTarget = {
+  recoveryFactoryName: string
+  recoveryLocation: string
+  recoveryResourceGroup: string
+  sqlListener: string
+  database: string
+  primaryRuntime: string
+  recoveryRuntime: string
+}
+
+@description('Second-region factory and read-write Azure SQL failover-group listener for finance replay.')
+param regionalReplay regionalTarget?
+
 var commonTags = {
   Environment: environment
   Workload: projectName
@@ -249,6 +262,41 @@ resource adfDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 // ---------------------------------------------------------------------------
 // Outputs
 // ---------------------------------------------------------------------------
+
+module recoveryFactory './recovery-factory.bicep' = if (regionalReplay != null) {
+  name: 'finance-recovery-factory'
+  scope: resourceGroup(regionalReplay!.recoveryResourceGroup)
+  params: {
+    name: regionalReplay!.recoveryFactoryName
+    location: regionalReplay!.recoveryLocation
+    primaryRegion: location
+    primaryFactory: adfName
+    tags: commonTags
+    enableAvmTelemetry: enableAvmTelemetry
+  }
+}
+
+module primaryReplay '../replay/factory.json' = if (regionalReplay != null) {
+  name: 'finance-primary-pipeline'
+  params: {
+    factoryName: dataFactory.name
+    sqlListener: regionalReplay!.sqlListener
+    database: regionalReplay!.database
+    integrationRuntime: regionalReplay!.primaryRuntime
+  }
+  dependsOn: [dataFactoryAvm]
+}
+
+module recoveryReplay '../replay/factory.json' = if (regionalReplay != null) {
+  name: 'finance-recovery-pipeline'
+  scope: resourceGroup(regionalReplay!.recoveryResourceGroup)
+  params: {
+    factoryName: recoveryFactory!.outputs.factoryName
+    sqlListener: regionalReplay!.sqlListener
+    database: regionalReplay!.database
+    integrationRuntime: regionalReplay!.recoveryRuntime
+  }
+}
 
 output dataFactoryId string = dataFactory.id
 output dataFactoryName string = dataFactory.name

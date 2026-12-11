@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "type": "string"
+    },
+    "sqlListener": {
+      "type": "string"
+    },
+    "database": {
+      "type": "string"
+    },
+    "integrationRuntime": {
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceReplaySql', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureSqlDatabase",
+        "version": "2.0",
+        "typeProperties": {
+          "server": "[parameters('sqlListener')]",
+          "database": "[parameters('database')]",
+          "authenticationType": "SystemAssignedManagedIdentity",
+          "encrypt": "mandatory",
+          "trustServerCertificate": false
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "[parameters('integrationRuntime')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/ReplayFinanceAudit', parameters('factoryName'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceReplaySql')]"
+      ],
+      "properties": {
+        "concurrency": 1,
+        "parameters": {
+          "batchSize": {
+            "type": "Int",
+            "defaultValue": 1000
+          }
+        },
+        "activities": [
+          {
+            "name": "ReplayFromCommittedCheckpoint",
+            "type": "Script",
+            "linkedServiceName": {
+              "type": "LinkedServiceReference",
+              "referenceName": "FinanceReplaySql"
+            },
+            "policy": {
+              "timeout": "0.00:15:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "typeProperties": {
+              "scriptBlockExecutionTimeout": "00:05:00",
+              "scripts": [
+                {
+                  "type": "Query",
+                  "text": "EXEC dbo.ReplayFinanceRange @RunId, @BatchSize",
+                  "parameters": [
+                    {
+                      "name": "RunId",
+                      "type": "String",
+                      "direction": "Input",
+                      "value": {
+                        "type": "Expression",
+                        "value": "@pipeline().RunId"
+                      }
+                    },
+                    {
+                      "name": "BatchSize",
+                      "type": "Int32",
+                      "direction": "Input",
+                      "value": {
+                        "type": "Expression",
+                        "value": "@pipeline().parameters.batchSize"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
