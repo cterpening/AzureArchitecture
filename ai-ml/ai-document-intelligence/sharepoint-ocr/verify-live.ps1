@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][string]$ReadableImage,
     [Parameter(Mandatory)][string]$BlankImage,
     [Parameter(Mandatory)][string]$ExpectedText,
+    [string]$ObjectsManifest,
     [ValidateRange(1,120)][int]$TimeoutMinutes = 15
 )
 $ErrorActionPreference = 'Stop'
@@ -31,5 +32,16 @@ foreach ($target in $targets) {
     } while ($true)
     if ($status -eq 'Indexed' -and -not ([string]$item['OCRText']).Contains($ExpectedText)) { throw 'Recognized text did not contain the expected phrase.' }
     if ($status -eq 'NeedsReview' -and (-not $item['OCRReviewReason'] -or $item['OCRText'])) { throw 'The blank file lacks its review evidence.' }
+    if ($status -eq 'Indexed' -and $ObjectsManifest) {
+        $expected = Get-Content -LiteralPath $ObjectsManifest -Raw | ConvertFrom-Json
+        $matches = @(([string]$item['OCRMatches']) | ConvertFrom-Json)
+        foreach ($wanted in $expected.matches) {
+            $found = @($matches | Where-Object { $_.label -eq $wanted.label -and ([string]$_.text).Contains([string]$wanted.text) })
+            if ($found.Count -ne 1) { throw "Expected one object named $($wanted.label) containing $($wanted.text)." }
+        }
+        foreach ($outside in $expected.exclude) {
+            if (([string]$item['OCRText']).Contains([string]$outside)) { throw "Outside text was indexed: $outside" }
+        }
+    }
     Write-Output "$status [$($item['OCRSourceVersion'])] $($target.url)"
 }

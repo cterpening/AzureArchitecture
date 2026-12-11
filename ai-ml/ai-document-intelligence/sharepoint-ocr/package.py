@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from flow import REFS, render
+from flow import render
 
 
 FLOW_ID = "6055869c-f54e-40e2-8b51-53c2d8a44e20"
@@ -49,7 +49,7 @@ def manifest():
     return root
 
 
-def customizations():
+def customizations(references):
     root = document()
     child(root, "Entities")
     child(root, "Roles")
@@ -65,7 +65,7 @@ def customizations():
                 "optionsets", "CustomControls", "EntityDataProviders"]:
         child(root, tag)
     refs = child(root, "connectionreferences")
-    for api, logical in REFS.items():
+    for api, logical in references.items():
         ref = child(refs, "connectionreference", connectionreferencelogicalname=logical)
         child(ref, "connectionreferencedisplayname", "Image text " + logical)
         child(ref, "connectorid", "/providers/Microsoft.PowerApps/apis/" + api)
@@ -76,13 +76,15 @@ def customizations():
     return root
 
 
-def pack(path, site, library):
-    definition = render(site, library)
+def pack(path, site, library, definition=None):
+    definition = definition or render(site, library)
+    references = {val['api']['name']: val['connection']['connectionReferenceLogicalName']
+                  for val in definition['properties']['connectionReferences'].values()}
     content = ET.Element("Types", xmlns="http://schemas.openxmlformats.org/package/2006/content-types")
     for ext in ["xml", "json"]:
         child(content, "Default", Extension=ext, ContentType="application/octet-stream")
     with ZipFile(path, "x", compression=ZIP_DEFLATED) as archive:
-        for name, xml in [("[Content_Types].xml", content), ("solution.xml", manifest()), ("customizations.xml", customizations())]:
+        for name, xml in [("[Content_Types].xml", content), ("solution.xml", manifest()), ("customizations.xml", customizations(references))]:
             archive.writestr(name, ET.tostring(xml, encoding="utf-8", xml_declaration=True))
         archive.writestr(FILE, json.dumps(definition, indent=2).encode())
 
@@ -92,5 +94,16 @@ if __name__ == "__main__":
     cli.add_argument("--site", required=True)
     cli.add_argument("--library", required=True, help="SharePoint document library list GUID")
     cli.add_argument("--output", required=True, type=Path)
+    cli.add_argument("--object-model", help="Published AI Builder detection model GUID")
+    cli.add_argument("--matcher-url", help="Deployed Azure Function /api/match URL")
+    cli.add_argument("--key-variable", help="Schema name of the Key Vault-backed Power Platform secret variable")
+    cli.add_argument("--detector-units", choices=["normalized", "pixel"])
     args = cli.parse_args()
-    pack(args.output, args.site, args.library)
+    options = [args.object_model, args.matcher_url, args.key_variable, args.detector_units]
+    definition = None
+    if any(options):
+        if not all(options):
+            cli.error("Object mode requires --object-model, --matcher-url, --key-variable and --detector-units")
+        from objects import render_objects
+        definition = render_objects(args.site, args.library, *options)
+    pack(args.output, args.site, args.library, definition)

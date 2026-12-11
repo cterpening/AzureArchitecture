@@ -9,6 +9,7 @@ $connection = Connect-PnPOnline -Url $Site -ClientId $ClientId -Interactive -Ret
 $columns = @(
     @{ Name='OCRStatus'; Label='OCR status'; Type='Text' }
     @{ Name='OCRText'; Label='Recognized text'; Type='Note' }
+    @{ Name='OCRMatches'; Label='Detected objects and matching text'; Type='Note' }
     @{ Name='OCRReviewReason'; Label='OCR review reason'; Type='Text' }
     @{ Name='OCRSourceVersion'; Label='OCR source version'; Type='Text' }
 )
@@ -22,7 +23,7 @@ foreach ($column in $columns) {
         if ($column.Type -eq 'Note') {
             $schema = [xml](Get-PnPProperty -ClientObject $field -Property SchemaXml -Connection $connection)
             if ($schema.Field.RichText -eq 'TRUE' -or $schema.Field.UnlimitedLengthInDocumentLibrary -ne 'TRUE') {
-                throw 'Use a plain, unlimited-length OCRText field before enabling the flow.'
+                throw "Use a plain, unlimited-length $($column.Name) field before enabling the flow."
             }
         }
         continue
@@ -31,4 +32,4 @@ foreach ($column in $columns) {
     $xml = "<Field Type='$($column.Type)' Name='$($column.Name)' StaticName='$($column.Name)' DisplayName='$($column.Label)'$extra />"
     Add-PnPFieldFromXml -List $Library -FieldXml $xml -Connection $connection | Out-Null
 }
-Write-Output "Four OCR columns verified on library $Library."
+Write-Output "OCR columns verified on library $Library."

@@ -29,6 +29,21 @@ variables {
   resource_suffix = "avm01"
 }
 
+run "object_matcher" {
+  command = plan
+  variables {
+    object_ocr = { document_reader_id = "00000000-0000-0000-0000-000000000014" }
+  }
+  assert {
+    condition = (azurerm_linux_function_app.objects[0].https_only &&
+      azurerm_linux_function_app.objects[0].site_config[0].application_stack[0].python_version == "3.12" &&
+      azurerm_linux_function_app.objects[0].site_config[0].minimum_tls_version == "1.2" &&
+      azurerm_role_assignment.object_document_reader[0].role_definition_name == "Cognitive Services User" &&
+    azurerm_role_assignment.object_document_reader[0].principal_id == var.object_ocr.document_reader_id)
+    error_message = "The Power Automate identity needs Read API access and a dedicated TLS matcher host."
+  }
+}
+
 run "default_workload" {
   command = plan
   assert {

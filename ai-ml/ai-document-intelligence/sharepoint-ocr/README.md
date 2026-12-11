@@ -2,6 +2,8 @@
 
 This Power Automate solution processes new files in a designated SharePoint document library. It calls AI Builder's prebuilt **Recognize text in an image or a PDF document** action and saves plain text, status and the source version on the original file. Supported JPEG, PNG and PDF uploads enter the OCR branch. Unreadable or oversized output goes to human review. [Architecture article](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/extract-object-text) · [AI Builder OCR connector](https://learn.microsoft.com/en-us/ai-builder/flow-text-recognition)
 
+For the reference architecture's object-specific extraction, start with the [object detection and coordinate-matching deployment](OBJECTS.md).
+
 ## Import and bind
 
 1. Choose a Power Platform environment with Dataverse, AI Builder capacity and a flow owner licensed for the connectors. Provide supported SharePoint Online and Microsoft Dataverse connections. Check environment DLP rules allow the two connectors together and grant the flow's SharePoint identity read/edit access to the target library. Use a library with versioning enabled and allow its content to be crawled by search.
@@ -46,4 +48,4 @@ python tests/test_flow.py --ocr-image ocr-drill:local
 python tests/test_package.py --pac pac
 ```
 
-This solution uses native AI Builder OCR for full-image or full-page text. The architecture's trained object-detection and region-cropping path is a separate extension. The starter also provides Azure Document Intelligence infrastructure and a custom-model workflow for workloads that require it.
+For full-page OCR use this configuration. To index only the words inside detected shapes, deploy the [object detector, Document Intelligence and Azure Function workflow](OBJECTS.md). The starter also provides an independent custom document-model workflow.

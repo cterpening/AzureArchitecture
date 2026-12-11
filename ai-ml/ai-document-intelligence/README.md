@@ -6,7 +6,7 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
-For SharePoint library OCR, indexing and human review, see the [Power Automate solution and verification guide](sharepoint-ocr/README.md).
+For text inside detected objects, use the [AI Builder, Document Intelligence and Azure Function workflow](sharepoint-ocr/OBJECTS.md). A [whole-page OCR configuration](sharepoint-ocr/README.md) is also available.
 
 ## Overview
 

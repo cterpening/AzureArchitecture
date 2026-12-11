@@ -142,7 +142,7 @@ class Run:
                 continue
             kind = action["type"]
             state = "Succeeded"
-            if kind == "OpenApiConnection":
+            if kind in {"OpenApiConnection", "Http"}:
                 try:
                     self.outputs[name] = {"body": self.connector(action)}
                 except ConnectionError:
