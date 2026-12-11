@@ -67,6 +67,7 @@ resource group 'Microsoft.NetApp/netAppAccounts/volumeGroups@2025-01-01' = {
     volumes: [for spec in specs: {
       name: '${toLower(layout.sid)}-${spec}'
       zones: [layout.zone]
+      tags: tags
       properties: {
         creationToken: '${toLower(layout.sid)}-${spec}'
         volumeSpecName: spec

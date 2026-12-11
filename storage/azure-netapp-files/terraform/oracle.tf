@@ -65,6 +65,7 @@ resource "azurerm_netapp_volume_group_oracle" "database" {
       protocols                  = ["NFSv3"]
       security_style             = "unix"
       snapshot_directory_visible = false
+      tags                       = local.tags
 
       export_policy_rule {
         rule_index          = 1

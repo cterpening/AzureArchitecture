@@ -31,6 +31,9 @@ def check(cli, variant):
             for spec, (size, rate) in SIZES.items():
                 vol = by_spec[spec]
                 props = vol["properties"]
+                assert vol["tags"] == pool["tags"] and set(vol["tags"]) == {
+                    "Environment", "Workload", "ManagedBy", "Owner", "CostCenter", "DataClassification",
+                }
                 assert vol["zones"] == ["1"] and props["creationToken"] == f"or1-{spec}"
                 assert props["capacityPoolResourceId"] == pool["id"] and props["subnetId"].endswith("/subnets/snet-netapp-netapp-dev")
                 assert props["usageThreshold"] == size * 1024**3 and props["throughputMibps"] == rate and props["protocolTypes"] == ["NFSv3"]

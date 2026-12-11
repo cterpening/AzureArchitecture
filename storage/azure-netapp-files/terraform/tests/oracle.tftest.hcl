@@ -33,7 +33,7 @@ run "database_layout" {
       toset([for v in azurerm_netapp_volume_group_oracle.database[0].volume : v.volume_spec_name]) == toset(keys(var.oracle_layout.volumes)) &&
       alltrue([for v in azurerm_netapp_volume_group_oracle.database[0].volume :
         v.zone == "1" && v.volume_path == "or1-${v.volume_spec_name}" && toset(v.protocols) == toset(["NFSv3"]) &&
-        v.storage_quota_in_gb == var.oracle_layout.volumes[v.volume_spec_name].gib &&
+        v.tags == tomap(local.tags) && v.storage_quota_in_gb == var.oracle_layout.volumes[v.volume_spec_name].gib &&
         v.throughput_in_mibps == var.oracle_layout.volumes[v.volume_spec_name].mibps &&
         one(v.export_policy_rule).allowed_clients == "10.10.2.10/32" && one(v.export_policy_rule).unix_read_write &&
         !one(v.export_policy_rule).root_access_enabled
