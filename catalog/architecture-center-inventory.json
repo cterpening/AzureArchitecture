@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 116,
+      "catalog_mapped": 118,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 90
+      "planned": 88
     },
     "catalog_status": {
       "custom": 152,
@@ -2962,21 +2962,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-2581991e-753b-4512-b5cf-aab7bb5e28f5",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/enterprise-bi-microsoft-fabric",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "The starter creates capacity and companion storage. It does not deploy the enterprise BI workloads and semantic models.",
-        "next_step": "Build a semantic model and report on a small Fabric dataset. Reconcile measures with source totals and verify row-level visibility for two roles."
+        "assessment": "Both infrastructure entry points provision the governed source for a retail warehouse. An additional Fabric publishing step connects the Direct Lake model and report to the workspace. The SQL extraction, relationship, measures and role filters have local evidence. Authenticated Fabric viewers, hosted refresh and rendering need a tenant.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/warehouse.tf",
+            "data/microsoft-fabric-analytics/enterprise-bi/RetailMetrics.SemanticModel/model.bim"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/enterprise-bi/RetailOverview.Report/definition.pbir"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "298dd47ce8d9b73e9f5af2fbe0886f4eb56773fc",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/warehouse/check_landing.py",
+          "local_checks": "A TDS source returned four sales totaling 5,750 cents for one date and currency selection. Microsoft Tabular Object Model loaded two partitions, two roles and the model relationship, seven schemas validated, and independently evaluated DAX returned 5,400 cents for Tools and 350 for Hardware. The base infrastructure passed Terraform plans and Bicep snapshots.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/sync-mongodb-atlas-fabric-analytics",
@@ -10705,21 +10726,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "apim-internal-vnet"
+      ],
       "id": "aac-d61c0c47-bb1e-5bd4-55ed-92058c3c1e2b",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/api-management/architectures/protect-apis",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/apim-internal-vnet"
         ],
-        "assessment": "The internal API gateway supplies part of the network path. The complete API protection topology and its ingress controls are outside this starter.",
-        "next_step": "Join the article’s ingress controls to the private API gateway and backend. Verify authorized requests and rejected traffic at each boundary."
+        "assessment": "Application Gateway and API Management protect separate public and internal routes, scope subscriptions and isolate the private application. Deployed WAF behavior, APIM throttling, DNS, certificate permissions and regional capacity require a target tenant.",
+        "verified_implementation": {
+          "catalog_id": "apim-internal-vnet",
+          "terraform": [
+            "networking/apim-internal-vnet/protected-api/terraform/main.tf",
+            "networking/apim-internal-vnet/protected-api/api-policy.xml"
+          ],
+          "bicep": [
+            "networking/apim-internal-vnet/protected-api/bicep/main.bicep",
+            "networking/apim-internal-vnet/protected-api/boundaries.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "7cb2e516e09f8f33a1172539fd9d765e87196f16",
+          "terraform_test": "networking/apim-internal-vnet/protected-api/terraform/tests/boundaries.tftest.hcl",
+          "bicep_test": "networking/apim-internal-vnet/protected-api/tests/check_api.py",
+          "local_checks": "Three native Terraform mock plans and three Bicep settings passed. Six isolated containers exercised TLS, missing and scoped subscription keys, credential removal before forwarding, rejected requests and denial of direct backend connections.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",
