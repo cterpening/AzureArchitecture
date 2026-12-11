@@ -1,0 +1,5 @@
+apiVersion: v2
+name: aks-private-origin
+description: Azure Private Link Service for an AKS Gateway API HTTPS listener
+type: application
+version: 1.0.0
