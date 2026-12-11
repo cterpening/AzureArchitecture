@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 This starter exposes six HTTP operations through Azure API Management (APIM). The sample C# worker demonstrates request handling and validation. It returns sample items and does not persist writes. [Example and local tests](examples/README.md) · [Architecture](ARCHITECTURE.md)
 
+The optional [browser session example](bff/README.md) demonstrates confidential Entra authorization, encrypted HttpOnly cookies and a protected profile API through the same gateway.
+
 ## Hosting and runtime support
 
 Updated December 8, 2026. The application and its tests target **.NET 11**, using the isolated worker on Azure Functions v4. Both infrastructure implementations create a Linux Flex Consumption plan (`FC1`) with `dotnet-isolated` version `11.0`. The previous .NET 8 runtime reached end of support on November 10, 2026. Microsoft lists .NET 11 support through November 14, 2028. [Functions runtime support](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions?tabs=csharp) · [.NET support dates](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)

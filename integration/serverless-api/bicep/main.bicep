@@ -431,7 +431,14 @@ resource cosmosContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/con
   }
 }
 
-// Outputs
+@description('Optional browser session API using an Entra web app and a dedicated RBAC Key Vault. See bff/README.md for its properties.')
+param spaBff object = {}
+
+module browserApi 'spa-bff.bicep' = if (!empty(spaBff)) {
+  name: 'spa-bff'
+  params: { gatewayName: apiManagement.name, gatewayPrincipal: apiManagement.identity.principalId, config: spaBff }
+}
+
 output resourceGroupName string = resourceGroup().name
 output functionAppName string = functionApp.name
 output functionAppUrl string = 'https://${functionApp.properties.defaultHostName}'

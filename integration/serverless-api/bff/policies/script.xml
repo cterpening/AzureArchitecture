@@ -1,0 +1,17 @@
+<policies>
+  <inbound>
+    <base />
+    <return-response><set-status code="200" reason="OK" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Content-Type" exists-action="override"><value>application/javascript; charset=utf-8</value></set-header><set-header name="Content-Security-Policy" exists-action="override"><value>default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'</value></set-header><set-header name="X-Content-Type-Options" exists-action="override"><value>nosniff</value></set-header><set-header name="Referrer-Policy" exists-action="override"><value>no-referrer</value></set-header><set-body><![CDATA[const result = document.getElementById('result');
+document.getElementById('load').onclick = async () => {
+  const response = await fetch('/bff/profile', {credentials: 'same-origin'});
+  result.textContent = response.ok ? JSON.stringify(await response.json(), null, 2) : 'Sign in to view your profile.';
+};
+document.getElementById('out').onclick = async () => {
+  const response = await fetch('/bff/auth/logout', {method: 'POST', credentials: 'same-origin'});
+  result.textContent = response.ok ? 'Signed out.' : 'Sign-out failed.';
+};]]></set-body></return-response>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><return-response><set-status code="502" reason="Gateway error" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header></return-response></on-error>
+</policies>

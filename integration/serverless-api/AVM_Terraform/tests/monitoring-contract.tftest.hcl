@@ -18,6 +18,32 @@ variables {
   apim_publisher_name  = "Audit"
 }
 
+run "browser_session" {
+  command = plan
+  variables {
+    spa_bff = {
+      tenant_id          = "00000000-0000-0000-0000-000000000001"
+      client_id          = "00000000-0000-0000-0000-000000000002"
+      scope              = "api://demo/profile.read"
+      public_origin      = "https://gateway.example.org"
+      upstream_url       = "https://backend.example.org/v1/profile"
+      vault_id           = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/demo/providers/Microsoft.KeyVault/vaults/browser"
+      vault_url          = "https://browser.vault.azure.net/"
+      client_secret_name = "client-secret"
+      cookie_key_name    = "cookie-key"
+    }
+  }
+  assert {
+    condition = (azurerm_api_management_api.bff[0].path == "bff" &&
+      !azurerm_api_management_api.bff[0].subscription_required &&
+      length(azurerm_api_management_api_operation_policy.bff) == 6 &&
+      azurerm_api_management_named_value.bff_secret["bff-cookie-key"].secret &&
+      azurerm_api_management_named_value.bff_secret["bff-client-secret"].value_from_key_vault[0].secret_id == "https://browser.vault.azure.net/secrets/client-secret" &&
+    azurerm_role_assignment.bff_secret[0].scope == var.spa_bff.vault_id)
+    error_message = "The BFF requires all six HTTPS operations and Key Vault-backed credentials."
+  }
+}
+
 run "default_flex_api" {
   command = plan
 

@@ -1,0 +1,15 @@
+<policies>
+  <inbound>
+    <base />
+    <set-variable name="state" value="@{ var data = new byte[32]; using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider()) { rng.GetBytes(data); } return Convert.ToBase64String(data).TrimEnd('=').Replace('+','-').Replace('/','_'); }" />
+    <set-variable name="binding" value="@{ var data = new byte[32]; using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider()) { rng.GetBytes(data); } return Convert.ToBase64String(data).TrimEnd('=').Replace('+','-').Replace('/','_'); }" />
+    <set-variable name="verifier" value="@{ var data = new byte[48]; using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider()) { rng.GetBytes(data); } return Convert.ToBase64String(data).TrimEnd('=').Replace('+','-').Replace('/','_'); }" />
+    <set-variable name="challenge" value="@{ using (var sha = System.Security.Cryptography.SHA256.Create()) { return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.ASCII.GetBytes((string)context.Variables[&quot;verifier&quot;]))).TrimEnd('=').Replace('+','-').Replace('/','_'); } }" />
+    <cache-store-value key="@(&quot;bff-login:&quot; + (string)context.Variables[&quot;state&quot;])" value="@((string)context.Variables[&quot;binding&quot;] + &quot;.&quot; + (string)context.Variables[&quot;verifier&quot;])" duration="300" caching-type="internal" />
+    <set-variable name="destination" value="@(&quot;https://login.microsoftonline.com/{{bff-tenant}}/oauth2/v2.0/authorize?response_type=code&amp;response_mode=query&amp;client_id={{bff-client}}&amp;redirect_uri=&quot; + System.Net.WebUtility.UrlEncode(&quot;{{bff-origin}}/bff/auth/callback&quot;) + &quot;&amp;scope=&quot; + System.Net.WebUtility.UrlEncode(&quot;{{bff-scope}}&quot;) + &quot;&amp;state=&quot; + (string)context.Variables[&quot;state&quot;] + &quot;&amp;code_challenge_method=S256&amp;code_challenge=&quot; + (string)context.Variables[&quot;challenge&quot;])" />
+    <return-response><set-status code="302" reason="Sign in" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Location" exists-action="override"><value>@((string)context.Variables["destination"])</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>@("__Host-bff-flow=" + (string)context.Variables["binding"] + "; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=300")</value></set-header><set-header name="Referrer-Policy" exists-action="override"><value>no-referrer</value></set-header></return-response>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><return-response><set-status code="502" reason="Gateway error" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header></return-response></on-error>
+</policies>

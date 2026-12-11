@@ -1,0 +1,69 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Browser session",
+    "version": "1"
+  },
+  "paths": {
+    "/app": {
+      "get": {
+        "operationId": "app",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    },
+    "/app.js": {
+      "get": {
+        "operationId": "script",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "get": {
+        "operationId": "login",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    },
+    "/auth/callback": {
+      "get": {
+        "operationId": "callback",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "operationId": "profile",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "Gateway response"
+          }
+        }
+      }
+    }
+  }
+}
