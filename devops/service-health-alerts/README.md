@@ -68,6 +68,8 @@ Azure Service Health alerting that notifies operations teams of Azure platform i
 
 ### Terraform
 
+Native Terraform pins AzureRM 5.16.0. Set `ARM_SUBSCRIPTION_ID` to the monitored subscription. Each alert rule is located in `global`. Use `monitored_regions` to choose which service events trigger notifications. For an existing deployment, back up state, run `terraform init -upgrade`, and inspect a saved plan to confirm all three rules retain their locations, subscription scope, filters and action group. A change to the rule location forces replacement. [Provider upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ```bash
 cd devops/service-health-alerts/terraform
 terraform init
