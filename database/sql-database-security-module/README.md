@@ -6,6 +6,8 @@ Provision a single-region SQL logical server and DTU database in an existing res
 
 ## Terraform
 
+The optional [mainframe pricing refactor](mainframe-refactor/) compares a fixed-record COBOL transaction with a Java AKS workload and a private SQL shadow database before scheduler cutover.
+
 The optional [polyglot commerce scenario](polyglot/) connects a Cosmos DB product catalog to transactional SQL orders through independently hosted APIs and Azure API Management.
 
 Use Terraform 1.11 or later with AzureRM 5.16.0. The calling root supplies its subscription and configures the AzureRM provider. The following block is an example for a repository-root caller.

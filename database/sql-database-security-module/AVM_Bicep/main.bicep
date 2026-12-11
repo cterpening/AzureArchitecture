@@ -4,6 +4,28 @@
 
 targetScope = 'resourceGroup'
 
+@description('Exact OIDC issuer of the AKS pricing workload. An empty value disables the profile.')
+param refactorOidcIssuer string = ''
+
+module pricing '../bicep/pricing-identity.bicep' = if (!empty(refactorOidcIssuer)) {
+  name: 'pricing-${uniqueString(sqlServerName)}'
+  params: {
+    name: '${sqlServerName}-pricing'
+    issuer: startsWith(refactorOidcIssuer, 'https://') && enablePrivateEndpoint && !empty(privateEndpointSubnetId) && !empty(vnetId)
+      ? refactorOidcIssuer
+      : fail('The pricing workload requires the HTTPS issuer, private SQL subnet and linked DNS.')
+    location: location
+    tags: commonTags
+  }
+}
+
+output refactorContract object = empty(refactorOidcIssuer) ? {} : {
+  sqlHost: sqlServer.properties.fullyQualifiedDomainName
+  database: sqlDatabase.name
+  clientId: pricing!.outputs.clientId
+  principalId: pricing!.outputs.principalId
+}
+
 @description('Existing Cosmos DB account, API Management and Entra-protected commerce backends.')
 param polyglot object = {}
 
