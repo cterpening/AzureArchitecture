@@ -964,12 +964,31 @@
     },
     "aac-3699e353-3a93-fd94-3d88-884558f83635": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/real-time-lakehouse-data-processing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "data/synapse-analytics-end-to-end",
         "data/real-time-analytics-stream-analytics"
       ],
-      "assessment": "The starter processes an event stream with Stream Analytics. It does not implement the described Synapse lakehouse processing path.",
-      "next_step": "Write a bounded stream to a Synapse lakehouse and query the persisted result. Replay a checkpoint with late and duplicate records."
+      "assessment": "The Synapse Spark pool processes captured change events from Event Hubs into inventory Delta tables. Dedicated ADLS paths, identities and serverless SQL queries connect ingestion and serving. A real source connector, cloud Capture permissions, SQL endpoint and measured latency require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "data-synapse-analytics-end-to-end",
+        "terraform": [
+          "data/synapse-analytics-end-to-end/terraform/cdc-capture.tf",
+          "data/synapse-analytics-end-to-end/lakehouse-cdc/capture_to_delta.py"
+        ],
+        "bicep": [
+          "data/synapse-analytics-end-to-end/bicep/main.bicep",
+          "data/synapse-analytics-end-to-end/lakehouse-cdc/read_inventory.sql"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "b4621b106be04411659697bf20441d0181c01051",
+        "terraform_test": "data/synapse-analytics-end-to-end/terraform/tests/spark-runtime.tftest.hcl",
+        "bicep_test": "data/synapse-analytics-end-to-end/lakehouse-cdc/verify_bicep.py",
+        "local_checks": "Native and AVM Terraform each passed three full plans and Bicep snapshots matched eight capture resources. Spark 3.5.5 and Delta 3.2.1 processed Avro archives, restarted with existing and fresh checkpoints, suppressed stale updates after deletes and rejected conflicting records.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-15bc531d-2f60-0d8d-986d-744cdafc3df6": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/small-medium-data-warehouse",
