@@ -1018,12 +1018,31 @@
     },
     "aac-88d71c9d-e6f9-99b0-dc7b-9b3e9b7b69c5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-front-door/aks-front-door",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "networking/front-door-private-link"
       ],
-      "assessment": "Front Door private origins are present in isolation. No AKS Gateway API ingress with the illustrated end-to-end TLS path was located.",
-      "next_step": "Join the Front Door private origin to an AKS Gateway API listener. Verify hostname and certificate checks at each hop and exercise an unhealthy origin."
+      "assessment": "Front Door Premium routes to a private AKS origin through Private Link and a Kubernetes Gateway with verified backend TLS. The managed WAF, Private Link approval, public DNS, certificates and Azure diagnostics need a live environment.",
+      "verified_implementation": {
+        "catalog_id": "networking-front-door-private-link",
+        "terraform": [
+          "networking/front-door-private-link/aks-gateway/cluster/terraform/main.tf",
+          "networking/front-door-private-link/aks-gateway/edge/terraform/main.tf"
+        ],
+        "bicep": [
+          "networking/front-door-private-link/aks-gateway/cluster/bicep/main.bicep",
+          "networking/front-door-private-link/aks-gateway/edge/bicep/main.bicep",
+          "networking/front-door-private-link/aks-gateway/chart/templates/ingress.yaml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "38f7c90ccdaa68e407289eb2fbd12e35a9b59b38",
+        "terraform_test": "networking/front-door-private-link/aks-gateway/edge/terraform/tests/edge.tftest.hcl",
+        "bicep_test": "networking/front-door-private-link/aks-gateway/tests/check_origin.py",
+        "local_checks": "Five Terraform plans, both Bicep graphs and two rejected inputs passed. A local edge adapter and a real Envoy Gateway carried requests across three TLS connections, rejected a mismatched backend certificate and resumed service after the endpoint and replicas recovered.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-2581991e-753b-4512-b5cf-aab7bb5e28f5": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/analytics/enterprise-bi-microsoft-fabric",
@@ -2728,12 +2747,30 @@
     },
     "aac-57f4d213-3eb1-5b4c-aa67-116e8fa36f7d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/ci-cd-kubernetes",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "devops/cicd-pipeline-azure-devops"
       ],
-      "assessment": "The App Service pipeline does not implement the containerized Kubernetes CI/CD delivery sequence.",
-      "next_step": "Build and promote one image digest to a Kubernetes test namespace. Verify rollout status, failed-image handling and redeployment of the previous digest."
+      "assessment": "Azure Pipelines promotes a Helm microservice chart and immutable image digest across development and production AKS environments. Hosted approvals, workload federation, cross-registry import and live AKS image pulls need tenant acceptance.",
+      "verified_implementation": {
+        "catalog_id": "devops-cicd-pipeline-azure-devops",
+        "terraform": [
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/terraform/main.tf",
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/azure-pipelines.yml"
+        ],
+        "bicep": [
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/bicep/main.bicep",
+          "devops/cicd-pipeline-azure-devops/examples/aks-release/chart/templates/app.yaml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "34e73d89b0abecd917b97a44c1efb36a69c52fe5",
+        "terraform_test": "devops/cicd-pipeline-azure-devops/examples/aks-release/terraform/tests/access.tftest.hcl",
+        "bicep_test": "devops/cicd-pipeline-azure-devops/examples/aks-release/tests/test_bicep.py",
+        "local_checks": "Two local OCI registries, Helm and Kubernetes promoted the same chart and image digest. A failed readiness probe and an incorrect application response rolled back the release. A failed first install left no release, and an altered chart digest was rejected. Access plans and Bicep grants passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-6ce03940-eeb4-98b6-4624-1615715beec4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver",
@@ -3190,10 +3227,30 @@
     },
     "aac-8672f126-59b7-d1ef-edfa-7eed987da455": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/migration/sync-mainframe-data-with-azure",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe dataset synchronization path with the article's source connectors was located.",
-      "next_step": "Choose the source-of-truth and direction for one table. Replay inserts, updates and deletes across an interrupted synchronization and reconcile both sides."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "data/data-factory-etl"
+      ],
+      "assessment": "A Data Factory pipeline copies committed Db2 journal windows through a self-hosted integration runtime into Azure SQL, with a durable watermark. Db2 journaling, integration runtime registration and a managed end-to-end run need a live pilot.",
+      "verified_implementation": {
+        "catalog_id": "data-data-factory-etl",
+        "terraform": [
+          "data/data-factory-etl/terraform/mainframe-sync.tf",
+          "data/data-factory-etl/mainframe-sync/activities.json"
+        ],
+        "bicep": [
+          "data/data-factory-etl/bicep/mainframe-sync.bicep",
+          "data/data-factory-etl/mainframe-sync/azure-sql.sql"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "805791b9a98ac652e3d4b4967813522efc7e506a",
+        "terraform_test": "data/data-factory-etl/terraform/tests/mainframe-sync.tftest.hcl",
+        "bicep_test": "data/data-factory-etl/mainframe-sync/tests/check_profile.py",
+        "local_checks": "A SQLite source fixture and a TDS database transaction exercised interrupted copy, lost acknowledgement, concurrent publication and invalid tombstones. Recovery reached watermark 6 with two customers and 2,800 cents. Reconciliation detected an altered export. Native and AVM Terraform and Bicep profiles passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-8af3a0e6-6629-3044-4bdc-4f73a6f77861": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/linux-vm",
