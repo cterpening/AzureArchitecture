@@ -9,14 +9,16 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_storage_account" "main" {
-  name                     = "stsynapse${var.environment}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  account_kind             = "StorageV2"
-  is_hns_enabled           = true
-  tags                     = local.tags
+  name                             = "stsynapse${var.environment}"
+  resource_group_name              = azurerm_resource_group.main.name
+  location                         = azurerm_resource_group.main.location
+  account_tier                     = "Standard"
+  account_replication_type         = "LRS"
+  account_kind                     = "StorageV2"
+  is_hns_enabled                   = true
+  allow_nested_items_to_be_public  = true
+  cross_tenant_replication_enabled = true
+  tags                             = local.tags
 }
 
 resource "azurerm_storage_data_lake_gen2_filesystem" "main" {
@@ -73,6 +75,7 @@ resource "azurerm_cosmosdb_sql_container" "main" {
   resource_group_name    = azurerm_resource_group.main.name
   account_name           = azurerm_cosmosdb_account.main.name
   database_name          = azurerm_cosmosdb_sql_database.main.name
-  partition_key_path     = "/id"
+  partition_key_paths    = ["/id"]
+  partition_key_kind     = "Hash"
   analytical_storage_ttl = -1
 }

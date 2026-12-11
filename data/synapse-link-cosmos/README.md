@@ -27,6 +27,8 @@ The [Bicep template](bicep/main.bicep) requires the secure parameter `sqlAdminis
 
 ## Terraform credentials
 
+Native Terraform pins AzureRM 5.16.0. For an existing Synapse Link deployment, set `ARM_SUBSCRIPTION_ID`, back up state, and run `terraform init -upgrade` followed by a saved plan. Confirm that `container-items` retains the single `/id` hash key and its existing throughput and that analytical retention remains unlimited. Review any proposed container replacement before applying. The storage account retains the AzureRM 3.x defaults that permit cross-tenant replication and per-container public access settings. [Provider upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 Inject `TF_VAR_sql_admin_password` from your secret store before planning. For an existing deployment, supply the current credential to preserve it or coordinate a rotation with its consumers.
 
 ## Terraform with Azure Verified Modules
