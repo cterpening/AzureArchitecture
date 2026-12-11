@@ -8,7 +8,7 @@
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
   "validate_command": "terraform validate -json",
   "mock_command": "terraform test -json -no-color",
-  "scope": "Native Terraform configurations for 279 catalogued starters, three companions and the template. Run --native-only to reproduce.",
+  "scope": "Native Terraform for 279 catalogued starters, 4 standalone companions and the reusable template.",
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
@@ -19,17 +19,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 283
+      "passed": 284
     },
     "init": {
-      "passed": 283
+      "passed": 284
     },
     "validate": {
-      "passed": 283
+      "passed": 284
     },
     "mock": {
-      "passed": 282,
-      "no-suite": 1
+      "no-suite": 1,
+      "passed": 283
     }
   },
   "roots": [
@@ -1592,13 +1592,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8fc187345c8fa25d0c622600675f21641ad43742a38721d28e6812bc677c6673",
+      "input_sha256": "f7c8a4120b222e15e505eb60c56f6bc1b443dac35aa1e901225270da3ecda5d4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -1883,7 +1884,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "83140e66dd76425c0881a44a81a7ddfb80f47f86643535b20b4b4ac9fadbd09c",
+      "input_sha256": "b94de8ffda693e59dfcb9be6080706be7e09afd84a777d63b01cf1d5640096f5",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1893,7 +1894,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 4,
+        "passed": 6,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3228,7 +3229,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "58d687ef1725374ce7ae35dc1b1c403e84c698296fea715f6e3a86fd0e20698c",
+      "input_sha256": "5683ec33996d5a9aca77dc3aa4a24d2e8e270037b6fcbcded232ba2bbee70406",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3239,7 +3240,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3338,7 +3339,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b4cead0fbed9e587191db754870b579d3f5e04c911a8cea0087da52e5b075fd9",
+      "input_sha256": "f9d5ed1f184c9399ba2beb78719bf12dc0749420499b9547c74393a6ea409eb1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3349,7 +3350,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -4772,7 +4773,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0c3226d69d8196a52f21c20d8c8727f4fd7cbee093f21aa50489e98ac207b8e0",
+      "input_sha256": "feb72e3850cbe310c36e616482791e8fc4adf7f5f0335c34094491962b619a96",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4782,7 +4783,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 1,
+        "passed": 2,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5982,7 +5983,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0461a045367c93e82d13262d36b5636cff638af5c534a656d4eea0ae30005d42",
+      "input_sha256": "fc0af51cb88ed9660aee9ae9dd4beca439305982e2e14a46a278a2148e984018",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5992,7 +5993,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 7,
+        "passed": 10,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6056,6 +6057,27 @@
       "mock_runs": {
         "status": "pass",
         "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "storage/netapp-cross-region/enterprise-share/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "bdfe151a55e2f08c1feabe936138af9899c7a84043b44d2008759bc394ecf480",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6505,5 +6527,9 @@
       }
     }
   ],
-  "commit": "712f619539ca089f9f41e893635bae65f69379d5"
+  "commit": "3bcb49cb8a8234b4bcc50371fd531c14f74b53dd",
+  "verification": {
+    "previous_full_sweep": "712f619539ca089f9f41e893635bae65f69379d5",
+    "method": "Reran 7 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
+  }
 }
