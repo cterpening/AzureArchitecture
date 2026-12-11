@@ -26,7 +26,7 @@ The existing model deployment remains `gpt-4o` version `2024-11-20`, Regional St
 
 ## Validate and preview
 
-The native test suite requires Terraform 1.11 or later. Offline checks used Terraform 1.13.5, AzureRM 3.117.1, AzAPI 1.15.0, Random 3.9.1 and Bicep 0.49.2. Both suites exercise metadata-only logging, bounded content capture and monitoring off. Bicep validates the compiled resources, backend-secret dependencies and shared XML. Offline checks do not establish model quota, actual log delivery, RBAC propagation or cloud policy execution.
+The native test suite requires Terraform 1.11 or later. Eight mock plans passed with Terraform 1.13.5, AzureRM 5.16.0, AzAPI 2.14.0 and Random 3.9.1. The Bicep checks used version 0.49.2. Both suites exercise metadata-only logging, bounded content capture and monitoring off. Bicep validates the compiled resources, backend-secret dependencies and shared XML. Offline checks do not establish model quota, actual log delivery, RBAC propagation or cloud policy execution.
 
 From this directory:
 

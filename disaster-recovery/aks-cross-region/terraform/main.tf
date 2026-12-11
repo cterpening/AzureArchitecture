@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azapi = {
       source  = "Azure/azapi"
-      version = "~> 1.15.0"
+      version = "= 2.14.0"
     }
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -17,5 +17,5 @@ provider "azurerm" {
 }
 
 provider "azapi" {
-  enable_hcl_output_for_data_source = false
+  disable_default_output = true
 }

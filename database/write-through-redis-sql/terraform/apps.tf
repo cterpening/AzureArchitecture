@@ -91,10 +91,9 @@ locals {
   identities = { api = azurerm_linux_web_app.api.identity[0].principal_id, worker = azurerm_linux_function_app.worker.identity[0].principal_id }
 }
 resource "azapi_resource" "redis_user" {
-  for_each                  = local.identities
-  type                      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
-  name                      = each.key
-  parent_id                 = "${azurerm_managed_redis.cache.id}/databases/default"
-  schema_validation_enabled = false
-  body                      = jsonencode({ properties = { accessPolicyName = "default", user = { objectId = each.value } } })
+  for_each  = local.identities
+  type      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
+  name      = each.key
+  parent_id = "${azurerm_managed_redis.cache.id}/databases/default"
+  body      = { properties = { accessPolicyName = "default", user = { objectId = each.value } } }
 }

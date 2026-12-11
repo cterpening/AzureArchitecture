@@ -2,13 +2,15 @@ terraform {
   required_version = ">= 1.7"
   required_providers {
     azurerm = { source = "hashicorp/azurerm", version = "~> 4.58.0" }
-    azapi   = { source = "Azure/azapi", version = "~> 1.15.0" }
+    azapi   = { source = "Azure/azapi", version = "= 2.14.0" }
   }
 }
 provider "azurerm" {
   features {}
 }
-provider "azapi" {}
+provider "azapi" {
+  disable_default_output = true
+}
 data "azurerm_client_config" "current" {}
 data "azurerm_resource_group" "target" { name = var.resource_group_name }
 

@@ -1,7 +1,7 @@
 terraform {
   required_version = ">= 1.11, < 2.0"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.58" }
+    azurerm = { source = "hashicorp/azurerm", version = "= 5.16.0" }
   }
 }
 provider "azurerm" {
@@ -149,12 +149,11 @@ resource "azurerm_private_dns_zone" "site" {
   tags                = local.tags
 }
 resource "azurerm_private_dns_zone_virtual_network_link" "site" {
-  for_each              = local.private_links
-  name                  = "link-${local.name}"
-  resource_group_name   = local.group
-  private_dns_zone_name = azurerm_private_dns_zone.site[each.key].name
-  virtual_network_id    = azurerm_virtual_network.site.id
-  tags                  = local.tags
+  for_each            = local.private_links
+  name                = "link-${local.name}"
+  private_dns_zone_id = azurerm_private_dns_zone.site[each.key].id
+  virtual_network_id  = azurerm_virtual_network.site.id
+  tags                = local.tags
 }
 resource "azurerm_private_endpoint" "site" {
   for_each            = local.private_links

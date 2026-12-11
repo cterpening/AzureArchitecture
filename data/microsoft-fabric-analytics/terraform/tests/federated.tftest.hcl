@@ -54,12 +54,12 @@ run "governed_product_and_optional_capacity" {
   }
   assert {
     condition = (
-      jsondecode(azapi_resource.product[0].body).properties.networkAcls.defaultAction == "Deny" &&
-      jsondecode(azapi_resource.product[0].body).properties.networkAcls.bypass == "None" &&
-      jsondecode(azapi_resource.product[0].body).properties.networkAcls.virtualNetworkRules == [{ id = var.federated_product.publisher_subnet_id, action = "Allow" }] &&
-      jsondecode(azapi_resource.product[0].body).properties.networkAcls.resourceAccessRules == [{ tenantId = "00000000-0000-0000-0000-000000000001", resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/Fabric/providers/Microsoft.Fabric/workspaces/${var.federated_product.workspace_id}" }] &&
-      !jsondecode(azapi_resource.product[0].body).properties.allowSharedKeyAccess &&
-      !jsondecode(azapi_resource.product[0].body).properties.allowBlobPublicAccess
+      azapi_resource.product[0].body.properties.networkAcls.defaultAction == "Deny" &&
+      azapi_resource.product[0].body.properties.networkAcls.bypass == "None" &&
+      azapi_resource.product[0].body.properties.networkAcls.virtualNetworkRules == [{ id = var.federated_product.publisher_subnet_id, action = "Allow" }] &&
+      azapi_resource.product[0].body.properties.networkAcls.resourceAccessRules == [{ tenantId = "00000000-0000-0000-0000-000000000001", resourceId = "/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/Fabric/providers/Microsoft.Fabric/workspaces/${var.federated_product.workspace_id}" }] &&
+      !azapi_resource.product[0].body.properties.allowSharedKeyAccess &&
+      !azapi_resource.product[0].body.properties.allowBlobPublicAccess
     )
     error_message = "Allow only the approved Fabric workspace and publisher subnet, with Entra authentication."
   }
@@ -72,7 +72,7 @@ run "governed_product_and_optional_capacity" {
       azurerm_role_assignment.publisher[0].scope == azapi_resource.published[0].id && azurerm_role_assignment.publisher[0].role_definition_name == "Storage Blob Data Contributor" &&
       azurerm_role_assignment.publisher[0].principal_type == "Group" && azurerm_role_assignment.publisher[0].principal_id == var.federated_product.producer_group_id &&
       output.shortcut_contract.workspaceId == var.federated_product.workspace_id && output.shortcut_contract.storageAccountName == var.federated_product.storage_account_name &&
-      jsondecode(azapi_resource.capacity[0].body).sku.name == "F4" && jsondecode(azapi_resource.capacity[0].body).properties.administration.members == ["owner@example.org"] && length(azurerm_log_analytics_workspace.main) == 0
+      azapi_resource.capacity[0].body.sku.name == "F4" && azapi_resource.capacity[0].body.properties.administration.members == ["owner@example.org"] && length(azurerm_log_analytics_workspace.main) == 0
     )
     error_message = "Provider scopes, published output, F capacity or access boundaries have changed."
   }

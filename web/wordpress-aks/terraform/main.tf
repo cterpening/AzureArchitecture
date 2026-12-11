@@ -1,7 +1,7 @@
 terraform {
   required_version = ">= 1.11, < 2.0"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.58" }
+    azurerm = { source = "hashicorp/azurerm", version = "= 5.16.0" }
   }
 }
 provider "azurerm" {
@@ -55,12 +55,11 @@ resource "azurerm_private_dns_zone" "site" {
   tags                = local.tags
 }
 resource "azurerm_private_dns_zone_virtual_network_link" "site" {
-  count                 = var.existing_mysql_dns_zone_id == null ? 1 : 0
-  name                  = "link-${var.name_prefix}"
-  resource_group_name   = local.group
-  private_dns_zone_name = azurerm_private_dns_zone.site[0].name
-  virtual_network_id    = local.vnet_id
-  tags                  = local.tags
+  count               = var.existing_mysql_dns_zone_id == null ? 1 : 0
+  name                = "link-${var.name_prefix}"
+  private_dns_zone_id = azurerm_private_dns_zone.site[0].id
+  virtual_network_id  = local.vnet_id
+  tags                = local.tags
 }
 resource "azurerm_private_endpoint" "site" {
   name                = "pe-${var.name_prefix}-mysql"
@@ -86,12 +85,11 @@ resource "azurerm_user_assigned_identity" "site" {
   tags                = local.tags
 }
 resource "azurerm_federated_identity_credential" "site" {
-  name                = "wordpress"
-  parent_id           = azurerm_user_assigned_identity.site.id
-  resource_group_name = local.group
-  audience            = ["api://AzureADTokenExchange"]
-  issuer              = var.aks_oidc_issuer_url
-  subject             = "system:serviceaccount:wordpress:wordpress"
+  name                      = "wordpress"
+  user_assigned_identity_id = azurerm_user_assigned_identity.site.id
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = var.aks_oidc_issuer_url
+  subject                   = "system:serviceaccount:wordpress:wordpress"
 }
 resource "azurerm_role_assignment" "site" {
   for_each                         = toset(["wordpress-db-password", "wordpress-signing-secret"])

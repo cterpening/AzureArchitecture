@@ -46,8 +46,9 @@ resource "azurerm_cognitive_deployment" "gpt4o" {
     version = "2024-11-20"
   }
 
-  scale {
-    type = "Standard"
+  sku {
+    name     = "Standard"
+    capacity = 1
   }
 }
 
@@ -100,6 +101,7 @@ resource "azurerm_cosmosdb_sql_container" "user_preferences" {
   resource_group_name = azurerm_resource_group.main.name
   account_name        = azurerm_cosmosdb_account.main.name
   database_name       = azurerm_cosmosdb_sql_database.recommendations.name
-  partition_key_path  = "/userId"
+  partition_key_paths = ["/userId"]
+  partition_key_kind  = "Hash"
   throughput          = 400
 }

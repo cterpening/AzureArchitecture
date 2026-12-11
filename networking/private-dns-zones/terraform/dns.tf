@@ -53,24 +53,22 @@ resource "azurerm_private_dns_zone" "zones" {
 # Link each DNS zone to the Hub VNet
 ###############################################################################
 resource "azurerm_private_dns_zone_virtual_network_link" "hub" {
-  for_each              = azurerm_private_dns_zone.zones
-  name                  = "link-hub-${replace(each.key, ".", "-")}"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = each.value.name
-  virtual_network_id    = azurerm_virtual_network.hub.id
-  registration_enabled  = false
-  tags                  = local.tags
+  for_each             = azurerm_private_dns_zone.zones
+  name                 = "link-hub-${replace(each.key, ".", "-")}"
+  private_dns_zone_id  = each.value.id
+  virtual_network_id   = azurerm_virtual_network.hub.id
+  registration_enabled = false
+  tags                 = local.tags
 }
 
 ###############################################################################
 # Link each DNS zone to the Spoke VNet
 ###############################################################################
 resource "azurerm_private_dns_zone_virtual_network_link" "spoke" {
-  for_each              = azurerm_private_dns_zone.zones
-  name                  = "link-spoke-${replace(each.key, ".", "-")}"
-  resource_group_name   = azurerm_resource_group.main.name
-  private_dns_zone_name = each.value.name
-  virtual_network_id    = azurerm_virtual_network.spoke.id
-  registration_enabled  = false
-  tags                  = local.tags
+  for_each             = azurerm_private_dns_zone.zones
+  name                 = "link-spoke-${replace(each.key, ".", "-")}"
+  private_dns_zone_id  = each.value.id
+  virtual_network_id   = azurerm_virtual_network.spoke.id
+  registration_enabled = false
+  tags                 = local.tags
 }

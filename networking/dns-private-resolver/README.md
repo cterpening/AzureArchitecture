@@ -37,6 +37,8 @@ Resource Group
 
 ### Terraform
 
+Set `ARM_SUBSCRIPTION_ID` and register `Microsoft.Network`, `Microsoft.ManagedIdentity` and, when monitoring is enabled, `Microsoft.OperationalInsights`. The native configuration pins AzureRM 5.16.0. When upgrading from 3.x, back up the state and review the 4.x and 5.x changes. If split DNS is enabled, check that the private A record and VNet link keep the same parent zone in the saved plan. [Provider upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ```hcl
 terraform -chdir=terraform init
 terraform -chdir=terraform plan -var="project_name=mydns" \

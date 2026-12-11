@@ -6,7 +6,7 @@ Provision a single-region SQL logical server and DTU database in an existing res
 
 ## Terraform
 
-Use Terraform 1.11 or later with AzureRM 4.58 or a compatible 4.x release. The calling root supplies its subscription and configures the AzureRM provider. The following block is an example for a repository-root caller.
+Use Terraform 1.11 or later with AzureRM 5.16.0. The calling root supplies its subscription and configures the AzureRM provider. The following block is an example for a repository-root caller.
 
 ```hcl
 provider "azurerm" {

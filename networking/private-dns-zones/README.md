@@ -65,11 +65,13 @@ From `AVM_Bicep/`, run `python tests/validate.py --bicep <path-to-bicep>` with B
 ## Prerequisites
 
 - Terraform >= 1.3.0 / Azure CLI with Bicep
-- `Microsoft.Network` resource provider registered
+- Set `ARM_SUBSCRIPTION_ID` for the native Terraform starter and register `Microsoft.Network`, `Microsoft.ManagedIdentity` and, when monitoring is enabled, `Microsoft.OperationalInsights`.
 
 ## Usage
 
 ### Terraform
+
+The native configuration pins AzureRM 5.16.0. When upgrading from 3.x, back up the state, follow the 4.x and 5.x upgrade guides, and review a saved plan. Each existing hub and spoke link should keep its zone, VNet and registration setting. [Provider upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 
 ```bash
 cd networking/private-dns-zones/terraform

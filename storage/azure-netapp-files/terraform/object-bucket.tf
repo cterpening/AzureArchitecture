@@ -31,12 +31,11 @@ data "azurerm_client_config" "object_bucket" {
 }
 
 resource "azapi_resource" "object_bucket" {
-  count                     = var.object_bucket == null ? 0 : 1
-  type                      = "Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets@2026-08-01"
-  name                      = var.object_bucket.name
-  parent_id                 = azurerm_netapp_volume.main.id
-  schema_validation_enabled = false # The installed AzAPI v1 schema predates this bucket API.
-  body = jsonencode({
+  count     = var.object_bucket == null ? 0 : 1
+  type      = "Microsoft.NetApp/netAppAccounts/capacityPools/volumes/buckets@2026-08-01"
+  name      = var.object_bucket.name
+  parent_id = azurerm_netapp_volume.main.id
+  body = {
     properties = {
       path           = var.object_bucket.path
       permissions    = "ReadOnly"
@@ -47,7 +46,7 @@ resource "azapi_resource" "object_bucket" {
         credentialsAkvDetails = { credentialsKeyVaultUri = var.object_bucket.credentials_vault_uri, secretName = var.object_bucket.credentials_secret }
       }
     }
-  })
+  }
 }
 
 output "object_shortcut_contract" {

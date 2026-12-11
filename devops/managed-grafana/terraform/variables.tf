@@ -1,3 +1,9 @@
+variable "grafana_major_version" {
+  description = "Major Grafana version for the workspace. Match the running major when adopting an existing workspace."
+  type        = string
+  default     = "12"
+}
+
 variable "location" {
   description = "Azure region for all resources."
   type        = string

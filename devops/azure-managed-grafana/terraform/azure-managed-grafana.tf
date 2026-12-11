@@ -10,6 +10,8 @@ resource "azurerm_resource_group" "main" {
 
 resource "azurerm_dashboard_grafana" "main" {
   name                              = "grafana-${var.environment}"
+  sku                               = "Standard"
+  grafana_major_version             = var.grafana_major_version
   resource_group_name               = azurerm_resource_group.main.name
   location                          = azurerm_resource_group.main.location
   api_key_enabled                   = true

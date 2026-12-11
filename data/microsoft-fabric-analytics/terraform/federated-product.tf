@@ -23,10 +23,10 @@ resource "azapi_resource" "capacity" {
   parent_id = azurerm_resource_group.main.id
   location  = azurerm_resource_group.main.location
   tags      = local.common_tags
-  body = jsonencode({
+  body = {
     sku        = { name = var.fabric_capacity.sku, tier = "Fabric" }
     properties = { administration = { members = [var.fabric_capacity.administrator_upn] } }
-  })
+  }
 }
 
 variable "federated_product" {
@@ -63,7 +63,7 @@ resource "azapi_resource" "product" {
   parent_id = azurerm_resource_group.main.id
   location  = azurerm_resource_group.main.location
   tags      = local.common_tags
-  body = jsonencode({
+  body = {
     kind = "StorageV2"
     sku  = { name = "Standard_LRS" }
     properties = {
@@ -83,7 +83,7 @@ resource "azapi_resource" "product" {
         }]
       }
     }
-  })
+  }
 }
 
 resource "azapi_resource" "published" {
@@ -91,7 +91,7 @@ resource "azapi_resource" "published" {
   name      = "published"
   type      = "Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01"
   parent_id = "${azapi_resource.product[0].id}/blobServices/default"
-  body      = jsonencode({ properties = { publicAccess = "None" } })
+  body      = { properties = { publicAccess = "None" } }
 }
 
 resource "azurerm_monitor_diagnostic_setting" "product" {

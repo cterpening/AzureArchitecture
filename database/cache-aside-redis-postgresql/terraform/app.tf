@@ -43,11 +43,10 @@ resource "azurerm_linux_web_app" "api" {
 }
 
 resource "azapi_resource" "redis_user" {
-  type                      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
-  name                      = "api"
-  parent_id                 = "${azurerm_managed_redis.cache.id}/databases/default"
-  schema_validation_enabled = false
-  body                      = jsonencode({ properties = { accessPolicyName = "default", user = { objectId = azurerm_linux_web_app.api.identity[0].principal_id } } })
+  type      = "Microsoft.Cache/redisEnterprise/databases/accessPolicyAssignments@2025-07-01"
+  name      = "api"
+  parent_id = "${azurerm_managed_redis.cache.id}/databases/default"
+  body      = { properties = { accessPolicyName = "default", user = { objectId = azurerm_linux_web_app.api.identity[0].principal_id } } }
 }
 output "web_app_name" { value = azurerm_linux_web_app.api.name }
 output "app_object_id" { value = azurerm_linux_web_app.api.identity[0].principal_id }

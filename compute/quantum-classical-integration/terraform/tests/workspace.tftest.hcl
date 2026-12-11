@@ -13,7 +13,7 @@ override_resource {
   override_during = plan
   values = {
     id     = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-test/providers/Microsoft.Quantum/workspaces/qw-quantumapp-dev"
-    output = "{\"identity\":{\"principalId\":\"00000000-0000-0000-0000-000000000011\"}}"
+    output = { identity = { principalId = "00000000-0000-0000-0000-000000000011" } }
   }
 }
 
@@ -26,21 +26,21 @@ run "workspace_with_dedicated_job_storage" {
   command = plan
   assert {
     condition = (
-      jsondecode(azapi_resource.workspace.body).properties.workspaceKind == "V1" &&
-      !jsondecode(azapi_resource.workspace.body).properties.apiKeyEnabled &&
-      jsondecode(azapi_resource.workspace.body).properties.storageAccount == azapi_resource.storage.id &&
-      jsondecode(azapi_resource.workspace.body).properties["providers"] == [{ providerId = "ionq", providerSku = var.provider_sku }] &&
+      azapi_resource.workspace.body.properties.workspaceKind == "V1" &&
+      !azapi_resource.workspace.body.properties.apiKeyEnabled &&
+      azapi_resource.workspace.body.properties.storageAccount == azapi_resource.storage.id &&
+      azapi_resource.workspace.body.properties["providers"] == [{ providerId = "ionq", providerSku = var.provider_sku }] &&
       one(azapi_resource.workspace.identity).type == "SystemAssigned"
     )
     error_message = "A managed-identity Quantum workspace must link the dedicated storage account and approved IonQ provider."
   }
   assert {
     condition = (
-      !jsondecode(azapi_resource.storage.body).properties.allowSharedKeyAccess &&
-      !jsondecode(azapi_resource.storage.body).properties.allowBlobPublicAccess &&
-      jsondecode(azapi_resource.storage.body).properties.supportsHttpsTrafficOnly &&
-      jsondecode(azapi_resource.storage.body).properties.minimumTlsVersion == "TLS1_2" &&
-      jsondecode(azapi_resource.storage.body).properties.publicNetworkAccess == "Enabled"
+      !azapi_resource.storage.body.properties.allowSharedKeyAccess &&
+      !azapi_resource.storage.body.properties.allowBlobPublicAccess &&
+      azapi_resource.storage.body.properties.supportsHttpsTrafficOnly &&
+      azapi_resource.storage.body.properties.minimumTlsVersion == "TLS1_2" &&
+      azapi_resource.storage.body.properties.publicNetworkAccess == "Enabled"
     )
     error_message = "Quantum storage requires a reachable endpoint with TLS and identity-based access."
   }

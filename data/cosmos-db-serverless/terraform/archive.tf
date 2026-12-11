@@ -48,7 +48,7 @@ resource "azapi_resource" "archive_table" {
   type      = "Microsoft.Storage/storageAccounts/tableServices/tables@2023-05-01"
   parent_id = "${azurerm_storage_account.archive[each.key].id}/tableServices/default"
   name      = "Archive"
-  body      = jsonencode({ properties = {} })
+  body      = { properties = {} }
 }
 resource "azurerm_cosmosdb_sql_container" "archive" {
   for_each              = local.archive_parts
