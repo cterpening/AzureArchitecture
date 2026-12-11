@@ -93,12 +93,30 @@
     },
     "aac-ce24af64-f610-bbff-732d-cf7cea04053d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-azure-machine-learning-inference",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/aml-batch-inference"
       ],
-      "assessment": "The batch endpoint starter does not establish the private AKS online inference plane and controlled model promotion.",
-      "next_step": "Release a versioned scoring image to a private AKS endpoint. Test readiness, model promotion and rollback with a deterministic input."
+      "assessment": "Azure ML attaches a Kubernetes inference extension and defines versioned private scoring deployments with qualification, traffic promotion and rollback. Azure provider reconciliation, private DNS, TLS, workload identity and production release approval need an authorized environment.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-aml-batch-inference",
+        "terraform": [
+          "ai-ml/aml-batch-inference/terraform/online-inference.tf",
+          "ai-ml/aml-batch-inference/online/shift.py"
+        ],
+        "bicep": [
+          "ai-ml/aml-batch-inference/bicep/online-inference.bicep",
+          "ai-ml/aml-batch-inference/online/assets.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d81b83a0c10ef454c5495d5ea1566c6af76c7a16",
+        "terraform_test": "ai-ml/aml-batch-inference/terraform/tests/forecast.tftest.hcl",
+        "bicep_test": "ai-ml/aml-batch-inference/online/test_router.py",
+        "local_checks": "Two private Kubernetes deployments served the shipped models. A digest mismatch failed readiness and scoring moved from blue at 110 kW to green at 112 kW and back to blue at 110 kW. Microsoft schemas validated the generated assets, and Terraform and Bicep checked the extension configuration.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-31d79e7e-ab5d-94cd-642e-14625aac5066": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
@@ -3521,21 +3539,58 @@
     },
     "aac-7b872f2a-2a2b-318d-f4af-ecc1e55f8c54": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "reliability/availability-zones"
       ],
-      "assessment": "The scale set demonstrates zone placement. The rest of the VM workload baseline, including ingress, network segmentation and workload data, is absent.",
-      "next_step": "Assemble private ingress, separate workload subnets and a persistent data tier for the VM application. Verify allowed traffic and zone placement in both plans."
+      "assessment": "Private WAF HTTPS ingress reaches a separate zonal front-end scale set. It forwards over TLS through an internal load balancer to a zonal API scale set with a per-instance Premium ZRS data disk. Gallery-image boot, platform WAF, Key Vault permissions and real zone loss require Azure.",
+      "verified_implementation": {
+        "catalog_id": "availability-zones",
+        "terraform": [
+          "reliability/availability-zones/vm-workload/terraform/main.tf",
+          "reliability/availability-zones/vm-workload/tiers.json"
+        ],
+        "bicep": [
+          "reliability/availability-zones/vm-workload/bicep/main.bicep",
+          "reliability/availability-zones/vm-workload/tiers.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3c53ff45137062d7500e76ffd1b3d4c010055eae",
+        "terraform_test": "reliability/availability-zones/vm-workload/terraform/tests/workload.tftest.hcl",
+        "bicep_test": "reliability/availability-zones/vm-workload/tests/check_graph.py",
+        "local_checks": "Four Terraform plans and evaluated Bicep templates checked TLS, subnet boundaries, zone placement, disk types and independently scoped certificate identities. The shipped guest ran behind real TLS proxies on isolated networks. Direct client connections to the tiers failed and the API access journal advanced across a restart.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-79f4e45c-485a-8195-fdf2-42670b410b04": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline-landing-zone",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "reliability/availability-zones",
         "governance/enterprise-scale-landing-zone"
       ],
-      "assessment": "The landing-zone starter does not deploy the article's baseline virtual machine application into a workload subscription.",
-      "next_step": "Place the VM baseline in a workload subscription and bind it to the platform networking and policies. Verify inherited controls and application reachability."
+      "assessment": "A workload subscription hosts the VM application and peers to a separately owned platform hub. The workload uses platform DNS, firewall egress and shared logs. A read-only tool verifies reciprocal peering and effective Allowed locations policy state for both tiers. Production policy results, route propagation and traffic require both environment owners.",
+      "verified_implementation": {
+        "catalog_id": "availability-zones",
+        "terraform": [
+          "reliability/availability-zones/vm-workload/terraform/main.tf",
+          "reliability/availability-zones/vm-workload/platform/verify.py"
+        ],
+        "bicep": [
+          "reliability/availability-zones/vm-workload/bicep/main.bicep",
+          "reliability/availability-zones/vm-workload/platform/hub-peering.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3c53ff45137062d7500e76ffd1b3d4c010055eae",
+        "terraform_test": "reliability/availability-zones/vm-workload/terraform/tests/workload.tftest.hcl",
+        "bicep_test": "reliability/availability-zones/vm-workload/tests/check_graph.py",
+        "local_checks": "The landing-zone profile removed the standalone NAT and workspace, bound both workload subnets to the platform firewall and selected the nominated DNS and logging destinations. The graph rejected a mismatched subscription. Policy and peering fixtures covered disconnected, excluded, unenforced, missing and exempt cases alongside the private TLS workload.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-d61c0c47-bb1e-5bd4-55ed-92058c3c1e2b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/api-management/architectures/protect-apis",
@@ -3575,12 +3630,30 @@
     },
     "aac-193f9252-0874-a145-9588-f50e755c41f7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "web/azure-app-service-environment"
       ],
-      "assessment": "The starter provisions ASE v3. The article also deploys the enterprise application tier, network ingress and dependent data services.",
-      "next_step": "Deploy an application and its data dependencies into the ASE topology. Send a request through the intended ingress and verify private backend access."
+      "assessment": "An internal App Service Environment serves a private web/API catalog through WAF ingress with isolated access to Cosmos DB. Azure Easy Auth, managed network controls and public listener certificates require a target subscription.",
+      "verified_implementation": {
+        "catalog_id": "azure-app-service-environment",
+        "terraform": [
+          "web/azure-app-service-environment/enterprise-workload/terraform/main.tf",
+          "web/azure-app-service-environment/enterprise-workload/terraform/ingress.tf"
+        ],
+        "bicep": [
+          "web/azure-app-service-environment/enterprise-workload/bicep/main.bicep",
+          "web/azure-app-service-environment/enterprise-workload/app.cjs"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "4f2c69693cc0eba1f7c68c2f24b985a8d0afdb40",
+        "terraform_test": "web/azure-app-service-environment/enterprise-workload/terraform/tests/enterprise.tftest.hcl",
+        "bicep_test": "web/azure-app-service-environment/enterprise-workload/tests/check_deployment.py",
+        "local_checks": "Four full Terraform plans and one valid and two invalid Bicep cases checked the deployment. Nine isolated containers ran TLS and the shipped application with the Cosmos emulator, rejected identity and network violations, and read the persisted catalog after database recovery.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-5253ae20-9f16-817d-1a24-f4adae76abf4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/networking/access-multitenant-web-app-from-on-premises",
