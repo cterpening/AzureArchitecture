@@ -334,3 +334,7 @@ Sixteen native configurations now validate with the four candidate providers. Fi
 At `712f6195`, all 283 roots passed formatting, initialization and validation on their selected providers. The 282 suites passed 697 cases, including two targeted suites. With the four candidate providers forced, 279 roots validated and 277 suites passed 685 cases. Four removed resource types and the Grafana Essential tier retain their tested pins. The reusable template has no suite. [Selected providers](catalog/terraform-audit.json) · [Candidate results](catalog/terraform-provider-compatibility.json)
 
 All 19 affected AVM Terraform checks and 19 AVM Bicep checks passed locally after formatting the backup vault variant. The CAF source scan passed for 497 native and AVM entries. Azure deployments, refreshed plans against existing resources and live service checks remain environment-specific.
+
+## 2026-12-11 | Site Recovery resource group ownership | Refreshed
+
+The native and AVM Terraform entry points for [Site Recovery](devops/site-recovery/README.md) and [AVS Site Recovery](disaster-recovery/site-recovery-avs/README.md) now keep a single state binding for the shared Azure resource group. At `143d6a35` all four roots passed formatting, initialization, validation and 12 full mock plans in total. Eight simulated upgrades kept the existing ARM ID and group location while forgetting the duplicate binding. The starter guides cover partial or customized state and the refreshed plan to review before applying in Azure. The change affects Terraform ownership only.
