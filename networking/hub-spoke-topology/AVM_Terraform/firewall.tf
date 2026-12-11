@@ -42,4 +42,13 @@ resource "azurerm_route_table" "spoke" {
     next_hop_type          = "VirtualAppliance"
     next_hop_in_ip_address = azurerm_firewall.hub[0].ip_configuration[0].private_ip_address
   }
+  dynamic "route" {
+    for_each = local.inspect_traffic && contains(keys(local.peers), each.key) ? [local.peers[each.key]] : []
+    content {
+      name                   = "inspect-to-${route.value.name}"
+      address_prefix         = route.value.address_space
+      next_hop_type          = "VirtualAppliance"
+      next_hop_in_ip_address = azurerm_firewall.hub[0].ip_configuration[0].private_ip_address
+    }
+  }
 }
