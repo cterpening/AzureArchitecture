@@ -12,6 +12,8 @@ Two private Linux VM scale set instances serve one Moodle site behind an existin
 
 ## Test locally
 
+The native entry point pins AzureRM 5.16.0 and reads the NFS endpoint from the volume's `mount_target` block. When upgrading an existing installation, set `ARM_SUBSCRIPTION_ID`, run `terraform init -upgrade` from the Terraform folder, and review a refreshed plan. Confirm the volume ID and the `mount_source` output still identify the same IP and export path before rolling any web nodes. [Provider upgrade steps](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation) · [NetApp Volume attributes](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/netapp_volume.html.markdown#attributes-reference)
+
 Use Docker with Linux containers, Python 3.9+, Terraform 1.11+ and Bicep CLI with snapshot support. The first build downloads Moodle, the PHP base, extension installer, Debian packages and the MySQL test image. After those downloads the cross-node test runs in an isolated Docker network. Run these commands in this directory.
 
 ```sh

@@ -1,7 +1,7 @@
 terraform {
   required_version = ">= 1.11, < 2"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.58" }
+    azurerm = { source = "hashicorp/azurerm", version = "= 5.16.0" }
   }
 }
 provider "azurerm" {
@@ -21,7 +21,7 @@ locals {
   group    = var.resource_group_name
   location = data.azurerm_resource_group.site.location
   settings = {
-    nfs_source          = "${one(azurerm_netapp_volume.data.mount_ip_addresses)}:/${azurerm_netapp_volume.data.volume_path}"
+    nfs_source          = "${one(azurerm_netapp_volume.data.mount_target[*].ip_address)}:/${azurerm_netapp_volume.data.volume_path}"
     database_host       = azurerm_mysql_flexible_server.site.fqdn
     identity_client_id  = var.identity_client_id
     database_secret_uri = var.database_secret_uri

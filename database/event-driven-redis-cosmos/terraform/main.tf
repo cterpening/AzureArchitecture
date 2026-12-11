@@ -1,7 +1,7 @@
 terraform {
-  required_version = ">= 1.7"
+  required_version = ">= 1.11"
   required_providers {
-    azurerm = { source = "hashicorp/azurerm", version = "~> 4.58.0" }
+    azurerm = { source = "hashicorp/azurerm", version = "= 5.16.0" }
     azapi   = { source = "Azure/azapi", version = "= 2.14.0" }
   }
 }
@@ -67,7 +67,7 @@ resource "azurerm_cosmosdb_account" "source" {
   location                      = var.location
   offer_type                    = "Standard"
   kind                          = "GlobalDocumentDB"
-  local_authentication_disabled = true
+  local_authentication_enabled  = false
   public_network_access_enabled = false
   consistency_policy { consistency_level = "Strong" }
   geo_location {
