@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 85,
+      "catalog_mapped": 90,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 121
+      "planned": 116
     },
     "catalog_status": {
       "custom": 152,
@@ -2163,21 +2163,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-data-factory"
+      ],
       "id": "aac-4df3e85f-1263-4613-a445-c5c9913fa378",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-enterprise-hardened",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/azure-data-factory"
         ],
-        "assessment": "Factory provisioning does not supply the hardened network and self-hosted integration runtime topology.",
-        "next_step": "Add the private endpoints and self-hosted integration runtime configuration. Verify network routes, DNS resolution and a source-to-storage copy with public access disabled."
+        "assessment": "A self-hosted integration runtime connects private SQL and ADLS endpoints. The deployment isolates runtime and endpoint subnets, links private DNS and disables public access on SQL, storage and the factory. Runtime registration, actual name resolution and hosted copy need a target landing zone.",
+        "verified_implementation": {
+          "catalog_id": "azure-data-factory",
+          "terraform": [
+            "data/azure-data-factory/terraform/private-finance.tf",
+            "data/azure-data-factory/hardened/deployment.json"
+          ],
+          "bicep": [
+            "data/azure-data-factory/bicep/main.bicep",
+            "data/azure-data-factory/hardened/deployment.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "1229b585d6a8ef9e09408845047a7dcfe04974cb",
+          "terraform_test": "data/azure-data-factory/terraform/tests/private-finance.tftest.hcl",
+          "bicep_test": "data/azure-data-factory/hardened/tests/validate.py",
+          "local_checks": "Six native and AVM Terraform plans passed. Native and AVM Bicep snapshots checked five endpoints, DNS links and the private copy path. An isolated Docker network with no published ports rejected the open batch and copied three closed SQL rows into Azurite.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-mission-critical",
@@ -3422,21 +3443,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "catalog-storage-azure-netapp-files"
+      ],
       "id": "aac-abe01137-1818-bf97-2ad1-cbb5e308f020",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/oracle-azure-netapp-files",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "storage/azure-netapp-files"
         ],
-        "assessment": "General NFS capacity does not deploy the Oracle database placement and storage design.",
-        "next_step": "Define separate Oracle data and log volumes with the intended mount options. Check storage visibility and database recovery in a supported Oracle environment."
+        "assessment": "The storage profile deploys a zonal Oracle application volume group with four individually sized NFSv3 volumes and export access scoped to the database VM. The mount checks, placement query and RMAN exercise cover adoption on a licensed host. Running a real Oracle workload and verifying recovery still require that environment.",
+        "verified_implementation": {
+          "catalog_id": "catalog-storage-azure-netapp-files",
+          "terraform": [
+            "storage/azure-netapp-files/terraform/oracle.tf",
+            "storage/azure-netapp-files/oracle/check_placement.sql"
+          ],
+          "bicep": [
+            "storage/azure-netapp-files/bicep/oracle-layout.bicep",
+            "storage/azure-netapp-files/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "0ac8a3f39e06fe4ab1ffb3ac1d4f4b0a009afb99",
+          "terraform_test": "storage/azure-netapp-files/terraform/tests/oracle.tftest.hcl",
+          "bicep_test": "storage/azure-netapp-files/bicep/tests/validate_oracle.py",
+          "local_checks": "Twelve Terraform mock plans, three Oracle Bicep snapshots and three host mount tests passed locally. The mount tests check the expected sources, mount options and required writable directories.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/sql-server-azure-netapp-files",
@@ -4756,21 +4798,40 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "compute-aks-baseline"
+      ],
       "id": "aac-f827799e-95ef-85d6-31cc-05faa79209b4",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-firewall",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "compute/aks-baseline"
         ],
-        "assessment": "A secured cluster is present. A verified implementation of the article's application cluster firewall rules and outbound path was not identified.",
-        "next_step": "Route test workload egress through Azure Firewall. Verify required cluster dependencies remain reachable and a disallowed destination is denied."
+        "assessment": "The companion routes a private AKS spoke through a firewall hub and limits application egress to the managed AKS dependencies and configured HTTPS hostnames. Live platform bootstrap, allowed and denied connections from pods and their firewall diagnostic entries require a target cluster.",
+        "verified_implementation": {
+          "catalog_id": "compute-aks-baseline",
+          "terraform": [
+            "compute/aks-baseline/firewall-egress/terraform/main.tf"
+          ],
+          "bicep": [
+            "compute/aks-baseline/firewall-egress/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e2c4cc76ff5ad2a9f66ef7c39548b6ad2eee7e32",
+          "terraform_test": "compute/aks-baseline/firewall-egress/terraform/tests/egress.tftest.hcl",
+          "bicep_test": "compute/aks-baseline/firewall-egress/tests/check_egress.py",
+          "local_checks": "Three full Terraform mock plans passed with the selected and candidate providers. Two Bicep network snapshots and three invalid hostname fixtures verified the routing and egress policy.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-high-availability",
@@ -6932,21 +6993,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-dns-private-resolver"
+      ],
       "id": "aac-b2d19d00-c368-c49f-0b21-50004f05f2ef",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-dns-infra",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/dns-private-resolver"
         ],
-        "assessment": "Resolver endpoints overlap, but the complete on-premises DNS forwarding, domain and hybrid topology has no verified mapping.",
-        "next_step": "Define the on-premises conditional forwarder and Azure inbound and outbound rulesets. Query a private Azure name and an on-premises name from opposite sides."
+        "assessment": "The optional private Azure zone links to the resolver and workload VNets. The workload uses the outbound ruleset for on-premises names. A conditional forwarder on premises targets the Azure inbound endpoint. End-to-end client lookups and connectivity on the deployed hybrid network need a live VPN or ExpressRoute route.",
+        "verified_implementation": {
+          "catalog_id": "azure-dns-private-resolver",
+          "terraform": [
+            "networking/dns-private-resolver/terraform/hybrid-dns.tf",
+            "networking/dns-private-resolver/terraform/dns-private-resolver.tf"
+          ],
+          "bicep": [
+            "networking/dns-private-resolver/bicep/hybrid-zone.bicep",
+            "networking/dns-private-resolver/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "9b25a97b47cf37106fad497f90735d3415c68641",
+          "terraform_test": "networking/dns-private-resolver/terraform/tests/split-dns.tftest.hcl",
+          "bicep_test": "networking/dns-private-resolver/bicep/tests/validate.py",
+          "local_checks": "Four Terraform plans passed on Terraform 1.11.0. Bicep snapshots verified the zone record, VNet links, suffix and server addresses. Two local CoreDNS listeners answered across the simulated boundary over UDP and TCP, returned NXDOMAIN for an unknown name and rejected incorrect address sets.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/hybrid-file-services",
@@ -8847,21 +8929,40 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "expressroute-vpn-coexist"
+      ],
       "id": "aac-6266eb14-498a-9df5-15c9-6d5fc347833b",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-private-peering-connectivity",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/expressroute-vpn-coexist"
         ],
-        "assessment": "The gateway coexistence starter omits a provisioned ExpressRoute circuit with private peering and a configured circuit connection.",
-        "next_step": "Define the circuit, private peering and gateway connection with explicit provider inputs. Verify BGP routes and failover with an authorized carrier circuit."
+        "assessment": "The companion stages a carrier ExpressRoute circuit, private BGP peering with redundant links and a connection to the supplied ExpressRoute gateway. Carrier provisioning, learned routes, application traffic and failover need an authorized live circuit.",
+        "verified_implementation": {
+          "catalog_id": "expressroute-vpn-coexist",
+          "terraform": [
+            "networking/expressroute-vpn-coexist/private-peering/terraform/main.tf"
+          ],
+          "bicep": [
+            "networking/expressroute-vpn-coexist/private-peering/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a72470248b9a164b8f78f60174d0485331402e07",
+          "terraform_test": "networking/expressroute-vpn-coexist/private-peering/terraform/tests/peering.tftest.hcl",
+          "bicep_test": "networking/expressroute-vpn-coexist/private-peering/tests/check_peering.py",
+          "local_checks": "Four full Terraform plans passed with both provider selections. Two Bicep snapshots and two invalid input cases verified the staged configuration, private peering links and the circuit-to-gateway connection.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/hybrid-networking/expressroute-vpn-failover",
