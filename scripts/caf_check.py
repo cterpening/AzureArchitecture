@@ -13,8 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = Path(__file__).with_name("caf-diagnostic-exceptions.json")
 TAGS = ("Environment", "Workload", "ManagedBy", "Owner", "CostCenter", "DataClassification")
 SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_log_analytics_workspace"}
-# These four network resources expose no workload identity. Review again if the module grows.
+# These network-only resource sets expose no workload identity. Review again if a module grows.
 IDENTITY_EXCEPTIONS = {
+    "networking/expressroute-vpn-coexist/private-peering": {
+        "resources": {"azurerm_express_route_circuit", "azurerm_express_route_circuit_peering",
+                      "azurerm_virtual_network_gateway_connection", "azurerm_monitor_diagnostic_setting"},
+        "modules": {},
+    },
     "networking/network-security-module": {
         "resources": {"azurerm_virtual_network", "azurerm_network_security_group",
                       "azurerm_monitor_diagnostic_setting", "azurerm_network_watcher_flow_log"},
