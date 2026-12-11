@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 124,
+      "catalog_mapped": 130,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 82
+      "planned": 76
     },
     "catalog_status": {
       "custom": 152,
@@ -2977,21 +2977,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-agic-aks"
+      ],
       "id": "aac-869bcb5b-4828-adcd-98f8-fd4681d8110d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-agic/aks-agc",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/agic-aks"
         ],
-        "assessment": "The starter uses the Application Gateway ingress controller. The article requires Application Gateway for Containers and tenant-aware Gateway API routing.",
-        "next_step": "Deploy Gateway API routes for two tenant namespaces with distinct hostname and reference permissions. Test routing and verify access does not cross the tenant boundary."
+        "assessment": "Two AKS namespaces use distinct HTTPS routes and RBAC with an Application Gateway for Containers controller identity and per-route WAF bindings. Azure reconciliation, WAF decisions and public DNS require a live cluster.",
+        "verified_implementation": {
+          "catalog_id": "networking-agic-aks",
+          "terraform": [
+            "networking/agic-aks/multitenant-gateway/terraform/main.tf",
+            "networking/agic-aks/multitenant-gateway/chart/templates/gateway.yaml"
+          ],
+          "bicep": [
+            "networking/agic-aks/multitenant-gateway/bicep/main.bicep",
+            "networking/agic-aks/multitenant-gateway/chart/templates/tenants.yaml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d946524b54af367113d04daca63fc9f364fc9d85",
+          "terraform_test": "networking/agic-aks/multitenant-gateway/terraform/tests/gateway.tftest.hcl",
+          "bicep_test": "networking/agic-aks/multitenant-gateway/tests/check_gateway.py",
+          "local_checks": "Selected and candidate provider plans, Bicep snapshots and the Microsoft ALB chart passed. A Kubernetes cluster with Envoy Gateway served both TLS origins, denied an ungranted cross-namespace backend and an unauthorized listener attachment, and enforced ten tenant RBAC decisions.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-front-door/aks-front-door",
@@ -6078,19 +6099,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "industry-iot-hub-dps"
+      ],
       "id": "aac-a8c53316-134c-5d15-839a-7b65f61aef59",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/machine-learning-inference-iot-edge",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No packaged inference model deployment and telemetry feedback loop on IoT Edge was located.",
-        "next_step": "Package a small model as an edge module and test a model-version change, disconnected inference and delivery of buffered telemetry after reconnection."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "industry/iot-hub-dps"
+        ],
+        "assessment": "Versioned Blob-hosted ONNX models run locally on an IoT Edge camera module. The module persists its active version through disconnection, rejects damaged updates and buffers inference results. Target device performance, edgeHub and IoT Hub twin synchronization remain live checks.",
+        "verified_implementation": {
+          "catalog_id": "industry-iot-hub-dps",
+          "terraform": [
+            "industry/iot-hub-dps/terraform/edge-models.tf",
+            "industry/iot-hub-dps/inference/module.py"
+          ],
+          "bicep": [
+            "industry/iot-hub-dps/bicep/edge-models.bicep",
+            "industry/iot-hub-dps/inference/deployment.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "bf28fed1c890b7f900bba9e486f559f9463671da",
+          "terraform_test": "industry/iot-hub-dps/terraform/tests/edge-models.tftest.hcl",
+          "bicep_test": "industry/iot-hub-dps/inference/test_store.py",
+          "local_checks": "An Azure Blob SDK client and Azurite exercised versioned model distribution. Two real ONNX graphs processed three PNGs, including an offline restart and a damaged replacement. The Azure IoT Module SDK emitted three buffered MQTT/TLS messages. The Linux runtime image built and the native and AVM infrastructure checks passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/iot/scale-iot-solution-azure",
@@ -8397,21 +8441,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-a102a6ff-0b1b-e5f8-64c6-a40adca614d8",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "A virtual hub alone does not integrate Private Link DNS resolution and forwarding as described.",
-        "next_step": "Define the resolver rules and Private Link zone links. Trace private-endpoint DNS answers from a spoke and an on-premises client."
+        "assessment": "A shared private DNS zone links two regional hub extensions. Branch DNS forwards the public Blob suffix to either resolver. Storage availability and live cross-region routing require a connected landing zone.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/private-link-dns/terraform/main.tf",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ],
+          "bicep": [
+            "networking/virtual-wan/private-link-dns/bicep/main.bicep",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a90d1ceb8f24be311e0505fb3699360f1d4dd62a",
+          "terraform_test": "networking/virtual-wan/private-link-dns/terraform/tests/dns.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/private-link-dns/tests/check_graph.py",
+          "local_checks": "Both regional resolver endpoints answered for both accounts over UDP and TCP, including after stopping the preferred resolver. Forwarding only the Private Link suffix returned a public test address.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-single-region-workload",
@@ -8422,21 +8487,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-f2d4f09f-8056-73b5-3fe3-a8600afc1a97",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-single-region-workload",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "networking/virtual-wan",
           "networking/private-endpoint-hub"
         ],
-        "assessment": "The starter does not create the article's single-region Virtual WAN workload and DNS resolution path.",
-        "next_step": "Join a single-region workload spoke and its private endpoint to the hub DNS path. Verify the public hostname resolves to the expected private address."
+        "assessment": "A private Blob endpoint in a workload spoke registers its static address in the linked zone. The spoke uses the secured hub firewall as DNS proxy and the branch forwards the public suffix. Live Azure Private Link, HTTP authorization and route propagation need a connected branch.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/private-link-dns/terraform/main.tf",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ],
+          "bicep": [
+            "networking/virtual-wan/private-link-dns/bicep/main.bicep",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a90d1ceb8f24be311e0505fb3699360f1d4dd62a",
+          "terraform_test": "networking/virtual-wan/private-link-dns/terraform/tests/dns.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/private-link-dns/tests/check_graph.py",
+          "local_checks": "A single-region ARM snapshot tied the private endpoint to its account, subnet and zone group. CoreDNS returned the expected alias and private IP over UDP and TCP for both spoke clients and the branch, and NXDOMAIN for an absent account.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern",
@@ -8447,21 +8534,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-dbabab95-7499-b4c7-0a23-1e24509a746d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/virtual-wan"
         ],
-        "assessment": "The starter does not provide the Virtual WAN hub extension and private DNS integration.",
-        "next_step": "Model the resolver in the hub extension VNet and the connected workload spokes. Verify forwarding for Azure private zones and on-premises domains."
+        "assessment": "A dedicated hub extension VNet hosts separate inbound and outbound resolver endpoints. Workload and operations spokes share the regional firewall proxy, and only the extension links to the private zone. The corporate DNS rule returns branch addresses. Physical branch connectivity and Azure Firewall diagnostics require the target network.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/private-link-dns/terraform/main.tf",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ],
+          "bicep": [
+            "networking/virtual-wan/private-link-dns/bicep/main.bicep",
+            "networking/virtual-wan/private-link-dns/regional.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a90d1ceb8f24be311e0505fb3699360f1d4dd62a",
+          "terraform_test": "networking/virtual-wan/private-link-dns/terraform/tests/dns.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/private-link-dns/tests/check_graph.py",
+          "local_checks": "One- and two-region ARM snapshots verified three separate hub connections per region, resolver subnet and ruleset bindings, private routing intent, and both spokes’ DNS configuration. Two independent clients exercised private Blob and corporate forwarding. Tests rejected overlapping branch and Azure DNS suffixes.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
@@ -10712,22 +10820,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-databricks-modern-analytics"
+      ],
       "id": "aac-96b59760-8d32-f185-6573-8f5b4f46951d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics",
           "data/databricks-modern-analytics"
         ],
-        "assessment": "The separate candidates do not implement the integrated Fabric and Databricks data platform for small and medium businesses.",
-        "next_step": "Move one fixture through Databricks and Fabric, record the boundary schema and check the reporting totals after repeated ingestion."
+        "assessment": "An Azure Databricks publication and selective Fabric catalog mirror expose a governed sales table through the SQL endpoint. Live mirroring, Azure and tenant permissions, capacity and Power BI rendering need the target workspace.",
+        "verified_implementation": {
+          "catalog_id": "data-databricks-modern-analytics",
+          "terraform": [
+            "data/databricks-modern-analytics/terraform/fabric-catalog.tf",
+            "data/databricks-modern-analytics/smb-fabric/publish.py"
+          ],
+          "bicep": [
+            "data/databricks-modern-analytics/bicep/fabric-publication.bicep",
+            "data/databricks-modern-analytics/smb-fabric/mirror.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c9a5d372767a448882b23679f2a0970148d2e7a3",
+          "terraform_test": "data/databricks-modern-analytics/terraform/tests/taxi-job.tftest.hcl",
+          "bicep_test": "data/databricks-modern-analytics/smb-fabric/check_profile.py",
+          "local_checks": "Two shop and web sources were processed by Spark/Delta, independently read with delta-rs and DuckDB, and reconciled through TDS. Four reporting groups covered five paid orders and 5,450 cents. Replay kept Delta version zero, and outdated or conflicting revisions failed. The mirror definition satisfied Microsoft's published JSON schema.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/storage/storage-get-started",

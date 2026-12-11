@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+The [multitenant Application Gateway for Containers deployment](multitenant-gateway/) uses Gateway API with separate tenant HTTPS listeners and route permissions.
+
 ## Summary
 AKS cluster with the AGIC add-on enabled, linking to a WAF_v2 Application Gateway. Kubernetes Ingress resources are automatically translated to App Gateway rules by the AGIC controller.
 

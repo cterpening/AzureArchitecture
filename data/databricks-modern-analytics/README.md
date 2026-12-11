@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+The [SMB reporting scenario](smb-fabric/) publishes daily sales from two source systems and exposes the Delta table through a selective Fabric mirrored Unity Catalog. The check reconciles the consumer's channel totals after repeated ingestion.
+
 The [taxi streaming and Delta ETL guide](../databricks-delta-lake/taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
 
 **Pattern #263** | Category: `data` | CAF-compliant

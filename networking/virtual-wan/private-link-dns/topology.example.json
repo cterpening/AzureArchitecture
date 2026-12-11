@@ -1,0 +1,39 @@
+{
+  "regions": {
+    "east": {
+      "location": "eastus2",
+      "hubCidr": "10.40.0.0/23",
+      "extensionCidr": "10.41.0.0/16",
+      "inboundSubnet": "10.41.1.0/28",
+      "inboundIp": "10.41.1.4",
+      "outboundSubnet": "10.41.2.0/28",
+      "workloadCidr": "10.42.0.0/16",
+      "clientSubnet": "10.42.1.0/24",
+      "endpointSubnet": "10.42.2.0/24",
+      "endpointIp": "10.42.2.8",
+      "storageAccount": "stvwproofeast01",
+      "operationsCidr": "10.43.0.0/16",
+      "operationsSubnet": "10.43.1.0/24"
+    },
+    "west": {
+      "location": "westus2",
+      "hubCidr": "10.50.0.0/23",
+      "extensionCidr": "10.51.0.0/16",
+      "inboundSubnet": "10.51.1.0/28",
+      "inboundIp": "10.51.1.4",
+      "outboundSubnet": "10.51.2.0/28",
+      "workloadCidr": "10.52.0.0/16",
+      "clientSubnet": "10.52.1.0/24",
+      "endpointSubnet": "10.52.2.0/24",
+      "endpointIp": "10.52.2.8",
+      "storageAccount": "stvwproofwest01",
+      "operationsCidr": "10.53.0.0/16",
+      "operationsSubnet": "10.53.1.0/24"
+    }
+  },
+  "branchDomain": "corp.example.",
+  "branchDns": [
+    "192.168.4.53"
+  ],
+  "branchCidr": "192.168.4.0/24"
+}

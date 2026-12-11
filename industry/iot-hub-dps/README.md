@@ -5,6 +5,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 ## Summary
 Azure IoT Hub S1 with Device Provisioning Service (DPS) linked for zero-touch device provisioning. DPS uses hashed allocation to distribute devices across linked hubs.
 
+The [IoT Edge image inference guide](inference/README.md) deploys a versioned ONNX camera classifier with disconnected operation and feedback through the hub.
+
 ## Source
 [IoT Hub Device Provisioning Service overview](https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps)
 

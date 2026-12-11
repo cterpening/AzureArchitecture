@@ -1,0 +1,562 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "regional": {
+      "type": "object"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "wanId": {
+      "type": "string"
+    },
+    "blobZoneId": {
+      "type": "string"
+    },
+    "branchDomain": {
+      "type": "string"
+    },
+    "branchDns": {
+      "type": "array"
+    },
+    "clientCidrs": {
+      "type": "array"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "blobAccounts": {
+      "type": "array"
+    },
+    "inboundIps": {
+      "type": "array"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/virtualHubs",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-hub')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "addressPrefix": "[parameters('regional').hubCidr]",
+        "virtualWan": {
+          "id": "[parameters('wanId')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-extension')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('regional').extensionCidr]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "inbound",
+            "properties": {
+              "addressPrefix": "[parameters('regional').inboundSubnet]",
+              "delegations": [
+                {
+                  "name": "resolver",
+                  "properties": {
+                    "serviceName": "Microsoft.Network/dnsResolvers"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "outbound",
+            "properties": {
+              "addressPrefix": "[parameters('regional').outboundSubnet]",
+              "delegations": [
+                {
+                  "name": "resolver",
+                  "properties": {
+                    "serviceName": "Microsoft.Network/dnsResolvers"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsResolvers",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(parameters('prefix'),'-resolver')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+      ],
+      "properties": {
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsResolvers/inboundEndpoints",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(concat(parameters('prefix'),'-resolver'),'/inbound')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/dnsResolvers',concat(parameters('prefix'),'-resolver'))]"
+      ],
+      "properties": {
+        "ipConfigurations": [
+          {
+            "privateIpAllocationMethod": "Static",
+            "privateIpAddress": "[parameters('regional').inboundIp]",
+            "subnet": {
+              "id": "[concat(resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension')),'/subnets/inbound')]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsResolvers/outboundEndpoints",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(concat(parameters('prefix'),'-resolver'),'/outbound')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/dnsResolvers',concat(parameters('prefix'),'-resolver'))]"
+      ],
+      "properties": {
+        "subnet": {
+          "id": "[concat(resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension')),'/subnets/outbound')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsForwardingRulesets",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(parameters('prefix'),'-rules')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/dnsResolvers/outboundEndpoints',concat(parameters('prefix'),'-resolver'),'outbound')]"
+      ],
+      "properties": {
+        "dnsResolverOutboundEndpoints": [
+          {
+            "id": "[resourceId('Microsoft.Network/dnsResolvers/outboundEndpoints',concat(parameters('prefix'),'-resolver'),'outbound')]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsForwardingRulesets/forwardingRules",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(concat(parameters('prefix'),'-rules'),'/corporate')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/dnsForwardingRulesets',concat(parameters('prefix'),'-rules'))]"
+      ],
+      "properties": {
+        "domainName": "[parameters('branchDomain')]",
+        "forwardingRuleState": "Enabled",
+        "copy": [
+          {
+            "name": "targetDnsServers",
+            "count": "[length(parameters('branchDns'))]",
+            "input": {
+              "ipAddress": "[parameters('branchDns')[copyIndex('targetDnsServers')]]",
+              "port": 53
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/dnsForwardingRulesets/virtualNetworkLinks",
+      "apiVersion": "2022-07-01",
+      "name": "[concat(concat(parameters('prefix'),'-rules'),'/extension')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/dnsForwardingRulesets',concat(parameters('prefix'),'-rules'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+      ],
+      "properties": {
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "apiVersion": "2020-06-01",
+      "name": "[concat(last(split(parameters('blobZoneId'),'/')),'/',concat(parameters('prefix'),'-extension'))]",
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+      ],
+      "properties": {
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+        },
+        "registrationEnabled": false
+      }
+    },
+    {
+      "type": "Microsoft.Network/firewallPolicies",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-policy')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "sku": {
+          "tier": "Standard"
+        },
+        "dnsSettings": {
+          "enableProxy": true,
+          "servers": [
+            "[parameters('regional').inboundIp]"
+          ]
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/azureFirewalls",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-fw')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualHubs',concat(parameters('prefix'),'-hub'))]",
+        "[resourceId('Microsoft.Network/firewallPolicies',concat(parameters('prefix'),'-policy'))]"
+      ],
+      "properties": {
+        "sku": {
+          "name": "AZFW_Hub",
+          "tier": "Standard"
+        },
+        "virtualHub": {
+          "id": "[resourceId('Microsoft.Network/virtualHubs',concat(parameters('prefix'),'-hub'))]"
+        },
+        "firewallPolicy": {
+          "id": "[resourceId('Microsoft.Network/firewallPolicies',concat(parameters('prefix'),'-policy'))]"
+        },
+        "hubIPAddresses": {
+          "publicIPs": {
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualHubs/routingIntent",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-hub'),'/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw'))]"
+      ],
+      "properties": {
+        "routingPolicies": [
+          {
+            "name": "PrivateTraffic",
+            "destinations": [
+              "PrivateTraffic"
+            ],
+            "nextHop": "[resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw'))]"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/firewallPolicies/ruleCollectionGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-policy'),'/dns-and-blob')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/firewallPolicies',concat(parameters('prefix'),'-policy'))]"
+      ],
+      "properties": {
+        "priority": 200,
+        "ruleCollections": [
+          {
+            "name": "allow-private-workloads",
+            "priority": 200,
+            "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+            "action": {
+              "type": "Allow"
+            },
+            "rules": [
+              {
+                "name": "to-resolver",
+                "ruleType": "NetworkRule",
+                "ipProtocols": [
+                  "UDP",
+                  "TCP"
+                ],
+                "sourceAddresses": "[parameters('clientCidrs')]",
+                "destinationAddresses": "[parameters('inboundIps')]",
+                "destinationPorts": [
+                  "53"
+                ]
+              },
+              {
+                "name": "to-corporate-dns",
+                "ruleType": "NetworkRule",
+                "ipProtocols": [
+                  "UDP",
+                  "TCP"
+                ],
+                "sourceAddresses": [
+                  "[parameters('regional').outboundSubnet]"
+                ],
+                "destinationAddresses": "[parameters('branchDns')]",
+                "destinationPorts": [
+                  "53"
+                ]
+              },
+              {
+                "name": "private-blob",
+                "ruleType": "NetworkRule",
+                "ipProtocols": [
+                  "TCP"
+                ],
+                "sourceAddresses": "[parameters('clientCidrs')]",
+                "destinationFqdns": "[parameters('blobAccounts')]",
+                "destinationPorts": [
+                  "443"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-workload')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw'))]"
+      ],
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('regional').workloadCidr]"
+          ]
+        },
+        "dhcpOptions": {
+          "dnsServers": [
+            "[reference(resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw')), '2023-11-01').hubIPAddresses.privateIPAddress]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "clients",
+            "properties": {
+              "addressPrefix": "[parameters('regional').clientSubnet]"
+            }
+          },
+          {
+            "name": "endpoints",
+            "properties": {
+              "addressPrefix": "[parameters('regional').endpointSubnet]",
+              "privateEndpointNetworkPolicies": "Disabled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-operations')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw'))]"
+      ],
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('regional').operationsCidr]"
+          ]
+        },
+        "dhcpOptions": {
+          "dnsServers": [
+            "[reference(resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw')), '2023-11-01').hubIPAddresses.privateIPAddress]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "clients",
+            "properties": {
+              "addressPrefix": "[parameters('regional').operationsSubnet]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-hub'),'/extension')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualHubs',concat(parameters('prefix'),'-hub'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]",
+        "[resourceId('Microsoft.Network/virtualHubs/routingIntent',concat(parameters('prefix'),'-hub'),'default')]"
+      ],
+      "properties": {
+        "remoteVirtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-extension'))]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-hub'),'/workload')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualHubs',concat(parameters('prefix'),'-hub'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-workload'))]",
+        "[resourceId('Microsoft.Network/virtualHubs/hubVirtualNetworkConnections',concat(parameters('prefix'),'-hub'),'extension')]"
+      ],
+      "properties": {
+        "remoteVirtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-workload'))]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Network/virtualHubs/hubVirtualNetworkConnections",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-hub'),'/operations')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualHubs',concat(parameters('prefix'),'-hub'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-operations'))]",
+        "[resourceId('Microsoft.Network/virtualHubs/hubVirtualNetworkConnections',concat(parameters('prefix'),'-hub'),'workload')]"
+      ],
+      "properties": {
+        "remoteVirtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-operations'))]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[parameters('regional').storageAccount]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "kind": "StorageV2",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "publicNetworkAccess": "Disabled"
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(parameters('prefix'),'-blob')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-workload'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts',parameters('regional').storageAccount)]"
+      ],
+      "properties": {
+        "subnet": {
+          "id": "[concat(resourceId('Microsoft.Network/virtualNetworks',concat(parameters('prefix'),'-workload')),'/subnets/endpoints')]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "blob",
+            "properties": {
+              "privateLinkServiceId": "[resourceId('Microsoft.Storage/storageAccounts',parameters('regional').storageAccount)]",
+              "groupIds": [
+                "blob"
+              ]
+            }
+          }
+        ],
+        "ipConfigurations": [
+          {
+            "name": "blob",
+            "properties": {
+              "groupId": "blob",
+              "memberName": "blob",
+              "privateIPAddress": "[parameters('regional').endpointIp]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2023-11-01",
+      "name": "[concat(concat(parameters('prefix'),'-blob'),'/default')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateEndpoints',concat(parameters('prefix'),'-blob'))]"
+      ],
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "blob",
+            "properties": {
+              "privateDnsZoneId": "[parameters('blobZoneId')]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "apiVersion": "2022-10-01",
+      "name": "[concat(parameters('prefix'),'-logs')]",
+      "location": "[parameters('regional').location]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "sku": {
+          "name": "PerGB2018"
+        },
+        "retentionInDays": 30
+      }
+    },
+    {
+      "type": "Microsoft.Network/azureFirewalls/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "[concat(concat(parameters('prefix'),'-fw'),'/Microsoft.Insights/dns-and-network')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/azureFirewalls',concat(parameters('prefix'),'-fw'))]",
+        "[resourceId('Microsoft.OperationalInsights/workspaces',concat(parameters('prefix'),'-logs'))]"
+      ],
+      "properties": {
+        "workspaceId": "[resourceId('Microsoft.OperationalInsights/workspaces',concat(parameters('prefix'),'-logs'))]",
+        "logs": [
+          {
+            "categoryGroup": "allLogs",
+            "enabled": true
+          }
+        ]
+      }
+    }
+  ]
+}

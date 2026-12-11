@@ -1,0 +1,4 @@
+order_id,revision,business_day,channel,net_cents,status
+A1,1,2026-05-01,web,750,paid
+B2,1,2026-05-01,web,450,paid
+B3,1,2026-05-02,web,900,paid

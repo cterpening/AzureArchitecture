@@ -8,7 +8,7 @@
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
   "validate_command": "terraform validate -json",
   "mock_command": "terraform test -json -no-color",
-  "scope": "Native Terraform for 279 catalogued starters, 13 standalone companions and the reusable template.",
+  "scope": "Native Terraform for 279 catalogued starters, 15 standalone companions and the reusable template.",
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
@@ -19,17 +19,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 293
+      "passed": 295
     },
     "init": {
-      "passed": 293
+      "passed": 295
     },
     "validate": {
-      "passed": 293
+      "passed": 295
     },
     "mock": {
       "no-suite": 1,
-      "passed": 292
+      "passed": 294
     }
   },
   "roots": [
@@ -1866,7 +1866,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0682c38021e0a3321f4f2aba7f8ba8bd6b6d002921d92711053b7a5da8c728c3",
+      "input_sha256": "31081e3e48079f27182766e2db849abd0fd33ec23712d6e4c6b7853c194e4449",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1876,7 +1876,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -4191,13 +4191,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "418d3a86bc66364400e830e9a111594022465893419ff978a632d81d9ec7df9c",
+      "input_sha256": "57ce54ee0277af6d6950c1b72d13b1b86c9cbac3a9f77834625aaaf2f1fcf44f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -4748,6 +4749,27 @@
       "mock_runs": {
         "status": "pass",
         "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "networking/agic-aks/multitenant-gateway/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "562405865cf3af4528b308e41b2243a9d455060403b47bb616614b9ee63053b8",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5482,6 +5504,27 @@
       "mock_runs": {
         "status": "pass",
         "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "networking/virtual-wan/private-link-dns/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "3f0472c143bcc9ad71da1b5518552d2bd304bd342e6478d3c097f94941e2069a",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 5,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6723,9 +6766,9 @@
       }
     }
   ],
-  "commit": "5ffd029da3ff2f683a7ba0c596f490c1291e6643",
+  "commit": "7fc37ea02fdca882fc369a82e6c82bd8d990fdc8",
   "verification": {
     "previous_full_sweep": "712f619539ca089f9f41e893635bae65f69379d5",
-    "method": "Reran 5 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
+    "method": "Reran 4 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
   }
 }

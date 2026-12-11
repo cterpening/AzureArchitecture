@@ -159,3 +159,33 @@ module taxiRegistration '../bicep/../../databricks-delta-lake/taxi-stream/regist
 }
 
 output taxiJobId int? = taxiJob != null ? taxiRegistration!.outputs.jobId : null
+
+@description('Optional Unity Catalog name, existing Fabric workspace, storage reader principal and two cloud connections.')
+param fabricCatalog {
+  workspaceId: string
+  storageReaderObjectId: string
+  databricksWorkspaceConnectionId: string
+  storageConnectionId: string
+  catalogName: string
+}?
+
+module fabricPublication '../bicep/fabric-publication.bicep' = if (fabricCatalog != null) {
+  name: 'smb-fabric-publication'
+  params: {
+    location: location
+    tags: tags
+    storageName: storage.name
+    connectorName: 'ac-${workload}-${environment}-report'
+    readerObjectId: fabricCatalog!.storageReaderObjectId
+  }
+  dependsOn: [storage]
+}
+
+output fabricCatalogContract object = fabricCatalog != null ? {
+  workspaceId: fabricCatalog!.workspaceId
+  catalogName: fabricCatalog!.catalogName
+  databricksWorkspaceConnectionId: fabricCatalog!.databricksWorkspaceConnectionId
+  storageConnectionId: fabricCatalog!.storageConnectionId
+  accessConnectorId: resourceId('Microsoft.Databricks/accessConnectors', 'ac-${workload}-${environment}-report')
+  storageRoot: 'abfss://smb-reporting@${storageName}.dfs.${az.environment().suffixes.storage}/'
+} : {}
