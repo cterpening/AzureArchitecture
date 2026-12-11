@@ -17,6 +17,17 @@ param shareName string = 'enterprise'
 @minValue(100)
 param quotaGiB int = 100
 param replicationSchedule '10minutes' | 'hourly' | 'daily' = '10minutes'
+param tags object = {}
+param logAnalyticsWorkspaceId string?
+
+var volumeTags = union({
+  Environment: 'dev'
+  Workload: shareName
+  ManagedBy: 'Bicep'
+  Owner: 'platform-team'
+  CostCenter: 'CC-000'
+  DataClassification: 'Internal'
+}, tags)
 
 module source 'volume.bicep' = {
   scope: resourceGroup(primary.resourceGroup)
@@ -27,6 +38,8 @@ module source 'volume.bicep' = {
     volume: '${shareName}-primary'
     location: primary.location
     subnetId: primary.subnetId
+    tags: volumeTags
+    logAnalyticsWorkspaceId: logAnalyticsWorkspaceId
     quotaGiB: quotaGiB
   }
 }
@@ -40,6 +53,8 @@ module destination 'volume.bicep' = {
     volume: '${shareName}-secondary'
     location: secondary.location
     subnetId: secondary.subnetId
+    tags: volumeTags
+    logAnalyticsWorkspaceId: logAnalyticsWorkspaceId
     quotaGiB: quotaGiB
     replica: {
       sourceId: source.outputs.volumeId

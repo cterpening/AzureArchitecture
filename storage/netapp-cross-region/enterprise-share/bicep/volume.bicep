@@ -4,6 +4,8 @@ param volume string
 param location string
 param subnetId string
 param quotaGiB int
+param tags object
+param logAnalyticsWorkspaceId string?
 type replicaSettings = {
   sourceId: string
   schedule: '10minutes' | 'hourly' | 'daily'
@@ -18,6 +20,7 @@ resource share 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2025-01-01
   parent: existingPool
   name: volume
   location: location
+  tags: tags
   properties: {
     creationToken: volume
     subnetId: subnetId
@@ -36,6 +39,20 @@ resource share 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2025-01-01
         }
       }
     } : {})
+  }
+}
+
+resource metrics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (logAnalyticsWorkspaceId != null) {
+  scope: share
+  name: 'enterprise-share-volume-metrics'
+  properties: {
+    workspaceId: logAnalyticsWorkspaceId!
+    metrics: [
+      {
+        category: 'AllMetrics'
+        enabled: true
+      }
+    ]
   }
 }
 
