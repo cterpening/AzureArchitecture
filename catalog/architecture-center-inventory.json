@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 102,
+      "catalog_mapped": 103,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 104
+      "planned": 103
     },
     "catalog_status": {
       "custom": 152,
@@ -1171,21 +1171,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-databricks-delta-lake"
+      ],
       "id": "aac-fd191850-4b7e-5d96-1989-dcc1871ca9c5",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/orchestrate-machine-learning-azure-databricks",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/databricks-delta-lake"
         ],
-        "assessment": "The lakehouse configuration does not orchestrate the training, tracking and deployment of machine learning workloads.",
-        "next_step": "Track a reproducible training run, register its artifact and compare a promoted model with the prior version using held-out data."
+        "assessment": "A three-task Databricks job trains a candidate, evaluates it against the registered champion and scores with the promoted Unity Catalog model. Workspace identity, Unity Catalog grants, distributed Delta I/O and online serving require a target workspace.",
+        "verified_implementation": {
+          "catalog_id": "data-databricks-delta-lake",
+          "terraform": [
+            "data/databricks-delta-lake/terraform/mlops.tf",
+            "data/databricks-delta-lake/mlops/model_workflow.py"
+          ],
+          "bicep": [
+            "data/databricks-delta-lake/bicep/main.bicep",
+            "data/databricks-delta-lake/mlops/job.example.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d2a0bc22271995e6fb3566bdba417fc6b9e77111",
+          "terraform_test": "data/databricks-delta-lake/terraform/tests/taxi-job.tftest.hcl",
+          "bicep_test": "data/databricks-delta-lake/bicep/tests/validate.py",
+          "local_checks": "Native and AVM Terraform each passed three plans. Both Bicep variants passed three job registration scenarios. A local MLflow registry and scikit-learn exercised promotion, rejection, retry and scoring of 40 shipments with the retained model.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/unlock-insights-from-conversational-data",
