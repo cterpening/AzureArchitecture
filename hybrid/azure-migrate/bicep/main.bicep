@@ -33,6 +33,38 @@ module oracleLanding 'oracle-target.bicep' = if (oracleTarget != null) {
   }
 }
 
+type exadataProfile = {
+  name: string
+  cloudExadataInfrastructureId: string
+  @minValue(1)
+  cpuCoreCount: int
+  displayName: string
+  giVersion: string
+  @maxLength(23)
+  hostname: string
+  @minLength(1)
+  sshPublicKeys: string[]
+  subnetId: string
+  vnetId: string
+  @minLength(1)
+  dbServers: string[]
+  licenseModel: 'LicenseIncluded' | 'BringYourOwnLicense'
+  dataStoragePercentage: 35 | 40 | 60 | 80
+  isLocalBackupEnabled: bool
+}
+
+@description('Optional VM cluster on an existing entitled Exadata infrastructure. Select the license model explicitly.')
+param exadataTarget exadataProfile?
+
+module exadataLanding '../oracle/exadata.json' = if (exadataTarget != null) {
+  name: 'oracle-exadata-target'
+  params: {
+    location: location
+    tags: tags
+    cluster: startsWith(toLower(exadataTarget!.subnetId), '${toLower(exadataTarget!.vnetId)}/subnets/') && length(union(exadataTarget!.dbServers, exadataTarget!.dbServers)) == length(exadataTarget!.dbServers) ? exadataTarget! : fail('Choose distinct DB servers and a client subnet in the specified VNet.')
+  }
+}
+
 var migrateProjectName = 'migproject-${workload}-${environment}'
 var logWorkspaceName = 'log-${workload}-${environment}'
 var storageAccountName = 'stmig${environment}${take(uniqueString(workload), 6)}'

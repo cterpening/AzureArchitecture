@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "cluster": {
+      "type": "object"
+    },
+    "location": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "resources": [
+    {
+      "type": "Oracle.Database/cloudVmClusters",
+      "apiVersion": "2024-06-01",
+      "name": "[parameters('cluster').name]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "cloudExadataInfrastructureId": "[parameters('cluster').cloudExadataInfrastructureId]",
+        "cpuCoreCount": "[parameters('cluster').cpuCoreCount]",
+        "displayName": "[parameters('cluster').displayName]",
+        "giVersion": "[parameters('cluster').giVersion]",
+        "hostname": "[parameters('cluster').hostname]",
+        "sshPublicKeys": "[parameters('cluster').sshPublicKeys]",
+        "subnetId": "[parameters('cluster').subnetId]",
+        "vnetId": "[parameters('cluster').vnetId]",
+        "dbServers": "[parameters('cluster').dbServers]",
+        "licenseModel": "[parameters('cluster').licenseModel]",
+        "dataStoragePercentage": "[parameters('cluster').dataStoragePercentage]",
+        "isLocalBackupEnabled": "[parameters('cluster').isLocalBackupEnabled]"
+      }
+    }
+  ]
+}
