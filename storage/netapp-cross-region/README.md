@@ -12,9 +12,9 @@ Pattern #256 — Deploy ANF accounts and Premium capacity pools in two regions f
 | `azurerm_netapp_pool` × 2 | Premium 4 TiB capacity pools |
 
 ## Notes
-- CRR volumes (azurerm_netapp_volume with `data_protection_replication`) added post-deployment
+- The [regional SMB recovery companion](enterprise-share/README.md) creates source and replica volumes on two existing AD-connected Premium pools. It includes a DFS Namespace client cutover and failback workflow with file-content and ACL checks.
 - Premium tier: < 1 ms latency, 64 MiB/s per TiB throughput
-- CRR supports async replication (10/30/60 min RPO options)
+- Cross-region replication schedules are every 10 minutes, hourly or daily. Measure actual replication lag to establish the recovery point.
 
 ## Terraform pool metrics
 

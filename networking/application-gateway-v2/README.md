@@ -6,7 +6,7 @@ Pattern #179 — WAF-enabled Application Gateway v2 for secure web application d
 
 ## Overview
 
-Azure Application Gateway v2 provides layer-7 load balancing with integrated WAF (OWASP 3.2) and autoscaling. This pattern deploys a WAF_v2 gateway with public IP, backend pool, and prevention-mode WAF.
+The starter deploys a public WAF_v2 gateway with two instances, a backend pool and OWASP 3.2 in Prevention mode. Native Terraform and both Bicep entry points also support an inspected backend. That profile routes requests from Application Gateway through Azure Firewall Standard to a private Linux VM, with an explicit return route through the same firewall. [Deployment, packet path and verification](INSPECTED_BACKEND.md)
 
 ## Existing WAF deployments
 

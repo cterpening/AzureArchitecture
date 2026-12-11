@@ -64,8 +64,16 @@ def verify_private_routes(cli, dest):
         "incomingTrafficPolicy": "AllowAllTraffic",
     }
     routes = {"subnetId": subnet, "fileZoneId": file_zone, "syncZoneId": sync_zone}
+    joined = {
+        "domainName": "corp.example.org", "netBiosDomainName": "CORP", "forestName": "example.org",
+        "domainGuid": "00000000-0000-0000-0000-000000000002", "domainSid": "S-1-5-21-111-222-333",
+        "azureStorageSid": "S-1-5-21-111-222-333-1001", "samAccountName": "stfilesyncprod", "accountType": "Computer",
+        "groups": {"readers": "00000000-0000-0000-0000-000000000010",
+                   "contributors": "00000000-0000-0000-0000-000000000011",
+                   "aclAdmins": "00000000-0000-0000-0000-000000000012"},
+    }
     config_file = dest / "routes.json"
-    for stage in ("default", "prepare", "restrict", "privateOnly", "public"):
+    for stage in ("default", "joined", "prepare", "restrict", "privateOnly", "public"):
         config = "using './main.bicep'\n"
         policy = baseline
         if stage == "privateOnly":
@@ -76,6 +84,9 @@ def verify_private_routes(cli, dest):
         if stage != "default":
             config_file.write_text(json.dumps(dict(routes, baseline=policy, restrictPublicAccess=stage == "restrict")))
             config += "param privateNetwork = loadJsonContent('./routes.json')\n"
+        if stage == "joined":
+            (dest / "joined.json").write_text(json.dumps(joined))
+            config += "param adDs = loadJsonContent('./joined.json')\n"
         params.write_text(config, encoding="utf-8")
         subprocess.run([cli, "snapshot", str(params), "--mode", "overwrite",
                         "--subscription-id", "00000000-0000-0000-0000-000000000001",
@@ -84,6 +95,22 @@ def verify_private_routes(cli, dest):
         assert not plan["diagnostics"], plan["diagnostics"]
         resources = plan["predictedResources"]
         account, = [r for r in resources if r["type"] == "Microsoft.Storage/storageAccounts"]
+        assignments = [r for r in resources if r["type"].lower() == "microsoft.authorization/roleassignments"]
+        if stage == "joined":
+            identity = account["properties"]["azureFilesIdentityBasedAuthentication"]
+            assert identity == {"directoryServiceOptions": "AD", "defaultSharePermission": "None",
+                                "activeDirectoryProperties": {k: v for k, v in joined.items() if k != "groups"}}
+            roles = {"readers": "aba4ae5f-2193-4029-9191-0cb91df5e314",
+                     "contributors": "0c867c2a-1d8c-454a-a3db-ab2ea1bdc8bb",
+                     "aclAdmins": "bbf004e3-0e4b-4f86-ae4f-1f8fb47b357b"}
+            assert len(assignments) == 3
+            for key, role_id in roles.items():
+                assignment, = [a for a in assignments if a["properties"]["principalId"] == joined["groups"][key]]
+                assert assignment["properties"]["principalType"] == "Group"
+                assert assignment["id"].rsplit("/providers/", 1)[0] == account["id"] + "/fileServices/default/shares/share-sync"
+                assert assignment["properties"]["roleDefinitionId"].endswith("/" + role_id)
+        else:
+            assert not assignments and "azureFilesIdentityBasedAuthentication" not in account["properties"]
         sync, = [r for r in resources if r["type"] == "Microsoft.StorageSync/storageSyncServices"]
         restricted = stage == "restrict"
         assert sync["properties"]["incomingTrafficPolicy"] == ("AllowVirtualNetworksOnly" if restricted else policy["incomingTrafficPolicy"])
@@ -132,7 +159,7 @@ def main():
         sample = json.loads((dest / "params.json").read_text(encoding="utf-8-sig"))["parameters"]
         verify(template, sample)
         verify_private_routes(cli, dest)
-    print("Compiled template, deployment sample and five networking snapshots passed. Missing access baseline rejected.")
+    print("Compiled template, deployment sample and six snapshots passed, including private AD DS share access. Missing access baseline rejected.")
 
 
 if __name__ == "__main__":

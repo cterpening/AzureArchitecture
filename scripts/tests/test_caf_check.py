@@ -80,6 +80,17 @@ class CafTests(unittest.TestCase):
         self.assertFalse(caf.scan(self.root, report, True))
 
     def test_reviewed_exception_requires_current_workload(self):
+        name = "storage/netapp-cross-region/enterprise-share"
+        source = 'resource "azurerm_netapp_volume" "primary" {}\n' + DIAGNOSTIC
+        file = self.put(f"{name}/terraform/main.tf", source)
+        entry = caf.IDENTITY_EXCEPTIONS[name]
+        self.assertEqual(caf.starter_checks(file.parent, None, entry)[1], "Reviewed exception")
+        self.assertEqual(caf.starter_checks(file.parent, None)[1], "Missing")
+        for addition in ('resource "azurerm_netapp_account" "new" {}', 'module "workload" { source = "./app" }'):
+            file.write_text(source + "\n" + addition)
+            self.assertEqual(caf.starter_checks(file.parent, None, entry)[1], "Missing")
+
+    def test_diagnostic_exception_requires_current_workload(self):
         name = "devops/azure-dashboard"
         file = self.put(f"{name}/main.tf", 'resource "azurerm_portal_dashboard" "main" {}\n' + IDENTITY)
         exceptions = json.loads(caf.EXCEPTIONS.read_text())

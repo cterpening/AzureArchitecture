@@ -17,6 +17,36 @@ type warehouseTarget = {
 @description('Existing Azure SQL database for the optional incremental sales warehouse pipeline.')
 param salesWarehouse warehouseTarget?
 
+type financeTarget = {
+  @minLength(1)
+  sourceServer: string
+  @minLength(1)
+  sourceDatabase: string
+  @minLength(1)
+  sourceUsername: string
+  @minLength(1)
+  sourcePasswordSecret: string
+  @minLength(1)
+  keyVaultUrl: string
+  @minLength(1)
+  databricksUrl: string
+  @minLength(1)
+  databricksWorkspaceId: string
+  @minLength(1)
+  databricksClusterId: string
+  @minLength(1)
+  notebookPath: string
+  @minLength(1)
+  servingServer: string
+  @minLength(1)
+  servingDatabase: string
+  @minLength(1)
+  cloudRuntime: string?
+}
+
+@description('Existing SQL source, Key Vault, Azure Databricks and Azure SQL serving database for the optional landing-zone pipeline.')
+param financeBaseline financeTarget?
+
 @secure()
 param sqlAdministratorLoginPassword string
 
@@ -109,6 +139,36 @@ resource warehousePipeline 'Microsoft.DataFactory/factories/pipelines@2018-06-01
     activities: loadJsonContent('../warehouse/activities.json')
   }
   dependsOn: [warehouseService]
+}
+
+resource financeRawWriter 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (financeBaseline != null) {
+  name: guid(rawFs.id, adf.id, 'finance-raw-writer')
+  scope: rawFs
+  properties: {
+    principalId: adf.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
+  }
+}
+
+resource financeCuratedReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (financeBaseline != null) {
+  name: guid(curatedFs.id, adf.id, 'finance-curated-reader')
+  scope: curatedFs
+  properties: {
+    principalId: adf.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
+  }
+}
+
+module financeDeployment '../finance-baseline/factory.json' = if (financeBaseline != null) {
+  name: take('${adf.name}-finance', 64)
+  params: {
+    factoryName: adf.name
+    storageName: storage.name
+    config: financeBaseline!
+  }
+  dependsOn: [rawFs, curatedFs]
 }
 
 resource synapseWorkspace 'Microsoft.Synapse/workspaces@2021-06-01' = {

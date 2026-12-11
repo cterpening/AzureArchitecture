@@ -66,7 +66,7 @@ private_network = {
 }
 ```
 
-Domain integration, share permissions, server registration, backup and the hybrid network are supplied by the target environment. [Enterprise cloud file share architecture](https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private)
+For domain-joined clients, both native templates can adopt the joined AD DS storage identity and assign reader, contributor and ACL administrator groups on this share. The client workflow checks the private route and proves read, write and denied access on the same file. The target environment supplies the domain join, server registration, hybrid network and backup. [Hybrid AD DS setup and SMB acceptance](HYBRID_ACCESS.md) · [Enterprise cloud file share architecture](https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private)
 
 ## AVM compatibility
 

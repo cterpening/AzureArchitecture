@@ -28,6 +28,10 @@ Source Systems → ADF Pipelines (Extract)
 
 [ETL vs ELT — Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl)
 
+## Finance landing-zone baseline
+
+The Terraform and Bicep starters, including their Azure Verified Modules variants, support an independent finance landing-zone pipeline. It uses a self-hosted integration runtime to extract SQL Server batches, Databricks to maintain bronze, silver and gold Delta layers, and Azure SQL to publish a daily account snapshot. [Finance deployment, permissions and workload test](finance-baseline/README.md)
+
 ## Optional sales warehouse
 
 All four implementations can add a batch pipeline to the starter's Data Factory. It loads a customer dimension and sales fact table in an Azure SQL database you supply. The report groups sales by customer and uses integer cents. Upstream extraction, Fabric capacity, OneLake and Power BI reports are separate parts of the reference architecture. [Small and medium business data warehouses](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/small-medium-data-warehouse)

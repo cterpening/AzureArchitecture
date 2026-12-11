@@ -1,0 +1,471 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "type": "string"
+    },
+    "storageName": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "cloudRuntime": "[coalesce(tryGet(parameters('config'), 'cloudRuntime'), 'AutoResolveIntegrationRuntime')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories/integrationRuntimes",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSourceRuntime', parameters('factoryName'))]",
+      "properties": {
+        "type": "SelfHosted"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceKeyVault', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureKeyVault",
+        "typeProperties": {
+          "baseUrl": "[parameters('config').keyVaultUrl]"
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "[variables('cloudRuntime')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSourceSql', parameters('factoryName'))]",
+      "properties": {
+        "type": "SqlServer",
+        "typeProperties": {
+          "server": "[parameters('config').sourceServer]",
+          "database": "[parameters('config').sourceDatabase]",
+          "authenticationType": "SQL",
+          "userName": "[parameters('config').sourceUsername]",
+          "password": {
+            "type": "AzureKeyVaultSecret",
+            "store": {
+              "type": "LinkedServiceReference",
+              "referenceName": "FinanceKeyVault"
+            },
+            "secretName": "[parameters('config').sourcePasswordSecret]"
+          },
+          "encrypt": "mandatory",
+          "trustServerCertificate": false
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "FinanceSourceRuntime"
+        },
+        "version": "2.0"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/integrationRuntimes', parameters('factoryName'), 'FinanceSourceRuntime')]",
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceKeyVault')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceLake', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureBlobFS",
+        "typeProperties": {
+          "url": "[format('https://{0}.dfs.{1}', parameters('storageName'), environment().suffixes.storage)]"
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "[variables('cloudRuntime')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceDatabricks', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureDatabricks",
+        "typeProperties": {
+          "domain": "[parameters('config').databricksUrl]",
+          "authentication": "MSI",
+          "workspaceResourceId": "[parameters('config').databricksWorkspaceId]",
+          "existingClusterId": "[parameters('config').databricksClusterId]"
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "[variables('cloudRuntime')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceServingSql', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+          "server": "[parameters('config').servingServer]",
+          "database": "[parameters('config').servingDatabase]",
+          "authenticationType": "SystemAssignedManagedIdentity",
+          "encrypt": "mandatory",
+          "trustServerCertificate": false
+        },
+        "version": "2.0",
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "[variables('cloudRuntime')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSource', parameters('factoryName'))]",
+      "properties": {
+        "type": "SqlServerTable",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceSourceSql"
+        },
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "FinanceExport"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceSourceSql')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceLanding', parameters('factoryName'))]",
+      "properties": {
+        "type": "Parquet",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceLake"
+        },
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobFSLocation",
+            "fileSystem": "raw",
+            "folderPath": {
+              "value": "@concat('finance/landing/',dataset().runId)",
+              "type": "Expression"
+            },
+            "fileName": "batch.parquet"
+          },
+          "compressionCodec": "snappy"
+        },
+        "parameters": {
+          "runId": {
+            "type": "String"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceLake')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceExport', parameters('factoryName'))]",
+      "properties": {
+        "type": "Parquet",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceLake"
+        },
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobFSLocation",
+            "fileSystem": "curated",
+            "folderPath": {
+              "value": "@concat('finance/export/',dataset().runId)",
+              "type": "Expression"
+            }
+          },
+          "compressionCodec": "snappy"
+        },
+        "parameters": {
+          "runId": {
+            "type": "String"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceLake')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceStage', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureSqlTable",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceServingSql"
+        },
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "FinanceGoldStage"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceServingSql')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceLandingZoneBaseline', parameters('factoryName'))]",
+      "properties": {
+        "concurrency": 1,
+        "parameters": {
+          "batchDate": {
+            "type": "String"
+          }
+        },
+        "activities": [
+          {
+            "name": "ExtractClosedBatch",
+            "type": "Copy",
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "inputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceSource"
+              }
+            ],
+            "outputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceLanding",
+                "parameters": {
+                  "runId": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ],
+            "typeProperties": {
+              "source": {
+                "type": "SqlSource",
+                "sqlReaderStoredProcedureName": "dbo.ReadFinanceBatch",
+                "storedProcedureParameters": {
+                  "BatchDate": {
+                    "type": "String",
+                    "value": {
+                      "value": "@pipeline().parameters.batchDate",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              },
+              "sink": {
+                "type": "ParquetSink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                },
+                "formatSettings": {
+                  "type": "ParquetWriteSettings"
+                }
+              },
+              "enableStaging": false
+            }
+          },
+          {
+            "name": "BuildDeltaLayers",
+            "type": "DatabricksNotebook",
+            "dependsOn": [
+              {
+                "activity": "ExtractClosedBatch",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "linkedServiceName": {
+              "type": "LinkedServiceReference",
+              "referenceName": "FinanceDatabricks"
+            },
+            "typeProperties": {
+              "notebookPath": "[parameters('config').notebookPath]",
+              "baseParameters": {
+                "batch_date": {
+                  "value": "@pipeline().parameters.batchDate",
+                  "type": "Expression"
+                },
+                "run_id": {
+                  "value": "@pipeline().RunId",
+                  "type": "Expression"
+                },
+                "lake_host": "[format('{0}.dfs.{1}', parameters('storageName'), environment().suffixes.storage)]",
+                "source_rows": {
+                  "value": "@string(activity('ExtractClosedBatch').output.rowsRead)",
+                  "type": "Expression"
+                }
+              }
+            }
+          },
+          {
+            "name": "StageGold",
+            "type": "Copy",
+            "dependsOn": [
+              {
+                "activity": "BuildDeltaLayers",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "inputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceExport",
+                "parameters": {
+                  "runId": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceStage"
+              }
+            ],
+            "typeProperties": {
+              "source": {
+                "type": "ParquetSource",
+                "storeSettings": {
+                  "type": "AzureBlobFSReadSettings",
+                  "recursive": false,
+                  "wildcardFileName": "*.parquet"
+                },
+                "formatSettings": {
+                  "type": "ParquetReadSettings"
+                }
+              },
+              "sink": {
+                "type": "AzureSqlSink",
+                "writeBehavior": "upsert",
+                "upsertSettings": {
+                  "useTempDB": true,
+                  "keys": [
+                    "RunId",
+                    "AccountId"
+                  ]
+                }
+              },
+              "enableStaging": false
+            }
+          },
+          {
+            "name": "PublishValidatedSnapshot",
+            "type": "SqlServerStoredProcedure",
+            "dependsOn": [
+              {
+                "activity": "StageGold",
+                "dependencyConditions": [
+                  "Succeeded"
+                ]
+              }
+            ],
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "linkedServiceName": {
+              "type": "LinkedServiceReference",
+              "referenceName": "FinanceServingSql"
+            },
+            "typeProperties": {
+              "storedProcedureName": "dbo.PublishFinanceBatch",
+              "storedProcedureParameters": {
+                "RunId": {
+                  "type": "String",
+                  "value": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  }
+                },
+                "BatchDate": {
+                  "type": "String",
+                  "value": {
+                    "value": "@pipeline().parameters.batchDate",
+                    "type": "Expression"
+                  }
+                },
+                "RawCount": {
+                  "type": "Int64",
+                  "value": {
+                    "value": "@activity('BuildDeltaLayers').output.runOutput.raw_count",
+                    "type": "Expression"
+                  }
+                },
+                "SilverCount": {
+                  "type": "Int64",
+                  "value": {
+                    "value": "@activity('BuildDeltaLayers').output.runOutput.silver_count",
+                    "type": "Expression"
+                  }
+                },
+                "GoldCount": {
+                  "type": "Int64",
+                  "value": {
+                    "value": "@activity('BuildDeltaLayers').output.runOutput.gold_count",
+                    "type": "Expression"
+                  }
+                },
+                "TotalCents": {
+                  "type": "String",
+                  "value": {
+                    "value": "@activity('BuildDeltaLayers').output.runOutput.total_cents",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceSource')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceLanding')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceExport')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceStage')]",
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceDatabricks')]"
+      ]
+    }
+  ]
+}

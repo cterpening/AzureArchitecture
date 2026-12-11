@@ -1,0 +1,14 @@
+{
+  "sourceServer": "ledger.internal.example",
+  "sourceDatabase": "Finance",
+  "sourceUsername": "finance_ingest",
+  "sourcePasswordSecret": "finance-source-password",
+  "keyVaultUrl": "https://finance-kv.vault.azure.net/",
+  "databricksUrl": "https://adb-987654321.4.azuredatabricks.net",
+  "databricksWorkspaceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-analytics/providers/Microsoft.Databricks/workspaces/finance",
+  "databricksClusterId": "1234-567890-example",
+  "notebookPath": "/Shared/finance/finance",
+  "servingServer": "finance.database.windows.net",
+  "servingDatabase": "Reporting",
+  "cloudRuntime": "FinanceManagedIR"
+}

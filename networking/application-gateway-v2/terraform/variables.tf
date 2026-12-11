@@ -33,3 +33,13 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "inspected_backend_ssh_public_key" {
+  description = "An RSA SSH public key enables the Azure Firewall path and its private HTTP backend VM."
+  type        = string
+  default     = null
+  validation {
+    condition     = var.inspected_backend_ssh_public_key == null || can(regex("^ssh-rsa [A-Za-z0-9+/=]+( |$)", var.inspected_backend_ssh_public_key))
+    error_message = "Supply an RSA SSH public key for the backend VM."
+  }
+}
