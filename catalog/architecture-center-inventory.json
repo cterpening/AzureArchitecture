@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 146,
+      "catalog_mapped": 148,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 60
+      "planned": 58
     },
     "catalog_status": {
       "custom": 152,
@@ -3819,19 +3819,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "devops-cicd-pipeline-azure-devops"
+      ],
       "id": "aac-d5235541-bce4-2057-81c0-0557fe8a196a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/manage-microsoft-365-tenant-configuration-microsoft365dsc-devops",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Microsoft365DSC tenant-configuration pipeline was located.",
-        "next_step": "Select one Microsoft365DSC resource, test the exported configuration diff with a sanitized fixture, and exercise staging promotion and rollback in an approved test tenant."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "devops/cicd-pipeline-azure-devops"
+        ],
+        "assessment": "Azure Pipelines stages a Microsoft365DSC Teams messaging-policy change, checks the expected baseline, and can restore the prior configuration. Hosted approvals, certificate access and actual Microsoft Teams tenant policies require an authorized tenant.",
+        "verified_implementation": {
+          "catalog_id": "devops-cicd-pipeline-azure-devops",
+          "terraform": [
+            "devops/cicd-pipeline-azure-devops/terraform/m365-dsc.tf",
+            "devops/cicd-pipeline-azure-devops/examples/m365-teams/azure-pipelines.yml"
+          ],
+          "bicep": [
+            "devops/cicd-pipeline-azure-devops/bicep/m365-dsc.bicep",
+            "devops/cicd-pipeline-azure-devops/examples/m365-teams/PolicyConfiguration.ps1"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d88128b0542f581e8b000fe33785fc5f11bc272c",
+          "terraform_test": "devops/cicd-pipeline-azure-devops/terraform/tests/apiops.tftest.hcl",
+          "bicep_test": "devops/cicd-pipeline-azure-devops/examples/m365-teams/check_profile.py",
+          "local_checks": "Windows PowerShell compiled both policy revisions to MOF with the pinned Microsoft365DSC resource. Distinct staging and production fixtures exercised forward promotion, idempotent replay, rejection of unexpected drift and rollback. Native and AVM Terraform plans and four Bicep profiles passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/file-storage/enterprise-file-shares-disaster-recovery",
@@ -11502,26 +11525,47 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "integration-serverless-api"
+      ],
       "id": "aac-deb63a89-d36a-73a5-65d3-4da5b8032cf9",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/security/secure-single-page-application-authorization",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "integration/serverless-api"
         ],
-        "assessment": "The API gateway and CORS policy do not implement the SPA authorization flow, token handling and backend-for-frontend behavior.",
+        "assessment": "A same-origin API Management backend for a browser SPA performs the authorization-code exchange with PKCE, seals the delegated token in an encrypted HttpOnly cookie, and forwards authenticated requests to a protected API. Entra consent, managed APIM policy execution, Key Vault access and the real protected backend need live verification.",
         "upstream_example": {
           "url": "https://github.com/Azure/no-token-in-the-browser-pattern/blob/abb0169fa23a02755c3cb1cc1f0efa037fd0bd34/src/api/proxy/all-operations.xml",
           "scope": "API Management proxy policy for the server-side access-token pattern.",
           "reviewed_on": "2026-12-09"
         },
-        "next_step": "Implement the server-side token exchange and protected proxy. Verify login, cookie properties, expiry and logout without exposing access tokens to browser JavaScript."
+        "verified_implementation": {
+          "catalog_id": "integration-serverless-api",
+          "terraform": [
+            "integration/serverless-api/terraform/spa-bff.tf",
+            "integration/serverless-api/bff/policies/callback.xml"
+          ],
+          "bicep": [
+            "integration/serverless-api/bicep/spa-bff.bicep",
+            "integration/serverless-api/bff/openapi.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "24f014a40dbbe664ee113fa09772384766b4faa2",
+          "terraform_test": "integration/serverless-api/terraform/tests/monitoring-contract.tftest.hcl",
+          "bicep_test": "integration/serverless-api/bff/tests/test_templates.py",
+          "local_checks": "Chromium used the compiled policy expressions over HTTPS for login, delegated profile access, logout and expiration. An independent decoder checked the encrypted HttpOnly session. Native and AVM Terraform and Bicep profiles covered the API and its access configuration.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/web-apps-get-started",
