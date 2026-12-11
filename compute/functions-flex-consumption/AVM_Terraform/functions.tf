@@ -64,7 +64,7 @@ module "function_main" {
     AzureWebJobsStorage__accountName = azurerm_storage_account.main.name
     }, var.sci_storage_account_name == null ? {} : {
     SCI_STORAGE_BLOB_ENDPOINT = azurerm_storage_account.sci[0].primary_blob_endpoint
-  })
+  }, local.content_settings)
   application_insights_connection_string = one(azurerm_application_insights.main[*].connection_string)
   site_config = {
 
@@ -79,8 +79,8 @@ module "function_main" {
   parent_id                                = azurerm_resource_group.main.id
   service_plan_resource_id                 = module.plan_flex.resource_id
   function_app_uses_fc1                    = true
-  fc1_runtime_name                         = "dotnet-isolated"
-  fc1_runtime_version                      = var.dotnet_version
+  fc1_runtime_name                         = var.content_foundry_account == null ? "dotnet-isolated" : "python"
+  fc1_runtime_version                      = var.content_foundry_account == null ? var.dotnet_version : "3.12"
   enable_telemetry                         = var.enable_avm_telemetry
 }
 

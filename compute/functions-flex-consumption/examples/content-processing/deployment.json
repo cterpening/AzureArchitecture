@@ -1,0 +1,201 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "type": "string"
+    },
+    "storageName": {
+      "type": "string"
+    },
+    "workerPrincipalId": {
+      "type": "string"
+    },
+    "foundryName": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "cosmos": "[concat(parameters('storageName'), '-cu')]",
+    "topic": "[concat(parameters('storageName'), '-content')]",
+    "queueSender": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'c6a89b2d-59bc-44d0-9896-0f6e12d7b80a')]",
+    "queueContributor": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '974c5e8b-45b9-4653-ba55-5f855dd0fb88')]",
+    "aiUser": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'a97b65f3-24c7-4388-baec-2e87135dc908')]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/default/content-input', parameters('storageName'))]",
+      "properties": {
+        "publicAccess": "None"
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/queueServices/queues",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/default/content-events', parameters('storageName'))]",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts",
+      "apiVersion": "2024-05-15",
+      "name": "[variables('cosmos')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "kind": "GlobalDocumentDB",
+      "properties": {
+        "databaseAccountOfferType": "Standard",
+        "disableLocalAuth": true,
+        "consistencyPolicy": {
+          "defaultConsistencyLevel": "Session"
+        },
+        "capabilities": [
+          {
+            "name": "EnableServerless"
+          }
+        ],
+        "locations": [
+          {
+            "locationName": "[parameters('location')]",
+            "failoverPriority": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
+      "apiVersion": "2024-05-15",
+      "name": "[concat(variables('cosmos'), '/content')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmos'))]"
+      ],
+      "properties": {
+        "resource": {
+          "id": "content"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers",
+      "apiVersion": "2024-05-15",
+      "name": "[concat(variables('cosmos'), '/content/catalog')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases', variables('cosmos'), 'content')]"
+      ],
+      "properties": {
+        "resource": {
+          "id": "catalog",
+          "partitionKey": {
+            "paths": [
+              "/id"
+            ],
+            "kind": "Hash",
+            "version": 2
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments",
+      "apiVersion": "2024-05-15",
+      "name": "[format('{0}/{1}', variables('cosmos'), guid(variables('cosmos'), parameters('workerPrincipalId'), 'catalog-write'))]",
+      "dependsOn": [
+        "[resourceId('Microsoft.DocumentDB/databaseAccounts/sqlDatabases/containers', variables('cosmos'), 'content', 'catalog')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[concat(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmos')), '/sqlRoleDefinitions/00000000-0000-0000-0000-000000000002')]",
+        "principalId": "[parameters('workerPrincipalId')]",
+        "scope": "[concat(resourceId('Microsoft.DocumentDB/databaseAccounts', variables('cosmos')), '/dbs/content/colls/catalog')]"
+      }
+    },
+    {
+      "type": "Microsoft.EventGrid/systemTopics",
+      "apiVersion": "2022-06-15",
+      "name": "[variables('topic')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "source": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+        "topicType": "Microsoft.Storage.StorageAccounts"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts', parameters('storageName')), parameters('workerPrincipalId'), variables('queueContributor'))]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+      "properties": {
+        "roleDefinitionId": "[variables('queueContributor')]",
+        "principalId": "[parameters('workerPrincipalId')]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.CognitiveServices/accounts', parameters('foundryName')), parameters('workerPrincipalId'), variables('aiUser'))]",
+      "scope": "[resourceId('Microsoft.CognitiveServices/accounts', parameters('foundryName'))]",
+      "properties": {
+        "roleDefinitionId": "[variables('aiUser')]",
+        "principalId": "[parameters('workerPrincipalId')]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts/queueServices/queues', parameters('storageName'), 'default', 'content-events'), resourceId('Microsoft.EventGrid/systemTopics', variables('topic')), variables('queueSender'))]",
+      "scope": "[resourceId('Microsoft.Storage/storageAccounts/queueServices/queues', parameters('storageName'), 'default', 'content-events')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.EventGrid/systemTopics', variables('topic'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts/queueServices/queues', parameters('storageName'), 'default', 'content-events')]"
+      ],
+      "properties": {
+        "roleDefinitionId": "[variables('queueSender')]",
+        "principalId": "[reference(resourceId('Microsoft.EventGrid/systemTopics', variables('topic')), '2022-06-15', 'Full').identity.principalId]",
+        "principalType": "ServicePrincipal"
+      }
+    },
+    {
+      "type": "Microsoft.EventGrid/systemTopics/eventSubscriptions",
+      "apiVersion": "2022-06-15",
+      "name": "[concat(variables('topic'), '/uploaded')]",
+      "dependsOn": [
+        "[extensionResourceId(resourceId('Microsoft.Storage/storageAccounts/queueServices/queues', parameters('storageName'), 'default', 'content-events'), 'Microsoft.Authorization/roleAssignments', guid(resourceId('Microsoft.Storage/storageAccounts/queueServices/queues', parameters('storageName'), 'default', 'content-events'), resourceId('Microsoft.EventGrid/systemTopics', variables('topic')), variables('queueSender')))]"
+      ],
+      "properties": {
+        "deliveryWithResourceIdentity": {
+          "identity": {
+            "type": "SystemAssigned"
+          },
+          "destination": {
+            "endpointType": "StorageQueue",
+            "properties": {
+              "resourceId": "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageName'))]",
+              "queueName": "content-events"
+            }
+          }
+        },
+        "eventDeliverySchema": "EventGridSchema",
+        "filter": {
+          "includedEventTypes": [
+            "Microsoft.Storage.BlobCreated"
+          ],
+          "subjectBeginsWith": "/blobServices/default/containers/content-input/blobs/",
+          "isSubjectCaseSensitive": true
+        },
+        "retryPolicy": {
+          "maxDeliveryAttempts": 30,
+          "eventTimeToLiveInMinutes": 1440
+        }
+      }
+    }
+  ]
+}
