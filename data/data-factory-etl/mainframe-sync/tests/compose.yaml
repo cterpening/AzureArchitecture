@@ -1,0 +1,21 @@
+services:
+  store:
+    image: jonathanpotts/babelfishpg@sha256:a2c5e6381b2984c251d25ac22171d095e95e5156e45770dd6c0da10384c7712b
+    command: ["-u", "replica", "-p", "${FIXTURE_PASSWORD:?Set a disposable test password}"]
+    healthcheck:
+      test: ["CMD-SHELL", "test \"$$(cat /proc/1/comm)\" = postgres && bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 3s
+      timeout: 2s
+      retries: 50
+  proof:
+    build:
+      context: ..
+      dockerfile: tests/Dockerfile
+    environment:
+      FIXTURE_PASSWORD: "${FIXTURE_PASSWORD}"
+    depends_on:
+      store:
+        condition: service_healthy
+networks:
+  default:
+    internal: true

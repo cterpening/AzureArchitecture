@@ -1,0 +1,185 @@
+[
+  {
+    "name": "ReadCheckpoint",
+    "type": "Lookup",
+    "typeProperties": {
+      "source": {
+        "type": "AzureSqlSource",
+        "sqlReaderQuery": "SELECT watermark AS low_mark FROM dbo.MfControl WHERE stream_name='CUSTOMER'"
+      },
+      "dataset": {
+        "referenceName": "MainframeStage",
+        "type": "DatasetReference"
+      },
+      "firstRowOnly": true
+    }
+  },
+  {
+    "name": "CaptureSource",
+    "type": "Lookup",
+    "dependsOn": [
+      {
+        "activity": "ReadCheckpoint",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "typeProperties": {
+      "source": {
+        "type": "Db2Source",
+        "query": "SELECT COALESCE(MAX(CHANGE_ID),0) AS HIGH_MARK FROM MF.CUSTOMER_CHANGES"
+      },
+      "dataset": {
+        "referenceName": "MainframeJournal",
+        "type": "DatasetReference"
+      },
+      "firstRowOnly": true
+    }
+  },
+  {
+    "name": "CopyWindow",
+    "type": "Copy",
+    "dependsOn": [
+      {
+        "activity": "CaptureSource",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "policy": {
+      "retry": 2,
+      "retryIntervalInSeconds": 30
+    },
+    "inputs": [
+      {
+        "referenceName": "MainframeJournal",
+        "type": "DatasetReference"
+      }
+    ],
+    "outputs": [
+      {
+        "referenceName": "MainframeStage",
+        "type": "DatasetReference"
+      }
+    ],
+    "typeProperties": {
+      "source": {
+        "type": "Db2Source",
+        "query": {
+          "type": "Expression",
+          "value": "@concat('SELECT CHANGE_ID, OP, CUSTOMER_ID, CREDIT_CENTS FROM MF.CUSTOMER_CHANGES WHERE CHANGE_ID > ',string(activity('ReadCheckpoint').output.firstRow.low_mark),' AND CHANGE_ID <= ',string(activity('CaptureSource').output.firstRow.HIGH_MARK),' ORDER BY CHANGE_ID')"
+        },
+        "additionalColumns": [
+          {
+            "name": "RUN_ID",
+            "value": {
+              "type": "Expression",
+              "value": "@pipeline().RunId"
+            }
+          }
+        ]
+      },
+      "sink": {
+        "type": "AzureSqlSink",
+        "writeBehavior": "insert",
+        "preCopyScript": {
+          "type": "Expression",
+          "value": "@concat('DELETE FROM dbo.MfStage WHERE RUN_ID = ''',pipeline().RunId,'''')"
+        }
+      },
+      "translator": {
+        "type": "TabularTranslator",
+        "mappings": [
+          {
+            "source": {
+              "name": "CHANGE_ID"
+            },
+            "sink": {
+              "name": "CHANGE_ID"
+            }
+          },
+          {
+            "source": {
+              "name": "OP"
+            },
+            "sink": {
+              "name": "OP"
+            }
+          },
+          {
+            "source": {
+              "name": "CUSTOMER_ID"
+            },
+            "sink": {
+              "name": "CUSTOMER_ID"
+            }
+          },
+          {
+            "source": {
+              "name": "CREDIT_CENTS"
+            },
+            "sink": {
+              "name": "CREDIT_CENTS"
+            }
+          },
+          {
+            "source": {
+              "name": "RUN_ID"
+            },
+            "sink": {
+              "name": "RUN_ID"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "ApplyWindow",
+    "type": "SqlServerStoredProcedure",
+    "dependsOn": [
+      {
+        "activity": "CopyWindow",
+        "dependencyConditions": [
+          "Succeeded"
+        ]
+      }
+    ],
+    "policy": {
+      "retry": 2,
+      "retryIntervalInSeconds": 30
+    },
+    "linkedServiceName": {
+      "type": "LinkedServiceReference",
+      "referenceName": "MainframeSql"
+    },
+    "typeProperties": {
+      "storedProcedureName": "dbo.MfApply",
+      "storedProcedureParameters": {
+        "run_id": {
+          "type": "String",
+          "value": {
+            "type": "Expression",
+            "value": "@pipeline().RunId"
+          }
+        },
+        "low": {
+          "type": "Int64",
+          "value": {
+            "type": "Expression",
+            "value": "@activity('ReadCheckpoint').output.firstRow.low_mark"
+          }
+        },
+        "high": {
+          "type": "Int64",
+          "value": {
+            "type": "Expression",
+            "value": "@activity('CaptureSource').output.firstRow.HIGH_MARK"
+          }
+        }
+      }
+    }
+  }
+]
