@@ -32,3 +32,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py storage/azure-storage-account-secure/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/storage/storage-account 0.33.4](https://github.com/Azure/bicep-registry-modules/tree/avm/res/storage/storage-account/0.33.4/avm/res/storage/storage-account). The storage-account variant disables cross-tenant object replication and retains local user support unless the original account sets either property explicitly.
+
+## Forensic evidence collection
+
+The optional custody container stores signed, linked handoff receipts alongside a supplied disk image. An independent reader can verify the original image digest and the last approved receipt. [Deploy and test the custody profile](custody/README.md)
