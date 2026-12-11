@@ -27,7 +27,7 @@ The two Cosmos DB Synapse Link starters now preserve their partition keys on Azu
 
 Five activity log alerts across Monitor Alerts, Service Health and Azure Advisor now explicitly retain their global location. Existing installations still need a refreshed plan and a notification delivery check. [Alert migration evidence](catalog/terraform-provider-review.md#december-11-activity-log-alert-migrations)
 
-The four-provider comparison validates **282 of 286 configurations**. **280 pass their mock suites** (721 cases), including five AKS starters that verify the kubelet's registry role. The remaining compatibility exceptions are HPC Cache, MariaDB, Lab Services, Azure Orbital and Grafana Essential. The template has no mock suite. Existing resources still need the state and service checks listed per migration, especially vault soft delete and dashboard adoption. [Provider results and adoption](catalog/terraform-provider-review.md#december-11-remaining-native-migrations) · [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
+The four-provider comparison validates **285 of 289 configurations**. **283 pass their mock suites** (732 cases), including five AKS starters that verify the kubelet's registry role. The remaining compatibility exceptions are HPC Cache, MariaDB, Lab Services, Azure Orbital and Grafana Essential. The template has no mock suite. Existing resources still need the state and service checks listed per migration, especially vault soft delete and dashboard adoption. [Provider results and adoption](catalog/terraform-provider-review.md#december-11-remaining-native-migrations) · [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 
