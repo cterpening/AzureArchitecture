@@ -193,3 +193,29 @@ output oidcIssuerUrl string = aksCluster.properties.oidcIssuerProfile.issuerURL
 output workloadIdentityClientId string = workloadIdentity.properties.clientId
 output keyVaultUri string = keyVault.properties.vaultUri
 output logAnalyticsId string = logAnalytics.id
+
+@description('Optional Premium Service Bus namespace and existing Azure SQL Managed Instance endpoint for bounded transfer jobs.')
+param transactionBatch {
+  namespaceName: string
+  sqlHost: string
+  database: string
+}?
+
+module batch '../bicep/transaction-batch.bicep' = if (transactionBatch != null) {
+  name: 'jms-batch-worker'
+  params: {
+    location: location
+    prefix: prefix
+    tags: tags
+    brokerName: transactionBatch!.namespaceName
+    issuer: aksCluster.properties.oidcIssuerProfile.issuerURL
+  }
+}
+output transactionBatchContract object = transactionBatch != null ? {
+  brokerHost: '${transactionBatch!.namespaceName}.servicebus.windows.net'
+  queue: 'transfers'
+  clientId: batch!.outputs.clientId
+  principalId: batch!.outputs.principalId
+  sqlHost: transactionBatch!.sqlHost
+  database: transactionBatch!.database
+} : {}
