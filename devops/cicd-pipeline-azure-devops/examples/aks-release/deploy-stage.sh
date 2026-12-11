@@ -16,4 +16,9 @@ kubeconfig="$temporary/config"
 trap 'rm -f "$kubeconfig"; rmdir "$temporary"' EXIT
 az aks get-credentials --resource-group "$CLUSTER_GROUP" --name "$CLUSTER" --file "$kubeconfig" --overwrite-existing --format exec
 kubelogin convert-kubeconfig -l azurecli --kubeconfig "$kubeconfig"
-python3 "$root/release.py" --kubeconfig "$kubeconfig" --namespace "$NAMESPACE" --image "$registry/release-app@$digest" --revision "$revision"
+release_args=(--kubeconfig "$kubeconfig" --namespace "$NAMESPACE" --image "$registry/release-app@$digest" --revision "$revision")
+case "${DEPLOYMENT_ENGINE:-manifests}" in
+  manifests) python3 "$root/release.py" "${release_args[@]}" ;;
+  helm) python3 "$root/helm_release.py" deploy --artifacts "$PIPELINE_WORKSPACE/release" "${release_args[@]}" ;;
+  *) echo "Unsupported deployment engine" >&2; exit 2 ;;
+esac

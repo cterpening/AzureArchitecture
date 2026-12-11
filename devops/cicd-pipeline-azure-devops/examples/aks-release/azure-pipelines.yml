@@ -6,6 +6,10 @@ pr:
   branches: {include: [main]}
 
 parameters:
+  - name: deploymentEngine
+    type: string
+    default: manifests
+    values: [manifests, helm]
   - name: buildConnection
     type: string
     default: acr-build
@@ -28,6 +32,15 @@ stages:
       - job: Package
         steps:
           - checkout: self
+          - ${{ if eq(parameters.deploymentEngine, 'helm') }}:
+              - task: HelmInstaller@1
+                inputs: {helmVersionToInstall: '3.18.6'}
+              - bash: |
+                  set -euo pipefail
+                  root="$BUILD_SOURCESDIRECTORY/devops/cicd-pipeline-azure-devops/examples/aks-release"
+                  python3 "$root/helm_release.py" package --artifacts "$BUILD_ARTIFACTSTAGINGDIRECTORY/release" \
+                    --version "0.1.$BUILD_BUILDID" --revision "$BUILD_SOURCEVERSION"
+                displayName: Lint and package the versioned service chart
           - bash: |
               set -euo pipefail
               app="$BUILD_SOURCESDIRECTORY/devops/cicd-pipeline-azure-devops/examples/aks-release/app"
@@ -51,7 +64,17 @@ stages:
                 az acr repository show --name "$STAGE_REGISTRY" --image "release-app:$BUILD_BUILDID" --query digest -o tsv > "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/digest"
                 grep -Eq '^sha256:[0-9a-f]{64}$' "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/digest"
                 printf '%s\n' "$BUILD_SOURCEVERSION" > "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/revision"
+                if [[ "$DEPLOYMENT_ENGINE" == helm ]]; then
+                  export HELM_REGISTRY_CONFIG
+                  HELM_REGISTRY_CONFIG=$(mktemp "$AGENT_TEMPDIRECTORY/helm-registry.XXXXXX")
+                  trap 'rm -f "$HELM_REGISTRY_CONFIG"' EXIT
+                  printf '{"auths":{}}\n' > "$HELM_REGISTRY_CONFIG"
+                  az acr login -n "$STAGE_REGISTRY" --expose-token --query accessToken -o tsv |
+                    helm registry login "$host" --username 00000000-0000-0000-0000-000000000000 --password-stdin
+                  helm push "$BUILD_ARTIFACTSTAGINGDIRECTORY/release/release-chart.tgz" "oci://$host/charts"
+                fi
             env:
+              DEPLOYMENT_ENGINE: ${{ parameters.deploymentEngine }}
               STAGE_REGISTRY: $(stagingRegistry)
           - publish: $(Build.ArtifactStagingDirectory)/release
             artifact: release
@@ -60,6 +83,7 @@ stages:
   - template: deploy-stage.yml
     parameters:
       stage: Staging
+      deploymentEngine: ${{ parameters.deploymentEngine }}
       dependsOn: Build
       connection: ${{ parameters.stagingConnection }}
       environment: aks-staging
@@ -71,6 +95,7 @@ stages:
   - template: deploy-stage.yml
     parameters:
       stage: Production
+      deploymentEngine: ${{ parameters.deploymentEngine }}
       dependsOn: Staging
       connection: ${{ parameters.productionConnection }}
       environment: aks-production

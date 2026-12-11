@@ -1,4 +1,5 @@
 parameters:
+  - {name: deploymentEngine, type: string, default: manifests, values: [manifests, helm]}
   - {name: stage, type: string}
   - {name: dependsOn, type: string}
   - {name: connection, type: string}
@@ -23,6 +24,9 @@ stages:
                 - checkout: self
                 - download: current
                   artifact: release
+                - ${{ if eq(parameters.deploymentEngine, 'helm') }}:
+                    - task: HelmInstaller@1
+                      inputs: {helmVersionToInstall: '3.18.6'}
                 - task: AzureCLI@2
                   displayName: Deploy and verify immutable release
                   inputs:
@@ -31,6 +35,7 @@ stages:
                     scriptLocation: scriptPath
                     scriptPath: $(Build.SourcesDirectory)/devops/cicd-pipeline-azure-devops/examples/aks-release/deploy-stage.sh
                   env:
+                    DEPLOYMENT_ENGINE: ${{ parameters.deploymentEngine }}
                     RELEASE_STAGE: ${{ parameters.stage }}
                     STAGING_REGISTRY_ID: $(stagingRegistryId)
                     TARGET_REGISTRY: ${{ parameters.registry }}

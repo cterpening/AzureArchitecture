@@ -4,6 +4,14 @@ The pipeline builds one Linux image per CI run, checks the packaged release mark
 
 The application uses an unprivileged web server, a ClusterIP service and a readiness probe. `release.py` records the last healthy image and release as Deployment annotations. A failed rollout or a mismatched HTTP release marker makes the job fail. If there was a healthy release, the script restores its digest and checks its response. On a failed initial installation, it removes the Deployment it just created. Azure Pipelines runs the same release script as the local test.
 
+## Helm delivery
+
+Choose `helm` for the pipeline's `deploymentEngine` parameter to run the microservice release using Helm 3.18.6. The default `manifests` setting retains the existing release process. The Helm path packages one chart per build, sets its app version to the commit and publishes its versioned OCI package to the staging ACR under `charts/release-app`. Both environments deploy the identical archive from the current build's pipeline artifact after verifying its SHA-256 and app version. Production uses the imported image digest in its own registry. [Microservices CI/CD with Azure DevOps and Helm](https://learn.microsoft.com/azure/architecture/microservices/ci-cd-kubernetes)
+
+The namespace-scoped Helm release `release-app-helm` has its own Deployment, Service and release history. A post-install and post-upgrade Job reads the actual response through the Service and checks the expected commit. If readiness or the HTTP gate fails, the atomic upgrade restores the previous release. A failed initial install removes the new Deployment and Service. The chart selector includes the release name, so a separately named preview can run alongside the stable release. Existing manifest deployments use `release-app`. Choose the intended Service when connecting callers.
+
+The build connection needs push access for both the application and chart repositories. In each target namespace, give the Helm deploy connection permission to manage Deployments, Services, Jobs and Helm release Secrets and observe Pods and rollouts. The chart and test Job use no application credentials. Configure environment approvals and exclusive locks in Azure DevOps before promoting to production. Build and deploy use the same Helm version.
+
 ## Configure Azure DevOps
 
 1. Create a pipeline using `azure-pipelines.yml` at its current path. For Azure Repos, configure PR build validation on the protected `main` branch. For GitHub, the YAML includes a PR trigger. PR builds test the image locally. Push and deployment steps run on merged `main` builds.
@@ -30,7 +38,10 @@ Use Docker, kind, kubectl and Python. The following commands create a disposable
 ```sh
 kind create cluster --name aks-release-proof --kubeconfig /tmp/aks-release-proof.yaml
 python tests/verify_release.py --cluster aks-release-proof --kubeconfig /tmp/aks-release-proof.yaml
+python tests/verify_release.py --cluster aks-release-proof --kubeconfig /tmp/aks-release-proof.yaml --helm helm
 kind delete cluster --name aks-release-proof --kubeconfig /tmp/aks-release-proof.yaml
 ```
+
+The Helm exercise also publishes and pulls the chart in an actual OCI registry, compares the downloaded chart SHA-256, deploys both versions to two namespaces and tests an altered archive checksum. A second failed upgrade serves the wrong revision despite passing readiness. The post-upgrade Job detects the mismatch and Helm rolls back. The same mismatch during a first installation exercises atomic cleanup.
 
 The test builds each release once, pushes it to an isolated OCI registry, copies it to a second registry with digest preservation and compares the manifest digests. It primes each kind node from the appropriate registry on the private Docker network. Two versions are deployed to two namespaces. A third image omits the readiness file. The test checks the Kubernetes 404 readiness event, the failed staging command, the restored digest and the live response in both namespaces. This exercises the release logic without Azure credentials. Azure DevOps orchestration, Entra federation, ACR import and AKS access require a connected run.

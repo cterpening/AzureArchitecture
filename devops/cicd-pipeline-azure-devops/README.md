@@ -4,7 +4,7 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Summary
 
-The [AKS release pipeline](examples/aks-release/README.md) pushes a digest-pinned image through staging and production registries and verifies the running workload. Its local kind test exercises rollback after a failed readiness probe.
+The [AKS release pipeline](examples/aks-release/README.md) promotes an immutable image through staging and production. Choose its Helm delivery mode to publish a versioned OCI chart, verify the live service response and roll back failed upgrades.
 
 This implementation provides a foundational CI/CD pipeline architecture using Azure DevOps for .NET applications. It demonstrates best practices for continuous integration and continuous deployment, including automated builds, testing, infrastructure provisioning, and application deployment to Azure App Service.
 
