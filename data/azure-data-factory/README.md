@@ -8,6 +8,8 @@ Pattern #186 — Serverless data integration and ETL/ELT pipelines with Azure Da
 
 Azure Data Factory provides cloud-scale data movement, transformation, and orchestration. System-assigned identity enables secure access to data stores.
 
+The optional private finance profile runs a closed SQL batch through a self-hosted integration runtime and lands it in ADLS Gen2. It deploys five private endpoints, private DNS and an Entra-only SQL source. [Configure and verify private ingestion](hardened/README.md)
+
 ## Resources Deployed
 
 | Resource | Type | Purpose |

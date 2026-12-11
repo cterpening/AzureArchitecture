@@ -1,0 +1,27 @@
+services:
+  source:
+    image: jonathanpotts/babelfishpg@sha256:a2c5e6381b2984c251d25ac22171d095e95e5156e45770dd6c0da10384c7712b
+    command: ["-u", "sourcefixture", "-p", "${PRIVATE_TEST_PASSWORD:?set a disposable test password}"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  storage:
+    image: mcr.microsoft.com/azure-storage/azurite@sha256:647c63a91102a9d8e8000aab803436e1fc85fbb285e7ce830a82ee5d6661cf37
+    command: ["azurite-blob", "--blobHost", "0.0.0.0", "--skipApiVersionCheck", "--disableProductStyleUrl"]
+    environment:
+      AZURITE_ACCOUNTS: "finance:${PRIVATE_TEST_STORAGE_KEY:?set a disposable emulator key}"
+  copy:
+    build: .
+    environment: [PRIVATE_TEST_PASSWORD, PRIVATE_TEST_STORAGE_KEY]
+    volumes:
+      - ./copy_fixture.py:/test/copy_fixture.py:ro
+      - ../../../etl-data-factory-synapse/finance-baseline/source.sql:/test/source.sql:ro
+    depends_on:
+      source: {condition: service_healthy}
+      storage: {condition: service_started}
+    command: ["python", "/test/copy_fixture.py"]
+networks:
+  default:
+    internal: true
