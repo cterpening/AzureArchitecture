@@ -9,9 +9,10 @@ resource "azurerm_resource_group" "main" {
 }
 
 resource "azurerm_data_factory" "main" {
-  name                = "adf-${var.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
+  name                   = coalesce(var.factory_name, "adf-${var.environment}")
+  public_network_enabled = var.private_finance == null
+  resource_group_name    = azurerm_resource_group.main.name
+  location               = azurerm_resource_group.main.location
 
   identity {
     type = "SystemAssigned"

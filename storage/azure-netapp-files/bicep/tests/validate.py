@@ -33,7 +33,8 @@ def main(cli):
     resources = template["resources"]
     if isinstance(resources, dict):
         resources = resources.values()
-    module, = [r for r in resources if r["type"].lower() == "microsoft.resources/deployments"]
+    module, = [r for r in resources if r["type"].lower() == "microsoft.resources/deployments"
+               and "parameters('objectBucket')" in r.get("condition", "")]
     assert "parameters('objectBucket')" in module["condition"]
     assert module.get("dependsOn"), "Bucket creation must follow the volume."
     examples = {name: (ROOT / filename).read_text() for name, filename in

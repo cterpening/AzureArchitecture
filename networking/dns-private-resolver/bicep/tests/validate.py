@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SUB = "00000000-0000-0000-0000-000000000001"
 
 
-def snapshot(work, cli, option=None, invalid=False):
+def snapshot(work, cli, option=None, invalid=False, extra=None):
     inputs = {"projectName": "dns", "resourceSuffix": "demo"}
+    inputs.update(extra or {})
     if option is not None:
         inputs["splitDns"] = option
     (work / "inputs.json").write_text(json.dumps(inputs), encoding="utf-8")
@@ -51,10 +52,25 @@ def main():
         link = resources[zone + "/virtualnetworklinks/resolver-hub"]["properties"]
         vnet, = [r for r in resources.values() if r["type"].lower() == "microsoft.network/virtualnetworks"]
         assert link["registrationEnabled"] is False and link["virtualNetwork"]["id"] == vnet["id"]
+        workload = f"/subscriptions/{SUB}/resourceGroups/apps/providers/Microsoft.Network/virtualNetworks/workload"
+        resources = snapshot(work, cli, extra={
+            "hybridDns": {"zoneName": "az.example", "recordName": "db", "ipv4Address": "10.20.2.4", "workloadVnetId": workload},
+            "forwardingDomain": "corp.example.", "onPremDnsServers": ["192.168.10.8", "192.168.10.9"],
+        })
+        zone = groups + "/rg-resolver/providers/microsoft.network/privatednszones/az.example"
+        assert resources[zone + "/a/db"]["properties"]["aRecords"] == [{"ipv4Address": "10.20.2.4"}]
+        for name, expected in (("resolver", vnet["id"]), ("workload", workload)):
+            link = resources[zone + "/virtualnetworklinks/" + name]["properties"]
+            assert link["registrationEnabled"] is False and link["virtualNetwork"]["id"] == expected
+        ruleset = groups + "/rg-resolver/providers/microsoft.network/dnsforwardingrulesets/fwdruleset-demo"
+        assert resources[ruleset + "/virtualnetworklinks/vnetlink-workload"]["properties"]["virtualNetwork"]["id"] == workload
+        rule = resources[ruleset + "/forwardingrules/rule-onprem-domain"]["properties"]
+        assert rule["domainName"] == "corp.example." and rule["forwardingRuleState"] == "Enabled"
+        assert rule["targetDnsServers"] == [{"ipAddress": ip, "port": 53} for ip in ("192.168.10.8", "192.168.10.9")]
         for change in ({"gatewayPrivateIpv4": "172.32.0.1"}, {"frontDoorHostname": "edge.example.org"},
                        {"recordLabel": "not.a.label"}):
             snapshot(work, cli, {**option, **change}, invalid=True)
-    print("Verified default, enabled and three invalid split DNS configurations.")
+    print("Verified default, enabled hybrid forwarding and three invalid split DNS configurations.")
 
 
 if __name__ == "__main__":

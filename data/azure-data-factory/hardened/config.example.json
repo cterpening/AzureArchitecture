@@ -1,0 +1,7 @@
+{
+  "storageName": "stfinanceingest123",
+  "sqlServerName": "sql-finance-ingest-123",
+  "sqlAdminName": "finance-sql-admins",
+  "sqlAdminObjectId": "00000000-0000-0000-0000-000000000001",
+  "networkCidr": "10.89.0.0/24"
+}

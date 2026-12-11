@@ -16,6 +16,12 @@ SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_
 # Each exception applies only to the listed starter, resource types and module pins.
 NETWORK_IDENTITY_REASON = "The network, NSG, monitoring and flow-log resources have no workload identity."
 IDENTITY_EXCEPTIONS = {
+    "networking/expressroute-vpn-coexist/private-peering": {
+        "reason": "The circuit, BGP peering and gateway connection expose no managed identity. The supplied gateway is managed separately.",
+        "resources": {"azurerm_express_route_circuit", "azurerm_express_route_circuit_peering",
+                      "azurerm_virtual_network_gateway_connection", "azurerm_monitor_diagnostic_setting"},
+        "modules": {},
+    },
     "networking/network-security-module": {
         "reason": NETWORK_IDENTITY_REASON,
         "resources": {"azurerm_virtual_network", "azurerm_network_security_group",

@@ -1,0 +1,11 @@
+sql_server_layout = {
+  resource_group = "rg-sql-storage"
+  account        = "anf-sql"
+  pool           = "premium"
+  location       = "eastus2"
+  zone           = "1"
+  subnet_id      = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/database/subnets/anf"
+  prefix         = "ledger"
+  data_gib       = 512
+  log_gib        = 128
+}

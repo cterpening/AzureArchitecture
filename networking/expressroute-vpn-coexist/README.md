@@ -7,6 +7,8 @@ This pattern deploys an ExpressRoute Gateway and VPN Gateway in the same Gateway
 
 ## Existing gateway deployments
 
+To connect the ExpressRoute gateway to a carrier circuit, use the [private peering companion](private-peering/README.md). It orders the circuit, configures two BGP links after carrier activation and connects the selected gateway.
+
 Fresh deployments use VpnGw2AZ and optional ErGw1AZ with zone-redundant Standard static public IPs in a region supporting zones 1, 2 and 3. The AVM Bicep entry point uses `vNetGatewayConfig1` for the VPN IP configuration. The native Bicep entry point uses `vpn-gw-ipconfig`. Check any external references to those nested IDs before switching entry points.
 
 For an existing gateway, use the Azure guided migration first and validate tunnel connectivity, routes and public IPs before committing the migration. Changing a SKU or public IP zones in place can propose replacement and disrupt connections. Reconcile or import the resulting resource IDs in Terraform state, then review `terraform -chdir=terraform plan` or the Bicep what-if before applying the example. [VPN SKU migration](https://learn.microsoft.com/en-us/azure/vpn-gateway/gateway-sku-consolidation) and [ExpressRoute gateway migration](https://learn.microsoft.com/en-us/azure/expressroute/gateway-migration).

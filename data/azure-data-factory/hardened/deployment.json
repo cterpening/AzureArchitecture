@@ -1,0 +1,440 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "factoryName": {
+      "type": "string"
+    },
+    "principalId": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "config": {
+      "type": "object"
+    }
+  },
+  "variables": {
+    "vnetName": "[format('vnet-{0}', parameters('factoryName'))]",
+    "storageName": "[parameters('config').storageName]",
+    "sqlName": "[parameters('config').sqlServerName]",
+    "databaseName": "FinanceSource",
+    "endpoints": [
+      {
+        "group": "dataFactory",
+        "zone": "privatelink.datafactory.azure.net",
+        "target": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"
+      },
+      {
+        "group": "portal",
+        "zone": "privatelink.adf.azure.com",
+        "target": "[resourceId('Microsoft.DataFactory/factories', parameters('factoryName'))]"
+      },
+      {
+        "group": "sqlServer",
+        "zone": "privatelink.database.windows.net",
+        "target": "[resourceId('Microsoft.Sql/servers', variables('sqlName'))]"
+      },
+      {
+        "group": "dfs",
+        "zone": "privatelink.dfs.core.windows.net",
+        "target": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      },
+      {
+        "group": "blob",
+        "zone": "privatelink.blob.core.windows.net",
+        "target": "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/virtualNetworks",
+      "apiVersion": "2024-05-01",
+      "name": "[variables('vnetName')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "[parameters('config').networkCidr]"
+          ]
+        },
+        "subnets": [
+          {
+            "name": "runtime",
+            "properties": {
+              "addressPrefix": "[cidrSubnet(parameters('config').networkCidr, add(parseCidr(parameters('config').networkCidr).cidr, 1), 0)]",
+              "defaultOutboundAccess": false
+            }
+          },
+          {
+            "name": "endpoints",
+            "properties": {
+              "addressPrefix": "[cidrSubnet(parameters('config').networkCidr, add(parseCidr(parameters('config').networkCidr).cidr, 1), 1)]",
+              "defaultOutboundAccess": false,
+              "privateEndpointNetworkPolicies": "Enabled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts",
+      "apiVersion": "2023-05-01",
+      "name": "[variables('storageName')]",
+      "sku": {
+        "name": "Standard_LRS"
+      },
+      "kind": "StorageV2",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "isHnsEnabled": true,
+        "minimumTlsVersion": "TLS1_2",
+        "supportsHttpsTrafficOnly": true,
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": false,
+        "publicNetworkAccess": "Disabled",
+        "networkAcls": {
+          "bypass": "None",
+          "defaultAction": "Deny"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "apiVersion": "2023-05-01",
+      "name": "[format('{0}/default/raw', variables('storageName'))]",
+      "properties": {
+        "publicAccess": "None"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Authorization/roleAssignments",
+      "apiVersion": "2022-04-01",
+      "name": "[guid(resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'raw'), parameters('principalId'), 'finance-writer')]",
+      "scope": "[format('Microsoft.Storage/storageAccounts/{0}/blobServices/default/containers/raw', variables('storageName'))]",
+      "properties": {
+        "roleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')]",
+        "principalId": "[parameters('principalId')]",
+        "principalType": "ServicePrincipal"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices/containers', variables('storageName'), 'default', 'raw')]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers",
+      "apiVersion": "2023-08-01",
+      "name": "[variables('sqlName')]",
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "version": "12.0",
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Disabled",
+        "administrators": {
+          "administratorType": "ActiveDirectory",
+          "principalType": "Group",
+          "login": "[parameters('config').sqlAdminName]",
+          "sid": "[parameters('config').sqlAdminObjectId]",
+          "tenantId": "[subscription().tenantId]",
+          "azureADOnlyAuthentication": true
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Sql/servers/databases",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/{1}', variables('sqlName'), variables('databaseName'))]",
+      "sku": {
+        "name": "S0",
+        "tier": "Standard"
+      },
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {},
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Sql/servers/connectionPolicies",
+      "apiVersion": "2023-08-01",
+      "name": "[format('{0}/default', variables('sqlName'))]",
+      "properties": {
+        "connectionType": "Proxy"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Sql/servers', variables('sqlName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones",
+      "apiVersion": "2020-06-01",
+      "name": "[variables('endpoints')[copyIndex()].zone]",
+      "copy": {
+        "name": "zones",
+        "count": "[length(variables('endpoints'))]"
+      },
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "properties": {}
+    },
+    {
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+      "apiVersion": "2020-06-01",
+      "name": "[format('{0}/{1}', variables('endpoints')[copyIndex()].zone, variables('vnetName'))]",
+      "copy": {
+        "name": "dnsLinks",
+        "count": "[length(variables('endpoints'))]"
+      },
+      "location": "global",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]"
+        },
+        "registrationEnabled": false
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
+        "[resourceId('Microsoft.Network/privateDnsZones', variables('endpoints')[copyIndex()].zone)]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints",
+      "apiVersion": "2024-05-01",
+      "name": "[format('pep-{0}-{1}', parameters('factoryName'), variables('endpoints')[copyIndex()].group)]",
+      "copy": {
+        "name": "endpoints",
+        "count": "[length(variables('endpoints'))]"
+      },
+      "location": "[parameters('location')]",
+      "tags": "[parameters('tags')]",
+      "properties": {
+        "subnet": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), 'endpoints')]"
+        },
+        "privateLinkServiceConnections": [
+          {
+            "name": "[variables('endpoints')[copyIndex()].group]",
+            "properties": {
+              "privateLinkServiceId": "[variables('endpoints')[copyIndex()].target]",
+              "groupIds": [
+                "[variables('endpoints')[copyIndex()].group]"
+              ]
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
+        "[resourceId('Microsoft.Storage/storageAccounts', variables('storageName'))]",
+        "[resourceId('Microsoft.Sql/servers', variables('sqlName'))]"
+      ]
+    },
+    {
+      "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+      "apiVersion": "2024-05-01",
+      "name": "[format('{0}/default', format('pep-{0}-{1}', parameters('factoryName'), variables('endpoints')[copyIndex()].group))]",
+      "copy": {
+        "name": "dnsGroups",
+        "count": "[length(variables('endpoints'))]"
+      },
+      "properties": {
+        "privateDnsZoneConfigs": [
+          {
+            "name": "[variables('endpoints')[copyIndex()].group]",
+            "properties": {
+              "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', variables('endpoints')[copyIndex()].zone)]"
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateEndpoints', format('pep-{0}-{1}', parameters('factoryName'), variables('endpoints')[copyIndex()].group))]",
+        "[resourceId('Microsoft.Network/privateDnsZones', variables('endpoints')[copyIndex()].zone)]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/integrationRuntimes",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSourceRuntime', parameters('factoryName'))]",
+      "properties": {
+        "type": "SelfHosted"
+      }
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSourceSql', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+          "server": "[format('{0}.database.windows.net', variables('sqlName'))]",
+          "database": "[variables('databaseName')]",
+          "encrypt": "mandatory",
+          "trustServerCertificate": false,
+          "authenticationType": "SystemAssignedManagedIdentity"
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "FinanceSourceRuntime"
+        },
+        "version": "2.0"
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/integrationRuntimes', parameters('factoryName'), 'FinanceSourceRuntime')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/linkedservices",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceLake', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureBlobFS",
+        "typeProperties": {
+          "url": "[format('https://{0}.dfs.core.windows.net', variables('storageName'))]"
+        },
+        "connectVia": {
+          "type": "IntegrationRuntimeReference",
+          "referenceName": "FinanceSourceRuntime"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/integrationRuntimes', parameters('factoryName'), 'FinanceSourceRuntime')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceSource', parameters('factoryName'))]",
+      "properties": {
+        "type": "AzureSqlTable",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceSourceSql"
+        },
+        "typeProperties": {
+          "schema": "dbo",
+          "table": "FinanceExport"
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceSourceSql')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/datasets",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/FinanceLanding', parameters('factoryName'))]",
+      "properties": {
+        "type": "Json",
+        "linkedServiceName": {
+          "type": "LinkedServiceReference",
+          "referenceName": "FinanceLake"
+        },
+        "typeProperties": {
+          "location": {
+            "type": "AzureBlobFSLocation",
+            "fileSystem": "raw",
+            "folderPath": {
+              "value": "@concat('finance/landing/',dataset().runId)",
+              "type": "Expression"
+            },
+            "fileName": "rows.json"
+          }
+        },
+        "parameters": {
+          "runId": {
+            "type": "String"
+          }
+        }
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/linkedservices', parameters('factoryName'), 'FinanceLake')]"
+      ]
+    },
+    {
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "apiVersion": "2018-06-01",
+      "name": "[format('{0}/CopyPrivateFinanceBatch', parameters('factoryName'))]",
+      "properties": {
+        "concurrency": 1,
+        "parameters": {
+          "batchDate": {
+            "type": "String"
+          }
+        },
+        "activities": [
+          {
+            "name": "ExtractClosedBatch",
+            "type": "Copy",
+            "policy": {
+              "timeout": "0.01:00:00",
+              "retry": 2,
+              "retryIntervalInSeconds": 30
+            },
+            "inputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceSource"
+              }
+            ],
+            "outputs": [
+              {
+                "type": "DatasetReference",
+                "referenceName": "FinanceLanding",
+                "parameters": {
+                  "runId": {
+                    "value": "@pipeline().RunId",
+                    "type": "Expression"
+                  }
+                }
+              }
+            ],
+            "typeProperties": {
+              "source": {
+                "type": "AzureSqlSource",
+                "sqlReaderStoredProcedureName": "dbo.ReadFinanceBatch",
+                "storedProcedureParameters": {
+                  "BatchDate": {
+                    "type": "String",
+                    "value": {
+                      "value": "@pipeline().parameters.batchDate",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              },
+              "sink": {
+                "type": "JsonSink",
+                "storeSettings": {
+                  "type": "AzureBlobFSWriteSettings"
+                },
+                "formatSettings": {
+                  "type": "JsonWriteSettings",
+                  "filePattern": "arrayOfObjects"
+                }
+              },
+              "enableStaging": false
+            }
+          }
+        ]
+      },
+      "dependsOn": [
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceSource')]",
+        "[resourceId('Microsoft.DataFactory/factories/datasets', parameters('factoryName'), 'FinanceLanding')]"
+      ]
+    }
+  ]
+}

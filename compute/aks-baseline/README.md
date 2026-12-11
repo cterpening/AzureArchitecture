@@ -9,6 +9,8 @@ This implementation provides a baseline architecture for Azure Kubernetes Servic
 
 The optional [Flux GitOps companion](examples/gitops/README.md) deploys separately to the baseline cluster. It includes namespace-scoped staging and production overlays, a Git promotion and rollback workflow, and a real Flux reconciliation test.
 
+The [Azure Firewall egress companion](firewall-egress/README.md) deploys an independent private cluster in a peered spoke. Its node subnet routes internet traffic through a hub firewall with separate rules for AKS platform endpoints and workload HTTPS destinations.
+
 - Browse Index: https://learn.microsoft.com/en-us/azure/architecture/browse/
 - Original Source Article: https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks
 - Source Status: Implemented
