@@ -30,11 +30,16 @@ A user-assigned managed identity is created. A federated identity credential is 
 - Set `aks_oidc_issuer_url` to the cluster OIDC URL
 
 ## Usage
+
+Native Terraform uses AzureRM 5.16.0. Set `ARM_SUBSCRIPTION_ID` to the intended subscription and copy the cluster's OIDC issuer URL, including any trailing slash, into `aks_oidc_issuer_url`. Replace the example service account name and namespace with those used by the workload.
+
 ```bash
 cd security/managed-identity-federation/terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform plan
 ```
+
+For a local check, run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.13.5 from the same directory. The two mock plans cover the default and custom service accounts, issuer matching, the subscription-scoped reader grant, and the monitoring switch.
 
 ## Customisation
 - Change RBAC role to least privilege for the specific Azure service
@@ -42,6 +47,8 @@ terraform init && terraform validate && terraform plan
 - Use with Azure Container Apps for non-AKS workloads
 
 ## Terraform monitoring upgrade
+
+For an existing installation, follow the AzureRM major-version upgrade steps and save a state-backed plan with the default refresh enabled so AzureRM reads the deployed credential’s parent. Check the federated credential's parent managed identity ARM ID, issuer, subject and audience. A different parent forces replacement. The role assignment should still grant that identity `Storage Blob Data Reader` at the subscription scope. [Credential state upgrade](../../catalog/terraform-provider-review.md#december-11-federated-credential-migrations) · [AzureRM federated credential](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/federated_identity_credential.html.markdown)
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
 

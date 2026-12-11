@@ -67,7 +67,8 @@ run "visualizer_opt_out" {
     condition = (
       length(azurerm_user_assigned_identity.visualizer) == 0 &&
       length(azurerm_federated_identity_credential.visualizer) == 0 &&
-      length(azurerm_role_assignment.visualizer) == 0
+      length(azurerm_role_assignment.visualizer) == 0 &&
+      output.visualizer_client_id == null
     )
     error_message = "Reporting must be opt-in."
   }
@@ -88,10 +89,15 @@ run "visualizer_reader" {
     values = {
       id           = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-report-identity/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-mg-contoso-workloads-govviz"
       principal_id = "00000000-0000-0000-0000-000000000002"
+      client_id    = "00000000-0000-0000-0000-000000000003"
     }
   }
   assert {
     condition = (
+      azurerm_federated_identity_credential.visualizer[0].name == "github-governance-report" &&
+      azurerm_federated_identity_credential.visualizer[0].user_assigned_identity_id == azurerm_user_assigned_identity.visualizer[0].id &&
+      azurerm_user_assigned_identity.visualizer[0].resource_group_name == var.governance_visualizer.resource_group_name &&
+      output.visualizer_client_id == azurerm_user_assigned_identity.visualizer[0].client_id &&
       azurerm_federated_identity_credential.visualizer[0].subject == "repo:example/private-governance:environment:governance-report" &&
       azurerm_federated_identity_credential.visualizer[0].issuer == "https://token.actions.githubusercontent.com" &&
       one(azurerm_federated_identity_credential.visualizer[0].audience) == "api://AzureADTokenExchange" &&

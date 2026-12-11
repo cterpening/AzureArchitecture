@@ -1,5 +1,5 @@
 {
-  "commit": "51bc5f234f962eb44b5fb42a268433fbc3601226",
+  "commit": "7ca2adce8bc8d4db43b30ac517b55993375a3f88",
   "terraform": "1.13.5",
   "candidates": {
     "hashicorp/azurerm": "5.16.0",
@@ -8,7 +8,12 @@
     "hashicorp/random": "3.9.1"
   },
   "verification": {
-    "method": "Full native-only candidate sweep from a detached checkout of the listed commit, using a local provider mirror.",
+    "method": "Rechecked the two federated credential roots in a detached checkout. Recomputed all 283 input fingerprints and retained the 281 unchanged results from the previous full sweep with the same checker and candidate versions.",
+    "previous_full_sweep": "51bc5f234f962eb44b5fb42a268433fbc3601226",
+    "rechecked_roots": [
+      "governance/management-groups/terraform",
+      "security/managed-identity-federation/terraform"
+    ],
     "scope": "Native Terraform configurations for 279 catalogued starters, three companions and the template."
   },
   "roots": [
@@ -158,7 +163,7 @@
     {"root":"governance/cost-management/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"0d7bec7f3d98b99cab2cdbd6cf468d0d91b0257467f43bf79a1e9f6bc4d0f9fd","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"governance/enterprise-scale-landing-zone/examples/subscription-vending/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"9c27a11c9ce0e4db75c0919a798d7789c62fe0dfce7a15070a6e205769930274","providers":{"azure/azapi":"2.14.0","hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":1,"failed":0,"errored":0,"skipped":0}},
     {"root":"governance/enterprise-scale-landing-zone/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"9e8ad27492e76b35c6689285cade221c29308ab1b22f94dc64f9e11612eefaf1","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
-    {"root":"governance/management-groups/terraform","validate":"failed","mock":"not-run","diagnostics":[{"severity":"error","summary":"Missing required argument","detail":"The argument \"user_assigned_identity_id\" is required, but no definition was found.","file":"visualizer.tf","line":22},{"severity":"error","summary":"Unsupported argument","detail":"An argument named \"resource_group_name\" is not expected here.","file":"visualizer.tf","line":25},{"severity":"error","summary":"Unsupported argument","detail":"An argument named \"parent_id\" is not expected here.","file":"visualizer.tf","line":26}],"input_sha256":"3b9d59959128c41290054d746cdd0bf0f9031aeafb37cc1cc3484209345d53f1","providers":{"azure/azapi":"2.14.0","hashicorp/azurerm":"5.16.0"}},
+    {"root":"governance/management-groups/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"db982877ffaf8c88afce782eca5507cf52fc8e76f6cb4ca31b2b1218eb3d7987","providers":{"azure/azapi":"2.14.0","hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":5,"failed":0,"errored":0,"skipped":0}},
     {"root":"governance/policy-exemptions/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"6438d71dd329ebbb8dba622d56e792fc30f926d34c6b5de00586b873686d04c0","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"governance/resource-graph/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"add3ba4e2ef0df2f80d480d0516708038d0b08a13c51106a1d71ae06c15f9096","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"governance/sovereign-landing-zone/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"b715f630af8357b2c58ea110005832c854339a27b21315cf797a1db5182a52b2","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
@@ -260,7 +265,7 @@
     {"root":"security/entra-external-id-b2c/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"16807c12261d7b92344c232f90698521c53e0281d8ba7d71d9dd0615f91d9dbe","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"security/entra-external-id/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"020e1c0fb5020a28d77af682189ba98d559ed3c6f3b17108c89ea26b01ab2115","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"security/key-vault-managed-hsm/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"85271fc4fbd116ce11fd36f04471fd97f89588bada89df2877ce8cfa832af2a6","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
-    {"root":"security/managed-identity-federation/terraform","validate":"failed","mock":"not-run","diagnostics":[{"severity":"error","summary":"Missing required argument","detail":"The argument \"user_assigned_identity_id\" is required, but no definition was found.","file":"identity.tf","line":11},{"severity":"error","summary":"Unsupported argument","detail":"An argument named \"parent_id\" is not expected here.","file":"identity.tf","line":16},{"severity":"error","summary":"Unsupported argument","detail":"An argument named \"resource_group_name\" is not expected here.","file":"identity.tf","line":13}],"input_sha256":"99a1a3235bb37a8009120a4a8fba90114c7286708d605771684c7779e79dada7","providers":{"hashicorp/azurerm":"5.16.0"}},
+    {"root":"security/managed-identity-federation/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"7439da1b2a59f9871f347d4c654a8ebcc28ed36db0871412ff0bf9475f400931","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"security/microsoft-defender-for-cloud/terraform","validate":"failed","mock":"not-run","diagnostics":[{"severity":"error","summary":"Missing required argument","detail":"The argument \"name\" is required, but no definition was found.","file":"microsoft-defender-for-cloud.tf","line":20}],"input_sha256":"776d592cd450deb691d49481fdddd0fd7b28f048396911887f741c0fc93144b0","providers":{"hashicorp/azurerm":"5.16.0"}},
     {"root":"security/pim-conditional-access/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"4b86a412f06b663798bc2dab1fb4810f9369b42f4e77ceeafdd931dcbf50cfc4","providers":{"hashicorp/azuread":"3.10.0","hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"security/pim/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"e11e375a50a72ae51d4d7fbd34aa8f72f6f903667751476bad468bd42e059b31","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},

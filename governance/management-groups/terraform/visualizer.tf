@@ -20,13 +20,12 @@ resource "azurerm_user_assigned_identity" "visualizer" {
 }
 
 resource "azurerm_federated_identity_credential" "visualizer" {
-  count               = length(azurerm_user_assigned_identity.visualizer)
-  name                = "github-governance-report"
-  resource_group_name = var.governance_visualizer.resource_group_name
-  parent_id           = azurerm_user_assigned_identity.visualizer[0].id
-  issuer              = "https://token.actions.githubusercontent.com"
-  audience            = ["api://AzureADTokenExchange"]
-  subject             = "repo:${var.governance_visualizer.repository}:environment:governance-report"
+  count                     = length(azurerm_user_assigned_identity.visualizer)
+  name                      = "github-governance-report"
+  user_assigned_identity_id = azurerm_user_assigned_identity.visualizer[0].id
+  issuer                    = "https://token.actions.githubusercontent.com"
+  audience                  = ["api://AzureADTokenExchange"]
+  subject                   = "repo:${var.governance_visualizer.repository}:environment:governance-report"
 }
 
 resource "azurerm_role_assignment" "visualizer" {
