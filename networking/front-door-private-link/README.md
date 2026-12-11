@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+For two independently deployable regional origins, Front Door and regional WAF gateways with DNS cutover, see [Mission-critical global HTTP ingress](mission-critical-http/README.md).
+
 ## Summary
 
 Azure Front Door Premium with HTTPS-only routing, health probes, and foundation for
