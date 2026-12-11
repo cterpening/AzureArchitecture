@@ -1,19 +1,13 @@
 """Check the Oracle layout in the baseline, initialization and steady-state deployments."""
 import argparse
 import json
-import shutil
 import subprocess
-import tempfile
-from pathlib import Path
 
-BICEP = Path(__file__).resolve().parents[1]
+from database_snapshot import BICEP, entry_directory
 SIZES = {"ora-data1": (1024, 128), "ora-log": (256, 32), "ora-log-mirror": (256, 32), "ora-backup": (1024, 64)}
 
-def check(cli):
-    with tempfile.TemporaryDirectory() as work:
-        work = Path(work)
-        for source in BICEP.glob("*.bicep"):
-            shutil.copy2(source, work)
+def check(cli, variant):
+    with entry_directory(variant) as work:
         example = (BICEP / "oracle-example.bicepparam").read_text()
         for mode, text in [("baseline", "using './main.bicep'"), ("ready", example),
                            ("bootstrap", example.replace("sid: 'OR1'", "sid: 'OR1'\n  bootstrapRoot: true"))]:
@@ -46,5 +40,7 @@ def check(cli):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--bicep", default="bicep")
-    check(parser.parse_args().bicep)
-    print("Three Oracle layout snapshots passed.")
+    parser.add_argument("--variant", choices=("bicep", "AVM_Bicep"), default="bicep")
+    args = parser.parse_args()
+    check(args.bicep, args.variant)
+    print(f"Three Oracle layout snapshots passed for {args.variant}.")

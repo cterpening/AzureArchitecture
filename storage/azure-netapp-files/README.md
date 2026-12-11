@@ -55,9 +55,11 @@ An optional [read-only Object REST API and Fabric shortcut](OBJECT_ACCESS.md) ma
 
 ## Usage
 
-For Oracle on a Linux VM, the native templates can add a same-zone application volume group with independent data, redo, mirrored redo and recovery volumes. The setup includes single-host export rules, an NFS mount checker and an RMAN restore rehearsal. [Oracle database placement and recovery](oracle/README.md)
+For Oracle on a Linux VM, native Terraform, Bicep and AVM Bicep can add a same-zone application volume group with independent data, redo, mirrored redo and recovery volumes. The setup includes single-host export rules, an NFS mount checker and an RMAN restore rehearsal. [Oracle database placement and recovery](oracle/README.md)
 
-For SQL Server on Windows, the native templates can add separate continuously available SMB data and log volumes to an existing AD-connected ANF pool. The guide covers service identities, share and folder ACLs, and a SQLCMD backup and restore rehearsal. [SQL Server storage and recovery](sql-server/README.md)
+For SQL Server on Windows, native Terraform, Bicep and AVM Bicep can add separate continuously available SMB data and log volumes to an existing AD-connected ANF pool. The guide covers service identities, share and folder ACLs, and a SQLCMD backup and restore rehearsal. [SQL Server storage and recovery](sql-server/README.md)
+
+To use either database profile with AVM Bicep, copy its example `.bicepparam` next to [the AVM entry point](AVM_Bicep/main.bicep). The example's `using './main.bicep'` then selects the AVM-based NetApp account deployment and the same database volume module.
 
 ### Terraform
 

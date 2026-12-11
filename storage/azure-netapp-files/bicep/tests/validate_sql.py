@@ -1,18 +1,12 @@
 """Evaluate opt-in SQL Server SMB shares and the unchanged default."""
 import argparse
 import json
-import shutil
 import subprocess
-import tempfile
-from pathlib import Path
 
-BICEP = Path(__file__).resolve().parents[1]
+from database_snapshot import BICEP, entry_directory
 
-def check(cli):
-    with tempfile.TemporaryDirectory() as work:
-        work = Path(work)
-        for src in BICEP.glob("*.bicep"):
-            shutil.copy2(src, work)
+def check(cli, variant):
+    with entry_directory(variant) as work:
         example = (BICEP / "sql-server-example.bicepparam").read_text()
         for name, content in [("default", "using './main.bicep'"), ("sql", example)]:
             param = work / f"{name}.bicepparam"
@@ -40,5 +34,7 @@ def check(cli):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--bicep", default="bicep")
-    check(parser.parse_args().bicep)
-    print("Default and SQL Server SMB snapshots passed.")
+    parser.add_argument("--variant", choices=("bicep", "AVM_Bicep"), default="bicep")
+    args = parser.parse_args()
+    check(args.bicep, args.variant)
+    print(f"Default and SQL Server SMB snapshots passed for {args.variant}.")
