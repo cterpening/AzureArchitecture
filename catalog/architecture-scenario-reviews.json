@@ -750,17 +750,35 @@
     },
     "aac-050a9e7f-2bca-b7e8-dbbd-e0b66009441b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/mongodb-atlas-baseline",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "compute/azure-container-apps-jobs",
         "database/cosmos-mongodb"
       ],
-      "assessment": "The starter provisions the Cosmos DB MongoDB API. The article uses MongoDB Atlas running on Azure.",
+      "assessment": "A three-member Atlas replica set on Azure has point-in-time backups, termination protection and a regional Private Link service. The Azure endpoint and its Atlas registration use the same service and endpoint IDs. Managed cluster replication, actual service acceptance and backup recovery require authorized cloud accounts.",
       "upstream_example": {
         "url": "https://github.com/Azure/mongodb-atlas-landing-zone-accelerator/blob/aa922127ea1035a13dcc4a6a4af4eb1a63c31ba4/main.privateendpoint.tf",
         "scope": "Terraform for the Atlas private endpoint and its Azure connection.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Plan an Atlas cluster and Azure Private Link connection with the two providers. With an authorized Atlas project, verify private DNS, client access and loss of public connectivity."
+      "verified_implementation": {
+        "catalog_id": "azure-container-apps-jobs",
+        "terraform": [
+          "compute/azure-container-apps-jobs/atlas-private-link/terraform/main.tf"
+        ],
+        "bicep": [
+          "compute/azure-container-apps-jobs/atlas-private-link/bicep/main.bicep",
+          "compute/azure-container-apps-jobs/atlas-private-link/atlas.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "565062fa5eb50174672eb5088ef4477de390594f",
+        "terraform_test": "compute/azure-container-apps-jobs/atlas-private-link/terraform/tests/private.tftest.hcl",
+        "bicep_test": "compute/azure-container-apps-jobs/atlas-private-link/tests/check_bicep.py",
+        "local_checks": "Both Terraform and Bicep regional profiles passed. Repeating the Atlas API contract created each partner object once. A real local MongoDB client used DNS SRV and TLS to replay a majority write with one result, while a second database, incorrect private address and isolated client failed their access checks.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-033cd46a-896e-da89-78b7-9bdfd1a2cf57": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/write-through-caching-azure-sql-managed-redis",
