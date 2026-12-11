@@ -33,7 +33,23 @@ mock_provider "random" {
   }
 }
 
-run "sensor_pipeline" {
+run "default_workload" {
+  command = plan
+  assert {
+    condition     = length(azurerm_postgresql_flexible_server_database.sensor) == 0
+    error_message = "Sensor data storage is opt-in."
+  }
+  assert {
+    condition     = azurerm_eventhub.input.partition_count == var.event_hub_partition_count && azurerm_eventhub.input.message_retention == var.event_hub_retention_days
+    error_message = "The workload event hub must retain its original partition count and retention window."
+  }
+  assert {
+    condition     = length(azurerm_log_analytics_workspace.main) == 1
+    error_message = "Workspace creation must follow the workload monitoring input."
+  }
+}
+
+run "monitoring_disabled" {
   command = plan
   variables {
     sensor_services = {
@@ -42,6 +58,8 @@ run "sensor_pipeline" {
       postgres_server       = "pg-sensor-demo"
       workload_principal_id = "00000000-0000-0000-0000-000000000017"
     }
+    enable_monitoring    = false
+    enable_avm_telemetry = true
   }
   override_data {
     target          = data.azurerm_cosmosdb_account.sensor[0]
@@ -59,26 +77,6 @@ run "sensor_pipeline" {
       endswith(azurerm_cosmosdb_sql_role_assignment.sensor_writer[0].scope, "/dbs/sensorstream/colls/readings") &&
     azurerm_postgresql_flexible_server_database.sensor[0].name == "sensorstream")
     error_message = "Route immutable sensor readings and checkpoints to their dedicated data stores."
-  }
-}
-
-run "default_workload" {
-  command = plan
-  assert {
-    condition     = azurerm_eventhub.input.partition_count == var.event_hub_partition_count && azurerm_eventhub.input.message_retention == var.event_hub_retention_days
-    error_message = "The workload event hub must retain its original partition count and retention window."
-  }
-  assert {
-    condition     = length(azurerm_log_analytics_workspace.main) == 1
-    error_message = "Workspace creation must follow the workload monitoring input."
-  }
-}
-
-run "monitoring_disabled" {
-  command = plan
-  variables {
-    enable_monitoring    = false
-    enable_avm_telemetry = true
   }
   assert {
     condition     = azurerm_eventhub.input.partition_count == var.event_hub_partition_count && azurerm_eventhub.input.message_retention == var.event_hub_retention_days
