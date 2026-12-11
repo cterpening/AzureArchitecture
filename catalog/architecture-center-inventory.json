@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 115,
+      "catalog_mapped": 116,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 91
+      "planned": 90
     },
     "catalog_status": {
       "custom": 152,
@@ -2760,19 +2760,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-migrate"
+      ],
       "id": "aac-e3b0cc81-5681-213d-8898-ca81b0007fc9",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-azure-iaas",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Oracle database migration and target Oracle-on-Azure-VM deployment matching the article was located.",
-        "next_step": "Use the Oracle migration rehearsal to collect two standby lag observations and a synthetic receipt. On a licensed test pair verify role reversal, application reconnect and recovery."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "hybrid/azure-migrate"
+        ],
+        "assessment": "Azure Migrate can provision a private Oracle Linux standby host from an explicit gallery image with zonal data and recovery disks, restricted ingress, a source route through the hub appliance and bidirectional peering. The DBA supplies the restored source, entitlements and physical Data Guard pair to verify real transport, role reversal and interruption.",
+        "verified_implementation": {
+          "catalog_id": "azure-migrate",
+          "terraform": [
+            "hybrid/azure-migrate/terraform/oracle-target.tf",
+            "hybrid/azure-migrate/oracle/rehearse.py"
+          ],
+          "bicep": [
+            "hybrid/azure-migrate/bicep/oracle-target.bicep",
+            "hybrid/azure-migrate/bicep/oracle-hub-peer.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d99a099028b5ed9ce05a3d65270adee88efd347c",
+          "terraform_test": "hybrid/azure-migrate/terraform/tests/project.tftest.hcl",
+          "bicep_test": "hybrid/azure-migrate/oracle/verify_target.py",
+          "local_checks": "Native Terraform planned the private target and rejected an unpinned image. Three Bicep evaluations checked the default, configured configuration and rejection. A real Oracle Database Free 23.26.4 instance committed the synthetic receipt, converged two concurrent retries at 350 cents and recovered the same details after client reconnection. Synthetic Data Guard samples exercised lag, age, role and advancing source data checks.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/idea/migrate-oracle-odaa-exadata",

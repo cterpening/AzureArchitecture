@@ -35,4 +35,4 @@ Select the exact source and target releases, physical or logical migration metho
 | Client interruption and reconnection observations | Did the normal application connection recover within the agreed time? |
 | Return-path test and named owner | Can the team recover after a failure at the rehearsed stage? |
 
-Both articles remain open in the [private coverage inventory](architecture-center-coverage.md#articles-with-no-matching-starter). This guide records the work a migration team can repeat once a licensed source and authorized target are available.
+The [Azure Migrate Oracle target](../hybrid/azure-migrate/README.md#private-oracle-migration-target) supplies the VM, routing and synthetic receipt rehearsal. Its role reversal and measured interruption need a licensed physical standby pair. The Exadata migration remains open in the [coverage inventory](architecture-center-coverage.md#articles-with-no-matching-starter).
