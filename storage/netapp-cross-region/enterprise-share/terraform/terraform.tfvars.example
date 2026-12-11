@@ -1,0 +1,16 @@
+sites = {
+  primary = {
+    location       = "eastus"
+    resource_group = "rg-primary"
+    account        = "primary"
+    pool           = "gold"
+    subnet_id      = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/east/subnets/anf"
+  }
+  secondary = {
+    location       = "westus2"
+    resource_group = "rg-secondary"
+    account        = "secondary"
+    pool           = "gold"
+    subnet_id      = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/west/subnets/anf"
+  }
+}
