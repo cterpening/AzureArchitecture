@@ -17,6 +17,9 @@ param location string = resourceGroup().location
 @description('Create scoped, identity-based stores for the order forecasting jobs.')
 param enableOrderForecast bool = false
 
+@description('Create private datastores for the video scoring job and grant its compute identity scoped access.')
+param enableVideoAnalysis bool = false
+
 @description('VM SKU for batch compute cluster')
 param computeVmSize string = 'Standard_DS3_v2'
 
@@ -208,6 +211,20 @@ resource amlDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 module forecastStores '../bicep/./forecast-stores.bicep' = if (enableOrderForecast) {
   name: 'order-forecast-stores'
   params: {
+    workspaceName: amlWorkspace.name
+    storageName: storage.name
+    computePrincipalId: batchCluster.identity.principalId
+  }
+  dependsOn: [
+    amlWorkspaceAvm
+  ]
+}
+
+module videoStores '../bicep/./forecast-stores.bicep' = if (enableVideoAnalysis) {
+  name: 'video-analysis-stores'
+  params: {
+    sourceName: 'videosource'
+    resultsName: 'videoresults'
     workspaceName: amlWorkspace.name
     storageName: storage.name
     computePrincipalId: batchCluster.identity.principalId

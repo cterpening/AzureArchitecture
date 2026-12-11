@@ -1,6 +1,8 @@
 param workspaceName string
 param storageName string
 param computePrincipalId string
+param sourceName string = 'ordersource'
+param resultsName string = 'orderresults'
 
 resource workspace 'Microsoft.MachineLearningServices/workspaces@2024-10-01' existing = {
   name: workspaceName
@@ -13,8 +15,8 @@ resource blobs 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' exist
   name: 'default'
 }
 var stores = [
-  { name: 'ordersource', role: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1' }
-  { name: 'orderresults', role: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe' }
+  { name: sourceName, role: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1' }
+  { name: resultsName, role: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe' }
 ]
 resource containers 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = [for store in stores: {
   parent: blobs
