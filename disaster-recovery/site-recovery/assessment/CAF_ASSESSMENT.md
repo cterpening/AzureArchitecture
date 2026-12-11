@@ -92,7 +92,7 @@
 
 | Priority | Gap | Fix | Status |
 |---|---|---|---|
-| Critical | No recovery vault | Add `azurerm_recovery_services_vault` with `SystemAssigned` MI and `soft_delete_enabled` | [ ] |
+| Complete | Recovery vaults | Both native Terraform vaults use system-assigned identities and read the effective backup soft-delete setting. | [x] |
 | Critical | No ASR fabrics | Add `azurerm_site_recovery_fabric` for primary and DR regions | [ ] |
 | Critical | No replication policy | Add `azurerm_site_recovery_replication_policy` with RPO/RTO settings | [ ] |
 | Critical | Undefined locals | Define `local.resource_group_name` and `local.tags` | [ ] |

@@ -19,7 +19,6 @@ resource "azurerm_recovery_services_vault" "main" {
   resource_group_name          = azurerm_resource_group.main.name
   location                     = azurerm_resource_group.main.location
   sku                          = "Standard"
-  soft_delete_enabled          = true
   cross_region_restore_enabled = true
   tags                         = merge(local.common_tags, var.tags)
 }
@@ -50,6 +49,8 @@ resource "azurerm_backup_policy_vm" "main" {
     weekdays = ["Sunday"]
     weeks    = ["First"]
   }
+
+  depends_on = [data.azapi_resource.backup_config]
 }
 
 resource "azurerm_backup_protected_vm" "main" {

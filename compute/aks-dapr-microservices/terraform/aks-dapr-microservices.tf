@@ -79,7 +79,7 @@ resource "azurerm_kubernetes_cluster" "main" {
 resource "azurerm_role_assignment" "aks_acr_pull" {
   scope                = azurerm_container_registry.main.id
   role_definition_name = "AcrPull"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_servicebus_namespace" "main" {
@@ -108,7 +108,7 @@ resource "azurerm_servicebus_subscription" "orders_consumer" {
 resource "azurerm_role_assignment" "aks_sb_data_owner" {
   scope                = azurerm_servicebus_namespace.main.id
   role_definition_name = "Azure Service Bus Data Owner"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_cosmosdb_account" "main" {
@@ -154,7 +154,7 @@ resource "azurerm_cosmosdb_sql_container" "state" {
 resource "azurerm_role_assignment" "aks_cosmos_contributor" {
   scope                = azurerm_cosmosdb_account.main.id
   role_definition_name = "Cosmos DB Built-in Data Contributor"
-  principal_id         = azurerm_kubernetes_cluster.main.kubelet_identity[0].object_id
+  principal_id         = local.kubelet_identity.object_id
 }
 
 resource "azurerm_key_vault" "main" {

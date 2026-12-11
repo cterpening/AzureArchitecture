@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "terraform": "1.13.5",
   "platform": "windows_amd64",
-  "checker_sha256_lf": "e7402a5de493e244db0490df0591a07194570fdad444310d19cef39a9c2d702d",
+  "checker_sha256_lf": "3ac51fbc4cc04dcbfd594ff78789ceb83f7c5aad9d6e64c7df6d38c28befc977",
   "ssh_fixture_sha256_lf": "f888e2c3299f77f4699c40e03d601f7391482ffa880623504f8fe3a42861a657",
   "fmt_command": "terraform fmt -check -recursive -no-color",
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
@@ -12,6 +12,7 @@
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
+    "aks-generated-kubelet-fixture": "Full-graph default and monitoring-off plans with a synthetic Azure-generated kubelet output in the disposable copy and assertions for the registry role, principal and scope.",
     "starter-specific": "Assertions in the starter's own test files. A targeted suite uses an explicit subset of resources.",
     "partial": "The full plan encountered missing Azure-generated AKS identity data in the mock. Both targeted scenarios passed for the recorded subgraph.",
     "no-suite": "The reusable starter template has formatting, initialization and schema validation only."
@@ -27,9 +28,8 @@
       "passed": 283
     },
     "mock": {
-      "no-suite": 1,
-      "passed": 277,
-      "partial": 5
+      "passed": 282,
+      "no-suite": 1
     }
   },
   "roots": [
@@ -155,55 +155,16 @@
       "root": "ai-ml/aks-azure-ai-foundry/terraform",
       "init": "passed",
       "validate": "passed",
-      "mock": "partial",
-      "input_sha256": "e7c951835581a6a70d8c3c923ef3338b88706d514f76e98720a7d621313360c0",
-      "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "acr.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        }
-      ],
+      "mock": "passed",
+      "input_sha256": "01939a9376568c214a0a003f562f98602e0c97bfa121708a4695980f6bd87c66",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "aks-generated-kubelet-fixture",
       "mock_runs": {
-        "status": "error",
-        "passed": 0,
-        "failed": 0,
-        "errored": 1,
-        "skipped": 1
-      },
-      "targets": [
-        "azurerm_cognitive_deployment.models",
-        "azurerm_container_registry.main",
-        "azurerm_kubernetes_cluster_node_pool.cpu_workers",
-        "azurerm_kubernetes_cluster_node_pool.gpu",
-        "azurerm_monitor_diagnostic_setting.main",
-        "azurerm_role_assignment.aks_kv",
-        "azurerm_role_assignment.aks_openai",
-        "azurerm_storage_account.main",
-        "azurerm_user_assigned_identity.main"
-      ],
-      "excluded": [
-        "azurerm_role_assignment.aks_acr_pull"
-      ],
-      "targeted_mock_runs": {
         "status": "pass",
         "passed": 2,
         "failed": 0,
@@ -216,7 +177,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b20a4a23c721813d3442cd55f06b4f2546d1766f60dd61ebad3803a6c0f04d53",
+      "input_sha256": "cf2ec589df5c6447582685f9254cc606f8f19653506d5475ba47329777df5ddd",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -534,11 +495,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "08f483fa3736b972a2be501d2fa042a5b1edab9ba64f5b4b801a603499f2e89f",
+      "input_sha256": "2d598481e7ace55af0144163aaeb25d1bdcc473ad07dd89ea9e23067dd9abec7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
@@ -578,17 +539,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d49f4c0e531e12ac6086ef479e751c44e4d14f66e2214042781f0378a7e98495",
+      "input_sha256": "3b7f4332eaf36a3cb5c3100aedaaf1ce0be5510b7ec08f25e26c0246c5ba91a7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -599,11 +561,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "72cf30aef6f7f12ef541796e05f045b16f790f1c5b71339cc41cee141fef702a",
+      "input_sha256": "a5f0b0e3a88bcf417039e2e793e2c92303fd05fbc9fb5c54b257a3d82ac5e466",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
@@ -704,69 +666,15 @@
       "root": "compute/aks-baseline/terraform",
       "init": "passed",
       "validate": "passed",
-      "mock": "partial",
-      "input_sha256": "968de6cde7243b07dcba9649775a3c10f76b0191b901ce8992cd02016bc0762a",
-      "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "outputs.tf",
-          "line": 60
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "outputs.tf",
-          "line": 55
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "rbac.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        }
-      ],
+      "mock": "passed",
+      "input_sha256": "89313c742bee41c8c1b9d0c86701ef1cb65bce208632aa7f0bcf842b36da4db9",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "aks-generated-kubelet-fixture",
       "mock_runs": {
-        "status": "error",
-        "passed": 0,
-        "failed": 0,
-        "errored": 1,
-        "skipped": 1
-      },
-      "targets": [
-        "azurerm_container_registry.acr",
-        "azurerm_log_analytics_workspace.main",
-        "azurerm_subnet.pods",
-        "azurerm_subnet.system_nodes",
-        "azurerm_subnet.user_nodes",
-        "azurerm_user_assigned_identity.main"
-      ],
-      "excluded": [
-        "azurerm_kubernetes_cluster.aks",
-        "azurerm_kubernetes_cluster_node_pool.user",
-        "azurerm_monitor_diagnostic_setting.main",
-        "azurerm_role_assignment.aks_acr",
-        "azurerm_role_assignment.aks_network"
-      ],
-      "targeted_mock_runs": {
         "status": "pass",
         "passed": 2,
         "failed": 0,
@@ -778,67 +686,16 @@
       "root": "compute/aks-dapr-microservices/terraform",
       "init": "passed",
       "validate": "passed",
-      "mock": "partial",
-      "input_sha256": "434681f55a8147bbf79a24f3f9cf0763f57e9b16f63e71f4e34625ae8259cc2f",
-      "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-dapr-microservices.tf",
-          "line": 82
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-dapr-microservices.tf",
-          "line": 111
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-dapr-microservices.tf",
-          "line": 157
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        }
-      ],
+      "mock": "passed",
+      "input_sha256": "56af719572a34912bbc7c3ec9e3b809e849a3006a91db446be5c9e0d262da3f9",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "aks-generated-kubelet-fixture",
       "mock_runs": {
-        "status": "error",
-        "passed": 0,
-        "failed": 0,
-        "errored": 1,
-        "skipped": 1
-      },
-      "targets": [
-        "azurerm_container_registry.main",
-        "azurerm_cosmosdb_sql_container.state",
-        "azurerm_monitor_diagnostic_setting.aks_diag",
-        "azurerm_role_assignment.aks_kv_reader",
-        "azurerm_servicebus_subscription.orders_consumer"
-      ],
-      "excluded": [
-        "azurerm_role_assignment.aks_acr_pull",
-        "azurerm_role_assignment.aks_cosmos_contributor",
-        "azurerm_role_assignment.aks_sb_data_owner"
-      ],
-      "targeted_mock_runs": {
         "status": "pass",
         "passed": 2,
         "failed": 0,
@@ -871,69 +728,16 @@
       "root": "compute/aks-keda-autoscaling/terraform",
       "init": "passed",
       "validate": "passed",
-      "mock": "partial",
-      "input_sha256": "cadb6385e73583235ef1b0720f7a4b7d91e187ad127939a168dbbf71f02cdfdf",
-      "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-keda-autoscaling.tf",
-          "line": 128
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-keda-autoscaling.tf",
-          "line": 161
-        },
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "aks-keda-autoscaling.tf",
-          "line": 100
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        }
-      ],
+      "mock": "passed",
+      "input_sha256": "29f7415ef17b4ca856f6f02a6992791be167ab2a4aa85bc646b2b2a37c6cf292",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "aks-generated-kubelet-fixture",
       "mock_runs": {
-        "status": "error",
-        "passed": 0,
-        "failed": 0,
-        "errored": 1,
-        "skipped": 1
-      },
-      "targets": [
-        "azurerm_container_registry.main",
-        "azurerm_kubernetes_cluster_node_pool.workload",
-        "azurerm_monitor_diagnostic_setting.aks_diag",
-        "azurerm_monitor_diagnostic_setting.sb_diag",
-        "azurerm_role_assignment.aks_kv_reader",
-        "azurerm_servicebus_queue.workload",
-        "azurerm_storage_container.tasks"
-      ],
-      "excluded": [
-        "azurerm_role_assignment.aks_acr_pull",
-        "azurerm_role_assignment.aks_sb_receiver",
-        "azurerm_role_assignment.aks_storage_reader"
-      ],
-      "targeted_mock_runs": {
         "status": "pass",
         "passed": 2,
         "failed": 0,
@@ -978,52 +782,16 @@
       "root": "compute/aks-secure-baseline-pci/terraform",
       "init": "passed",
       "validate": "passed",
-      "mock": "partial",
-      "input_sha256": "62b91f511aea7ade01e44c868111c2d5c87f4bc13f5302da70217729776a2dce",
-      "diagnostics": [
-        {
-          "severity": "error",
-          "summary": "Invalid index",
-          "detail": "The given key does not identify an element in this collection value: the collection has no elements.",
-          "file": "acr.tf",
-          "line": 14
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        },
-        {
-          "severity": "warning",
-          "summary": "Resource targeting is in effect",
-          "detail": "You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration.\n\nThe -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message."
-        }
-      ],
+      "mock": "passed",
+      "input_sha256": "0738974f8d68e6d612ed17b51a5ac62ea2b65a42a417beda466e57e1ce73c365",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "aks-generated-kubelet-fixture",
       "mock_runs": {
-        "status": "error",
-        "passed": 0,
-        "failed": 0,
-        "errored": 1,
-        "skipped": 1
-      },
-      "targets": [
-        "azurerm_container_registry.main",
-        "azurerm_firewall_policy_rule_collection_group.aks",
-        "azurerm_key_vault.main",
-        "azurerm_kubernetes_cluster_node_pool.user",
-        "azurerm_monitor_diagnostic_setting.aks",
-        "azurerm_monitor_diagnostic_setting.firewall"
-      ],
-      "excluded": [
-        "azurerm_role_assignment.aks_acr_pull"
-      ],
-      "targeted_mock_runs": {
         "status": "pass",
         "passed": 2,
         "failed": 0,
@@ -1097,7 +865,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7cc73ad03f653511be0f5186d454ad4dc4def6d44fa888daa8d34e48f2e130ad",
+      "input_sha256": "ebe9d2b1300ebc6697a9da1adeeb7d21fc8654cd66abc315ade848f5c24571ac",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1280,37 +1048,9 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
         },
         {
           "severity": "warning",
@@ -1322,9 +1062,9 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
-          "line": 49
+          "line": 36
         },
         {
           "severity": "warning",
@@ -1332,13 +1072,6 @@
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
         },
         {
           "severity": "warning",
@@ -1364,6 +1097,41 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 13
@@ -1392,20 +1160,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 36
@@ -1416,6 +1170,20 @@
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
         }
       ],
       "fmt": "passed",
@@ -1483,13 +1251,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps.tf",
-          "line": 19
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps.tf",
           "line": 11
@@ -1507,6 +1268,13 @@
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps.tf",
           "line": 11
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps.tf",
+          "line": 19
         }
       ],
       "fmt": "passed",
@@ -1569,7 +1337,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d54b59246176ecffb49c2ed08f66fe73c04d0edad8eae14b31014a10196188a1",
+      "input_sha256": "0eed98f3f2797af663bb6ed266d56fd3cd1c0a8058a77387a17af5cd3e1d1442",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1696,7 +1464,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "34b9be8b274d089e719af1dfd47355099b427f21bd31d3cdaad11df0bdf77731",
+      "input_sha256": "8a841e8734d2c7a33599b728842d18bc69594b6c16b8bd913e9ec112c170fa24",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -1739,11 +1507,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ff580370226587d67a12c2ab0a627aef1dcb4dbbaabade7c0f50c9b94ab51d75",
+      "input_sha256": "af1b7cb2467ff892d27a16e034ef9e9c840589200affb69f1dc9398fdb9e5c38",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "4.58.0"
       },
       "suite": "starter-specific",
@@ -1966,11 +1734,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a9947f3364da49aec8282318dfd574c9c8a2ba420a816266fae22400e695178b",
+      "input_sha256": "e216281d2f1be2a9c6225338c95d3bd2674b5a79d5753d4f738ab823b8a6998a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "3.117.1"
       },
       "suite": "starter-specific",
@@ -1988,50 +1756,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "45719f88761a3689b095f0abc672d02a9bd79b9b44a8063c94739df94333d247",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db-synapse-link.tf",
-          "line": 79
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db-synapse-link.tf",
-          "line": 79
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db-synapse-link.tf",
-          "line": 79
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db-synapse-link.tf",
-          "line": 79
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "cosmos-db-synapse-link.tf",
-          "line": 79
-        }
-      ],
+      "input_sha256": "ca06e31d490e082f9db2aa534ad6ba72f3d520dc9826883eaeac7c8b8d0302db",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -2150,7 +1883,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a76864c570647d68c113ae87f8334d68b28baf0386a81f81eabaec8c134b7ccb",
+      "input_sha256": "83140e66dd76425c0881a44a81a7ddfb80f47f86643535b20b4b4ac9fadbd09c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2160,7 +1893,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -2233,11 +1966,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a8bd749ab5e8950324eeb8c5b83fb31eacf86de33e1247a54eb3f2a7e6aa26b4",
+      "input_sha256": "febf222d28f7fd60e9afda50ef7cbc1f5e3dbe52ca7bde2c9badf0422938caf0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
@@ -2321,7 +2054,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7bca0ed89a79ff2e8085c52a55138f1955adf183f2c2dee6a8c13ec63f08af3b",
+      "input_sha256": "6a4e50db313b3bd24fc5e5e8935991394b4bb34312356238549ccf6d7bb1f94c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2342,7 +2075,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "01caee3b8770155b8b524320a104a7a9f69e87ce5a11ae530b915c079375bf07",
+      "input_sha256": "7aff82c3e48a2f2fe3bab6a6a74732657d76dfbad08c748e911df49f85e81b90",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2364,49 +2097,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "857deee008eefa7dbf200526568704bea944901838cc51ac089704be3a3f4b09",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "synapse-link-cosmos.tf",
-          "line": 76
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "synapse-link-cosmos.tf",
-          "line": 76
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "synapse-link-cosmos.tf",
-          "line": 76
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "synapse-link-cosmos.tf",
-          "line": 76
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "synapse-link-cosmos.tf",
-          "line": 76
-        }
-      ],
+      "input_sha256": "3406443830427f1dc541ee0b1cd79b5c905f1e7a6693aaa6f97c3c05a8ded878",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -2440,7 +2138,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5f57490c91cb4e173aa436ae12271074a20d4c64407554dbe0dfedb23d813422",
+      "input_sha256": "fdd2df2cb478b36f9b74b7183a7e9b42e14cbe953b21883a547ee00f7f1116fe",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2461,7 +2159,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d39dc0993b16f77506b3bfd52e902ba932c4b5b8e1c4e4ebb3de7a393b861e73",
+      "input_sha256": "8d4eea4cf0f922feefae5a26112a8837a7223d8a5ba49f6494868e5c4f1edaca",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2482,12 +2180,12 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bc73ed22d6767edb3b2b9e42150660ede8e16b846dde2d48595a0efc834b69c7",
+      "input_sha256": "674fa99222719277f77c3dce3973c19e425fc983744a014dc8a16f1d95ee2287",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
-        "hashicorp/azurerm": "4.58.0"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -2504,7 +2202,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "abd8075df20dcd2df59dffd5dd3fe445b3cee70a415f40835dea3b044e7f04fb",
+      "input_sha256": "59caaff982a22d9493f43564e61bbbc833e3507acc4184bb70851b6b58164d3e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2546,12 +2244,12 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7c85b81544906e1e9f649127591e1f16b528e6a806d42da408ff15a610a4c544",
+      "input_sha256": "93214c3a0312cce45e429481425d233187a3c65ebbeb8c659678db2ba8a13871",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
-        "hashicorp/azurerm": "4.58.0"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -2568,7 +2266,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b804b2852287143e75965454b3feeda4aa69b77717cf8660bc79b4d63a5c2228",
+      "input_sha256": "68852c9c94aed5066ab18d5903a7b5e295ce6373e1ab63f1239b97f5549d2232",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2590,39 +2288,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5f65d3a0e57398128a1fca9bb18c9fcd5da03363b52c6ca9676e57b52409bab5",
+      "input_sha256": "8c4bc1bc438fc2ab8d80a2f76eaf8382192ea28684673c897b3b47db6bb9348f",
       "diagnostics": [
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
-          "file": "mariadb.tf",
-          "line": 22
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
-          "file": "mariadb.tf",
-          "line": 1
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
-          "file": "mariadb.tf",
-          "line": 22
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
-          "file": "mariadb.tf",
-          "line": 1
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
           "file": "mariadb.tf",
           "line": 1
@@ -2647,6 +2317,34 @@
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
           "file": "mariadb.tf",
           "line": 22
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
+          "file": "mariadb.tf",
+          "line": 22
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
+          "file": "mariadb.tf",
+          "line": 1
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
+          "file": "mariadb.tf",
+          "line": 22
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
+          "file": "mariadb.tf",
+          "line": 1
         },
         {
           "severity": "warning",
@@ -2682,7 +2380,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "3456d5db5a7b03abfc0435101d1b852c9a68cdbb0370a17913ad754458ff0c8d",
+      "input_sha256": "08bd183d64695d1740401606a4f37ed6241ea104bf30df2ab185832a81dff9f3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2703,7 +2401,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ef062b8b63c6f144201e6dc786540107aeea158c5e6b8d7a0ddba34dbcd60ddd",
+      "input_sha256": "f492cc881f2d4ef5482846aef645f0f0f2798b3e3c1495a2a859780bc3538174",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2725,7 +2423,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e52e219fb1b4a2d3d56a3d841636a2dbd35b183471b596c2ddadf7d16c912de6",
+      "input_sha256": "c8d1b1e68d87686765bbf88f5ce48e9dad37bbe73159efde6110d8bb5cf91c8f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2747,11 +2445,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e1e7af58934bab8d05488cddadffdbd22fd5c8c8202632d0f1c1b3759abadab3",
+      "input_sha256": "109fc770392fee4e5c80b304a892a0faf27e92cb03181219ea5c4af9d895def1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0"
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -2768,7 +2466,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "be820bc2119ac06539f53271d0e21551c78a75cd1351f9e459b67597250e94a9",
+      "input_sha256": "72aefa02cb7433e3d688cbe5376f6aed02f53f81dbf7b29e5ba6a30a4594ae73",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2790,7 +2488,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a2f596f7a0edb3cafcbdae089b4f858af1406d40e3188a6f191d949a43bd6a8b",
+      "input_sha256": "635ac3634d9742552ac039260145f415924630cbe9ba1e06c9d2792ea5a9437a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2811,7 +2509,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "4cdb5315f2b630bb0246e2622b69442d2e1b64765648c8550b2e1acb8a9b7c6c",
+      "input_sha256": "fb87202c1ac53f680a02e2fe8e795fa15de735efb37ab4450b21695e8c665596",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2832,7 +2530,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b403e51e8ad780368ca8d262154adf0c211dca5e2f646e98ba9464d376237d78",
+      "input_sha256": "4f887c55f514982a960603fddab9a85d7727bbb648969e5aab762b2b71d32599",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2854,12 +2552,12 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0bcc5f1cb093cbc219b79fbfd9bb5422cb01f01a0b75753f2e443f197992236a",
+      "input_sha256": "c784005406da69b7454afb0f0f6b24c0b3fb8fe3b551c71e3c651e9ac27ae054",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
-        "hashicorp/azurerm": "4.58.0"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -2896,7 +2594,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8235b1b132103360f554e63d787f40fd7625fcc8db7fe1e5eb423b92928c0774",
+      "input_sha256": "43d112f13397051550aaef8348690ca881a735136de560ac74e24c4345430e73",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -2937,49 +2635,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "63f14fdfcec12247399d532c095a8c4408ef29d201d83cc84247d94c38e9fe34",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_dashboard` resource is deprecated and will be removed in v4.0 of the AzureRM Provider - the replacement is available as `azurerm_portal_dashboard`.",
-          "file": "azure-dashboard.tf",
-          "line": 11
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_dashboard` resource is deprecated and will be removed in v4.0 of the AzureRM Provider - the replacement is available as `azurerm_portal_dashboard`.",
-          "file": "azure-dashboard.tf",
-          "line": 11
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_dashboard` resource is deprecated and will be removed in v4.0 of the AzureRM Provider - the replacement is available as `azurerm_portal_dashboard`.",
-          "file": "azure-dashboard.tf",
-          "line": 11
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_dashboard` resource is deprecated and will be removed in v4.0 of the AzureRM Provider - the replacement is available as `azurerm_portal_dashboard`.",
-          "file": "azure-dashboard.tf",
-          "line": 11
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_dashboard` resource is deprecated and will be removed in v4.0 of the AzureRM Provider - the replacement is available as `azurerm_portal_dashboard`.",
-          "file": "azure-dashboard.tf",
-          "line": 11
-        }
-      ],
+      "input_sha256": "14253cc996afbbbff732a70d724d2abbfa83c3df4918a18b92ec072400bcdd4c",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3034,14 +2697,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b26ffc9cb279ec162f97d6a4045326f54809150a4e5e34d95b84416c7af1ad84",
+      "input_sha256": "f684e9396d195d10a2f590e24d637dabf82564849716502885d8f3fd34145537",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3055,13 +2719,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c193c646277d8379ec16788ac4aa7cd5ea25001e0532ab54e76616d044c934f9",
+      "input_sha256": "55ccdfc4798734c164384675ab9577657536dee6718836add363de7d14f29df6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3075,17 +2740,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f1695cae5a78901f3813bb077c778d69c18445095d7d6436889284c3a91ef5e0",
+      "input_sha256": "c2d9eeb2369225f1c3fbce8cf3aa1a1ef3246a84b63b78284b398bc8f384915b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 5,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3116,85 +2782,16 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c2b9a9c52f3dba8723dc12af8c83966952053ea6ede52a4e105b4e8a1c1e6f15",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 30
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`soft_delete_enabled` has been deprecated and will be removed in v5.0 of the AzureRM Provider. Soft delete is always enabled by default as part of Azure's secure by default policy (https://learn.microsoft.com/en-us/azure/backup/secure-by-default)",
-          "file": "backup-disaster-recovery.tf",
-          "line": 43
-        }
-      ],
+      "input_sha256": "64816757d2d25baaaf8339bb714343de64afc1a98083d4209214727301b2732a",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0",
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3208,14 +2805,16 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fbe2d1fd3b4f882cf5c30f99337221f6a9e5f758fd2f0042d12f4075a6ba8a8e",
+      "input_sha256": "553e29ac4e41216e824819c91cde6b207a2aa656d703a991df02debf646874d4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3293,7 +2892,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bfa1d918ab1e355dc31b429136a0a5e094a83f27b26ecc165b71a37e8d2fdb3b",
+      "input_sha256": "73c179409c43a077a09dc1dd98dd23ef1d12ebe34255e62335d11a338ea87ab0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3355,13 +2954,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fa4de3ac184a55ce4605d7d913dd33e7c48bc4c6400c4a17b6c91009a2a4f3f1",
+      "input_sha256": "a1ba39abb3c247879d195fd94765e717424fd1675078c0ea81daff7fe9a74c5b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "4.76.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3375,16 +2975,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "167b6402552d202b37fcc0f53243ff1b57246f5e730a944df1d90d9e9706d424",
+      "input_sha256": "589ad3723aadf2e7d1fda5b87635291c1db939d04ecac45b53c8e726e9f3a586",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 5,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3400,20 +3001,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
@@ -3424,34 +3011,6 @@
           "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
         },
         {
           "severity": "warning",
@@ -3498,6 +3057,34 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
@@ -3522,6 +3109,20 @@
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
         }
       ],
       "fmt": "passed",
@@ -3543,14 +3144,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "861f58a20ebb8e8dc9818eba146b95db94da592dee30ef07560c3c399dffd8c0",
+      "input_sha256": "beb4d5094028ccd8085920d6d7f4eed892ab11211473d0f628eaaf3c23e02e96",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3564,13 +3166,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "09bf71ea81d116ecda46bdf7387c6768a20af17fc63ceb3b2a96db964318ba40",
+      "input_sha256": "16daaa845dcf44d7d953f36e79c325f4452c1d15694bad4e6f6a4afcf157b3a1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3604,13 +3207,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fb3d8f6cc501932b9ccb6ad681db11b5b2e50ca8893e3f9ff49d753808332b13",
+      "input_sha256": "1ecf17c2503efa2599fdeb2804c8be3c0ef756fb73f551f54839f98e04adb180",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3624,13 +3228,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c27883847441375d7a441d884eecef0e853bb74021067cbc76f8cdefc38a392b",
+      "input_sha256": "58d687ef1725374ce7ae35dc1b1c403e84c698296fea715f6e3a86fd0e20698c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3644,11 +3250,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0bd518350345de5797bfbae6c1210a7b0109c4235773a28bc7ba8c175c15e195",
+      "input_sha256": "6d198db0d75e660448dd0aaa97e8ec70ba30aa5d8dd86f74c5b043e84ac434b7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
@@ -3666,14 +3272,16 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "480423ff03d66d490da3ab97d637d9d3cb154311623b38bdb8d34e0860739361",
+      "input_sha256": "3a5b516c0f7636724d257344e30f05512d032f0073bab136c5850b62e38a1ecf",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3687,49 +3295,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c465cf5b6c1b577ebac5aa9db24a1c4e54cce84864fed7407aa6a2bb532c5059",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This property has been renamed to `operational_default_retention_duration` and will be removed in v4.0 of the AzureRM provider",
-          "file": "backup-vault.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This property has been renamed to `operational_default_retention_duration` and will be removed in v4.0 of the AzureRM provider",
-          "file": "backup-vault.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This property has been renamed to `operational_default_retention_duration` and will be removed in v4.0 of the AzureRM provider",
-          "file": "backup-vault.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This property has been renamed to `operational_default_retention_duration` and will be removed in v4.0 of the AzureRM provider",
-          "file": "backup-vault.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This property has been renamed to `operational_default_retention_duration` and will be removed in v4.0 of the AzureRM provider",
-          "file": "backup-vault.tf",
-          "line": 28
-        }
-      ],
+      "input_sha256": "b70d573253ae7c246fbc5e09fdadeb59a8880c8ba3f0ce6f1d634c72b41cfe49",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3743,13 +3316,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "9d6bac44d5e101f70dfabcab620cf88a451fc77fa038b5d910077b58dbc6653f",
+      "input_sha256": "b740f891d175e786e986efb26088a35b2ab26ad200685b8568bcd7144e05524f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3763,13 +3338,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6251eb9a415c8e524b5e5776316272626bf0239a59c903589b807a3ed423c308",
+      "input_sha256": "b4cead0fbed9e587191db754870b579d3f5e04c911a8cea0087da52e5b075fd9",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3783,13 +3360,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "478216501ae31b72916c85557b9f84d614f38830a1fa61b9916a6ddb1fd035f0",
+      "input_sha256": "a481bb1efb59a9c754e064d245afa8008ab9c9fa850ff6fab991329021415ddf",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3823,13 +3402,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a0e5376ceaafaaa4376aa10003cdaf0e88273b01b43d6d9896fc3f2bd3af75ec",
+      "input_sha256": "61913db166b20a0ab53522d7206a3f196976dff686d0640851d1b4df9267695b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -3843,7 +3423,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "93c45a7ce70c5af6431b7b7ee4cebfc6b29c5b667451bb0d25a2ff3379703e6a",
+      "input_sha256": "9e71e99ff98d813821bbce7f45d1e8441c778f462654661e74a234fc78ff703e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3883,16 +3463,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a2a22c01010ef90c23e14d25937c8ddb81e50aa77bee19195c75b8c8c436a8eb",
+      "input_sha256": "ad7ffa4442979892e7cf1bf31e1e91f21ebdae91ea284fae10ae54d772b18b57",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "3.117.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3903,7 +3484,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d23c1ab9f570c77a2c5acadfa10f52a7681d8f347c175d82fec8c0e55ffd5c75",
+      "input_sha256": "023d5e166ed1692b5bdffcf48e048de315e7ef372193a6c64a5ea07a1788bdc8",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3964,11 +3545,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "4189834d4b44ac7aac2afe9a01f9192c05b9da2e8cf62a03aa73c158a7167e8f",
+      "input_sha256": "9c27a11c9ce0e4db75c0919a798d7789c62fe0dfce7a15070a6e205769930274",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "4.81.0"
       },
       "suite": "starter-specific",
@@ -4007,12 +3588,12 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8e636601c99d23b5907ce2e4ec799f14990e78b52209d1d2092f354ab3370f74",
+      "input_sha256": "db982877ffaf8c88afce782eca5507cf52fc8e76f6cb4ca31b2b1218eb3d7987",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
-        "hashicorp/azurerm": "3.117.1"
+        "azure/azapi": "2.14.0",
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -4360,7 +3941,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "3f6ff315e3b42633b8f30c1b04eded87909308dab82705311ee9219fcffddd1b",
+      "input_sha256": "89d8acad24aaad53697ea78baa498d666e0a59215851469ee4064d8406bacef1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4604,50 +4185,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a3f45118b4da970951b1e2bfbd8d220de7160b82fb4fb0162454e9316ef0393f",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "retail-personalization.tf",
-          "line": 103
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "retail-personalization.tf",
-          "line": 103
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "retail-personalization.tf",
-          "line": 103
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "retail-personalization.tf",
-          "line": 103
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "`partition_key_path` will be removed in favour of the property `partition_key_paths` in version 4.0 of the AzureRM Provider.",
-          "file": "retail-personalization.tf",
-          "line": 103
-        }
-      ],
+      "input_sha256": "a75dd97366502a6092fc6bf7ec072188ec60d9018601c47e3ce275aa7c8e2e5e",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -4661,99 +4207,15 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "44d84ef447114b86652d7fb776e36d38febc0d0e233ac865ce5025855afd67c1",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "'graceful_shutdown' has been deprecated and will be removed from v5.0 of the AzureRM provider.",
-          "file": "main.tf",
-          "line": 27
-        },
-        {
-          "severity": "warning",
-          "summary": "Attribute Deprecated",
-          "detail": "'graceful_shutdown' has been deprecated and will be removed from v5.0 of the AzureRM provider.",
-          "file": "main.tf",
-          "line": 27
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-hana.tf",
-          "line": 63
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is deprecated in favour of `floating_ip_enabled` and will be removed in version 5.0 of the provider.",
-          "file": "compute-ascs.tf",
-          "line": 74
-        }
-      ],
+      "input_sha256": "91859570c3a0a586c9c53e2bed087620d29872ba0b41f4096d740ffe79403801",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -4788,7 +4250,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "df5ecac274541c96a84f62a761b1a31f8d646f159ceea80b5cebc7835f46e7eb",
+      "input_sha256": "0d322d3faf0640a26b7114b52082abfd1c0039b53e27ba3353fdbacf790ddc43",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4810,7 +4272,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a6da2abdb5e47f7746272e29e31c680cbc4b467f08bb7f8539e0aba8710f5e72",
+      "input_sha256": "24d3cd30af7b86c2ee11e88bf5d5bae105d0993493ac9f36a1b206aecb3c6421",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4830,7 +4292,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "efdbacad9756fd76326e0ded474350771b087f7000bd0ffc1fd4039fdbf19728",
+      "input_sha256": "c90fb14e599b35f177294dcb60755e5d994f7424f5668574086d94cd731a3d93",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4851,7 +4313,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "62e510ea282e4612195a894e195d2a4f852de969237942dcd2d1306f286c8992",
+      "input_sha256": "e085a08041b304226331e5899a395ffaa4464d53262e3fa913eba15ad65b56c7",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4872,7 +4334,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "616e8fe8ee9bcc9dc93318a654106cec30dfc351a7877fc61c3a9a91a7bdef86",
+      "input_sha256": "44118b6367dd7ab0a90492b4c79cf9c5b0f945ed08c8b04c0cc5eb704f6ca65f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4892,7 +4354,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e88f66ae8bcd046c32b262112cb9350b74ba2cf84d420ae1578cea20df3176b0",
+      "input_sha256": "2fcc8a2776b6ee3d51862c4a48d2371a426973cd14ae25cce52bf9fcc9d3e4c3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4912,7 +4374,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "fab418da0136f6c0954f066c6a026f8ada6de6e08d8d49df214d65f99523999d",
+      "input_sha256": "d29a7cb6062a316c53ad80c96bcd365a1e7825feccc87f7318026e2acd6c64b0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4932,7 +4394,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c72cd67bc5059a02f630af1b95e7273fcedc80184d27709140e4b27335b11bc7",
+      "input_sha256": "a2574bcdde883485cd289bc123ca23686fb567af0cfda37ac244e8e9662c222a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4952,7 +4414,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "953de794c8470d0e2655e2b26005ebd0babc4bd05747260f3f7a1ff4007abb43",
+      "input_sha256": "5a3c3657b649c570b6806a27b54b43c759f00d4613b541e98f64369053c7c9ba",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4972,7 +4434,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "23d5b4daa9618e65a2f669d0cf4dadc5f879e612026a84f74f7833546d7c3cad",
+      "input_sha256": "ccea48ed149b90522e00f2324dea90ac7a37b23b4b748a29bf81e19185294312",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4992,7 +4454,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8c12697cdf79176c9fe13671fae2cbcc6673b1c9d465c1cd8828d41948e037b3",
+      "input_sha256": "403f45591f0259c5a2c91ecad760d8b685e8d4834df5b7e72e4dc63e325decc1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5013,18 +4475,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "42daf782c5936b1f6091728826515073afca991bf304f602747be81132e7f5af",
+      "input_sha256": "98b274700470e09355936323c16c57740e9086411384cea49ccab917f5497bd0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.58.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5035,11 +4497,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "acab813a52336af996f5980f743186374261ad97d6fb6d44b8b3cf46a88e0f43",
+      "input_sha256": "ea286a7d446e2d1463ad5066859fa9b84275ec67e9827acab9322afcf20ac8ff",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.58.0",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
       "suite": "starter-specific",
@@ -5057,7 +4519,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d09e7a2b12ffe3ac134ed601b6c712f75752470b9415f32c3c76b5dbc62e43c4",
+      "input_sha256": "fc2eb4f31456fbb70109967652a366f7636ab4521f36a6fb80c12fd3b6c99627",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5077,7 +4539,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d44c037333df132c6aecd8c167df8db59fb9b878167daa8ac671cf781942ff6a",
+      "input_sha256": "73979e7a2d96c0e6a3c61728cebef6606dbd3788790f6923c7b2e90c4a740ff1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5099,7 +4561,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b6537a802a7400337bff5ef6f2e5910f3236ecfa77145e4db1280b8f3977f2d2",
+      "input_sha256": "f420a47128493f3017e68bd81171dbb8e3dba0de0ea207721fbda910e4f9caaf",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5120,7 +4582,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "76258b1dcd65bd99176cd4ff0f5d2117229ee3d92418723d8d67305b278040f7",
+      "input_sha256": "919acea930ff98693ba8836fa45c0877cb1993eca03b6e467b66d15d9957deed",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5142,7 +4604,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f9a65ea9be6bb2758ae9ca533b4e37b8785927c06595008d6184e9ccb2126c4a",
+      "input_sha256": "b9ceacbb6706b9233b60c2f5a68883e033c0709dd0ed37ea47820ea3a1d87b2d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5163,7 +4625,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "02d9192fca959fc23ff4ddbc3c82ea0da084a32ee46828a96695ca346edd2b5e",
+      "input_sha256": "71e3e2e2d2a2fbb9fc57154b57b4084014f36dcfd2d0ce2b2104dc608b9f39f1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5185,7 +4647,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "61759d9dad45cbd70c72e34312168df6846b2582a0ecb7c9daba69de51354abc",
+      "input_sha256": "1925dde0ea0b11c55cf3d0d732ade705db28148f2f347feb81510bfe4552703d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5207,7 +4669,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "674fa7b4e3d8ea8d13f1273c055c1ad4e2e4ca76ba27649e6673d8c5550f2ce1",
+      "input_sha256": "95628a7d88a47d056c568bc32e7023155ab363f9888054f66d23c91007749d5a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5227,7 +4689,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "381020beb870769c148e9f223a4ffb79b4ff8fcabd97cae14dd8d788eff040dc",
+      "input_sha256": "c74888a9acd9167ae160f3a8f9eda2e07a1ee15cd8237785b85e4b0709f12e3b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5248,7 +4710,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "60b9560c4843c99a391947abe15185e3c7a7fbca9bbac7d5b51dd86c8fbab2ef",
+      "input_sha256": "dba8d99b59edecc2789511849a3b6e2f2cbed2c4cbf5ee3e160330128d0fac9d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5269,7 +4731,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "58b5c72f90f96b3a7c6c7fb2820ddfdb018c75b400794a831f1bc3dca95a61b0",
+      "input_sha256": "da79d35923da74cf46afe9c9e85c06d6d510777937b51534a22ce85b77b79722",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5290,7 +4752,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "e1d66f953911a1a48ff0a6236310a335bf02f84fe881bf8e0af4700951ae3a4c",
+      "input_sha256": "0b225665086f7b53b3a8bca1ed77d54f7eca12ef2a3ea9e60feaaede48d34ff2",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5310,7 +4772,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "237444d1dd2b9a684c865fdc32d07ba608a459f4ffc7eb23a2e04010f13f0f66",
+      "input_sha256": "0c3226d69d8196a52f21c20d8c8727f4fd7cbee093f21aa50489e98ac207b8e0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5331,7 +4793,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a220e4d780a74292c38bac018d0b1fdfc241f6cb4352b37ed60bb40be2f88350",
+      "input_sha256": "5c515ea969ad45733081ed7543c564031b2adf747efe1f5fa5ed1beafbfef985",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5411,7 +4873,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0771b41c814a572ea81c52eca23818c2eec4127a1b00addc80284c9a7456d038",
+      "input_sha256": "ae282f37c11226a652ae3e3be5dc1b67efdeda8770e3d3001dbb081be5d603bb",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5431,7 +4893,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8190719fa1935c881adbf471ab0a646f9542c23be160d7f28894bf4f78ac9655",
+      "input_sha256": "b3043c1f2734fa65e20bea16c718907c73b17adfd9980aa4322d59acff6786eb",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5452,11 +4914,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6353973cd53452a94467449cc53247bbf5b42668965d740e0dec1df5c5881594",
+      "input_sha256": "887a529f4ccee1aa260d84e97476c105885a3316fdefd24d01f0e883fa3df03c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
       "suite": "starter-specific",
@@ -5474,7 +4936,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bf6654562a86e77a89acd5bf76a54a12adf03309aa343b412dfa31aa007a8a78",
+      "input_sha256": "1d0e520087df1247d1d8e7582a83380fc85e01ca757513644fb5aa6e16141c9b",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5496,7 +4958,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2800862ed7d5660f8c1d7f781ff819f10c3a44bc4b4769886a56e76dc82a5403",
+      "input_sha256": "f0d70babe67044d110f547baf3f9f85863dd81af0a48e007b35e9a36d91bbdee",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5518,7 +4980,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c0f445f70c8bf254c264fe4090affa605acdb3269675b961f710df08a0b891a1",
+      "input_sha256": "5447e987cc5a36aa872f0011a77023aa7ed7f0777a85aa91fde9735c8b1c1d1e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5538,7 +5000,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "25c0898dc09c6fa98b98e020197cc69a64059ed45abb2ca1f3bb9f654ed9b3b6",
+      "input_sha256": "de1f505ddbad3c706d5cf73ceb3861ee474aef15173f5518fe771714c70afb37",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5581,7 +5043,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ee440f83802ad8d59c414ce24aa66a711c585c6eec76db9580864a14276d002d",
+      "input_sha256": "58121fb45134ca52934eb21eee149de804d1dc58e98b2bb41310c2717dab1068",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5623,7 +5085,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d09be7e64593c0eabcb2b16eda28feab80e5ae6b6537893ee795dbdf301da3be",
+      "input_sha256": "9a51ad4133142fd22062f463f43d481e79343737154fd68e51056b406d00834f",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5643,11 +5105,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b5b1d9aef7f01023a632dc022224d6dba6b14a1055c1ff50062b6b0cbd21523b",
+      "input_sha256": "40465b68ea1ce37c0b778fdb866d4aa452ffabc1d7d8c5f33761ed0915f517ac",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1",
+        "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
       "suite": "starter-specific",
@@ -5665,11 +5127,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "468c3384f71aa905a52a756fdcb19c7c8174e540b3230fd12399e76b0415c2b8",
+      "input_sha256": "98c850257c8bf5b7065d5b3fd8c011dceeeaa0366fa3155996d0af8e939a4b46",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0"
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -5707,13 +5169,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "25a63614e4a62d76d872b90b2682556a0daec776062b442370163e9712168bef",
+      "input_sha256": "9a03b35a68efeafd14443fd5e9fc15c1a3232fc8abdc5616d3b8bfb43ba0a41a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -5727,7 +5190,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "769ac13ffad7d06b7f5a3ba06203817506149f928f93912f0a82d3b5bf815a7c",
+      "input_sha256": "92828ad8eeee070a64b8b0a46719b180cfb897906882694b7258f2271a4ccdaa",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5749,7 +5212,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8bb5cd2f118ff8a4b63ffa7de1d4aca0ababf454585e741e9e88a020d4c641fe",
+      "input_sha256": "7b799b29e9af5fa590b0816e3b26d8cde57ce85ec791d3644062b3a65e001e77",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5769,7 +5232,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "57261bf3deb449cf7e488efcb740992148f51b173a49eb935042e2608c5f5a5d",
+      "input_sha256": "a9bb10a26d3310e966833732ef490708f1631d0fb946a69d66773ffe2ad5b2de",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5791,16 +5254,17 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "857d7f9300e81b149466d939e7e22b79aa45bd2648a3eab0653776fc0e6b98cd",
+      "input_sha256": "bce20f0e1270f7372aee75c2897ee234130fc73d72b2a9d8ad95e222482338d2",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 4,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -5832,7 +5296,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "36259f1277df3d3e535a2b0ed259c6c7b56b7c1c6421c04792ac02974dacdbc1",
+      "input_sha256": "c8b0ab6591ac144514c2e6ab056d3cb30843bf2cb120621bbd1c255eaef2da13",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -5853,7 +5317,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d8e3126cf3522ecb568e378ad13bc9ab9a9cf1ff728b0662289e0810e092a3a3",
+      "input_sha256": "352fa2a1fb9dae66b1dfee5d4318edbf46d82fb322ccb47ce62acf1ea6b530b3",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6030,7 +5494,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "a716d94d641cc9d34cf6e92f299cc5db6c69f7f6eaec5d0ad6efd6e2cff65e8c",
+      "input_sha256": "3c80046820dd039ae12a22ec2c7b70a274ce0d6c47c6434410cbaafbbfa17eff",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6051,7 +5515,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "8970ebc222784d28aee7e0a0553a9749c4ae6392047e92570af6cfed5b9795a8",
+      "input_sha256": "bae7a9bab94220c89f6205a8573f79b3cf196e30d2f1fcfc0fc6cea4fbfe0cae",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6072,7 +5536,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b13757e1c739bdc272d3b10a6cb0ffe8958c6089f0da28f1481c25c5aafa9b34",
+      "input_sha256": "49dd53662de94e429fc8e3b4ee67ef768eb10334832160e51144819255644fa2",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6113,7 +5577,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f0f9acf37d196f05e2415ceff713bad3233a33554f20e85a821606f240a91b84",
+      "input_sha256": "f7cead4aa0b79ae93d97a6e9345e65af5d3b1eaa6e4769f6e9202eb607f25140",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6156,7 +5620,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "013761a7b66e229d3154424ca096cf49165a07fa745fa9f8ff97ff4b91b144d3",
+      "input_sha256": "96d3f6cb447513361e64897c4f1a7750388e4054da25b68d2925d34f8f73ad0e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6178,13 +5642,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "9bd0181c32253cf3b976788db49c46f18b6f0680835c55905700cb12972feecb",
+      "input_sha256": "f99e03a42e77854daaed2d9151c8e0c3026b45d19aa938392043898b4b424fcf",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6198,7 +5663,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "0ca9d79793fbdcbc1b3b046b5c65fddde49d0899d1ea7d9e1364e76e81eaf44b",
+      "input_sha256": "2d27067c0a9d4efeb268ab71f06c6860b18c1f6b283b19a27ad3fca5f8df022a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6219,7 +5684,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "515cdf25a18e40053f0b5481c3ce0480b2510e380f3d692c91bf77b6959ff653",
+      "input_sha256": "e74f8cd724f7dafdd9c7815401cd3caf0e456055c9372617560c6ffd9c46e3c0",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6282,7 +5747,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "87adf18b27998ce713e2fd015135d8ffc32e0c6e9131a670c2a3dd69af1f600a",
+      "input_sha256": "85271fc4fbd116ce11fd36f04471fd97f89588bada89df2877ce8cfa832af2a6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6304,13 +5769,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "99a1a3235bb37a8009120a4a8fba90114c7286708d605771684c7779e79dada7",
+      "input_sha256": "7439da1b2a59f9871f347d4c654a8ebcc28ed36db0871412ff0bf9475f400931",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6324,13 +5790,14 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "776d592cd450deb691d49481fdddd0fd7b28f048396911887f741c0fc93144b0",
+      "input_sha256": "2b5cedb6f180687a88c0df41c550c929b49f403e7cec9fbcd146eb851236e5d1",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "3.117.1"
+        "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6367,7 +5834,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7b0647b34e22a3df0d21291255d9f6e33b14f69b33a287858f329a9cdf568507",
+      "input_sha256": "e11e375a50a72ae51d4d7fbd34aa8f72f6f903667751476bad468bd42e059b31",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6409,7 +5876,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "34688ab755359da6638d8b410bb509bd40216ca54e89abc87c93954ca806243e",
+      "input_sha256": "7e2f394926f5f794387d7fc10d9285dbc09c98e09c042aa5a9d3967200270860",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6430,7 +5897,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "121cdc8ccd2a98aac8dfdd07074ee0dd5e6e128188d6775136e8d29e9f92167f",
+      "input_sha256": "7acec47a5e48f7f396c01d15cd44997d073cfd3638ce2e33be0b85888ed9bb17",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6452,7 +5919,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "339b87a2520fcf4a1b47c33b1c852b37124477b17d8ffa7d3390ce08fd378607",
+      "input_sha256": "eafd50e01f3aad918d360ee47779449eb729635edbc84e8b6720c609e6e897ef",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6473,7 +5940,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c6452cbf04bc3987542926bcbc111f4ee069ef3d7c7df6dfb2913289542603d8",
+      "input_sha256": "388a873fd2c6fb20efc1c6884f1fb851093717ba99c2704be29f9099de7e7d14",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6494,7 +5961,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ad47e09df55d634c2ca8c95b9b50aa16140c40907237ee2cf78638958b0e6251",
+      "input_sha256": "f21fbfc1259a5a5f8d019230de5bebab89ac0c22522493666d4c286aafb0bcf6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6515,7 +5982,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "bfea539c731ee1356e0a480c6d1c62ae25bc3dbd7e8a6f72d7d4a349f9e45d5c",
+      "input_sha256": "0461a045367c93e82d13262d36b5636cff638af5c534a656d4eea0ae30005d42",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6525,7 +5992,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 7,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6536,11 +6003,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6ae9601c0f85fe60c579f37cbd832fff2e58468de29726687dff7618d4ebd736",
+      "input_sha256": "78436359a6aee761862309f5c2b680de175ebfdddf4c7d188e119af0413eba06",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
@@ -6620,11 +6087,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "9e127b346c9e27667ca0931ee38839824568978e1790fedce430ff94cd2e0251",
+      "input_sha256": "e37fe35ba91024de1df80073240c2fcef5ab694a35d9c14c3e87d9f671fb91d4",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "azure/azapi": "1.15.0",
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
@@ -6642,7 +6109,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "503604a098c9ac01def89f6670c670d7b89d499c960e257af6fc550a2ef3faf4",
+      "input_sha256": "532162c90a27867a5dfaaae49097f39fe5c5432d5e56b8ec8002cd1007188cdd",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6663,7 +6130,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "2337e525ccbb8c02709dc4d55f82e7b46eec96d0bec963229ce4ee5277ba9498",
+      "input_sha256": "e0e0fcb87950c353d990c490d03ad38a19731cea795f466fcd467bd7555a064a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6683,7 +6150,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d6d0bfbb1ceffcd7c5ca8e5f3f1d992232a7eb04bee88c46d78fce3e6d0749e1",
+      "input_sha256": "39c76332659995102bd231d34eecc0e00ffc949bfdf9a4bbced38379f412e7a9",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6705,7 +6172,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b7f2510f4dcb70f0b6f2fb5d38187c9608a441dd7ac84052e86d875fd529d8b9",
+      "input_sha256": "945d1bf6942263fecb42915b1418ac8e2d34a7dafe11495d6deb19949016ac13",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6747,7 +6214,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "6a46219d4fb65634d984466625417151990173241a0b897de02f6fbfe9ddc436",
+      "input_sha256": "76e481a4f274ef97e8ad4e85ec9bc3f65cc0662d8a4db581cd67c2e8821d4184",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6767,7 +6234,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "f832cc1de32e3ef079cde952cfe57cd0f6836e7339fbdf9ee33d5883fc278d60",
+      "input_sha256": "212d8c4da10e55f367a253798d2f18813528a46514242848b7c0a186b6339b15",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6788,7 +6255,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "31a91e6906401ba4d348f72255a94f2b6095e14abe86c68f0940fb0acd2397ce",
+      "input_sha256": "9b77d4841ae0834147a9e67857d82f3b82f1f241263f77bdd61eac7081853cce",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6809,7 +6276,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "10f8cb4cdb4428cad8b35d0a72257a6bf80069783c4075958ff41d17ad6d59b6",
+      "input_sha256": "ef94d779d93f1c969de8d3d60c2db2096ad36cd3a53fd2b327cab8e99aa91f66",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6851,7 +6318,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "ae9f6be6683229e29a42fbebf2d5a976485899276711fc47b76c237b8f704c0e",
+      "input_sha256": "9dd9835137fd6964cc169f36fb299e2cdffafe58a1fd63dfbf63c4b332072393",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -6871,11 +6338,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "26cfac1df25a7ab9608609b2bf5e7b6bbcc5a0fa1892660d58daf95f0f902ed4",
+      "input_sha256": "bbb448267f0cb95b3a231b22e6f52bd5bbd5a068fbe823ab9f6d18569d20e45d",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0"
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -6936,7 +6403,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "46387f8e993e744060b637ae6c0902b37a1341a98b31c14edf6524a1da100ef8",
+      "input_sha256": "8da70548dd75b5993d319f1b9cf077cc45ccd7cedbf67ea8de725fd9f020219e",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7000,33 +6467,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "d1972bd04e1a6868afd1bcf43fc091831d1c97b838ac5adda2a100b57f30940f",
-      "diagnostics": [
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is no longer used and will be removed in the next major version of the Azure Provider",
-          "file": "main.tf",
-          "line": 91
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is no longer used and will be removed in the next major version of the Azure Provider",
-          "file": "main.tf",
-          "line": 91
-        },
-        {
-          "severity": "warning",
-          "summary": "Argument is deprecated",
-          "detail": "This field is no longer used and will be removed in the next major version of the Azure Provider",
-          "file": "main.tf",
-          "line": 91
-        }
-      ],
+      "input_sha256": "2f41a8d5537efa5f34d2b598e568c5f76954ce3550bd71f14eeb61d34390d592",
+      "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0"
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -7043,11 +6488,11 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b84871c046ba38e96d997ce3755ac57112a6d6064092e1f39cb3f9b54784b4b8",
+      "input_sha256": "20cf7a1a4037d24593ac2db6df5ac24398e1997ac1eb8a37ae73fd18072a6504",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
-        "hashicorp/azurerm": "4.81.0"
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -7060,5 +6505,5 @@
       }
     }
   ],
-  "commit": "985e0cafdc89b218fc645efb152234dd9f1fba3b"
+  "commit": "712f619539ca089f9f41e893635bae65f69379d5"
 }

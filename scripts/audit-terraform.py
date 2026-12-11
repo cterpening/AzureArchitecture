@@ -106,6 +106,61 @@ ALWAYS_ON_WORKSPACES = {
     "security/azure-sentinel-siem",
 }
 
+# Cluster, registry and assignment labels belong to each starter's access contract.
+AKS_KUBELET_FIXTURES = {
+    "ai-ml/aks-azure-ai-foundry": ("main", "main", "aks_acr_pull"),
+    "compute/aks-baseline": ("aks", "acr", "aks_acr"),
+    "compute/aks-dapr-microservices": ("main", "main", "aks_acr_pull"),
+    "compute/aks-keda-autoscaling": ("main", "main", "aks_acr_pull"),
+    "compute/aks-secure-baseline-pci": ("main", "main", "aks_acr_pull"),
+}
+
+
+def aks_kubelet_fixture(work, source, cluster, registry, assignment):
+    """Model the generated identity at the cluster output without changing its configuration."""
+    import hcl2
+
+    config = hcl2.loads(source)
+    clusters = [body["azurerm_kubernetes_cluster"][cluster] for body in config.get("resource", [])
+                if cluster in body.get("azurerm_kubernetes_cluster", {})]
+    lookup = f"azurerm_kubernetes_cluster.{cluster}.kubelet_identity[0]"
+    bindings = [block["kubelet_identity"] for block in config.get("locals", []) if "kubelet_identity" in block]
+    generated = (len(clusters) == 1 and "kubelet_identity" not in clusters[0]
+                 and all("kubelet_identity" not in block for block in clusters[0].get("dynamic", []))
+                 and bindings == ["${" + lookup + "}"])
+    subscription = "/subscriptions/00000000-0000-0000-0000-000000000003"
+    account = subscription + "/resourceGroups/test/providers/Microsoft.ContainerRegistry/registries/testregistry"
+    principal = "00000000-0000-0000-0000-000000000010"
+    if generated:
+        # The traversal still depends on the real cluster. Only the test copy
+        # supplies a value when Terraform's mock returns an empty nested block.
+        (work / "audit_kubelet_override.tf").write_text(f'''locals {{
+  kubelet_identity = try({lookup}, {{
+    client_id                 = "00000000-0000-0000-0000-000000000011"
+    object_id                 = "{principal}"
+    user_assigned_identity_id = "{subscription}/resourceGroups/MC-test/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kubelet"
+  }})
+}}
+''', encoding="utf-8")
+    registry_override = f'''override_resource {{
+  target          = azurerm_container_registry.{registry}
+  override_during = plan
+  values          = {{ id = "{account}" }}
+}}'''
+    role = "azurerm_role_assignment." + assignment
+    assertion = f'''
+  assert {{
+    condition = (
+      {str(generated).lower()} &&
+      {role}.principal_id == "{principal}" &&
+      {role}.role_definition_name == "AcrPull" &&
+      {role}.scope == azurerm_container_registry.{registry}.id
+    )
+    error_message = "AKS must generate its kubelet identity and grant it AcrPull on the starter registry."
+  }}
+'''
+    return registry_override, assertion
+
 
 def configuration_providers(source):
     explicit = re.findall(r'^[ \t]*provider\s+"([\w-]+)"', source, re.M)
@@ -166,6 +221,10 @@ def shared_suite(work, root, source):
         assignments = [f"  {key} = {json.dumps(fixture[key])}" for key in sorted(required)]
         blocks.append("variables {\n" + "\n".join(assignments) + "\n}")
     workspace = "azurerm_log_analytics_workspace." + WORKSPACE_NAMES.get(root, "main")
+    kubelet_assertion = ""
+    if root in AKS_KUBELET_FIXTURES:
+        registry_override, kubelet_assertion = aks_kubelet_fixture(work, source, *AKS_KUBELET_FIXTURES[root])
+        blocks.append(registry_override)
     for enabled in (True, False):
         run_name = "default_monitoring" if enabled else "monitoring_opt_out"
         override = "" if enabled else "  variables { enable_monitoring = false }\n"
@@ -179,10 +238,11 @@ def shared_suite(work, root, source):
     condition = {condition}
     error_message = "Unexpected Log Analytics workspace plan for {run_name}."
   }}
-}}''')
+{kubelet_assertion}}}''')
     tests = work / "tests"
     tests.mkdir(exist_ok=True)
     (tests / "monitoring-contract.tftest.hcl").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+    return "aks-generated-kubelet-fixture" if kubelet_assertion else "shared-workspace-contract"
 
 
 def starter_name(root):
@@ -414,8 +474,7 @@ def check(root, files, temp, cli, plugin_dir):
         starter = starter_name(root)
         if not original_suites and starter != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
-            shared_suite(work, starter, source)
-            result["suite"] = "shared-workspace-contract"
+            result["suite"] = shared_suite(work, starter, source)
         elif original_suites:
             result["suite"] = "starter-specific"
             targeted = any(re.search(r'\bplan_options\s*\{[^}]*?\btarget\s*=', suite.read_text(encoding="utf-8-sig"))
@@ -480,6 +539,7 @@ def build_report(rows, version, mirror):
         checking="Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
         suites={
             "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
+            "aks-generated-kubelet-fixture": "Full-graph default and monitoring-off plans with a synthetic Azure-generated kubelet output in the disposable copy and assertions for the registry role, principal and scope.",
             "starter-specific": "Assertions in the starter's own test files. A targeted suite uses an explicit subset of resources.",
             "partial": "The full plan encountered missing Azure-generated AKS identity data in the mock. Both targeted scenarios passed for the recorded subgraph.",
             "no-suite": "The reusable starter template has formatting, initialization and schema validation only.",

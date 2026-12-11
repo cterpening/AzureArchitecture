@@ -2,8 +2,6 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
-The original Terraform starter uses AzureRM 4.81.0 so both Recovery Services vaults can keep `soft_delete_enabled = true`. AzureRM 5 removed that setting. The monitor diagnostic settings use `enabled_metric` on the tested 4.x release.
-
 ## Overview
 
 Deploys a complete **Azure Backup and Disaster Recovery** solution with dual Recovery Services Vaults across primary and secondary regions, an Azure VM Backup Policy (daily/weekly/monthly retention), and Azure Site Recovery infrastructure for VM replication failover.
@@ -32,6 +30,24 @@ Primary Region (eastus)                    DR Region (westus)
 | Dual-region (primary + DR) | ✅ |
 
 ## Usage
+
+### Recovery Services vault soft delete
+
+The native starters use AzureRM 5.16.0 with Terraform 1.11.0 or later. Azure Backup enforces soft delete throughout Azure public regions. AzAPI 2.14.0 reads each vault's effective backup configuration and accepts `Enabled` or `AlwaysON`. The check reads the existing policy using the same backup configuration endpoint that AzureRM 4.81 queried when creating a vault, before backup enrollment. It preserves both the retention period and immutability settings. The deployment identity needs `Microsoft.RecoveryServices/vaults/backupconfig/vaultconfig/read`. [Azure Backup service behavior](https://learn.microsoft.com/azure/backup/secure-by-default) · [Versioned backup configuration API](https://github.com/Azure/azure-rest-api-specs/blob/main/specification/recoveryservicesbackup/resource-manager/Microsoft.RecoveryServices/RecoveryServicesBackup/stable/2024-04-01/bms.json) · [Previous provider read](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.81.0/internal/services/recoveryservices/recovery_services_vault_resource.go#L340)
+
+For an existing installation, save the current state and dependency lock file, set `ARM_SUBSCRIPTION_ID`, and run `terraform init -upgrade` in the native Terraform directory. Review a refreshed plan for each vault's existing ARM ID, region, redundancy, immutability, backup policies and replication settings. Keep the current vault addresses. The former `soft_delete_enabled` attribute disappears from the provider schema.
+
+To inspect a vault independently, set `VAULT_ID` to its full ARM resource ID and run the following in the same Azure CLI subscription and cloud.
+
+```sh
+az rest --method get \
+  --url "${VAULT_ID}/backupconfig/vaultconfig?api-version=2024-04-01" \
+  --query 'properties.{softDelete:softDeleteFeatureState,retentionDays:softDeleteRetentionPeriodInDays}'
+```
+
+New vaults are checked after creation, including empty Site Recovery vaults. A newly created vault can take time to expose its backup configuration. Terraform retries transient not-found responses for up to three minutes. If the read fails or the service returns a disabled or missing state, check the permission, vault properties and cloud support, then plan again. Outside Azure public regions, verify regional support for this API and enable protection on the vault if needed. To adopt existing backups, also confirm the recovery points and complete an authorized test restore.
+
+The two native mock plans in each starter check vault wiring and monitoring on and off. From the repository root, run `python scripts/test-recovery-vault-protection.py` to exercise the effective-state check with mocked new and existing vaults. The fixture covers enabled, always-on, disabled and absent service values.
 
 ### Terraform
 

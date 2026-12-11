@@ -11,7 +11,7 @@
 | Pillar | Status | Notes |
 |---|---|---|
 | Reliability | ⚠️ | Dual-region vaults deployed; no replication policy; DR vault lacks diagnostics |
-| Security | ⚠️ | `soft_delete_enabled = true` on both vaults; no private endpoints |
+| Security | ⚠️ | Soft-delete verification on both vaults; no private endpoints |
 | Cost Optimization | ❌ | No budget alert |
 | Operational Excellence | ⚠️ | Diagnostic settings on primary vault; ASR fabric + container topology present |
 | Performance Efficiency | ⚠️ | Daily + weekly + monthly retention tiers configured |
@@ -21,7 +21,7 @@
 ## Strengths
 
 - Dual-region vaults deployed (primary + DR resource groups)
-- `soft_delete_enabled = true` on both vaults
+- Soft-delete verification on both vaults
 - Daily, weekly, and monthly retention tiers configured in backup policy
 - Diagnostic settings configured on primary vault
 - ASR fabric and container topology wired up

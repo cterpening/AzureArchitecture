@@ -37,7 +37,13 @@ run "default_tiers" {
       length(azurerm_network_security_group.tier) == 4 &&
       length(azurerm_virtual_network.main.subnet) == 4 &&
       alltrue([for tier, expected in { web = 8, app = 7, data = 4, management = 3 } : length(azurerm_network_security_group.tier[tier].security_rule) == expected]) &&
-      alltrue([for s in azurerm_virtual_network.main.subnet : s.security_group == azurerm_network_security_group.tier[trimsuffix(s.name, "-subnet")].id && length(s.service_endpoints) > 0]) &&
+      alltrue([for s in azurerm_virtual_network.main.subnet : s.security_group == azurerm_network_security_group.tier[trimsuffix(s.name, "-subnet")].id]) &&
+      alltrue([for s in azurerm_virtual_network.main.subnet : toset([for endpoint in s.service_endpoint : endpoint.service]) == {
+        web        = toset(["Microsoft.Storage", "Microsoft.KeyVault", "Microsoft.ServiceBus", "Microsoft.EventHub"])
+        app        = toset(["Microsoft.Storage", "Microsoft.Sql", "Microsoft.KeyVault", "Microsoft.ServiceBus"])
+        data       = toset(["Microsoft.Storage", "Microsoft.Sql", "Microsoft.KeyVault"])
+        management = toset(["Microsoft.KeyVault"])
+      }[trimsuffix(s.name, "-subnet")]]) &&
       alltrue([for r in azurerm_network_security_group.tier["web"].security_rule : r.access == "Allow" if contains(["AllowHTTPSInbound", "AllowHTTPInbound"], r.name)]) &&
       one([for r in azurerm_network_security_group.tier["management"].security_rule : r.access if r.name == "AllowRDPFromSpecificIP"]) == "Deny" &&
       length(azurerm_monitor_diagnostic_setting.nsg) == 0 && length(azurerm_network_watcher_flow_log.existing) == 0
@@ -67,7 +73,7 @@ run "private_web_and_monitoring" {
     condition = (
       alltrue([for rule in azurerm_network_security_group.tier["web"].security_rule : rule.access == "Deny" if contains(["AllowHTTPSInbound", "AllowHTTPInbound"], rule.name)]) &&
       one([for r in azurerm_network_security_group.tier["management"].security_rule : r.source_address_prefix if r.name == "AllowRDPFromSpecificIP" && r.access == "Allow"]) == var.management_source_ip &&
-      alltrue([for s in azurerm_virtual_network.main.subnet : length(s.service_endpoints) == 0]) &&
+      alltrue([for s in azurerm_virtual_network.main.subnet : length(s.service_endpoint) == 0]) &&
       one(azurerm_virtual_network.main.ddos_protection_plan).id == var.ddos_protection_plan_id &&
       length(azurerm_monitor_diagnostic_setting.nsg) == 4 && length(azurerm_network_watcher_flow_log.existing) == 2 &&
       alltrue([for k, config in azurerm_monitor_diagnostic_setting.nsg : config.target_resource_id == azurerm_network_security_group.tier[k].id])

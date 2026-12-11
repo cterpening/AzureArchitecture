@@ -27,7 +27,6 @@ resource "azurerm_recovery_services_vault" "primary" {
   resource_group_name = azurerm_resource_group.primary.name
   location            = azurerm_resource_group.primary.location
   sku                 = "Standard"
-  soft_delete_enabled = true
   tags                = local.common_tags
 
   identity {
@@ -40,7 +39,6 @@ resource "azurerm_recovery_services_vault" "dr" {
   resource_group_name = azurerm_resource_group.dr.name
   location            = azurerm_resource_group.dr.location
   sku                 = "Standard"
-  soft_delete_enabled = true
   tags                = merge(local.common_tags, { Role = "DisasterRecovery" })
 
   identity {
@@ -72,6 +70,8 @@ resource "azurerm_backup_policy_vm" "daily" {
     weekdays = ["Sunday"]
     weeks    = ["Last"]
   }
+
+  depends_on = [data.azapi_resource.backup_config["primary"]]
 }
 
 resource "azurerm_site_recovery_fabric" "primary" {
@@ -79,6 +79,8 @@ resource "azurerm_site_recovery_fabric" "primary" {
   resource_group_name = azurerm_resource_group.dr.name
   recovery_vault_name = azurerm_recovery_services_vault.dr.name
   location            = local.location
+
+  depends_on = [data.azapi_resource.backup_config["dr"]]
 }
 
 resource "azurerm_site_recovery_fabric" "dr" {

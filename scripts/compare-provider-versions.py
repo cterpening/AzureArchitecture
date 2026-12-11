@@ -106,7 +106,7 @@ def check(cli, root, files, seed, declaration, temp, plugin_dir):
         starter = audit.starter_name(root)
         if not original and starter != "_template":
             source = "\n".join(p.read_text(encoding="utf-8-sig") for p in work.glob("*.tf"))
-            audit.shared_suite(work, starter, source)
+            result["suite"] = audit.shared_suite(work, starter, source)
         if not audit.mock_only(work):
             result["mock"] = "no-suite" if starter == "_template" else "manual-review"
             if result["mock"] == "no-suite":

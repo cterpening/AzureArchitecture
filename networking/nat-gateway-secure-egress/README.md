@@ -74,7 +74,7 @@ Internet
 ## Prerequisites
 
 - Azure subscription with Contributor access
-- Terraform ≥ 1.3 (1.7+ for mock tests)
+- Terraform 1.11.0 or later and AzureRM 5.16.0 for native Terraform
 - Azure CLI with Bicep extension
 - `Microsoft.Network` RP registered
 
@@ -157,7 +157,9 @@ Bastion, NAT Gateway, processed data, public IP resources, log ingestion and sto
 
 ### Existing NSG flow logs
 
-Azure stopped accepting new NSG flow logs in June 2025. Terraform defaults legacy flow logging off. Before upgrading an existing installation, set `enable_legacy_nsg_flow_log = true` to retain its flow log and inspect the plan. The storage account remains available for existing records. Plan a migration before the September 2027 retirement. [Microsoft flow-log migration guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate)
+Terraform defaults legacy flow logging off. Azure has closed creation of new NSG flow logs and retires them on September 30, 2027. Use virtual network flow logs for new collection. Before upgrading an existing installation, set `enable_legacy_nsg_flow_log = true`, keep its original watcher and save the current state and lock file. Set `ARM_SUBSCRIPTION_ID`, run `terraform init -upgrade` and review a refreshed plan. The flow log's target must still be the workload NSG, with the same ARM ID, storage account, version 2, retention and Traffic Analytics settings. Creating a replacement NSG flow log would fail. [Microsoft flow-log migration guidance](https://learn.microsoft.com/azure/network-watcher/nsg-flow-logs-migrate) · [AzureRM flow log schema](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/network_watcher_flow_log)
+
+The native Terraform configuration preserves the old provider's enabled private endpoint network policies on both subnets. It also keeps the storage account's 3.x permissions for public containers and cross-tenant replication. These settings allow those features at the account level. Compare them with your deployed settings and review any existing container access or replication rules during adoption. [AzureRM upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 
 ## Terraform monitoring upgrade
 

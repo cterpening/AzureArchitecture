@@ -2,7 +2,9 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
-The original Terraform starter uses AzureRM 4.81.0 to retain the VM deletion settings, including `graceful_shutdown = false`. AzureRM 5 removed this switch. The vault explicitly uses its existing RBAC authorization model and diagnostic settings use `enabled_metric`.
+The native Terraform starter uses AzureRM 5.16.0. It retains OS disk deletion on VM deletion, leaves force deletion off and enables floating IPs on the ASCS and HANA load-balancing rules. AzureRM 4.81.0 already documented that the former `graceful_shutdown` setting had no effect. [Former provider behavior](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.81.0/website/docs/guides/features-block.html.markdown#virtual_machine) · [AzureRM 5 Linux VM deletion](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/internal/services/compute/resources/linux_virtual_machine/r_delete.go)
+
+For an existing installation, save the state and lock file, set `ARM_SUBSCRIPTION_ID` and run `terraform init -upgrade` against the existing backend. Review a refreshed plan for VM or disk replacement, HANA disk attachment LUNs, floating IPs and load-balancer probes. The mock plans cover a two-node HA layout and a single-instance system with NetApp volumes. Follow the SAP system's shutdown procedure before a planned VM removal.
 
 **Category:** Industry  
 **Status:** Implemented  

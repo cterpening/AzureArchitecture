@@ -12,6 +12,10 @@ Pattern #240 — Deploy a Recovery Services Vault with a daily VM backup policy 
 | `azurerm_recovery_services_vault` | RSV with soft delete + system-assigned MSI |
 | `azurerm_backup_policy_vm` | Daily backup policy with tiered retention |
 
+## Native Terraform vault protection
+
+The native configuration uses Terraform 1.11.0 or later, AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` for live plans. Terraform reads the vault backup configuration and requires `Enabled` or `AlwaysON`, including when monitoring is off. For an existing deployment, save the state and lock file, then check the vault IDs, retention and protection settings in a refreshed plan. [Vault permissions, upgrade steps and verification](../../devops/backup-disaster-recovery/README.md#recovery-services-vault-soft-delete)
+
 ## Usage
 
 ```bash
@@ -35,7 +39,7 @@ terraform -chdir=terraform plan
 
 - Backup window: 02:00 UTC daily
 - Retention: 30 daily / 12 weekly / 12 monthly snapshots
-- `soft_delete_enabled = true` protects against accidental backup item deletion (14-day recovery window)
+- Azure Backup retains soft-deleted items for the configured period (14 days by default).
 - VM protection items are associated via `azurerm_backup_protected_vm` (not included — requires deployed VM)
 - System-assigned MSI enables Key Vault CMK integration
 

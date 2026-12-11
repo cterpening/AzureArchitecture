@@ -19,13 +19,15 @@ All 279 starters have a recorded decision for each language. 237 have a locally 
 
 ## Terraform provider upgrades
 
-Reviewed diagnostics, Key Vault authorization, Storage parent IDs, Event Hubs namespace IDs and AKS provisioning in 196 affected native Terraform roots. Of these, 190 now use AzureRM 5.16.0, four retain tested 4.x releases, and MariaDB and Lab Services retain their 3.x resource and diagnostic schemas. [Provider results and exceptions](catalog/terraform-provider-review.md)
+The earlier review covered diagnostics, Key Vault authorization, Storage and Event Hubs parent IDs, and AKS provisioning in 196 native Terraform roots. HPC Cache and Azure Orbital retain tested 4.x releases. MariaDB and Lab Services retain their 3.x resource and diagnostic schemas. [Provider results and exceptions](catalog/terraform-provider-review.md)
 
 Migrated seven private DNS configurations, the Retail Personalization deployment SKU, three Managed Grafana configurations and 13 native AzAPI configurations. The 22 distinct Terraform roots passed local validation and 88 mock plans with their selected providers. Existing installations still need state-backed plans. Grafana also needs dashboard and plug-in checks against the target workspace. [Provider results and adoption notes](catalog/terraform-provider-review.md)
 
 The two Cosmos DB Synapse Link starters now preserve their partition keys on AzureRM 5.16.0. The two Event Grid starters retain their Service Bus destinations and delivery settings. Management Groups and Managed Identity Federation now bind their federated credentials to the existing managed identity ARM IDs. Existing credentials still need a refreshed state-backed plan and a GitHub or AKS token exchange in the target environment. [Credential upgrade evidence](catalog/terraform-provider-review.md#december-11-federated-credential-migrations)
 
-Five activity log alerts across Monitor Alerts, Service Health and Azure Advisor now explicitly retain their global location on AzureRM 5.16.0. All six native mock plans passed. Existing installations still need a refreshed plan and a notification delivery check. Across the four candidate providers, **263 of 283 roots validate** and **256 pass their complete mock suites**. The remaining work includes 20 candidate validation failures and six failing mock suites. [Alert migration evidence](catalog/terraform-provider-review.md#december-11-activity-log-alert-migrations) · [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
+Five activity log alerts across Monitor Alerts, Service Health and Azure Advisor now explicitly retain their global location. Existing installations still need a refreshed plan and a notification delivery check. [Alert migration evidence](catalog/terraform-provider-review.md#december-11-activity-log-alert-migrations)
+
+The full four-provider comparison validates **279 of 283 configurations**. **277 pass their mock suites** (685 cases), including five AKS starters that now verify the kubelet's registry role. The remaining compatibility exceptions are HPC Cache, MariaDB, Lab Services, Azure Orbital and Grafana Essential. The template has no mock suite. Existing resources still need the state and service checks listed per migration, especially vault soft delete and dashboard adoption. [Provider results and adoption](catalog/terraform-provider-review.md#december-11-remaining-native-migrations) · [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 

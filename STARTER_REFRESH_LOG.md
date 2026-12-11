@@ -326,3 +326,11 @@ A synthetic provider state check identified a potential credential replacement w
 ## December 11, 2026 — activity log alert locations
 
 At `0985a16f`, the five native alerts in Monitor Alerts, Service Health and Azure Advisor kept their former global locations on AzureRM 5.16.0. All six native mock plans passed on Terraform 1.11.0 and 1.13.5. The three native Bicep templates compiled. Across the six affected AVM variants, six Terraform mock plans and six Bicep comparisons passed. Existing deployments still need a refreshed plan and a delivery check. [Alert rules, state check and provider comparison](catalog/terraform-provider-review.md#december-11-activity-log-alert-migrations)
+
+## 2026-12-11 | Remaining Terraform provider migrations | Refreshed
+
+Sixteen native configurations now validate with the four candidate providers. Five AKS starters also exercise their full registry role assignment in both mock plans. The provider review records the resource and state checks for Defender, Recovery Services, SAP, portal dashboards, Moodle, Redis/Cosmos, blob backup and networking. [Migration and adoption notes](catalog/terraform-provider-review.md#december-11-remaining-native-migrations)
+
+At `712f6195`, all 283 roots passed formatting, initialization and validation on their selected providers. The 282 suites passed 697 cases, including two targeted suites. With the four candidate providers forced, 279 roots validated and 277 suites passed 685 cases. Four removed resource types and the Grafana Essential tier retain their tested pins. The reusable template has no suite. [Selected providers](catalog/terraform-audit.json) · [Candidate results](catalog/terraform-provider-compatibility.json)
+
+All 19 affected AVM Terraform checks and 19 AVM Bicep checks passed locally after formatting the backup vault variant. The CAF source scan passed for 497 native and AVM entries. Azure deployments, refreshed plans against existing resources and live service checks remain environment-specific.

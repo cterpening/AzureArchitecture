@@ -48,6 +48,11 @@ Azure Subscription
 ## Deployment
 
 ### Terraform (subscription-level resources)
+
+The native starter requires Terraform 1.11.0 or later and pins AzureRM 5.16.0. Set `ARM_SUBSCRIPTION_ID` to the intended subscription. The security contact uses `default1`, the name AzureRM 3.117.1 supplied when it was omitted. [Previous provider default](https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/internal/services/securitycenter/security_center_contact_resource.go#L38-L44) · [Current contact schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/security_center_contact.html.markdown)
+
+For an existing installation, save the state and dependency lock file, inspect `terraform state show azurerm_security_center_contact.contact` in the native Terraform folder, and match the configured name to the last segment of the deployed contact ID. Renaming the contact forces replacement. Run `terraform init -upgrade` and review a refreshed plan for the same subscription, contact, recipient and notification flags, and the same six Standard plans and two policy assignments. [Provider upgrade guide](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ```bash
 cd security/defender-for-cloud/terraform
 terraform init
