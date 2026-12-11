@@ -48,7 +48,7 @@ For a local check, run `terraform init -backend=false`, `terraform validate` and
 
 ## Terraform monitoring upgrade
 
-For an existing installation, follow the AzureRM major-version upgrade steps and inspect a state-backed plan. Check the federated credential's parent managed identity ARM ID, issuer, subject and audience. A different parent forces replacement. The role assignment should still grant that identity `Storage Blob Data Reader` at the subscription scope. [Provider upgrade steps](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation) · [AzureRM federated credential](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/federated_identity_credential.html.markdown)
+For an existing installation, follow the AzureRM major-version upgrade steps and save a state-backed plan with the default refresh enabled so AzureRM reads the deployed credential’s parent. Check the federated credential's parent managed identity ARM ID, issuer, subject and audience. A different parent forces replacement. The role assignment should still grant that identity `Storage Blob Data Reader` at the subscription scope. [Credential state upgrade](../../catalog/terraform-provider-review.md#december-11-federated-credential-migrations) · [AzureRM federated credential](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/federated_identity_credential.html.markdown)
 
 An upgrade can plan removal of the former resource-level diagnostic setting. The monitoring workspace remains controlled by the starter configuration. [Resource scopes and migration details](../../scripts/diagnostic-setting-scopes.md)
 
