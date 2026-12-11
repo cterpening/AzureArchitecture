@@ -6,6 +6,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 Implements the [Azure Data Factory ETL pattern](https://learn.microsoft.com/en-us/azure/data-factory/introduction) — a managed ETL/ELT service with ADLS Gen2 landing and curated zones, Azure SQL Database destination, Key Vault for credential management, and managed identity throughout. Covers the Copy Activity + data flow model for batch and incremental ingestion.
 
+The optional regional replay profile deploys the finance audit pipeline to two factories. A durable SQL checkpoint controls which managed identity can publish and where the recovery factory resumes. [Deployment, cutover and local failure drill](replay/README.md)
+
 ## Source
 
 - **Browse URL**: <https://learn.microsoft.com/en-us/azure/architecture/browse/>

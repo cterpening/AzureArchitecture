@@ -91,3 +91,11 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py data/mi
 ## Terraform provider upgrade
 
 This starter pins AzureRM 5.16.0. Diagnostic settings retain `Transaction` through `enabled_metric`. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
+## Greenfield batch lakehouse
+
+Build and import a versioned PySpark notebook into a Fabric lakehouse on the starter’s capacity. It retains raw order revisions and their source batch, deduplicates corrected orders and publishes regional totals. [Lakehouse items, fixture and reproducible Spark test](greenfield/README.md)
+
+## End-to-end Fabric reporting
+
+Trace a source order through the notebook to a paginated Power BI report. Regional totals are checked against silver records and their latest bronze revisions. [Report, dataset and acceptance checks](reporting/README.md)

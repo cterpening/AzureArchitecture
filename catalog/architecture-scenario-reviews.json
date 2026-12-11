@@ -494,12 +494,30 @@
     },
     "aac-ad4d6232-9dcb-22a4-a2e4-a828e4b1e5d1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-mission-critical",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "data/data-factory-etl"
       ],
-      "assessment": "The baseline pipeline resources do not supply the complete resilient, mission-critical Data Factory design.",
-      "next_step": "Recreate the pipeline in a recovery region and replay from a saved watermark. Verify row counts and capture the last record recovered."
+      "assessment": "Two regional Data Factories run the same pipeline against a fenced write listener with a durable SQL checkpoint. A promoted recovery factory resumes from the last accepted offset. The database listener, actual replication, managed identity grants and measured RPO/RTO require a deployed drill.",
+      "verified_implementation": {
+        "catalog_id": "data-data-factory-etl",
+        "terraform": [
+          "data/data-factory-etl/terraform/regional-replay.tf",
+          "data/data-factory-etl/replay/factory.json"
+        ],
+        "bicep": [
+          "data/data-factory-etl/bicep/recovery-factory.bicep",
+          "data/data-factory-etl/replay/factory.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "853b0febf075cf9bf295def15ae9b7e340a964cb",
+        "terraform_test": "data/data-factory-etl/terraform/tests/regional-replay.tftest.hcl",
+        "bicep_test": "data/data-factory-etl/replay/tests/validate.py",
+        "local_checks": "Eight native and AVM Terraform plans passed. Configured Bicep snapshots verified matching regional pipelines and rejected identical factory names or regions. A local TDS drill rejected a source gap and fenced stale writer, then two concurrent recovery requests finished at offset 6 with six unique rows totaling 148 cents.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-3245a55f-b527-c69d-a2fd-694dd6206eb7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/databases/architecture/azure-data-factory-on-azure-landing-zones-baseline",
@@ -918,12 +936,31 @@
     },
     "aac-3cc9fba0-414b-043b-55ad-7c8785777c01": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/greenfield-lakehouse-fabric",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "data/microsoft-fabric-analytics",
         "data/databricks-delta-lake"
       ],
-      "assessment": "A Databricks Delta lake is a different platform from the article's greenfield Fabric lakehouse with Fabric-specific artifacts.",
-      "next_step": "Provision a Fabric lakehouse and run a versioned notebook across bronze, silver and gold. Verify duplicate handling and table lineage on a fixture."
+      "assessment": "The Azure deployments provide optional Fabric capacity. A versioned notebook imported into a Fabric lakehouse retains immutable input batches, builds silver order revisions and publishes regional totals in gold. Capacity assignment, OneLake access, SQL endpoint synchronization and managed runtime compatibility require a tenant. The reference architecture also covers streaming and reporting.",
+      "verified_implementation": {
+        "catalog_id": "data-microsoft-fabric-analytics",
+        "terraform": [
+          "data/microsoft-fabric-analytics/terraform/federated-product.tf",
+          "data/microsoft-fabric-analytics/greenfield/medallion.py"
+        ],
+        "bicep": [
+          "data/microsoft-fabric-analytics/bicep/main.bicep",
+          "data/microsoft-fabric-analytics/greenfield/build_notebook.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "442b4c21dd3a115f42645abf471626776d1e8ab3",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+        "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
+        "local_checks": "Four Terraform plans and two Bicep snapshots plus a storage firewall negative control passed. The generated notebook ran against real Spark and Delta in a temporary warehouse. Four raw rows yielded two orders and 850 cents. A later correction moved an order between regions and produced 810 cents. Changed batch contents and conflicting revisions were rejected.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-3699e353-3a93-fd94-3d88-884558f83635": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/real-time-lakehouse-data-processing",
@@ -961,12 +998,31 @@
     },
     "aac-5f10895e-4e1d-1cdd-2d57-32880e0cc45a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/dataplate2e/data-platform-end-to-end",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "data/microsoft-fabric-analytics",
         "data/synapse-analytics-end-to-end"
       ],
-      "assessment": "The historical source now describes end-to-end Fabric analytics. The existing implementation creates Synapse resources.",
-      "next_step": "Follow one dataset from Fabric ingestion to its curated table and report. Verify lineage and matching totals across the stages."
+      "assessment": "The Fabric capacity supports a lakehouse notebook that ingests order revisions. A paginated Power BI report executes a SQL analytics endpoint query across bronze, silver and gold and shows counts, net totals and lineage or aggregation differences. Tenant publication, SQL endpoint synchronization and reader permissions remain live checks.",
+      "verified_implementation": {
+        "catalog_id": "data-microsoft-fabric-analytics",
+        "terraform": [
+          "data/microsoft-fabric-analytics/terraform/federated-product.tf",
+          "data/microsoft-fabric-analytics/greenfield/medallion.py"
+        ],
+        "bicep": [
+          "data/microsoft-fabric-analytics/bicep/main.bicep",
+          "data/microsoft-fabric-analytics/reporting/OrderReconciliation.rdl"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "bcc5232850ad3e734667b4263a1d2052812c599c",
+        "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+        "bicep_test": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
+        "local_checks": "The capacity passed four Terraform plans, Bicep snapshots and a firewall negative control. Actual Spark/Delta tables returned two regions totaling 850 cents to the RDL query. The query detected a one-order and 20-cent discrepancy plus a broken source reference. Microsoft ScriptDom parsed the query and ReportViewer rendered both actual rows and their six fields.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-6fe11cd6-407f-3dd5-ba44-6a3a51e32943": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/devops/automated-api-deployments-apiops",
@@ -2277,12 +2333,31 @@
     },
     "aac-c9d96e8f-7a82-4faa-639a-b1f6f0e0371f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-gpu/gpu-aks",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "compute/aks-baseline",
         "ai-ml/aks-azure-ai-foundry"
       ],
-      "assessment": "A Kubernetes node pool is present. The dedicated GPU inference workload and drivers in the article have no confirmed implementation.",
-      "next_step": "Add a GPU node pool and a workload requesting an accelerator. Verify scheduling constraints locally and actual driver/model inference on an approved GPU."
+      "assessment": "The private AKS companion supports a tainted accelerator pool, an NVIDIA device plugin and an inference service whose pod requests a GPU. Scheduling, the model entry point and HTTP contract have local checks. Azure VM capacity, device registration and registry access require a deployed node pool.",
+      "verified_implementation": {
+        "catalog_id": "compute-aks-baseline",
+        "terraform": [
+          "compute/aks-baseline/firewall-egress/terraform/main.tf",
+          "compute/aks-baseline/firewall-egress/gpu-inference/service.yaml"
+        ],
+        "bicep": [
+          "compute/aks-baseline/firewall-egress/bicep/main.bicep",
+          "compute/aks-baseline/firewall-egress/gpu-inference/plugin.yaml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "a45beca762e5b9d5b2213b3db44c14b7a8537ef9",
+        "terraform_test": "compute/aks-baseline/firewall-egress/terraform/tests/egress.tftest.hcl",
+        "bicep_test": "compute/aks-baseline/firewall-egress/tests/check_egress.py",
+        "local_checks": "Four full Terraform plans passed with each provider selection. Three Bicep workload shapes and three rejected inputs passed. A kind cluster with simulated GPU capacity scheduled the model on the accelerator node and refused a pod that lacked the toleration. The pinned Linux image also ran on a physical NVIDIA RTX 4060 Laptop GPU. Its HTTP service returned four expected predictions and rejected three malformed requests.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-af2806b1-1264-2775-4cce-083303e75b49": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-multi-region/aks-multi-cluster",

@@ -1,0 +1,9 @@
+{
+  "recoveryFactoryName": "adf-finance-recovery-test",
+  "recoveryLocation": "westus2",
+  "recoveryResourceGroup": "rg-finance-recovery",
+  "sqlListener": "finance-fg.database.windows.net",
+  "database": "FinanceAudit",
+  "primaryRuntime": "PrimarySqlRuntime",
+  "recoveryRuntime": "RecoverySqlRuntime"
+}

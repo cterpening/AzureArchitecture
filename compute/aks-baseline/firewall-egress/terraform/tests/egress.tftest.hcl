@@ -17,6 +17,7 @@ run "private_cluster_platform_only" {
   assert {
     condition = (
       azurerm_kubernetes_cluster.private.private_cluster_enabled &&
+      length(azurerm_kubernetes_cluster_node_pool.inference) == 0 &&
       azurerm_kubernetes_cluster.private.local_account_disabled &&
       !azurerm_kubernetes_cluster.private.private_cluster_public_fqdn_enabled &&
       one(azurerm_kubernetes_cluster.private.network_profile).outbound_type == "userDefinedRouting" &&
@@ -67,4 +68,26 @@ run "reject_wildcard_egress" {
   command = plan
   variables { workload_https_hosts = ["*.example.com"] }
   expect_failures = [var.workload_https_hosts]
+}
+
+run "isolated_gpu_pool" {
+  command = plan
+  variables { enable_gpu_inference = true }
+  assert {
+    condition = (
+      one(azurerm_kubernetes_cluster_node_pool.inference).vm_size == "Standard_NC4as_T4_v3" &&
+      one(azurerm_kubernetes_cluster_node_pool.inference).mode == "User" &&
+      one(azurerm_kubernetes_cluster_node_pool.inference).node_count == 1 &&
+      one(azurerm_kubernetes_cluster_node_pool.inference).gpu_driver == "Install" &&
+      length(one(azurerm_firewall_policy_rule_collection_group.egress.application_rule_collection).rule) == 2 &&
+      length([for r in one(azurerm_firewall_policy_rule_collection_group.egress.application_rule_collection).rule : r if
+        r.name == "gpu-driver-https" && one(r.protocols).type == "Https" && one(r.protocols).port == 443 &&
+        one(r.source_addresses) == "10.61.1.0/24" &&
+        toset(r.destination_fqdns) == toset(["nvidia.github.io", "us.download.nvidia.com", "download.docker.com"])
+      ]) == 1 &&
+      one(azurerm_kubernetes_cluster_node_pool.inference).node_labels["accelerator"] == "nvidia-gpu" &&
+      one(one(azurerm_kubernetes_cluster_node_pool.inference).node_taints) == "nvidia.com/gpu=true:NoSchedule"
+    )
+    error_message = "GPU inference requires a dedicated T4 with an installed driver, the inference selector and an exclusive taint."
+  }
 }

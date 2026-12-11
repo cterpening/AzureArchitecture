@@ -1,0 +1,4 @@
+{"order_id":"A","revision":1,"region":"East","net_cents":800}
+{"order_id":"A","revision":1,"region":"East","net_cents":800}
+{"order_id":"B","revision":1,"region":"West","net_cents":200}
+{"order_id":"A","revision":2,"region":"East","net_cents":650}

@@ -2,6 +2,8 @@
 
 Deploy one of the two native implementations to create a private AKS cluster in a spoke and control its internet access with Azure Firewall Standard in a peered hub. This companion uses its own resources and state. The AKS platform and workload egress path comes from the Architecture Center design. Ingress, private application registries and delivery pipelines are separate parts of that design. [Use Azure Firewall to help protect an AKS cluster](https://learn.microsoft.com/en-us/azure/architecture/guide/aks/aks-firewall)
 
+The [GPU inference workload](gpu-inference/README.md) adds an optional NVIDIA T4 user pool and a CUDA model service. Its node-driver egress rule is enabled with the pool.
+
 | Component | Traffic path |
 | --- | --- |
 | Private API | AKS manages the private endpoint and private DNS zone. The spoke uses Azure-provided DNS. An operator needs a private route and DNS resolution for the cluster FQDN. |
