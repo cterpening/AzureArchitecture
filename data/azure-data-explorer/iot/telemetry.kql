@@ -1,0 +1,3 @@
+.create-merge table DeviceTelemetry (EventId:string, DeviceId:string, ObservedAt:datetime, TemperatureC:real)
+
+.create-or-alter table DeviceTelemetry ingestion json mapping "DeviceTelemetryJson" '[{"column":"EventId","Properties":{"Path":"$.eventId"}},{"column":"DeviceId","Properties":{"Path":"$.deviceId"}},{"column":"ObservedAt","Properties":{"Path":"$.observedAt"}},{"column":"TemperatureC","Properties":{"Path":"$.temperatureC"}}]'
