@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-10",
+  "reviewed": "2026-12-11",
   "baseline_scenarios_reviewed": 187,
   "method": "Compared the scope and workflow of each previously unmapped official article with the 269 active starter directories, including source citations, Terraform resources, Bicep templates and workload artifacts. Candidate folders identify related code. Positive findings list the language-specific files implementing the core topology. Partial implementation is independent of authorship or the starter's original source URL. The no_matching_starter_found outcome records that this review located no matching starter. Content reviews can separately identify non-deployable assessment guidance. Subsequent implementation reviews replace the original disposition for that article and record tested files, commit and remaining scope.",
   "articles": {
@@ -1773,12 +1773,30 @@
     },
     "aac-227aedba-d11a-8b7e-3454-bccc71afe451": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-files-private",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "storage/azure-file-sync"
       ],
-      "assessment": "The starter covers the cloud sync endpoint. The enterprise private design also needs private endpoints, private DNS and the file-server access paths.",
-      "next_step": "Add private DNS and the Files and Sync endpoints required by the workflow. Check sync and SMB access from a private file server with public access disabled."
+      "assessment": "Azure Files and Storage Sync have separate private endpoints and DNS zone groups in an existing hybrid network. After route preparation, a second deployment restricts public clients and preserves trusted service access. Windows server registration, domain permissions, backup, SMB access and observed file replication require the target environment.",
+      "verified_implementation": {
+        "catalog_id": "azure-file-sync",
+        "terraform": [
+          "storage/azure-file-sync/terraform/private-network.tf",
+          "storage/azure-file-sync/terraform/azure-file-sync.tf"
+        ],
+        "bicep": [
+          "storage/azure-file-sync/bicep/main.bicep",
+          "storage/azure-file-sync/bicep/private-endpoint.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "b16061d5e39982d8c47e1ace9cd02b2c558be038",
+        "terraform_test": "storage/azure-file-sync/terraform/tests/private-network.tftest.hcl",
+        "bicep_test": "storage/azure-file-sync/bicep/tests/validate.py",
+        "local_checks": "Four native Terraform mock plans passed. The Bicep suite compiled the sample and evaluated three deployment snapshots covering default access, endpoint preparation and restricted access.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-b4b964fc-b56a-f8a6-f619-ffc955204c55": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-switchless",

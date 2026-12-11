@@ -151,6 +151,10 @@ An update can change a design, a service name, a supported runtime, or only pros
 | December | [Use a gateway in front of multiple model deployments or instances](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-multiple-models) | Architecture |
 | December | [Access Foundry Models and other language models through a gateway](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway) | Architecture |
 
+## December 11 changelog check
+
+The English December list still contained one new article and eight updates. All nine titles and destinations matched the December 9 review. The last full Browse and table-of-contents comparison was December 9. Recheck both indexes at quarter close. [Microsoft changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog#december-2026)
+
 ## Repeat each quarter
 
 1. Review each month in the [official changelog](https://learn.microsoft.com/en-us/azure/architecture/changelog) since the prior review. Record the cutoff and include late additions to the previous quarter.
