@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 121,
+      "catalog_mapped": 124,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 85
+      "planned": 82
     },
     "catalog_status": {
       "custom": 152,
@@ -1980,21 +1980,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-microsoft-fabric-analytics"
+      ],
       "id": "aac-bb83b09d-45a0-06ca-2816-851910cce57a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/microsoft-fabric-analytics"
         ],
-        "assessment": "A capacity and companion storage do not implement regional recovery of the data platform landing zone and workloads.",
-        "next_step": "Recover a synthetic dataset and its processing configuration into a second-region profile. Record recovery time, latest consistent watermark and duplicate counts."
+        "assessment": "Customer-managed recovery captures warehouse data and deployed SQL modules into a private archive in a second region. An independently approved ticket selects the recovery point. Fabric capacity, Azure identity and retention enforcement, production timing and consumer cutover require an authorized environment.",
+        "verified_implementation": {
+          "catalog_id": "data-microsoft-fabric-analytics",
+          "terraform": [
+            "data/microsoft-fabric-analytics/terraform/regional-recovery.tf",
+            "data/microsoft-fabric-analytics/regional-recovery/checkpoint.py"
+          ],
+          "bicep": [
+            "data/microsoft-fabric-analytics/bicep/main.bicep",
+            "data/microsoft-fabric-analytics/regional-recovery/checkpoint.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "4f44853ba31fc5e6efea63943f7595415714233c",
+          "terraform_test": "data/microsoft-fabric-analytics/terraform/tests/federated.tftest.hcl",
+          "bicep_test": "data/microsoft-fabric-analytics/regional-recovery/check_archive.py",
+          "local_checks": "Two independent TDS instances and Azurite exercised a stopped primary and recovery into a standby. The approved snapshot preserved four facts, 5,750 cents and the customized reporting view. The drill measured 7.2843 seconds from outage initiation through a verified query. Replay produced zero duplicates. A partial snapshot, corrupted configuration and divergent target were rejected.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-overview",
@@ -8209,26 +8230,45 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "networking-private-endpoint-hub"
+      ],
       "id": "aac-67d3ee06-3a31-f15d-050a-6dc615b3f54d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/cross-tenant-secure-access-private-endpoints",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "networking/private-endpoint-hub"
         ],
-        "assessment": "The private endpoint hub does not establish resource approval and DNS across two independent Entra tenants.",
+        "assessment": "A consuming tenant requests a manual private endpoint for an independently owned App Service. The provider validates the site and group before approval. Platform approval, DNS propagation and Azure TLS require two authorized tenants.",
         "upstream_example": {
           "url": "https://github.com/Azure/Secure-Cross-Tenant-Azure-App-Access-with-Private-Endpoints/blob/1dea1924347be5341048b931b44f862ea184b6cb/deploy/consumer.bicep",
           "scope": "Consumer-side private endpoint deployment for cross-tenant access.",
           "reviewed_on": "2026-12-09"
         },
-        "next_step": "Separate provider and consumer deployment inputs. Test manual connection approval, consumer-side private DNS and denied access before approval."
+        "verified_implementation": {
+          "catalog_id": "networking-private-endpoint-hub",
+          "terraform": [
+            "networking/private-endpoint-hub/cross-tenant-app/terraform/main.tf"
+          ],
+          "bicep": [
+            "networking/private-endpoint-hub/cross-tenant-app/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b773bd97e0ba5886a89ee10e8eba00fbc48e3b79",
+          "terraform_test": "networking/private-endpoint-hub/cross-tenant-app/terraform/tests/connection.tftest.hcl",
+          "bicep_test": "networking/private-endpoint-hub/cross-tenant-app/tests/check_connection.py",
+          "local_checks": "Ten Terraform plans and evaluated tenant templates exercised distinct tenant and subscription bindings. Six approval-state cases and three local DNS/TLS paths covered pending, approved, public and revoked access, including a stale DNS response.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/internet-protocol-version-4-exhaustion",
@@ -10172,21 +10212,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "data-fabric-real-time-analytics"
+      ],
       "id": "aac-b311fd7a-d21c-959a-885a-903d9bbea286",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/analytics-service-bus",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "data/fabric-real-time-analytics"
         ],
-        "assessment": "The Fabric starter uses Event Hubs. It does not deploy the Service Bus-to-Fabric production flow in this article.",
-        "next_step": "Ingest a Service Bus message into Fabric using the source connector or consumer described in the article. Verify retained event identity and redelivery behavior."
+        "assessment": "A retail Service Bus topic and subscription feed a Fabric Eventstream and Kusto inventory projection. Registering the SAS connection in the hosted workspace and measuring delivery latency require the Fabric operator.",
+        "verified_implementation": {
+          "catalog_id": "data-fabric-real-time-analytics",
+          "terraform": [
+            "data/fabric-real-time-analytics/terraform/retail-service-bus.tf",
+            "data/fabric-real-time-analytics/retail/inventory.py"
+          ],
+          "bicep": [
+            "data/fabric-real-time-analytics/bicep/retail-service-bus.bicep",
+            "data/fabric-real-time-analytics/retail/effective.kql"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c8a26609504a52ba14f9155f3ba80f20c9f84040",
+          "terraform_test": "data/fabric-real-time-analytics/terraform/tests/media.tftest.hcl",
+          "bicep_test": "data/fabric-real-time-analytics/retail/test_infrastructure.py",
+          "local_checks": "The Service Bus emulator redelivered an abandoned AMQP message. Microsoft Kusto processed six deliveries, excluded a conflicting movement identifier and counted two effective movements for a net inventory change of five. Native and AVM templates exercised configured and default paths.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-databricks-modern-analytics-architecture",
