@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+The [cross-tenant private app](cross-tenant-app/) connects an independently managed consumer tenant to a provider's App Service through a manually approved private endpoint.
+
 > **Source**: [Azure Architecture Center — Private Link and DNS integration at scale](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network)
 > **Category**: Networking
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
