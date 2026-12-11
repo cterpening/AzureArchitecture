@@ -40,3 +40,7 @@ resource "random_string" "suffix" {
   special = false
   upper   = false
 }
+
+locals {
+  kubelet_identity = azurerm_kubernetes_cluster.main.kubelet_identity[0]
+}

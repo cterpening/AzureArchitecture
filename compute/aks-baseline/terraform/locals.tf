@@ -54,3 +54,7 @@ locals {
 
   # Node pool configurations
 }
+
+locals {
+  kubelet_identity = azurerm_kubernetes_cluster.aks.kubelet_identity[0]
+}

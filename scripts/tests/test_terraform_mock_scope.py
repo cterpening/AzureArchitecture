@@ -7,6 +7,23 @@ AUDIT = runpy.run_path(str(Path(__file__).resolve().parents[1] / "audit-terrafor
 
 
 class MockScopeTests(unittest.TestCase):
+    def test_kubelet_fixture_only_models_an_azure_generated_identity(self):
+        reference = "azurerm_kubernetes_cluster.main.kubelet_identity[0]"
+        for binding, block, expected in [
+            (reference, "", True),
+            ("azurerm_kubernetes_cluster.secondary.kubelet_identity[0]", "", False),
+            (reference, "kubelet_identity {}", False),
+            (reference, 'dynamic "kubelet_identity" {\n  for_each = []\n  content {}\n}', False),
+        ]:
+            with self.subTest(binding=binding, block=block), tempfile.TemporaryDirectory() as directory:
+                source = f'locals {{ kubelet_identity = {binding} }}\nresource "azurerm_kubernetes_cluster" "main" {{\n{block}\n}}'
+                work = Path(directory)
+                AUDIT["aks_kubelet_fixture"](work, source, "main", "main", "pull")
+                override = work / "audit_kubelet_override.tf"
+                self.assertEqual(override.exists(), expected)
+                if expected:
+                    self.assertIn(f"try({reference}", override.read_text(encoding="utf-8"))
+
     def allows(self, provider, extra="", module_mocks=""):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
