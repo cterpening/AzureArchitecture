@@ -18,6 +18,10 @@ run "smb_replication" {
       alltrue([for vol in [azurerm_netapp_volume.primary, azurerm_netapp_volume.secondary] :
         toset(vol.protocols) == toset(["CIFS"]) && vol.security_style == "ntfs" && vol.service_level == "Premium" && vol.storage_quota_in_gb == 100
       ]) &&
+      length(azurerm_monitor_diagnostic_setting.volume) == 0 &&
+      alltrue([for vol in [azurerm_netapp_volume.primary, azurerm_netapp_volume.secondary] :
+        vol.tags == tomap({ Environment = "dev", Workload = "enterprise", ManagedBy = "Terraform", Owner = "platform-team", CostCenter = "CC-000", DataClassification = "Internal" })
+      ]) &&
       azurerm_netapp_volume.primary.subnet_id == var.sites.primary.subnet_id &&
       azurerm_netapp_volume.secondary.subnet_id == var.sites.secondary.subnet_id &&
       azurerm_netapp_volume.secondary.resource_group_name == var.sites.secondary.resource_group &&
@@ -44,6 +48,33 @@ run "daily_large_quota" {
     error_message = "Honor the requested regional capacity and schedule."
   }
 }
+override_resource {
+  target          = azurerm_netapp_volume.secondary
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-secondary/providers/Microsoft.NetApp/netAppAccounts/secondary/capacityPools/gold/volumes/enterprise-secondary" }
+}
+
+run "volume_metrics_and_tags" {
+  command = plan
+  variables {
+    tags                       = { Owner = "file-services", Project = "recovery" }
+    log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/ops/providers/Microsoft.OperationalInsights/workspaces/ops"
+  }
+  assert {
+    condition = (
+      azurerm_monitor_diagnostic_setting.volume["primary"].target_resource_id == azurerm_netapp_volume.primary.id &&
+      azurerm_monitor_diagnostic_setting.volume["secondary"].target_resource_id == azurerm_netapp_volume.secondary.id &&
+      alltrue([for setting in azurerm_monitor_diagnostic_setting.volume :
+        setting.log_analytics_workspace_id == var.log_analytics_workspace_id && one(setting.enabled_metric).category == "AllMetrics"
+      ]) &&
+      alltrue([for vol in [azurerm_netapp_volume.primary, azurerm_netapp_volume.secondary] :
+        vol.tags["Owner"] == "file-services" && vol.tags["Project"] == "recovery" && vol.tags["ManagedBy"] == "Terraform"
+      ])
+    )
+    error_message = "Both tagged volumes must export their own metrics to the supplied workspace."
+  }
+}
+
 run "reject_same_region" {
   command = plan
   variables {

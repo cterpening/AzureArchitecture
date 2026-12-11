@@ -13,23 +13,36 @@ ROOT = Path(__file__).resolve().parents[1]
 EXCEPTIONS = Path(__file__).with_name("caf-diagnostic-exceptions.json")
 TAGS = ("Environment", "Workload", "ManagedBy", "Owner", "CostCenter", "DataClassification")
 SUPPORT = {"azurerm_resource_group", "azurerm_user_assigned_identity", "azurerm_log_analytics_workspace"}
-# These network-only resource sets expose no workload identity. Review again if a module grows.
+# Each exception applies only to the listed starter, resource types and module pins.
+NETWORK_IDENTITY_REASON = "The network, NSG, monitoring and flow-log resources have no workload identity."
 IDENTITY_EXCEPTIONS = {
     "networking/expressroute-vpn-coexist/private-peering": {
+        "reason": "The circuit, BGP peering and gateway connection expose no managed identity. The supplied gateway is managed separately.",
         "resources": {"azurerm_express_route_circuit", "azurerm_express_route_circuit_peering",
                       "azurerm_virtual_network_gateway_connection", "azurerm_monitor_diagnostic_setting"},
         "modules": {},
     },
     "networking/network-security-module": {
+        "reason": NETWORK_IDENTITY_REASON,
         "resources": {"azurerm_virtual_network", "azurerm_network_security_group",
                       "azurerm_monitor_diagnostic_setting", "azurerm_network_watcher_flow_log"},
         "modules": {},
     },
     "networking/network-security-module/AVM_Terraform": {
+        "reason": NETWORK_IDENTITY_REASON,
         "resources": {"azurerm_virtual_network", "azurerm_monitor_diagnostic_setting",
                       "azurerm_network_watcher_flow_log"},
         "modules": {"nsg_tier": {"source": "Azure/avm-res-network-networksecuritygroup/azurerm",
                                  "version": "0.7.0"}},
+    },
+    "storage/netapp-cross-region/enterprise-share": {
+        "resources": {"azurerm_netapp_volume", "azurerm_monitor_diagnostic_setting"},
+        "modules": {},
+        "reason": "The two volumes and their metric settings have no managed identity. The existing NetApp "
+                  "account owns the identity for account-level operations. "
+                  "[Volume schema](https://learn.microsoft.com/azure/templates/microsoft.netapp/2025-01-01/"
+                  "netappaccounts/capacitypools/volumes) · "
+                  "[Account schema](https://learn.microsoft.com/azure/templates/microsoft.netapp/2025-01-01/netappaccounts)",
     },
 }
 RESOURCE = re.compile(r'(?m)^\s*resource\s+"([^"]+)"\s+"[^"]+"\s*\{')
@@ -213,10 +226,11 @@ def scan(root, report, fail_on_gap):
         tag_status = "Missing " + ", ".join(missing) if missing else "Declared"
         lines.append(f"| `{path}` | {tag_status} | {identity} | {status} |")
     if identity_exceptions:
-        lines.extend(["", "## Reviewed identity exception", "",
-                      "The network security module manages a VNet, security groups, diagnostic settings and "
-                      "optional existing flow logs. These resource types have no workload identity. "
-                      "Adding a resource type or child module reopens the check."])
+        lines.extend(["", "## Reviewed identity exceptions", "",
+                      "Adding a resource type or changing a child module reopens the applicable check.", ""])
+        for path, (_, identity, _) in results.items():
+            if identity == "Reviewed exception":
+                lines.append(f"- `{path}` — {IDENTITY_EXCEPTIONS[path]['reason']}")
     if reviewed:
         lines.extend(["", "## Reviewed diagnostic exceptions", "",
                       f"These decisions concern the primary workload in each starter. See Microsoft's "
