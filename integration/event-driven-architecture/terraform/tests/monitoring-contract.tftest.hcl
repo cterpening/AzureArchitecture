@@ -150,3 +150,22 @@ run "monitoring_opt_out" {
     error_message = "Unexpected Log Analytics workspace plan for monitoring_opt_out."
   }
 }
+
+run "archive_disabled" {
+  command = plan
+
+  variables {
+    enable_event_archive           = false
+    configure_archive_subscription = true
+  }
+
+  assert {
+    condition = (
+      length(azurerm_eventgrid_event_subscription.archive) == 0 &&
+      length(azurerm_storage_container.event_archive) == 0 &&
+      azurerm_eventgrid_event_subscription.servicebus.service_bus_topic_id == azurerm_servicebus_topic.events.id &&
+      azurerm_eventgrid_event_subscription.servicebus.storage_blob_dead_letter_destination[0].storage_blob_container_name == azurerm_storage_container.deadletter.name
+    )
+    error_message = "Disabling archival must omit its container and Function subscription while preserving the Service Bus route and dead-letter destination."
+  }
+}
