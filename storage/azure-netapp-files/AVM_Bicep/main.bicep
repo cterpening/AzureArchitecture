@@ -1,6 +1,10 @@
 import { BucketSettings } from '../bicep/./object-bucket.bicep'
 import { OracleLayout } from '../bicep/oracle-layout.bicep'
 import { SqlServerLayout } from '../bicep/sql-server-layout.bicep'
+import { TeamcenterFsc } from '../bicep/teamcenter-fsc.bicep'
+
+@description('Optional Windows Teamcenter volume server share and cross-zone recovery volume.')
+param teamcenterFsc TeamcenterFsc?
 
 @description('Optional SQL Server SMB shares in an existing AD-connected NetApp account and Premium pool.')
 param sqlServerLayout SqlServerLayout?
@@ -193,6 +197,13 @@ module sqlServerShares '../bicep/sql-server-layout.bicep' = if (sqlServerLayout 
   params: { layout: sqlServerLayout!, tags: tags }
 }
 output sqlServerVolumeIds object = sqlServerLayout == null ? {} : sqlServerShares!.outputs.volumeIds
+
+module fscFiles '../bicep/teamcenter-fsc.bicep' = if (teamcenterFsc != null) {
+  scope: resourceGroup(teamcenterFsc!.resourceGroup)
+  name: 'fsc-${uniqueString(teamcenterFsc!.account, teamcenterFsc!.prefix)}'
+  params: { settings: teamcenterFsc!, tags: tags }
+}
+output teamcenterFscVolumeIds object = teamcenterFsc == null ? {} : fscFiles!.outputs.volumeIds
 
 output resourceGroupName string = resourceGroupName
 output netappAccountName string = netappAccount.name

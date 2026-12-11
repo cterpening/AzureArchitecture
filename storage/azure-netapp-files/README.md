@@ -61,6 +61,8 @@ For SQL Server on Windows, native Terraform, Bicep and AVM Bicep can add separat
 
 To use either database profile with AVM Bicep, copy its example `.bicepparam` next to [the AVM entry point](AVM_Bicep/main.bicep). The example's `using './main.bicep'` then selects the AVM-based NetApp account deployment and the same database volume module.
 
+All four variants support a Windows Teamcenter FMS primary file volume and an encrypted SMB replica in another zone. The workflow covers FSC service access, application-managed check-in and independent named-reference retrieval. [Teamcenter file storage and recovery](teamcenter/README.md)
+
 ### Terraform
 
 ```bash
