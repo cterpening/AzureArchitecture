@@ -1,0 +1,70 @@
+# Define medallionDevContract and medallionProdContract as JSON strings in the pipeline variable group.
+# Define medallionWarehouse, medallionDevFile, medallionProdFile, medallionDevBatch, medallionProdBatch,
+# medallionDevControls and medallionProdControls. Controls are four space-separated nonnegative integers.
+trigger: none
+pr: none
+parameters:
+  - name: serviceConnection
+    type: string
+  - name: environments
+    type: object
+    default:
+      - { name: Qualify, dependsOn: Verify, deployment: development, action: qualify }
+      - { name: Promote, dependsOn: Qualify, deployment: production, action: promote }
+pool:
+  vmImage: ubuntu-latest
+stages:
+  - stage: Verify
+    jobs:
+      - job: SQLAcceptance
+        steps:
+          - bash: |
+              set -euo pipefail
+              cd data/microsoft-fabric-analytics/warehouse-medallion
+              export FIXTURE_SQL_PASSWORD="Db-$(openssl rand -hex 20)!a1"
+              trap 'docker compose down -v' EXIT
+              docker compose up --build --abort-on-container-exit --exit-code-from verify
+            displayName: Run the two-warehouse promotion check
+  - ${{ each stage in parameters.environments }}:
+      - stage: ${{ stage.name }}
+        dependsOn: ${{ stage.dependsOn }}
+        jobs:
+          - deployment: Warehouse
+            environment: ${{ stage.deployment }}
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - checkout: self
+                    - task: UsePythonVersion@0
+                      inputs: {versionSpec: '3.11'}
+                    - bash: python -m pip install -r data/microsoft-fabric-analytics/warehouse/requirements.txt
+                    - task: AzureCLI@2
+                      inputs:
+                        azureSubscription: ${{ parameters.serviceConnection }}
+                        scriptType: bash
+                        scriptLocation: inlineScript
+                        inlineScript: |
+                          set -euo pipefail
+                          cd data/microsoft-fabric-analytics/warehouse-medallion
+                          printf '%s' "$DEV_CONTRACT" > "$AGENT_TEMPDIRECTORY/delivery-dev.json"
+                          read -r -a dev_counts <<< "$DEV_CONTROLS"
+                          options=(--development "$AGENT_TEMPDIRECTORY/delivery-dev.json" --dev-batch "$DEV_BATCH" --dev-controls "${dev_counts[@]}" --warehouse "$WAREHOUSE")
+                          if [[ "$ACTION" == "qualify" ]]; then
+                            python promote.py qualify "${options[@]}" --file "$DEV_FILE"
+                          else
+                            printf '%s' "$PROD_CONTRACT" > "$AGENT_TEMPDIRECTORY/delivery-prod.json"
+                            read -r -a prod_counts <<< "$PROD_CONTROLS"
+                            python promote.py promote "${options[@]}" --production "$AGENT_TEMPDIRECTORY/delivery-prod.json" --file "$PROD_FILE" --prod-batch "$PROD_BATCH" --prod-controls "${prod_counts[@]}"
+                          fi
+                      env:
+                        ACTION: ${{ stage.action }}
+                        WAREHOUSE: $(medallionWarehouse)
+                        DEV_CONTRACT: $(medallionDevContract)
+                        PROD_CONTRACT: $(medallionProdContract)
+                        DEV_FILE: $(medallionDevFile)
+                        PROD_FILE: $(medallionProdFile)
+                        DEV_BATCH: $(medallionDevBatch)
+                        PROD_BATCH: $(medallionProdBatch)
+                        DEV_CONTROLS: $(medallionDevControls)
+                        PROD_CONTROLS: $(medallionProdControls)

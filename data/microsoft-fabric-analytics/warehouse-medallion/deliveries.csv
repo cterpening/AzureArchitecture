@@ -1,0 +1,6 @@
+shipment,revision,carrier,minutes,sla
+D1,1,Parcel,45,60
+D1,2,Parcel,82,60
+D1,2,Parcel,82,60
+D2,1,Freight,38,40
+D3,1,Parcel,55,50
