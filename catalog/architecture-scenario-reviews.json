@@ -1549,12 +1549,30 @@
     },
     "aac-925b9484-871c-8571-70a1-07c166dd21aa": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/iot/iot-private-file-upload",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "industry/iot-hub-architecture"
       ],
-      "assessment": "An IoT Hub and Functions environment does not implement the article's private-network file-upload path.",
-      "next_step": "Stage the private storage and IoT endpoints, upload a small file and verify its completion notification. Check that the public client path fails."
+      "assessment": "IoT Hub issues a correlated upload request to a private file gateway. A scoped Blob upload and completion notification are verified with a device fixture. Actual twin delivery, DNS, Azure firewall enforcement and IoT Hub notifications require a target environment.",
+      "verified_implementation": {
+        "catalog_id": "industry-iot-hub-architecture",
+        "terraform": [
+          "industry/iot-hub-architecture/terraform/private-upload.tf",
+          "industry/iot-hub-architecture/private-upload/device.py"
+        ],
+        "bicep": [
+          "industry/iot-hub-architecture/bicep/main.bicep",
+          "industry/iot-hub-architecture/private-upload/network.json"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "ed6041b4008e78d89f521d68125ebc31a5b9b070",
+        "terraform_test": "industry/iot-hub-architecture/terraform/tests/private-upload.tftest.hcl",
+        "bicep_test": "industry/iot-hub-architecture/private-upload/tests/validate.py",
+        "local_checks": "Three Terraform plans and four staged and activated Bicep snapshots passed along with standard AVM parity. The device SDK uploaded a signed binary to Azurite through a local TLS gateway. A second listener denied the same signed path, a failed transfer kept its correlation ID and a mismatched twin hostname was rejected.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-6cf87174-bde3-8399-28a1-124fbb2bb14b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
