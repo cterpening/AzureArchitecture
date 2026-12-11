@@ -14,6 +14,7 @@ param identityPrincipalId string
 param producerGroupId string
 param publisherSubnetId string
 param workspaceResourceId string
+param warehouseIngest bool = false
 
 resource account 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
@@ -66,6 +67,24 @@ resource audit 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
 var delegator = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'db58b8e5-c6ad-4a2a-8342-4190687cbf4a')
 var reader = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1')
 var contributor = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')
+
+resource warehouseLanding 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = if (warehouseIngest) {
+  parent: blobs
+  name: 'warehouse-ingest'
+  properties: { publicAccess: 'None' }
+}
+
+resource warehouseReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (warehouseIngest) {
+  scope: warehouseLanding
+  name: guid(warehouseLanding.id, reader, identityPrincipalId)
+  properties: { roleDefinitionId: reader, principalId: identityPrincipalId, principalType: 'ServicePrincipal' }
+}
+
+resource warehousePublisher 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (warehouseIngest) {
+  scope: warehouseLanding
+  name: guid(warehouseLanding.id, contributor, producerGroupId)
+  properties: { roleDefinitionId: contributor, principalId: producerGroupId, principalType: 'Group' }
+}
 
 resource workspaceDelegator 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(account.id, delegator, identityPrincipalId)

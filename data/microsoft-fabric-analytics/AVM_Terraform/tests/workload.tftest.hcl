@@ -38,8 +38,55 @@ variables {
   resource_suffix = "avm01"
 }
 
+run "warehouse_ingest_permissions" {
+  command = plan
+  variables {
+    enable_monitoring = false
+    federated_product = {
+      storage_account_name  = "meshproductexample"
+      workspace_id          = "00000000-0000-0000-0000-000000000011"
+      identity_principal_id = "00000000-0000-0000-0000-000000000022"
+      producer_group_id     = "00000000-0000-0000-0000-000000000033"
+      publisher_subnet_id   = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Network/virtualNetworks/test/subnets/publisher"
+      warehouse_ingest      = true
+    }
+  }
+  override_resource {
+    target          = azapi_resource.product
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample" }
+  }
+  override_resource {
+    target          = azapi_resource.published
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample/blobServices/default/containers/published" }
+  }
+  override_resource {
+    target          = azapi_resource.warehouse_landing
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000044/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/meshproductexample/blobServices/default/containers/warehouse-ingest" }
+  }
+  assert {
+    condition = (
+      azapi_resource.warehouse_landing[0].body.properties.publicAccess == "None" &&
+      azapi_resource.warehouse_landing[0].parent_id == "${azapi_resource.product[0].id}/blobServices/default" &&
+      azurerm_role_assignment.warehouse_source_reader[0].scope == azapi_resource.warehouse_landing[0].id &&
+      azurerm_role_assignment.warehouse_source_reader[0].principal_id == var.federated_product.identity_principal_id &&
+      azurerm_role_assignment.warehouse_source_reader[0].role_definition_name == "Storage Blob Data Reader" &&
+      azurerm_role_assignment.warehouse_source_publisher[0].scope == azapi_resource.warehouse_landing[0].id &&
+      azurerm_role_assignment.warehouse_source_publisher[0].principal_id == var.federated_product.producer_group_id &&
+      output.warehouse_contract.sourceRoot == "https://meshproductexample.dfs.core.windows.net/warehouse-ingest"
+    )
+    error_message = "The warehouse must read from the private, workspace-authorized source. Publishers write only at the container scope."
+  }
+}
+
 run "default_workload" {
   command = plan
+  assert {
+    condition     = output.warehouse_contract == null && length(azapi_resource.warehouse_landing) == 0
+    error_message = "Do not provision the warehouse staging container by default."
+  }
   assert {
     condition     = length(module.capacity_main) == 0
     error_message = "Provision the Fabric capacity only when its administrator, name, and SKU are supplied."

@@ -32,6 +32,7 @@ type productConfig = {
   identityPrincipalId: string
   producerGroupId: string
   publisherSubnetId: string
+  warehouseIngest: bool?
 }
 
 @description('Optional governed ADLS product and authorized Fabric workspace in this tenant.')
@@ -138,6 +139,7 @@ module product 'federated-product.bicep' = if (federatedProduct != null) {
     identityPrincipalId: federatedProduct!.identityPrincipalId
     producerGroupId: federatedProduct!.producerGroupId
     publisherSubnetId: federatedProduct!.publisherSubnetId
+    warehouseIngest: federatedProduct!.?warehouseIngest ?? false
     workspaceResourceId: logAnalytics.id
     location: location
     tags: commonTags
@@ -151,6 +153,11 @@ output shortcutContract object = federatedProduct != null ? {
   storageAccountName: federatedProduct!.storageAccountName
 } : {}
 output fabricCapacityId string = deployFabricCapacity ? fabricCapacity.id : ''
+output warehouseContract object = (federatedProduct.?warehouseIngest ?? false) ? {
+  workspaceId: federatedProduct!.workspaceId
+  identityPrincipalId: federatedProduct!.identityPrincipalId
+  sourceRoot: 'https://${federatedProduct!.storageAccountName}.dfs.${az.environment().suffixes.storage}/warehouse-ingest'
+} : {}
 output fabricCapacityName string = deployFabricCapacity ? fabricCapacity.name : ''
 output storageAccountName string = storage.name
 output keyVaultUri string = keyVault.properties.vaultUri

@@ -1,0 +1,15 @@
+services:
+  sql:
+    image: jonathanpotts/babelfishpg@sha256:a2c5e6381b2984c251d25ac22171d095e95e5156e45770dd6c0da10384c7712b
+    command: ["-u","retail","-p","${FIXTURE_SQL_PASSWORD:?Set a disposable test password}"]
+    healthcheck:
+      test: ["CMD-SHELL","bash -c 'echo > /dev/tcp/127.0.0.1/1433'"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  verify:
+    build: .
+    depends_on:
+      sql: {condition: service_healthy}
+    environment:
+      FIXTURE_SQL_PASSWORD: "${FIXTURE_SQL_PASSWORD}"

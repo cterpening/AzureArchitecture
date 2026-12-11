@@ -38,6 +38,7 @@ variable "federated_product" {
     identity_principal_id = string
     producer_group_id     = string
     publisher_subnet_id   = string
+    warehouse_ingest      = optional(bool, false)
   })
   default = null
   validation {
