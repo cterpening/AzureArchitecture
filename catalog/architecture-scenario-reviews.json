@@ -1777,7 +1777,7 @@
       "candidate_paths": [
         "storage/azure-file-sync"
       ],
-      "assessment": "Azure Files and Storage Sync have separate private endpoints and DNS zone groups in an existing hybrid network. After route preparation, a second deployment restricts public clients and preserves trusted service access. Windows server registration, domain permissions, backup, SMB access and observed file replication require the target environment.",
+      "assessment": "Azure Files and Storage Sync have separate private endpoints and DNS zone groups in an existing hybrid network. Preparation and rollback retain the supplied storage firewall and sync ingress settings. Cutover restricts public clients. Windows server registration, domain permissions, backup, SMB access and observed file replication require the target environment.",
       "verified_implementation": {
         "catalog_id": "azure-file-sync",
         "terraform": [
@@ -1791,10 +1791,10 @@
       },
       "verification": {
         "date": "2026-12-11",
-        "evidence_commit": "b16061d5e39982d8c47e1ace9cd02b2c558be038",
+        "evidence_commit": "51bc5f234f962eb44b5fb42a268433fbc3601226",
         "terraform_test": "storage/azure-file-sync/terraform/tests/private-network.tftest.hcl",
         "bicep_test": "storage/azure-file-sync/bicep/tests/validate.py",
-        "local_checks": "Four native Terraform mock plans passed. The Bicep suite compiled the sample and evaluated three deployment snapshots covering default access, endpoint preparation and restricted access.",
+        "local_checks": "Seven Terraform mock plans and five Bicep network snapshots covered endpoint preparation, restricted access and baseline policy handling. The Bicep suite compiled the deployment sample and rejected endpoint IDs without the required access baseline.",
         "sandbox_deployment": "not_verified"
       }
     },

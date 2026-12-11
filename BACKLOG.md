@@ -23,7 +23,7 @@ Reviewed diagnostics, Key Vault authorization, Storage parent IDs, Event Hubs na
 
 Migrated seven private DNS configurations, the Retail Personalization deployment SKU, three Managed Grafana configurations and 13 native AzAPI configurations. The 22 distinct Terraform roots passed local validation and 88 mock plans with their selected providers. Existing installations still need state-backed plans. Grafana also needs dashboard and plug-in checks against the target workspace. [Provider results and adoption notes](catalog/terraform-provider-review.md)
 
-The four-provider comparison now passes full mock suites in 247 of 283 roots. Next, migrate the two Cosmos DB Synapse Link partition key declarations and the two Event Grid Service Bus destination declarations. Verify the saved partition keys and delivery settings before adopting the changes. [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
+The two Cosmos DB Synapse Link starters now preserve their partition keys on AzureRM 5.16.0. The two Event Grid starters retain their Service Bus destinations and delivery settings. With the four candidate providers, 258 of 283 roots validate and 251 pass their complete mock suites. Open migrations include the federated credential parent IDs in Management Groups and Managed Identity Federation. Verify each identity and its existing issuer, subject and audience before adopting those changes. [Per-root diagnostics](catalog/terraform-provider-compatibility.json)
 
 ## Azure checks saved for a target environment
 
@@ -31,7 +31,7 @@ Every open article now has a proposed implementation or acceptance check in its 
 
 | Workload | Inputs needed for live verification |
 | --- | --- |
-| Enterprise cloud file share | Supply a connected Windows file server and SMB test client, a registered sync endpoint, the endpoint subnet and two linked private DNS zones. Verify the five private addresses, file replication, and SMB access before and after restricting public clients. [File Sync cutover and rollback](storage/azure-file-sync/README.md#private-access-for-an-enterprise-file-share) |
+| Enterprise cloud file share | Supply a connected Windows file server and SMB test client, a registered sync endpoint, the endpoint subnet, two linked private DNS zones, and the current storage firewall and sync ingress settings. Verify the five private addresses, file replication, and SMB access before and after restricting public clients. [File Sync cutover and rollback](storage/azure-file-sync/README.md#private-access-for-an-enterprise-file-share) |
 | Entra PIM and Conditional Access | An owner of a previously deployed subscription-wide tag assignment should review its scope before removing it. A licensed tenant and test identities are needed to evaluate PIM activation and a proposed Conditional Access policy in report-only mode. [Policy scope and adoption](security/pim-conditional-access/README.md) |
 | Databricks streaming and ETL | Supply approved Unity Catalog and Event Hubs identities, workspace job permissions and the Cosmos target. Verify managed ingestion, scheduling and downstream mirroring at the required volume. [Spark and Delta workload](data/databricks-delta-lake/taxi-stream/README.md) |
 | Oracle on a VM and Exadata Database@Azure | Use a licensed restored source and an authorized standby or Exadata target. The guide includes read-only checks, ZDM evaluation and the evidence needed to verify switchover, application reconnect and recovery. [Oracle migration rehearsal](catalog/oracle-migration-rehearsal.md) |

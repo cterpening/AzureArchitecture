@@ -1,5 +1,16 @@
 # Terraform provider compatibility review
 
+## December 11 Synapse Link and Event Grid migrations
+
+The two Cosmos DB Synapse Link starters and two Event Grid starters now pin AzureRM 5.16.0. Terraform 1.13.5 validated all four and passed nine mock plans. The four native Bicep entry points also compiled with Bicep 0.49.2.
+
+| Resource | Behavior to confirm in an existing-state plan |
+| --- | --- |
+| Cosmos DB SQL containers | `telemetry` retains one Hash key at `/deviceId` and 400 RU/s. `container-items` retains its single `/id` Hash key and its existing throughput policy. Both retain unlimited analytical storage TTL and leave the partition key version unspecified. Check for any proposed container replacement. [Telemetry](../data/cosmos-db-synapse-link/README.md) · [Synapse Link](../data/synapse-link-cosmos/README.md) |
+| Event Grid subscriptions | The topic delivery path keeps the existing `events` destination and blob dead letters. The domain delivery path keeps the `inventory-updates` queue and its two inventory event types. Both keep 30 delivery attempts over 1,440 minutes. Check the destination IDs, identity selection and archive setting when upgrading deployed subscriptions. [Topic delivery](../integration/event-driven-architecture/README.md) · [Queue delivery](../integration/event-grid-driven/README.md) |
+
+At `51bc5f23`, the full comparison against AzureRM 5.16.0, AzAPI 2.14.0, AzureAD 3.10.0 and Random 3.9.1 validated **258 of 283** roots. **251 passed complete mock suites** (621 cases). All four migrated roots moved from candidate validation failures to passing suites. Of the remainder, 25 failed candidate validation, five AKS mocks still lack a generated kubelet identity, and the Grafana Essential case uses its own 4.x provider. The template validated and has no suite. [Per-root results](terraform-provider-compatibility.json)
+
 ## December 11 native provider migrations
 
 At `e885d482`, Terraform 1.13.5 passed formatting, backend-disabled initialization and validation for 22 distinct native roots. The 88 passing mock plans include the separate create/adopt fixtures for subscription vending and both registry authorization cases for cross-region AKS. Two Redis starters appear in both the DNS and AzAPI groups below.
@@ -11,9 +22,9 @@ At `e885d482`, Terraform 1.13.5 passed formatting, backend-disabled initializati
 | Managed Grafana | Two Standard starters use AzureRM 5.16.0 and accept majors 12 and 13. Grafana + Prometheus pins 4.76.0 to retain the Essential option for existing workspaces on major 12. Six mock plans passed across the three roots. Verify the target workspace's tier, major, dashboards and plugins before adoption. The Bicep and AVM Terraform variants still specify earlier majors. [Grafana + Prometheus adoption](../devops/grafana-prometheus/README.md#terraform) |
 | AzAPI | Thirteen native roots use 2.14.0. Twelve use typed request bodies and the cross-region AKS root reads object outputs directly. The 66 mock cases include subscription adoption and both AKS registry permission modes. For runners that relied on the 1.x managed-identity default, set `ARM_USE_MSI=true` and verify the intended identity. [AzAPI 2 upgrade guide](https://github.com/Azure/terraform-provider-azapi/blob/v2.14.0/docs/guides/2.0-upgrade-guide.md#breaking-changes) |
 
-With AzureRM 5.16.0, AzAPI 2.14.0, AzureAD 3.10.0 and Random 3.9.1 forced together, **254 of 283 roots validated** and **247 passed their full mock suites** (609 cases). The previous sweep recorded 236 and 228 respectively. Six roots validated but errored during a mock plan. Five AKS mocks lack a service-created kubelet identity, and the Grafana + Prometheus Essential case requires its selected 4.x provider. The template validated and has no suite. [Full candidate comparison](terraform-provider-compatibility.json)
+At `e885d482`, with AzureRM 5.16.0, AzAPI 2.14.0, AzureAD 3.10.0 and Random 3.9.1 forced together, **254 of 283 roots validated** and **247 passed their full mock suites** (609 cases). The previous sweep recorded 236 and 228 respectively. Six roots validated but errored during a mock plan. Five AKS mocks lack a service-created kubelet identity, and the Grafana + Prometheus Essential case requires its selected 4.x provider. The template validated and has no suite. [Comparison at that revision](https://github.com/cterpening/AzureArchitecture/blob/164f20c37c966ce7a41a583ece9b6560b847dea4/catalog/terraform-provider-compatibility.json)
 
-The remaining 29 candidate validation failures include two Cosmos DB Synapse Link configurations using the older partition key argument, two Event Grid configurations using the older Service Bus destination arguments, and seven roots that explicitly configure Recovery Services soft delete. Check the existing vault protection policy before changing those roots. The report lists the affected resources, paths and provider messages.
+At this revision, the 29 candidate validation failures included the four Synapse Link and Event Grid configurations migrated above. Seven other roots explicitly configured Recovery Services soft delete. Check the deployed vault protection policy before changing those roots.
 
 ## Earlier five AzureRM migrations
 
