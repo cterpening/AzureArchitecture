@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 104,
+      "catalog_mapped": 106,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 102
+      "planned": 100
     },
     "catalog_status": {
       "custom": 152,
@@ -994,21 +994,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "compute-functions-flex-consumption"
+      ],
       "id": "aac-8866b26b-b0e7-494e-48cf-491db44b3aeb",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/intelligent-apps-image-processing",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "compute/functions-flex-consumption",
           "ai-ml/multimodal-vision-language"
         ],
-        "assessment": "Image-capable model infrastructure does not deploy the image processing application and its orchestration.",
-        "next_step": "Submit a test image, persist its processing result and replay the same upload. Verify a deterministic result and a recoverable processing failure."
+        "assessment": "A BlobCreated event queues a pinned image revision for a Functions worker, which submits the image to Content Understanding and persists the classification in Cosmos DB. Live inference, managed identity and Event Grid delivery require a target environment.",
+        "verified_implementation": {
+          "catalog_id": "compute-functions-flex-consumption",
+          "terraform": [
+            "compute/functions-flex-consumption/terraform/content.tf",
+            "compute/functions-flex-consumption/examples/content-processing/app/processing.py"
+          ],
+          "bicep": [
+            "compute/functions-flex-consumption/bicep/main.bicep",
+            "compute/functions-flex-consumption/examples/content-processing/deployment.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "5653acacdad0123c6e0fc321f8a7846b5e9676a6",
+          "terraform_test": "compute/functions-flex-consumption/terraform/tests/monitoring-contract.tftest.hcl",
+          "bicep_test": "compute/functions-flex-consumption/examples/content-processing/tests/validate.py",
+          "local_checks": "Seven Terraform plans and configured native and AVM Bicep graphs passed. Azurite Blob and Queue and a Cosmos DB emulator exercised PNG processing with a local HTTP inference fixture, HTTP 503 retry without resubmission, replay of a completed revision, an obsolete ETag and invalid content.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/many-models-machine-learning-azure-machine-learning",
@@ -4559,19 +4581,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "compute-batch-processing-azure-batch"
+      ],
       "id": "aac-b34aeac4-a5d6-4e30-9cc6-8294001eb9c4",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No mainframe batch reengineering workflow with the article's application migration components was located.",
-        "next_step": "Choose a batch job with known inputs, outputs and restart points. Reproduce its results on the target and test interruption before the next checkpoint."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "compute/batch-processing-azure-batch"
+        ],
+        "assessment": "An Azure Batch worker reconciles fixed-length CP037 ledger records into a Blob-backed checkpoint and result, using a pool identity with container-scoped roles. Production JES and copybook equivalence and execution on hosted Batch require the case owner's source system and Azure environment.",
+        "verified_implementation": {
+          "catalog_id": "compute-batch-processing-azure-batch",
+          "terraform": [
+            "compute/batch-processing-azure-batch/terraform/mainframe-batch.tf",
+            "compute/batch-processing-azure-batch/mainframe-batch/reconcile.py"
+          ],
+          "bicep": [
+            "compute/batch-processing-azure-batch/bicep/ledger-access.bicep",
+            "compute/batch-processing-azure-batch/mainframe-batch/ledger.cob"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "1e3f1056369b64b01daeb3dc9131b977b56eba27",
+          "terraform_test": "compute/batch-processing-azure-batch/terraform/tests/pool.tftest.hcl",
+          "bicep_test": "compute/batch-processing-azure-batch/mainframe-batch/verify_access.py",
+          "local_checks": "Four native and three AVM Terraform plans and four Bicep cases passed. GnuCOBOL and a Blob SDK worker independently reconciled six records and 1,000,000,064 net cents. Azurite exercised interrupted execution, competing resumptions, duplicate completion, replaced input and malformed records.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
