@@ -65,7 +65,7 @@ resource "azurerm_eventgrid_event_subscription" "domain_to_sb" {
   name  = "evgs-inventory-sb"
   scope = azurerm_eventgrid_domain.main.id
 
-  service_bus_queue_endpoint_id = azurerm_servicebus_queue.inventory_updates.id
+  service_bus_queue_id = azurerm_servicebus_queue.inventory_updates.id
 
   included_event_types = ["inventory.updated", "inventory.low"]
 
@@ -82,13 +82,14 @@ resource "azurerm_role_assignment" "evg_sb_sender" {
 }
 
 resource "azurerm_storage_account" "func" {
-  name                     = "stfunc${var.project_name}${local.resource_suffix}"
-  resource_group_name      = azurerm_resource_group.main.name
-  location                 = azurerm_resource_group.main.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
-  min_tls_version          = "TLS1_2"
-  tags                     = local.common_tags
+  name                            = "stfunc${var.project_name}${local.resource_suffix}"
+  resource_group_name             = azurerm_resource_group.main.name
+  location                        = azurerm_resource_group.main.location
+  account_tier                    = "Standard"
+  account_replication_type        = "LRS"
+  min_tls_version                 = "TLS1_2"
+  allow_nested_items_to_be_public = true
+  tags                            = local.common_tags
 }
 
 resource "azurerm_service_plan" "func" {
