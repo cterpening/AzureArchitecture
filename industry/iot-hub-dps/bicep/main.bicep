@@ -19,6 +19,14 @@ param costCenter string = 'CC-000'
 @description('Data classification tag.')
 param dataClassification string = 'Internal'
 
+type modelStore = {
+  accountName: string
+  readerId: string
+  publisherId: string
+}
+@description('Optional model artifact account, edge reader and publisher identities.')
+param edgeModels modelStore?
+
 var iothubName = 'iot-${workload}-${environment}'
 var dpsName = 'iotdps-${workload}-${environment}'
 var workspaceName = 'log-${workload}-${environment}'
@@ -73,6 +81,11 @@ resource dps 'Microsoft.Devices/provisioningServices@2022-02-05' = {
       }
     ]
   }
+}
+
+module modelStoreResources 'edge-models.bicep' = if (edgeModels != null) {
+  name: 'edge-models'
+  params: { location: location, tags: tags, settings: edgeModels! }
 }
 
 output iothubHostname string = iothub.properties.hostName
