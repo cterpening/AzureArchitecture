@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 111,
+      "catalog_mapped": 112,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 95
+      "planned": 94
     },
     "catalog_status": {
       "custom": 152,
@@ -512,21 +512,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-confidential-computing--security-azure-confidential-computing"
+      ],
       "id": "aac-7e0ccfa2-3af7-3379-4d33-690c8cc2cf43",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/secure-compute-for-research",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/azure-confidential-computing"
         ],
-        "assessment": "A confidential VM is one component. The controlled research environment, secure data ingress and governed researcher access are absent.",
-        "next_step": "Define a researcher role, controlled input area and approved results export. Test an allowed analysis and a rejected export of a source file using synthetic data."
+        "assessment": "Two private Blob accounts, five separate principals, container-level roles, private endpoints, DNS and audit logs support a research analysis and independent release approval. The example exports fixed aggregate counts from a synthetic study. The research owner must assess disclosure risk, desktop session controls, real RBAC propagation and private routing.",
+        "verified_implementation": {
+          "catalog_id": "azure-confidential-computing--security-azure-confidential-computing",
+          "terraform": [
+            "security/azure-confidential-computing/terraform/research.tf",
+            "security/azure-confidential-computing/research/export.py"
+          ],
+          "bicep": [
+            "security/azure-confidential-computing/bicep/main.bicep",
+            "security/azure-confidential-computing/research/deployment.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "02e5bb871c4ebd2da248c060161675aa9e51e631",
+          "terraform_test": "security/azure-confidential-computing/terraform/tests/monitoring-contract.tftest.hcl",
+          "bicep_test": "security/azure-confidential-computing/research/verify_access.py",
+          "local_checks": "Three Azurite tests exercised a permitted analysis and publication, HTTP 403 on two unauthorized paths, denied and missing approvals, raw-source export rejection, small cells and digest substitution. Both Bicep variants passed baseline, enabled and conflicting-identity cases. Selected and candidate Terraform suites and both AVM variants passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/agentic-behavior-engineering",
