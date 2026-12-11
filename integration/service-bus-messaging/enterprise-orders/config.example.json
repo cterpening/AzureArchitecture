@@ -1,0 +1,7 @@
+{
+  "apimName": "apim-orders-example",
+  "eventTopicName": "evgt-orders-example",
+  "workflowName": "logic-orders-example",
+  "backendUrl": "https://orders.example.org/fulfilments",
+  "backendAudience": "api://enterprise-orders"
+}

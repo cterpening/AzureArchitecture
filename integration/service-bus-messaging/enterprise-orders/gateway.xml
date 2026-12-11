@@ -1,0 +1,27 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-content unspecified-content-type-action="prevent" max-size="4096" size-exceeded-action="prevent">
+      <content type="application/json" validate-as="json" action="prevent" />
+    </validate-content>
+    <send-request mode="new" response-variable-name="broker" timeout="10" ignore-error="true">
+      <set-url>__SEND_URL__</set-url>
+      <set-method>POST</set-method>
+      <set-header name="Content-Type" exists-action="override"><value>application/json</value></set-header>
+      <set-header name="BrokerProperties" exists-action="override">
+        <value>@(new JObject(new JProperty("MessageId", (string)context.Request.Body.As&lt;JObject&gt;(preserveContent: true)["orderId"])).ToString(Newtonsoft.Json.Formatting.None))</value>
+      </set-header>
+      <set-body>@(context.Request.Body.As&lt;string&gt;(preserveContent: true))</set-body>
+      <authentication-managed-identity resource="https://servicebus.azure.net/" />
+    </send-request>
+    <choose>
+      <when condition="@((context.Variables.GetValueOrDefault&lt;IResponse&gt;(&quot;broker&quot;))?.StatusCode == 201)">
+        <return-response><set-status code="202" reason="Accepted" /></return-response>
+      </when>
+      <otherwise><return-response><set-status code="503" reason="Queue unavailable" /></return-response></otherwise>
+    </choose>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

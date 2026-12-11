@@ -12,6 +12,8 @@ This pattern deploys **Azure Service Bus** with common enterprise messaging patt
 
 ## Resources Deployed
 
+An optional integration accepts orders through API Management, fulfils them asynchronously with Logic Apps, and publishes completion events to the notifications queue. [Deploy and test enterprise orders](enterprise-orders/README.md)
+
 - Service Bus Namespace (Standard/Premium)
 - Queues: `orders` (14-day TTL, DLQ), `notifications` (7-day TTL, DLQ)
 - Topic: `events` with `consumer-a` and `consumer-b` subscriptions
