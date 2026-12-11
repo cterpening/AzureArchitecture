@@ -60,6 +60,7 @@ resource "azurerm_monitor_metric_alert" "cpu_high" {
 resource "azurerm_monitor_activity_log_alert" "resource_delete" {
   name                = "alert-resource-delete-${var.environment}"
   resource_group_name = azurerm_resource_group.main.name
+  location            = "global"
   scopes              = [azurerm_resource_group.main.id]
   description         = "Alert when the resource group is deleted"
   tags                = local.tags

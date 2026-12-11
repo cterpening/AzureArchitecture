@@ -57,6 +57,10 @@ Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group
 
 ### Terraform
 
+Native Terraform pins AzureRM 5.16.0 and requires `ARM_SUBSCRIPTION_ID`. The resource deletion alert uses the `global` location that AzureRM 3.117.1 selected by default. For an existing deployment, review a state-backed plan against the current alert location, resource group scope, deletion operation and action group. Changing the alert location causes replacement. [Provider upgrade steps](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation) · [Activity log alert schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/r/monitor_activity_log_alert.html.markdown)
+
+For an offline check, run `terraform init -backend=false`, `terraform validate` and `terraform test` in the native Terraform folder with Terraform 1.13.5. The mock plans exercise both the default inputs and a different region, email receiver and retention period.
+
 ```bash
 cd devops/monitor-alerts-action-groups/terraform
 terraform init
@@ -66,7 +70,7 @@ terraform apply -var-file=terraform.tfvars.example
 
 ### Bicep
 
-Run this example from the starter folder containing this README.
+Run this example from the starter folder containing this README. The Bicep template deploys the workspace, action group, CPU alert and log-query alert. Use native Terraform for the additional resource deletion alert.
 
 ```bash
 az deployment group create \
