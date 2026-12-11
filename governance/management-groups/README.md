@@ -40,6 +40,9 @@ Terraform creates a diagnostic setting on each of the four management groups in 
 ## Usage
 
 ### Terraform
+
+Native Terraform uses AzureRM 5.16.0 and AzAPI 2.14.0. Set `ARM_SUBSCRIPTION_ID` to the subscription that holds the reporting identity and monitoring resources. For an existing deployment, back up state, run `terraform init -upgrade`, and review a saved plan. When the governance report is enabled, the `github-governance-report` credential must retain its existing identity ARM ID, GitHub issuer, environment subject and audience. Verify that the same identity still has Reader on Workloads and investigate any proposed replacement before applying. [Provider upgrade guidance](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
 ```bash
 cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 terraform -chdir=terraform init
