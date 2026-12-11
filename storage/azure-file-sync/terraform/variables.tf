@@ -33,3 +33,14 @@ variable "log_retention_days" {
   type        = number
   default     = 30
 }
+
+variable "private_network" {
+  description = "Existing same-region endpoint subnet and linked private DNS zone IDs. Enable restrict_public_access after verifying the private routes."
+  type = object({
+    subnet_id              = string
+    file_zone_id           = string
+    sync_zone_id           = string
+    restrict_public_access = optional(bool, false)
+  })
+  default = null
+}

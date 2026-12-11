@@ -13,6 +13,18 @@ param cloudEndpointMode 'disabled' | 'prepareIdentity' | 'enabled' = 'disabled'
 @description('Use the existing endpoint name when adopting an endpoint for this share.')
 param cloudEndpointName string = 'cloud-endpoint'
 
+type privateNetworkConfig = {
+  subnetId: string
+  fileZoneId: string
+  syncZoneId: string
+  restrictPublicAccess: bool?
+}
+
+@description('Existing same-region endpoint subnet and linked private DNS zone IDs. Set restrictPublicAccess after verifying the private routes.')
+param privateNetwork privateNetworkConfig?
+
+var restrictPublicAccess = privateNetwork.?restrictPublicAccess ?? false
+
 var tags = {
   Environment: environment
   Workload: 'file-sync'
@@ -32,6 +44,12 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   properties: {
     minimumTlsVersion: 'TLS1_2'
     supportsHttpsTrafficOnly: true
+    ...(privateNetwork != null ? {
+      networkAcls: {
+        defaultAction: restrictPublicAccess ? 'Deny' : 'Allow'
+        bypass: 'AzureServices'
+      }
+    } : {})
   }
 }
 
@@ -54,7 +72,7 @@ resource storageSync 'Microsoft.StorageSync/storageSyncServices@2025-12-01' = {
   tags: tags
   identity: cloudEndpointMode != 'disabled' ? { type: 'SystemAssigned' } : null
   properties: {
-    incomingTrafficPolicy: 'AllowAllTraffic'
+    incomingTrafficPolicy: restrictPublicAccess ? 'AllowVirtualNetworksOnly' : 'AllowAllTraffic'
     ...(cloudEndpointMode == 'enabled' ? { useIdentity: true } : {})
   }
 }
@@ -86,3 +104,21 @@ resource cloudEndpoint 'Microsoft.StorageSync/storageSyncServices/syncGroups/clo
 }
 
 output storageSyncId string = storageSync.id
+
+var targets = [
+  { key: 'file', id: storageAccount.id, group: 'file', zoneId: privateNetwork.?fileZoneId }
+  { key: 'sync', id: storageSync.id, group: 'Afs', zoneId: privateNetwork.?syncZoneId }
+]
+
+module privateEndpoints './private-endpoint.bicep' = [for target in targets: if (privateNetwork != null) {
+  name: 'pe-filesync-${environment}-${target.key}'
+  params: {
+    endpointName: 'pe-filesync-${environment}-${target.key}'
+    location: location
+    tags: tags
+    subnetId: privateNetwork!.subnetId
+    targetId: target.id
+    groupId: target.group
+    zoneId: target.zoneId!
+  }
+}]

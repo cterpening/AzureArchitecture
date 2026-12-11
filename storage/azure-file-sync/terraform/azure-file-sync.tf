@@ -18,6 +18,14 @@ resource "azurerm_storage_account" "main" {
   min_tls_version                 = "TLS1_2"
   tags                            = local.tags
 
+  dynamic "network_rules" {
+    for_each = var.private_network == null ? [] : [1]
+    content {
+      default_action = local.restrict_public_access ? "Deny" : "Allow"
+      bypass         = ["AzureServices"]
+    }
+  }
+
   identity {
     type = "SystemAssigned"
   }
@@ -30,10 +38,11 @@ resource "azurerm_storage_share" "main" {
 }
 
 resource "azurerm_storage_sync" "main" {
-  name                = "storagesync-${var.environment}"
-  resource_group_name = azurerm_resource_group.main.name
-  location            = azurerm_resource_group.main.location
-  tags                = local.tags
+  name                    = "storagesync-${var.environment}"
+  resource_group_name     = azurerm_resource_group.main.name
+  location                = azurerm_resource_group.main.location
+  incoming_traffic_policy = local.restrict_public_access ? "AllowVirtualNetworksOnly" : "AllowAllTraffic"
+  tags                    = local.tags
 }
 
 resource "azurerm_storage_sync_group" "main" {
