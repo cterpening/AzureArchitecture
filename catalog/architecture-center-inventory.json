@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 114,
+      "catalog_mapped": 115,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 92
+      "planned": 91
     },
     "catalog_status": {
       "custom": 152,
@@ -3246,26 +3246,47 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-key-vault-advanced"
+      ],
       "id": "aac-24723e7c-725f-b1d0-559b-2c23cfc98c31",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/certificate-lifecycle",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/azure-key-vault-advanced"
         ],
-        "assessment": "Vault infrastructure does not automate renewal with the article's nonintegrated certificate authority.",
+        "assessment": "A hybrid worker reconciles a Key Vault certificate with an external CA after a scheduled run or expiry event. Local tests verify the key, chain and stable consumer URI. The actual CA enrollment policy, managed identity, private routing, hosted Event Grid delivery and application reload require a target environment.",
         "upstream_example": {
           "url": "https://github.com/Azure/certlc/blob/042b69a7a4602bfe24550999c5aa0ef2f40d7aee/.runbook/runbook_v3.ps1",
           "scope": "PowerShell runbook for certificate lifecycle processing.",
           "reviewed_on": "2026-12-09"
         },
-        "next_step": "Exercise issuance, renewal and version handoff against a local test CA, including a failed renewal. Check actual issuance policy with an authorized nonintegrated CA."
+        "verified_implementation": {
+          "catalog_id": "azure-key-vault-advanced",
+          "terraform": [
+            "security/azure-key-vault-advanced/terraform/certificate-lifecycle.tf",
+            "security/azure-key-vault-advanced/certificate-lifecycle/renew.py"
+          ],
+          "bicep": [
+            "security/azure-key-vault-advanced/bicep/main.bicep",
+            "security/azure-key-vault-advanced/certificate-lifecycle/deployment.json"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "3f5cf8518eb8a29eebdf8a7846739abc505f706a",
+          "terraform_test": "security/azure-key-vault-advanced/terraform/tests/monitoring-contract.tftest.hcl",
+          "bicep_test": "security/azure-key-vault-advanced/certificate-lifecycle/tests/validate.py",
+          "local_checks": "Six Terraform plans and four configured Bicep snapshots passed. A local CA and real TLS handshakes exercised issuance, renewal failure, mismatched-key rejection and successful rollover using the pending CSR. The worker rejected foreign expiry events and cross-tenant settings.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/data-warehouse",
