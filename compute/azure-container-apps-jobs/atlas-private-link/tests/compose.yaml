@@ -1,0 +1,39 @@
+x-client: &client
+  build:
+    context: ..
+    dockerfile: tests/Dockerfile
+  volumes: [certs:/certs:ro]
+services:
+  keys:
+    <<: *client
+    command: [certs]
+    volumes: [certs:/certs]
+  mongo:
+    image: mongo:8.0@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c944520005c368fb6
+    command: [mongod,--bind_ip_all,--tlsMode,requireTLS,--tlsCertificateKeyFile,/certs/mongo.pem,--tlsCAFile,/certs/ca.crt,--tlsAllowConnectionsWithoutCertificates]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: fixtureAdmin
+      MONGO_INITDB_ROOT_PASSWORD: ${FIXTURE_ADMIN_PW:?Run verify.py}
+    networks: {private: {aliases: [pl-eastus2.fixture.mongodb.net]}}
+    volumes: [certs:/certs:ro]
+  dns:
+    <<: *client
+    command: [dns]
+    networks: [private]
+  private:
+    <<: *client
+    command: [private]
+    networks: [private]
+    environment:
+      ADMIN_PW: ${FIXTURE_ADMIN_PW}
+      ATLAS_MONGO_USER: probe
+      ATLAS_MONGO_PASSWORD: ${FIXTURE_USER_PW:?Run verify.py}
+  outside:
+    <<: *client
+    command: [outside]
+    networks: [outside]
+networks:
+  private: {internal: true}
+  outside: {internal: true}
+volumes:
+  certs: {}

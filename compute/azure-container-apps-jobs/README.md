@@ -6,6 +6,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 The [Atlas-to-Fabric setup and recovery guide](examples/atlas-mirror/README.md) covers identity, Key Vault, initial copy, change-stream replay, deployment previews and verification.
 
+The [private Atlas source deployment](atlas-private-link/) provisions a dedicated Azure replica set and both sides of Azure Private Link. Its acceptance client verifies endpoint-specific DNS, TLS and authenticated reads and writes from the consuming network.
+
 ## Resources Deployed
 
 | Resource | Description |
