@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 141,
+      "catalog_mapped": 142,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 65
+      "planned": 64
     },
     "catalog_status": {
       "custom": 152,
@@ -2994,21 +2994,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-document-intelligence"
+      ],
       "id": "aac-53acea48-2ac3-0a1b-0c08-92671c1274b2",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/extract-object-text",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "ai-ml/ai-document-intelligence"
         ],
-        "assessment": "The Document Intelligence resource does not deploy the AI Builder and Power Automate image text extraction flow.",
-        "next_step": "Package a Power Automate flow invoking AI Builder OCR. Replay a legible image and an unreadable image and verify the output and review route."
+        "assessment": "SharePoint files feed a trained AI Builder object detector and Document Intelligence OCR. An HTTP Function matches word polygons to labeled regions before updating searchable metadata. Tenant model publication, connector authorization, managed identity access and search indexing require a live environment.",
+        "verified_implementation": {
+          "catalog_id": "ai-document-intelligence",
+          "terraform": [
+            "ai-ml/ai-document-intelligence/terraform/object-ocr.tf",
+            "ai-ml/ai-document-intelligence/sharepoint-ocr/objects.py"
+          ],
+          "bicep": [
+            "ai-ml/ai-document-intelligence/bicep/object-ocr.bicep",
+            "ai-ml/ai-document-intelligence/sharepoint-ocr/matcher/geometry.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "81a2e40cedbbc9db5fca979ff01e9c7b6eb6f979",
+          "terraform_test": "ai-ml/ai-document-intelligence/terraform/tests/custom-model.tftest.hcl",
+          "bicep_test": "ai-ml/ai-document-intelligence/sharepoint-ocr/tests/test_infrastructure.py",
+          "local_checks": "Two labeled objects retained matching text and excluded an outside word. Multiple pages, rotated geometry, coordinate units and duplicate delivery were exercised. Both packaged flows round-tripped. Seven native Terraform plans and two enabled Bicep snapshots checked the infrastructure.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-agic/aks-agc",
