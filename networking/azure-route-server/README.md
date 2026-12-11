@@ -35,3 +35,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## AVM compatibility
 
 **Bicep.** All 14 published Virtual Hub releases require a Virtual WAN resource ID and address prefix. The original Azure Route Server deploys a standalone virtual hub without either. The registry Route Server pattern is Terraform-only. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/network/virtual-hub/0.5.1/avm/res/network/virtual-hub/main.bicep) · [Source 2](https://mcr.microsoft.com/v2/bicep/avm/res/network/virtual-hub/tags/list)
+
+## Redundant routed appliances
+
+The [regional appliance companion](routed-appliances/README.md) connects two independently zoned FRRouting and WireGuard nodes to Route Server, with a tested two-region SD-WAN option. The base Bicep template binds the Route Server IP configuration to its dedicated subnet and Standard public IP.

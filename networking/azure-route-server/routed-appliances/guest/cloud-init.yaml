@@ -1,0 +1,8 @@
+#cloud-config
+write_files:
+  - path: /etc/azure-edge.json
+    encoding: b64
+    permissions: '0644'
+    content: __PROFILE__
+runcmd:
+  - [systemctl, enable, --now, azure-edge.service]

@@ -1,0 +1,36 @@
+[
+  {
+    "prefix": "10.210.0.0/30",
+    "east": {
+      "node": "primary",
+      "address": "192.0.2.31",
+      "public_ip_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-underlay/providers/Microsoft.Network/publicIPAddresses/east-primary",
+      "public_key": "v6YUXL4IqQf+XkVJCKG7Kc+0vqeP9Y1dQJXhKZ3PkTI=",
+      "secret_uri": "https://edge-tunnel-keys.vault.azure.net/secrets/primary-mesh"
+    },
+    "west": {
+      "node": "primary",
+      "address": "198.51.100.31",
+      "public_ip_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-underlay/providers/Microsoft.Network/publicIPAddresses/west-primary",
+      "public_key": "e8jItXn+sVZF8zawMp2h8jOeVx9LNP4UemOfdDKFDyU=",
+      "secret_uri": "https://edge-west-keys.vault.azure.net/secrets/primary-mesh"
+    }
+  },
+  {
+    "prefix": "10.210.1.0/30",
+    "east": {
+      "node": "standby",
+      "address": "192.0.2.32",
+      "public_ip_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-underlay/providers/Microsoft.Network/publicIPAddresses/east-standby",
+      "public_key": "v6YUXL4IqQf+XkVJCKG7Kc+0vqeP9Y1dQJXhKZ3PkTI=",
+      "secret_uri": "https://edge-tunnel-keys.vault.azure.net/secrets/standby-mesh"
+    },
+    "west": {
+      "node": "standby",
+      "address": "198.51.100.32",
+      "public_ip_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-underlay/providers/Microsoft.Network/publicIPAddresses/west-standby",
+      "public_key": "e8jItXn+sVZF8zawMp2h8jOeVx9LNP4UemOfdDKFDyU=",
+      "secret_uri": "https://edge-west-keys.vault.azure.net/secrets/standby-mesh"
+    }
+  }
+]

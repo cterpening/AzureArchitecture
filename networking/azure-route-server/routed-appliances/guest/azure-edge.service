@@ -1,0 +1,12 @@
+[Unit]
+Description=Configure authenticated overlay tunnels and approved BGP routes
+After=network-online.target frr.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/opt/azure-edge/venv/bin/python /opt/azure-edge/activate.py
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=20
+[Install]
+WantedBy=multi-user.target

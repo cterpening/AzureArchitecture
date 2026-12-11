@@ -1,0 +1,68 @@
+{
+  "name": "east-edge",
+  "region": "eastus2",
+  "routeServerId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-net/providers/Microsoft.Network/virtualHubs/rs-east",
+  "subnetId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-net/providers/Microsoft.Network/virtualNetworks/vnet-east/subnets/appliances",
+  "workspaceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-logs/providers/Microsoft.OperationalInsights/workspaces/netops",
+  "vaultId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-secrets/providers/Microsoft.KeyVault/vaults/edge-tunnel-keys",
+  "galleryImageId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-images/providers/Microsoft.Compute/galleries/network/images/router/versions/1.0.0",
+  "sshPublicKey": "REPLACE_WITH_SSH_PUBLIC_KEY",
+  "vmSize": "Standard_D2s_v5",
+  "asn": 65090,
+  "spokePrefixes": [
+    "10.71.0.0/16"
+  ],
+  "remotePrefixes": [
+    "10.81.0.0/16"
+  ],
+  "nodes": {
+    "primary": {
+      "zone": "1",
+      "routerIp": "10.70.2.4",
+      "standby": false,
+      "tunnels": [
+        {
+          "name": "wgbranch",
+          "listen_port": 51820,
+          "listen_from": "192.0.2.21/32",
+          "address": "10.203.0.1/30",
+          "peer_ip": "10.203.0.2",
+          "peer_asn": 65110,
+          "endpoint": "192.0.2.21:51820",
+          "peer_public_key": "v6YUXL4IqQf+XkVJCKG7Kc+0vqeP9Y1dQJXhKZ3PkTI=",
+          "secret_uri": "https://edge-tunnel-keys.vault.azure.net/secrets/primary-branch",
+          "receive": [
+            "10.81.0.0/16"
+          ],
+          "send": [
+            "10.71.0.0/16"
+          ]
+        }
+      ]
+    },
+    "standby": {
+      "zone": "2",
+      "routerIp": "10.70.2.5",
+      "standby": true,
+      "tunnels": [
+        {
+          "name": "wgbranch",
+          "listen_port": 51820,
+          "listen_from": "192.0.2.21/32",
+          "address": "10.203.1.1/30",
+          "peer_ip": "10.203.1.2",
+          "peer_asn": 65110,
+          "endpoint": "192.0.2.21:51821",
+          "peer_public_key": "v6YUXL4IqQf+XkVJCKG7Kc+0vqeP9Y1dQJXhKZ3PkTI=",
+          "secret_uri": "https://edge-tunnel-keys.vault.azure.net/secrets/standby-branch",
+          "receive": [
+            "10.81.0.0/16"
+          ],
+          "send": [
+            "10.71.0.0/16"
+          ]
+        }
+      ]
+    }
+  }
+}
