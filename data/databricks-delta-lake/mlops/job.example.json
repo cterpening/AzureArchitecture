@@ -1,0 +1,19 @@
+{
+  "identityId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/ops/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release",
+  "cliVersion": "2.77.0",
+  "name": "shipment-duration-workflow",
+  "clusterId": "existing-uc-ml-cluster",
+  "runAsApplicationId": "00000000-0000-0000-0000-000000000002",
+  "configuration": {
+    "source_table": "demo.logistics.shipments",
+    "source_version": 0,
+    "max_rows": 10000,
+    "model_name": "demo.logistics.shipment_duration",
+    "experiment": "/Shared/shipment-duration",
+    "prediction_table": "demo.logistics.duration_predictions",
+    "strategy": "ridge",
+    "alpha": 1,
+    "max_mae": 10,
+    "min_improvement": 1
+  }
+}

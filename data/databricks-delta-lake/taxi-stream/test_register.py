@@ -1,7 +1,7 @@
 """Test registration request bodies, ownership and retry handling without a workspace."""
 import base64
 import unittest
-from register import register
+from register import register, register_mlops
 
 CONFIG = dict(mode="eventhubs", namespace="taxi-test", rides_hub="rides", fares_hub="fares",
               credential="source", zones="/vol/zones.csv", bronze="/bronze", silver="/silver",
@@ -38,6 +38,25 @@ class Workspace:
     def assert_job_id(self, payload):
         if payload["job_id"] != self.jobs[0]["job_id"]:
             raise AssertionError("Updated a different workspace job")
+
+
+class MlopsRegistration(unittest.TestCase):
+    def test_ordered_stages_and_version_bindings(self):
+        ws = Workspace()
+        model_job = register_mlops(ws.call, "settings", "existing", "run-as", {"model_name": "a.b.c"}, "source")
+        self.assertEqual(model_job, register_mlops(ws.call, "settings", "existing", "run-as", {"model_name": "a.b.c"}, "source"))
+        settings = ws.jobs[0]["settings"]
+        self.assertEqual(settings["max_concurrent_runs"], 1)
+        self.assertEqual(settings["run_as"], {"service_principal_name": "run-as"})
+        tasks = settings["tasks"]
+        self.assertEqual([t["task_key"] for t in tasks], ["train", "evaluate", "score"])
+        self.assertTrue(all(t["existing_cluster_id"] == "existing" for t in tasks))
+        self.assertEqual(tasks[1]["depends_on"], [{"task_key": "train"}])
+        self.assertEqual(tasks[2]["depends_on"], [{"task_key": "evaluate"}])
+        self.assertEqual(tasks[1]["notebook_task"]["base_parameters"]["candidate"], "{{tasks.train.values.version}}")
+        self.assertEqual(tasks[2]["notebook_task"]["base_parameters"]["selected"], "{{tasks.evaluate.values.selected}}")
+        with self.assertRaises(ValueError):
+            register(ws.call, "settings", "cluster", "run-as", CONFIG, "unrelated")
 
 
 class RegistrationTests(unittest.TestCase):

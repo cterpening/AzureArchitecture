@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 The [taxi streaming and Delta ETL guide](taxi-stream/README.md) covers the optional versioned job, two Event Hubs feeds, independent checkpoints, neighborhood serving tables, and the local Spark/Cosmos replay test.
 
+The [shipment model workflow](mlops/README.md) uses a versioned Delta dataset, logs training in MLflow, evaluates a candidate against the registered champion and scores a bounded batch with the selected version.
+
 ## Summary
 
 Implements the [Azure Databricks Delta Lake](https://learn.microsoft.com/en-us/azure/databricks/delta/) analytics pattern — Azure Databricks Premium workspace with VNet injection, ADLS Gen2 Delta Lake storage organized in bronze/silver/gold medallion architecture, Key Vault for secrets, and diagnostic logs to Log Analytics.

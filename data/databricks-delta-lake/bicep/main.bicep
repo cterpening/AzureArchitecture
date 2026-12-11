@@ -272,3 +272,37 @@ module taxiRegistration '../taxi-stream/registration.json' = if (taxiJob != null
 }
 
 output taxiJobId int? = taxiJob != null ? taxiRegistration!.outputs.jobId : null
+
+@description('Register a versioned training, evaluation and batch inference job on existing Unity Catalog ML compute.')
+param mlopsJob {
+  identityId: string
+  cliVersion: string
+  name: string
+  clusterId: string
+  runAsApplicationId: string
+  configuration: {
+    source_table: string
+    source_version: int
+    max_rows: int
+    prediction_table: string
+    model_name: string
+    experiment: string
+    strategy: 'ridge' | 'mean'
+    alpha: int
+    max_mae: int
+    min_improvement: int
+  }
+}?
+
+module mlopsRegistration '../taxi-stream/registration.json' = if (mlopsJob != null) {
+  name: 'register-shipment-mlops'
+  params: {
+    profile: 'shipment-mlops'
+    location: location
+    workspaceHost: databricksWorkspace.properties.workspaceUrl!
+    publisher: loadTextContent('../taxi-stream/register.py')
+    notebook: loadTextContent('../mlops/model_workflow.py')
+    settings: mlopsJob!
+  }
+}
+output mlopsJobId int? = mlopsJob == null ? null : mlopsRegistration!.outputs.jobId
