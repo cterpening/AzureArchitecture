@@ -27,7 +27,7 @@ Azure Advisor analyzes your configurations and usage telemetry to offer personal
 
 ### Terraform
 
-The native starter uses AzureRM 5.16.0. The alert stays in `global`, the location used by AzureRM 3.117.1, even when the resource group is in another region. The rule matches every `Recommendation` event in its resource group and emails the address supplied in `alert_email`.
+The native starter requires Terraform 1.11.0 or later and uses AzureRM 5.16.0. The alert stays in `global`, the location used by AzureRM 3.117.1, even when the resource group is in another region. Its existing description mentions high severity. The rule itself matches every `Recommendation` event in its resource group and emails the address supplied in `alert_email` for all severities.
 
 For an existing installation, save the state and dependency lock file, set `ARM_SUBSCRIPTION_ID` and run `terraform -chdir=terraform init -upgrade`. Review a refreshed plan for the current alert location, scope, category and action-group ID. Changing the location replaces the alert. If the deployed rule uses a different location, match that location in the configuration before applying. [AzureRM alert location](https://registry.terraform.io/providers/hashicorp/azurerm/5.16.0/docs/resources/monitor_activity_log_alert#location) · [Provider upgrade checks](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
 

@@ -4,7 +4,7 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Summary
 
-Azure Service Health alerting that notifies operations teams of Azure platform incidents, planned maintenance, and health advisories for monitored regions. Deploys three Activity Log Alerts covering service outages, planned maintenance, and informational health advisories, all routed to an email Action Group.
+The native Terraform starter sends incidents, planned maintenance and advisories for selected Azure services and regions to one email action group. It deploys three subscription-scoped Activity Log alert rules.
 
 ## Source
 
@@ -32,7 +32,7 @@ Azure Service Health alerting that notifies operations teams of Azure platform i
 │  Activity Log Alerts (subscription-scoped):                           │
 │   ├─ alert-svchealth-issue-dev     (ServiceHealth / Incident)         │
 │   ├─ alert-svchealth-maintenance-dev (ServiceHealth / Maintenance)   │
-│   └─ alert-svchealth-advisory-dev  (ServiceHealth / Informational)   │
+│   └─ alert-svchealth-advisory-dev  (Informational or ActionRequired) │
 │                                                                       │
 │  Monitored Regions: eastus2, westus2, Global                         │
 └──────────────────────────────────────────────────────────────────────┘
@@ -56,11 +56,10 @@ Azure Service Health alerting that notifies operations teams of Azure platform i
 | Maintenance | `Maintenance` | Upcoming planned maintenance |
 | Informational | `Informational` | Health advisories, deprecations |
 | ActionRequired | `ActionRequired` | Customer action needed |
-| Security | (via Informational) | Security advisories |
 
 ## Prerequisites
 
-- Terraform >= 1.3.0 / Azure CLI with Bicep
+- Terraform 1.11.0 or later for native Terraform, or Azure CLI with Bicep
 - Subscription-level permissions (`Monitoring Contributor`)
 - Valid email address for notifications
 
@@ -79,7 +78,7 @@ terraform apply -var-file=terraform.tfvars.example
 
 ### Bicep
 
-Run this example from the starter folder containing this README.
+Run this example from the starter folder containing this README. The native Bicep template deploys the incident and maintenance rules across the subscription. The advisory rule and the filters for affected regions and services are available in native Terraform.
 
 ```bash
 az deployment group create \
@@ -93,7 +92,6 @@ az deployment group create \
 - Add specific services to `monitored_services` (e.g., `["Azure Kubernetes Service", "Azure OpenAI"]`)
 - Add additional regions to `monitored_regions` as workloads expand
 - Add webhook/Logic App receiver to Action Group for automated ITSM ticket creation
-- Scope alerts to resource group level for more targeted notifications
 
 ## Operational Considerations
 
@@ -116,7 +114,7 @@ az deployment group create \
 
 ## Known Gaps / Post-Deploy Steps
 
-- Service Health alerts are subscription-scoped; resource-group-scoped filtering requires custom Logic App
+- For resource-group-specific routing, process the subscription alert downstream.
 - Webhook integration for ITSM (ServiceNow, PagerDuty) not included
 - Historical incident reporting not included — use Azure Status History in portal
 

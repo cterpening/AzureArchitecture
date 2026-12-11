@@ -49,7 +49,7 @@ Azure Monitor alerting infrastructure with Log Analytics workspace, Action Group
 
 ## Prerequisites
 
-- Terraform >= 1.3.0 / Azure CLI with Bicep
+- Terraform 1.11.0 or later for native Terraform, or Azure CLI with Bicep
 - Valid email address for alert notifications
 - `Microsoft.Insights` resource provider registered
 
