@@ -1,4 +1,8 @@
 import { BucketSettings } from './object-bucket.bicep'
+import { OracleLayout } from './oracle-layout.bicep'
+
+@description('Optional Oracle volumes in the zone of the database host, with independent quotas and throughput.')
+param oracleLayout OracleLayout?
 
 @description('Enable only after the target directory has been populated.')
 param objectBucket BucketSettings?
@@ -144,6 +148,17 @@ resource volume 'Microsoft.NetApp/netAppAccounts/capacityPools/volumes@2023-05-0
     creationToken: volumeName
     serviceLevel: serviceLevel
     ...producerPolicy
+  }
+}
+
+module oracleVolumes './oracle-layout.bicep' = if (oracleLayout != null) {
+  name: 'oracle-volumes-${uniqueString(netappAccount.id, oracleLayout!.sid)}'
+  params: {
+    layout: oracleLayout!
+    accountName: netappAccount.name
+    subnetId: resourceId('Microsoft.Network/virtualNetworks/subnets', vnet.name, subnetName)
+    location: location
+    tags: tags
   }
 }
 

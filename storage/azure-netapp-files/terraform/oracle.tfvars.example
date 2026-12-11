@@ -1,0 +1,12 @@
+oracle_layout = {
+  sid           = "OR1"
+  zone          = "1"
+  db_host_ipv4  = "10.10.2.10"
+  pool_size_tib = 4
+  volumes = {
+    ora-data1      = { gib = 1024, mibps = 128 }
+    ora-log        = { gib = 256, mibps = 32 }
+    ora-log-mirror = { gib = 256, mibps = 32 }
+    ora-backup     = { gib = 1024, mibps = 64 }
+  }
+}
