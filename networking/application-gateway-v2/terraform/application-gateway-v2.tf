@@ -20,7 +20,7 @@ resource "azurerm_subnet" "appgw" {
   name                 = "snet-appgw"
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = ["10.0.1.0/24"]
+  address_prefixes     = [local.gateway_prefix]
 }
 
 resource "azurerm_public_ip" "appgw" {
@@ -52,6 +52,21 @@ resource "azurerm_web_application_firewall_policy" "main" {
       version = "3.2"
     }
   }
+
+  dynamic "custom_rules" {
+    for_each = local.inspected_backend ? [1] : []
+    content {
+      name      = "BlockTestPath"
+      priority  = 10
+      rule_type = "MatchRule"
+      action    = "Block"
+      match_conditions {
+        match_variables { variable_name = "RequestUri" }
+        operator     = "BeginsWith"
+        match_values = ["/blocked"]
+      }
+    }
+  }
 }
 
 resource "azurerm_application_gateway" "main" {
@@ -81,7 +96,8 @@ resource "azurerm_application_gateway" "main" {
   }
 
   backend_address_pool {
-    name = "backend-pool"
+    name         = "backend-pool"
+    ip_addresses = local.inspected_backend ? [local.backend_ip] : null
   }
 
   backend_http_settings {
@@ -111,4 +127,11 @@ resource "azurerm_application_gateway" "main" {
   firewall_policy_id = azurerm_web_application_firewall_policy.main.id
 
   tags = local.tags
+
+  depends_on = [
+    azurerm_subnet_route_table_association.inspected,
+    azurerm_subnet_network_security_group_association.backend,
+    azurerm_firewall_network_rule_collection.gateway_http,
+    azurerm_linux_virtual_machine.backend,
+  ]
 }

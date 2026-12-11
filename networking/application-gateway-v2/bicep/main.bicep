@@ -7,6 +7,12 @@ param owner string = 'network-team@example.com'
 @description('Cost center')
 param costCenter string = 'CC-NET-001'
 
+@description('An RSA SSH public key enables the Azure Firewall path and its private HTTP backend VM.')
+param inspectedBackendSshPublicKey string = ''
+
+var inspectedBackend = !empty(inspectedBackendSshPublicKey)
+var backendIp = '10.0.3.4'
+
 var tags = {
   Environment: environment
   Workload: 'appgw'
@@ -16,22 +22,13 @@ var tags = {
   DataClassification: 'internal'
 }
 
-resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
-  name: 'vnet-appgw-${environment}'
-  location: location
-  tags: tags
-  properties: {
-    addressSpace: {
-      addressPrefixes: ['10.0.0.0/16']
-    }
-    subnets: [
-      {
-        name: 'snet-appgw'
-        properties: {
-          addressPrefix: '10.0.1.0/24'
-        }
-      }
-    ]
+module network 'gateway-network.bicep' = {
+  name: 'gateway-network-${environment}'
+  params: {
+    environment: environment
+    location: location
+    tags: tags
+    sshPublicKey: inspectedBackendSshPublicKey
   }
 }
 
@@ -59,6 +56,23 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
       maxRequestBodySizeInKb: 128
       fileUploadLimitInMb: 100
     }
+    ...(inspectedBackend ? {
+      customRules: [
+        {
+          name: 'BlockTestPath'
+          priority: 10
+          ruleType: 'MatchRule'
+          action: 'Block'
+          matchConditions: [
+            {
+              matchVariables: [{ variableName: 'RequestUri' }]
+              operator: 'BeginsWith'
+              matchValues: ['/blocked']
+            }
+          ]
+        }
+      ]
+    } : {})
     managedRules: {
       managedRuleSets: [
         {
@@ -85,7 +99,7 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-04-01' = {
         name: 'appGatewayIpConfig'
         properties: {
           subnet: {
-            id: '${vnet.id}/subnets/snet-appgw'
+            id: network.outputs.gatewaySubnetId
           }
         }
       }
@@ -111,6 +125,7 @@ resource appGateway 'Microsoft.Network/applicationGateways@2023-04-01' = {
     backendAddressPools: [
       {
         name: 'backend-pool'
+        ...(inspectedBackend ? { properties: { backendAddresses: [{ ipAddress: backendIp }] } } : {})
       }
     ]
     backendHttpSettingsCollection: [
