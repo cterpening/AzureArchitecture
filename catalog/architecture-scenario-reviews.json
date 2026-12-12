@@ -3799,12 +3799,28 @@
     },
     "aac-9f109dd4-32f9-ca47-f475-6c9d762503c8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-security-build-first-layer-defense",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/defender-for-cloud"
       ],
-      "assessment": "The Defender starter provides platform configuration. The article's benchmark-driven first-layer protection across the IT estate requires additional controls.",
-      "next_step": "Map a representative workload to the benchmark controls and implement one measurable policy per relevant control family. Exercise the compliance evidence on fixtures."
+      "assessment": "Assigns seven benchmark controls to a resource group containing a supported Linux VM and storage account. Two storage policies can deny incompatible network and identity settings after a pilot. Live Azure Policy evaluation, guest telemetry and recovery require the target workload.",
+      "verified_implementation": {
+        "catalog_id": "azure-policy-defender-cloud",
+        "terraform": [
+          "security/defender-for-cloud/workload-benchmark/terraform/main.tf"
+        ],
+        "bicep": [
+          "security/defender-for-cloud/workload-benchmark/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "f752ee14b1fc558a5cebe6973ac579227c684645",
+        "terraform_test": "security/defender-for-cloud/workload-benchmark/terraform/tests/controls.tftest.hcl",
+        "bicep_test": "security/defender-for-cloud/workload-benchmark/tests/verify_deployment.py",
+        "local_checks": "Three native Terraform mock plans and two Bicep profiles verified observation mode, the two opt-in storage denials and assignment versions. Five evidence tests reconciled eight expected resource-control pairs, including stale, missing, exempt and conflicting results, a patch rollout and a successful rescan.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-31e15f1b-74fe-f944-2cef-2202c7771e72": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/data-streaming-scenario",
