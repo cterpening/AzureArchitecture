@@ -2,13 +2,13 @@
   "date": "2026-12-11",
   "terraform": "1.13.5",
   "platform": "windows_amd64",
-  "checker_sha256_lf": "3ac51fbc4cc04dcbfd594ff78789ceb83f7c5aad9d6e64c7df6d38c28befc977",
+  "checker_sha256_lf": "38ce5024d64c10e7480098190af1e71f4cc4eb1f289095b783b5d35e15c7de57",
   "ssh_fixture_sha256_lf": "f888e2c3299f77f4699c40e03d601f7391482ffa880623504f8fe3a42861a657",
   "fmt_command": "terraform fmt -check -recursive -no-color",
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
   "validate_command": "terraform validate -json",
   "mock_command": "terraform test -json -no-color",
-  "scope": "Native Terraform for 279 catalogued starters, 21 standalone companions and the reusable template.",
+  "scope": "Native Terraform for 279 catalogued starters, 27 standalone companions and the reusable template.",
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
@@ -19,17 +19,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 301
+      "passed": 307
     },
     "init": {
-      "passed": 301
+      "passed": 307
     },
     "validate": {
-      "passed": 301
+      "passed": 307
     },
     "mock": {
       "no-suite": 1,
-      "passed": 300
+      "passed": 306
     }
   },
   "roots": [
@@ -800,6 +800,27 @@
       }
     },
     {
+      "root": "compute/aks-secure-baseline-pci/supply-chain/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "970a25640e03270a47ef9a662e4a3fca14c172f4338f0076e01e5ddc00373b85",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "compute/aks-secure-baseline-pci/terraform",
       "init": "passed",
       "validate": "passed",
@@ -1092,9 +1113,23 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
         },
         {
           "severity": "warning",
@@ -1106,9 +1141,44 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 24
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 13
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 36
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
+          "file": "azure-spring-apps-v2.tf",
+          "line": 49
         },
         {
           "severity": "warning",
@@ -1141,48 +1211,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 24
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_service` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 13
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_app` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 24
@@ -1193,13 +1221,6 @@
           "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_java_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
           "file": "azure-spring-apps-v2.tf",
           "line": 36
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Spring Apps is now deprecated and will be retired on 2028-05-31 - as such the `azurerm_spring_cloud_active_deployment` resource is deprecated and will be removed in a future major version of the AzureRM Provider. See https://aka.ms/asaretirement for more information.",
-          "file": "azure-spring-apps-v2.tf",
-          "line": 49
         },
         {
           "severity": "warning",
@@ -1335,6 +1356,27 @@
       }
     },
     {
+      "root": "compute/azure-virtual-desktop/bcdr",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "b8bc585d43681e4a9a39a35abb1a3a081e7aa9adf26bd51600e7ac4e31a97a65",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "compute/azure-virtual-desktop/terraform",
       "init": "passed",
       "validate": "passed",
@@ -1345,6 +1387,27 @@
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "compute/azure-virtual-desktop/windows-365",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "3a94e121b803ee81d31dcb34a57040fffae0c912f210c6ac050d5d6357134521",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
       },
       "suite": "starter-specific",
       "mock_scope": "full-plan",
@@ -2340,6 +2403,20 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
+          "file": "mariadb.tf",
+          "line": 22
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
+          "file": "mariadb.tf",
+          "line": 1
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
           "file": "mariadb.tf",
           "line": 1
@@ -2382,13 +2459,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
-          "file": "mariadb.tf",
-          "line": 22
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
           "file": "mariadb.tf",
           "line": 1
@@ -2399,13 +2469,6 @@
           "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_database` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_database` resource instead.",
           "file": "mariadb.tf",
           "line": 22
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "Azure Database for MariaDB and its sub resources are scheduled for retirement by 2024-09-19 and will migrate to using Azure Database for MySQL Flexible Server: https://learn.microsoft.com/en-us/azure/mariadb/whats-happening-to-mariadb. The `azurerm_mariadb_server` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. Please use the `azurerm_mysql_flexible_server` resource instead.",
-          "file": "mariadb.tf",
-          "line": 1
         }
       ],
       "fmt": "passed",
@@ -2913,6 +2976,27 @@
       }
     },
     {
+      "root": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "ad6d0c25bfc864158805852e60b24b4eff82c6310214fa481d5b255747e39392",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "devops/cicd-pipeline-azure-devops/terraform",
       "init": "passed",
       "validate": "passed",
@@ -3062,20 +3146,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
@@ -3118,9 +3188,30 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 28
         },
         {
           "severity": "warning",
@@ -3146,20 +3237,6 @@
         {
           "severity": "warning",
           "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 28
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
-          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
-          "file": "lab_services.tf",
-          "line": 4
-        },
-        {
-          "severity": "warning",
-          "summary": "Deprecated Resource",
           "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 4
@@ -3170,6 +3247,13 @@
           "detail": "The `azurerm_lab_service_lab` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
           "file": "lab_services.tf",
           "line": 28
+        },
+        {
+          "severity": "warning",
+          "summary": "Deprecated Resource",
+          "detail": "The `azurerm_lab_service_plan` resource is deprecated and will be removed in v4.0 of the AzureRM Provider. See more details from https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide",
+          "file": "lab_services.tf",
+          "line": 4
         }
       ],
       "fmt": "passed",
@@ -3275,7 +3359,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "5683ec33996d5a9aca77dc3aa4a24d2e8e270037b6fcbcded232ba2bbee70406",
+      "input_sha256": "82b3a7899cb6b464d240605292eaaaacee1ad1e8e9156083c51b890ca923d984",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -3286,7 +3370,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 3,
+        "passed": 5,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3760,16 +3844,18 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "7976ce30e46909b0aad4f6ee49263d53e29e8f4a8b291d536a49ea2daa13a63a",
+      "input_sha256": "bf3c36612996d7d6ef1913e07239889d8f8b19173ecffc56832381e4bd8e9b20",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
+        "azure/azapi": "2.14.0",
         "hashicorp/azurerm": "5.16.0"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -3797,18 +3883,57 @@
       }
     },
     {
+      "root": "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/connected",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "d9ae0ce80683bde074d4e38bd04a3b77db466fc6d7710d9c0338f2c48be9424d",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {},
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/edge",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "e8d85a5a1f4aeaaa8a528a77fac312516a9b19e8948bede10773497cc925078a",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {},
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 1,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "hybrid/arc-enabled-kubernetes/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "52dada1f5bd14c1d621bd23c6b69e6a0979e46b41ba591db3ac21c9825fdd1d5",
+      "input_sha256": "4c2efd1475439b1e8b2934cfd5a76f06bd8c5ea61e873be712124fff2d79e74c",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
         "hashicorp/azurerm": "5.16.0",
         "hashicorp/random": "3.9.1"
       },
-      "suite": "shared-workspace-contract",
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
         "passed": 2,
@@ -6895,9 +7020,9 @@
       }
     }
   ],
-  "commit": "20d1ba9e498846c969b90f11b23c65c2032deef2",
+  "commit": "e8f8cc13b566750d74b00c655a47ae86bfef80ab",
   "verification": {
-    "previous_full_sweep": "712f619539ca089f9f41e893635bae65f69379d5",
+    "previous_full_sweep": "a8a7cb34ae856454c51e5bbaa0a87ef55b5dd703",
     "method": "Reran 7 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
   }
 }
