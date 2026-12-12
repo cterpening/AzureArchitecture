@@ -1,0 +1,11 @@
+{
+  "identity": "PilotChat",
+  "before": {
+    "AllowGiphy": false,
+    "AllowStickers": true
+  },
+  "after": {
+    "AllowGiphy": true,
+    "AllowStickers": true
+  }
+}

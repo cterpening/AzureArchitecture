@@ -3,6 +3,34 @@
 @maxLength(12)
 param projectName string
 
+@description('Db2 source fields, Key Vault password secret name and Entra SQL administrator for the optional customer journal pipeline.')
+param mainframeSync object = {}
+
+resource syncSqlAdmin 'Microsoft.Sql/servers/administrators@2021-11-01' = if (!empty(mainframeSync)) {
+  parent: sqlServer
+  name: 'ActiveDirectory'
+  properties: {
+    administratorType: 'ActiveDirectory'
+    login: mainframeSync.sqlAdminLogin
+    sid: mainframeSync.sqlAdminObjectId
+    tenantId: tenant().tenantId
+  }
+}
+
+module customerSync '../bicep/mainframe-sync.bicep' = if (!empty(mainframeSync)) {
+  name: 'mainframe-sync-${uniqueString(adfName)}'
+  params: {
+    factoryName: dataFactory.name
+    factoryPrincipalId: dataFactory.identity.principalId
+    vaultName: keyVault.name
+    vaultUri: keyVault.properties.vaultUri
+    sqlHost: sqlServer.properties.fullyQualifiedDomainName
+    database: sqlDatabase.name
+    settings: mainframeSync
+  }
+  dependsOn: [ dataFactoryAvm, sqlDatabase, keyVault ]
+}
+
 @description('Deployment environment')
 @allowed(['dev', 'staging', 'prod'])
 param environment string = 'dev'

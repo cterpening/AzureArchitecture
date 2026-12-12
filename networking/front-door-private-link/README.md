@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+For Front Door Premium, a private AKS load balancer and validated HTTPS to the workload, see [Front Door with a private AKS origin](aks-gateway/README.md).
+
 For two independently deployable regional origins, Front Door and regional WAF gateways with DNS cutover, see [Mission-critical global HTTP ingress](mission-critical-http/README.md).
 
 ## Summary

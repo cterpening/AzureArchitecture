@@ -16,8 +16,41 @@ variables {
   sql_admin_password = format("Mock!%s", sha256("offline-test"))
 }
 
+run "tenant_certificate_only" {
+  command = plan
+  override_resource {
+    target          = azurerm_resource_group.main
+    override_during = plan
+    values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/audit" }
+  }
+  override_resource {
+    target          = random_string.unique
+    override_during = plan
+    values          = { result = "pilot1" }
+  }
+  variables {
+    m365_certificate_reader = {
+      principal_id = "00000000-0000-0000-0000-000000000009"
+      secret_name  = "tenant-certificate"
+    }
+  }
+  assert {
+    condition = (
+      azurerm_role_assignment.m365_certificate_reader[0].principal_id == var.m365_certificate_reader.principal_id &&
+      azurerm_role_assignment.m365_certificate_reader[0].principal_type == "ServicePrincipal" &&
+      azurerm_role_assignment.m365_certificate_reader[0].role_definition_name == "Key Vault Secrets User" &&
+      endswith(azurerm_role_assignment.m365_certificate_reader[0].scope, "/providers/Microsoft.KeyVault/vaults/${local.key_vault_name}/secrets/tenant-certificate")
+    )
+    error_message = "Use the environment's service principal and certificate reader role."
+  }
+}
+
 run "no_apiops_grants_by_default" {
   command = plan
+  assert {
+    condition     = length(azurerm_role_assignment.m365_certificate_reader) == 0
+    error_message = "Grant certificate read access only on explicit opt-in."
+  }
   assert {
     condition     = length(azurerm_role_assignment.apiops_reader) + length(azurerm_role_assignment.apiops_publisher) == 0
     error_message = "The existing application starter must omit APIOps grants by default."

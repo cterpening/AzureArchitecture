@@ -26,7 +26,7 @@ module "vault_main" {
   soft_delete_enabled          = "Enabled"
   storage_mode_type            = "GeoRedundant"
   cross_region_restore_enabled = true
-  immutability                 = null
+  immutability                 = var.independent_copy == null ? null : (var.independent_copy.lock_after_test ? "Locked" : "Unlocked")
   enable_telemetry             = var.enable_avm_telemetry
 }
 
@@ -34,6 +34,8 @@ resource "azurerm_backup_policy_vm" "main" {
   name                = "policy-vm-daily-${local.name_prefix}"
   resource_group_name = azurerm_resource_group.main.name
   recovery_vault_name = module.vault_main.resource.name
+
+  depends_on = [azurerm_recovery_services_vault_resource_guard_association.copy]
 
   timezone = var.backup_timezone
 

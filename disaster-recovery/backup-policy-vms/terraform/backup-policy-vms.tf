@@ -19,6 +19,7 @@ resource "azurerm_recovery_services_vault" "main" {
   resource_group_name          = azurerm_resource_group.main.name
   location                     = azurerm_resource_group.main.location
   sku                          = "Standard"
+  immutability                 = var.independent_copy == null ? null : (var.independent_copy.lock_after_test ? "Locked" : "Unlocked")
   cross_region_restore_enabled = true
   tags                         = merge(local.common_tags, var.tags)
 }
@@ -50,7 +51,7 @@ resource "azurerm_backup_policy_vm" "main" {
     weeks    = ["First"]
   }
 
-  depends_on = [data.azapi_resource.backup_config]
+  depends_on = [data.azapi_resource.backup_config, azurerm_recovery_services_vault_resource_guard_association.copy]
 }
 
 resource "azurerm_backup_protected_vm" "main" {

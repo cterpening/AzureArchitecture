@@ -26,6 +26,12 @@ type VirtualMachine = {
 
 @description('Distinct existing Azure VMs in the vault subscription and region. The empty default enrolls no machines.')
 param protectedVms VirtualMachine[] = []
+type IndependentCopy = {
+  guardId: string
+  operatorGroup: string
+  lockAfterTest: bool
+}
+param independentCopy IndependentCopy?
 param enableMonitoring bool = true
 @minValue(30)
 @maxValue(730)
@@ -56,6 +62,7 @@ module vaultAvm 'br/public:avm/res/recovery-services/vault:0.14.0' = {
     name: 'rsv-${prefix}'
     location: location
     tags: resourceTags
+    immutabilitySettingState: independentCopy == null ? null : (independentCopy!.lockAfterTest ? 'Locked' : 'Unlocked')
     softDeleteSettings: {
       softDeleteState: 'Enabled'
       enhancedSecurityState: 'Enabled'
@@ -71,6 +78,23 @@ resource vault 'Microsoft.RecoveryServices/vaults@2024-04-01' existing = {
   name: 'rsv-${prefix}'
 }
 
+var backupRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '00c29273-979b-4161-815c-10b084fb9324')
+resource copyOperator 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (independentCopy != null) {
+  name: guid(vault.id, independentCopy!.operatorGroup, backupRole)
+  scope: vault
+  dependsOn: [vaultAvm]
+  properties: {
+    principalId: independentCopy!.operatorGroup
+    principalType: 'Group'
+    roleDefinitionId: backupRole
+  }
+}
+resource proxy 'Microsoft.RecoveryServices/vaults/backupResourceGuardProxies@2024-04-01' = if (independentCopy != null) {
+  name: 'vaultResourceGuardProxy'
+  parent: vault
+  dependsOn: [vaultAvm]
+  properties: { resourceGuardResourceId: independentCopy!.guardId }
+}
 resource policy 'Microsoft.RecoveryServices/vaults/backupPolicies@2024-04-01' = {
   parent: vault
   name: 'policy-vm-daily-${prefix}'
@@ -104,6 +128,7 @@ resource policy 'Microsoft.RecoveryServices/vaults/backupPolicies@2024-04-01' = 
     }
   }
   dependsOn: [
+    proxy
     vaultAvm
   ]
 }

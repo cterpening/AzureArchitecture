@@ -1,0 +1,46 @@
+<policies>
+  <inbound>
+    <base />
+    <set-variable name="state" value="@(context.Request.Url.Query.GetValueOrDefault(&quot;state&quot;,&quot;&quot;))" />
+    <set-variable name="code" value="@(context.Request.Url.Query.GetValueOrDefault(&quot;code&quot;,&quot;&quot;))" />
+    <set-variable name="binding" value="@{ var matches = context.Request.Headers.GetValueOrDefault(&quot;Cookie&quot;,&quot;&quot;).Split(';').Select(x =&gt; x.Trim()).Where(x =&gt; x.StartsWith(&quot;__Host-bff-flow=&quot;)).ToArray(); return matches.Length == 1 ? matches[0].Substring(16) : &quot;&quot;; }" />
+    <choose><when condition="@(!System.Text.RegularExpressions.Regex.IsMatch((string)context.Variables[&quot;state&quot;], &quot;^[A-Za-z0-9_-]{43}$&quot;) || ((string)context.Variables[&quot;code&quot;]).Length == 0 || ((string)context.Variables[&quot;code&quot;]).Length &gt; 8192 || ((string)context.Variables[&quot;binding&quot;]).Length != 43)"><return-response><set-status code="400" reason="Invalid sign-in response" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>__Host-bff-flow=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0</value></set-header></return-response></when></choose>
+    <cache-lookup-value key="@(&quot;bff-login:&quot; + (string)context.Variables[&quot;state&quot;])" variable-name="entry" default-value="" caching-type="internal" />
+    <choose><when condition="@(!((string)context.Variables[&quot;entry&quot;]).StartsWith((string)context.Variables[&quot;binding&quot;] + &quot;.&quot;) || ((string)context.Variables[&quot;entry&quot;]).Length != 108)"><return-response><set-status code="400" reason="Invalid sign-in response" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>__Host-bff-flow=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0</value></set-header></return-response></when></choose>
+    <cache-remove-value key="@(&quot;bff-login:&quot; + (string)context.Variables[&quot;state&quot;])" caching-type="internal" />
+    <set-variable name="client-secret" value="{{bff-client-secret}}" />
+    <send-request mode="new" response-variable-name="exchange" timeout="20" ignore-error="false">
+      <set-url>https://login.microsoftonline.com/{{bff-tenant}}/oauth2/v2.0/token</set-url>
+      <set-method>POST</set-method>
+      <set-header name="Content-Type" exists-action="override"><value>application/x-www-form-urlencoded</value></set-header>
+      <set-body>@("grant_type=authorization_code&amp;client_id={{bff-client}}&amp;client_secret=" + System.Net.WebUtility.UrlEncode((string)context.Variables["client-secret"]) + "&amp;redirect_uri=" + System.Net.WebUtility.UrlEncode("{{bff-origin}}/bff/auth/callback") + "&amp;code=" + System.Net.WebUtility.UrlEncode((string)context.Variables["code"]) + "&amp;code_verifier=" + ((string)context.Variables["entry"]).Substring(44))</set-body>
+    </send-request>
+    <choose><when condition="@(((IResponse)context.Variables[&quot;exchange&quot;]).StatusCode != 200)"><return-response><set-status code="400" reason="Invalid sign-in response" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>__Host-bff-flow=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0</value></set-header></return-response></when></choose>
+    <set-variable name="access-token" value="@{ var body = ((IResponse)context.Variables[&quot;exchange&quot;]).Body.As&lt;Newtonsoft.Json.Linq.JObject&gt;(preserveContent:true); return String.Equals((string)body[&quot;token_type&quot;],&quot;Bearer&quot;,StringComparison.OrdinalIgnoreCase) ? (string)body[&quot;access_token&quot;] ?? &quot;&quot; : &quot;&quot;; }" />
+    <set-variable name="lifetime" value="@{ var body = ((IResponse)context.Variables[&quot;exchange&quot;]).Body.As&lt;Newtonsoft.Json.Linq.JObject&gt;(preserveContent:true); return Math.Min(1200, ((int?)body[&quot;expires_in&quot;] ?? 0) - 30); }" />
+    <choose><when condition="@(((string)context.Variables[&quot;access-token&quot;]).Length == 0 || (int)context.Variables[&quot;lifetime&quot;] &lt;= 0)"><return-response><set-status code="400" reason="Invalid sign-in response" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>__Host-bff-flow=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0</value></set-header></return-response></when></choose>
+    <set-variable name="cookie-key" value="{{bff-cookie-key}}" />
+    <set-variable name="sealed" value="@{
+var key = Convert.FromBase64String((string)context.Variables[&quot;cookie-key&quot;]);
+if (key.Length != 32) { throw new Exception(&quot;Invalid cookie key length&quot;); }
+var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+var data = new Newtonsoft.Json.Linq.JObject();
+data[&quot;token&quot;] = (string)context.Variables[&quot;access-token&quot;];
+data[&quot;exp&quot;] = now + (int)context.Variables[&quot;lifetime&quot;];
+var iv = new byte[16];
+using (var rng = new System.Security.Cryptography.RNGCryptoServiceProvider()) { rng.GetBytes(iv); }
+var cipher = System.Text.Encoding.UTF8.GetBytes(data.ToString(Newtonsoft.Json.Formatting.None)).Encrypt(&quot;Aes&quot;, key.Skip(16).ToArray(), iv);
+var timestamp = BitConverter.GetBytes(now);
+if (BitConverter.IsLittleEndian) { Array.Reverse(timestamp); }
+var packet = new byte[]{128}.Concat(timestamp).Concat(iv).Concat(cipher).ToArray();
+using (var hmac = new System.Security.Cryptography.HMACSHA256(key.Take(16).ToArray())) {
+    return Convert.ToBase64String(packet.Concat(hmac.ComputeHash(packet)).ToArray()).Replace('+','-').Replace('/','_');
+}
+}" />
+    <choose><when condition="@(((string)context.Variables[&quot;sealed&quot;]).Length &gt; 3800)"><return-response><set-status code="502" reason="Session exceeds browser cookie limit" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header></return-response></when></choose>
+    <return-response><set-status code="302" reason="Signed in" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header><set-header name="Location" exists-action="override"><value>{{bff-origin}}/bff/app</value></set-header><set-header name="Referrer-Policy" exists-action="override"><value>no-referrer</value></set-header><set-header name="Set-Cookie" exists-action="override"><value>@("__Host-bff-session=" + (string)context.Variables["sealed"] + "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=" + (int)context.Variables["lifetime"])</value><value>__Host-bff-flow=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0</value></set-header></return-response>
+  </inbound>
+  <backend><base /></backend>
+  <outbound><base /></outbound>
+  <on-error><return-response><set-status code="502" reason="Gateway error" /><set-header name="Cache-Control" exists-action="override"><value>no-store</value></set-header></return-response></on-error>
+</policies>

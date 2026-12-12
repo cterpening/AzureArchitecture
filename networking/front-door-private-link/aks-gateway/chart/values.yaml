@@ -1,0 +1,5 @@
+originHostname: ""
+privateLinkServiceName: ""
+listenerSecret: origin-listener-tls
+workloadSecret: workload-tls
+workloadCaConfigMap: workload-ca
