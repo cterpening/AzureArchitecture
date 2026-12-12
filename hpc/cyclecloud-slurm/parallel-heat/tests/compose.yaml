@@ -1,0 +1,33 @@
+x-node: &node
+  image: slurm-rod-drill:local
+  volumes:
+    - key:/keys:ro
+    - project:/work
+  depends_on:
+    bootstrap:
+      condition: service_completed_successfully
+services:
+  bootstrap:
+    image: slurm-rod-drill:local
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - dd if=/dev/urandom of=/keys/munge.key bs=256 count=1 status=none && chmod 0400 /keys/munge.key && chown analyst:analyst /work && chmod 0770 /work
+    volumes: [key:/keys, project:/work]
+  controller:
+    <<: *node
+    hostname: controller
+    command: [controller]
+  worker1:
+    <<: *node
+    hostname: worker1
+    command: [worker]
+  worker2:
+    <<: *node
+    hostname: worker2
+    command: [worker]
+volumes:
+  key: {}
+  project: {}
+networks:
+  default:
+    internal: true

@@ -6,6 +6,10 @@ Pattern #245 — Deploy HPC infrastructure: a CycleCloud scheduler VM, Premium F
 
 The [Bicep template](bicep/main.bicep) requires the secure parameter `adminPassword`. Supply it at deployment through a Key Vault parameter reference or your deployment pipeline's secret store.
 
+## Parallel heat-conduction workload
+
+A two-node Slurm job writes its results to an optional, restricted NFS volume and compares every temperature against a serial reference. [Configure storage and run the job](parallel-heat/README.md)
+
 ## Resources
 
 | Resource | Purpose |

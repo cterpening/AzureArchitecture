@@ -1,3 +1,13 @@
+type HeatVolume = {
+  poolId: string
+  delegatedSubnet: string
+  bootstrapAddress: string
+  workerCidr: string
+  serviceLevel: 'Standard' | 'Premium' | 'Ultra'
+  volumeName: string
+}
+param heatVolume HeatVolume?
+
 @description('Azure region for all resources')
 param location string = resourceGroup().location
 
@@ -133,3 +143,21 @@ module cyclecloudVmAvm 'br/public:avm/res/compute/virtual-machine:0.23.0' = {
     enableTelemetry: enableAvmTelemetry
   }
 }
+
+var pool = split(heatVolume.?poolId ?? '/subscriptions/${subscription().subscriptionId}/resourceGroups/${resourceGroup().name}/providers/Microsoft.NetApp/netAppAccounts/none/capacityPools/none', '/')
+module heat '../bicep/heat-volume.bicep' = if (heatVolume != null) {
+  name: 'slurm-heat-volume'
+  scope: resourceGroup(pool[2], pool[4])
+  params: {
+    account: pool[8]
+    pool: pool[10]
+    location: location
+    volume: heatVolume!.volumeName
+    delegatedSubnet: heatVolume!.delegatedSubnet
+    bootstrapAddress: heatVolume!.bootstrapAddress
+    workerCidr: heatVolume!.workerCidr
+    serviceLevel: heatVolume!.serviceLevel
+    tags: tags
+  }
+}
+output heatVolumeId string? = heat.?outputs.volumeId
