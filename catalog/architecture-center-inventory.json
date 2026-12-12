@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 150,
+      "catalog_mapped": 152,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 56
+      "planned": 54
     },
     "catalog_status": {
       "custom": 152,
@@ -4401,21 +4401,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-site-recovery"
+      ],
       "id": "aac-2442849c-9e87-56b2-dffd-5c8089e8132c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "devops/site-recovery",
           "reliability/availability-zones"
         ],
-        "assessment": "Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data.",
-        "next_step": "Sequence database recovery before application failover. Run a synthetic transaction after cutover and verify the recovery watermark and rollback procedure."
+        "assessment": "Azure Site Recovery boots the database before the business and web tiers. An operator verifies the acknowledged order and target writability before releasing the rest of the plan. Traffic Manager monitors both regional frontends. Azure VM replication, SQL Server guest recovery, load balancer attachment and actual DNS failover require a deployment.",
+        "verified_implementation": {
+          "catalog_id": "azure-site-recovery",
+          "terraform": [
+            "devops/site-recovery/terraform/multitier-recovery.tf",
+            "devops/site-recovery/multitier/verify_watermark.py"
+          ],
+          "bicep": [
+            "devops/site-recovery/bicep/multitier.bicep",
+            "devops/site-recovery/multitier/business.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "299266d7aafb21a8c1339fc10f2ca7b515fba165",
+          "terraform_test": "devops/site-recovery/terraform/tests/multitier.tftest.hcl",
+          "bicep_test": "devops/site-recovery/multitier/tests/check_plan.py",
+          "local_checks": "Native and AVM Bicep snapshots checked three ordered groups, bidirectional approval and HTTPS priorities. A TDS-compatible database used physical streaming replication; stale or read-only targets refused traffic. Cutover preserved the pre-failure order, the new primary accepted a transaction and reverse replication and failback preserved all three receipts totalling 6,200 cents.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
@@ -10753,21 +10775,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "devops-cicd-pipeline-azure-devops"
+      ],
       "id": "aac-ec08d2e9-d218-915a-1883-38a983433225",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/devsecops-infrastructure-as-code",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "devops/cicd-pipeline-azure-devops"
         ],
-        "assessment": "The application CI/CD starter does not implement the safe IaC promotion and security validation process across environments.",
-        "next_step": "Create a reviewed IaC plan artifact, enforce policy checks and promote the approved revision through environments. Verify that a changed or rejected plan cannot be applied."
+        "assessment": "Azure Pipelines promotes signed Terraform plans and reviewed Bicep changes into the intended staging and production environments. Managed Key Vault signing, cloud approvals, ARM what-if and deployment, and remote state require a pilot subscription.",
+        "verified_implementation": {
+          "catalog_id": "devops-cicd-pipeline-azure-devops",
+          "terraform": [
+            "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/terraform/main.tf",
+            "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/review.py"
+          ],
+          "bicep": [
+            "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/bicep/main.bicep",
+            "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/azure-pipelines.yml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "40fcadef7154542d68dc235e52f3ef05b95b1ee5",
+          "terraform_test": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/terraform/tests/plan.tftest.hcl",
+          "bicep_test": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/tests/verify_review.py",
+          "local_checks": "Signed Terraform plans applied to two independent local states. The release rejected policy violations, modified artifacts, stale plans and incorrect environment, revision or run identifiers. The Bicep path verified signature and payload binding and rejected a changed what-if fixture. Native and candidate plans and compiled Bicep passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
