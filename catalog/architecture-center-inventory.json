@@ -4917,10 +4917,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No IBM z/OS online transaction processing migration implementation was located.",
-        "next_step": "Capture a sanitized z/OS transaction trace, implement its commit and rollback behavior on the target, and reconcile account balances and terminal responses."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "database/sql-database-security-module"
+        ],
+        "assessment": "A terminal-facing Azure SQL pilot reconciles transaction outcomes with a portable source trace and an independent final balance. The sample trace is synthetic. A real SQL Server exercise covers commit, rollback and duplicate requests.",
+        "next_step": "Capture a permitted source z/OS transaction trace and independent control balances, replay it against the Azure target and verify that return codes and final account balances match.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e330b5f6344e808907a616c2539a5ef92f4eb8ab",
+          "terraform_test": "database/sql-database-security-module/zos-oltp/terraform/tests/identity.tftest.hcl",
+          "bicep_test": "database/sql-database-security-module/zos-oltp/tests/identity.py",
+          "local_checks": "Four synthetic units of work reconciled two accounts totaling 12,000 minor units. A real SQL Server and an HTTP terminal handler exercised rollback after debit, insufficient funds, lost response, conflicting reuse of a key and concurrent retries. Terraform and Bicep checks verified identity wiring.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
