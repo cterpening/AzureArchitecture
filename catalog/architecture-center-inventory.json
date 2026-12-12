@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 179,
+      "catalog_mapped": 180,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 27
+      "planned": 26
     },
     "catalog_status": {
       "custom": 152,
@@ -3466,8 +3466,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter describes SAP hosting infrastructure. It does not deploy the article's production application, database and availability layout.",
-        "next_step": "Plan the SAP application, Oracle database and availability layout. Verify service continuity and recovery with a supported SAP/Oracle installation and its owners."
+        "assessment": "Ten private zonal hosts separate SAP and Oracle duties, with separate Oracle data, redo and recovery disks. Read-only SAP and Oracle probes compare a business document and the protected database identity after transition.",
+        "next_step": "Use a licensed SAP production pilot and Oracle Data Guard pair. Perform the approved role transition, verify the original SAP document and new transaction, and record redo synchronization, observer health and application outage.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d0e9ad6c96cb8a92570779ad7b2044b694b5b3d8",
+          "terraform_test": "industry/sap-on-azure/oracle-production/tests/placement.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/oracle-production/tests/test_infrastructure.py",
+          "local_checks": "Three Terraform mock plans and four Bicep snapshots exercised roles, disks and separation. A real Oracle Database Free Data Pump export and import restored three committed lines totaling 16,250 minor units. A fresh connection confirmed the result and the live primary gate rejected the unprotected Free database.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7578,21 +7586,45 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "industry-sap-on-azure"
+      ],
       "id": "aac-fdf95a78-b354-11c7-de36-2bc0787c930c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-internet-inbound-outbound",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The SAP starter does not implement the article's internet ingress and egress design across SAP tiers.",
-        "next_step": "Define ingress and egress routes separately for the SAP web, application and database tiers. Verify permitted flows against the SAP team’s approved endpoints."
+        "assessment": "A zonal web gateway sends verified HTTPS traffic to private SAP dispatchers. A perimeter hub carries restricted SAP support and BTP traffic. Guest configuration, customer certificates, Fiori sign-in and Azure probe health require a licensed deployment.",
+        "verified_implementation": {
+          "catalog_id": "industry-sap-on-azure",
+          "terraform": [
+            "industry/sap-on-azure/internet-connectivity/terraform/main.tf",
+            "industry/sap-on-azure/internet-connectivity/terraform/firewall.tf",
+            "industry/sap-on-azure/internet-connectivity/workload-side/terraform/main.tf",
+            "industry/sap-on-azure/terraform/internet-edge.tf"
+          ],
+          "bicep": [
+            "industry/sap-on-azure/internet-connectivity/bicep/main.bicep",
+            "industry/sap-on-azure/internet-connectivity/workload-side/bicep/main.bicep",
+            "industry/sap-on-azure/bicep/modules/networking.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "dc76a04b351266783a28b5fb45540cf87636fb37",
+          "terraform_test": "industry/sap-on-azure/internet-connectivity/terraform/tests/edge.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/internet-connectivity/tests/check_deployment.py",
+          "local_checks": "Hub, workload and SAP Terraform plans passed with both provider selections. Native and AVM Bicep profiles verified the deployment wiring. A real packet drill verified two TLS hops, blocked administration requests, dispatcher failover, restricted support traffic, BTP SNI and outage and recovery when the application return route changed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-netweaver",
