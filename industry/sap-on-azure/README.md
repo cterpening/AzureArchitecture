@@ -10,6 +10,8 @@ For an existing installation, save the state and lock file, set `ARM_SUBSCRIPTIO
 **Status:** Implemented  
 **Source:** [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview)
 
+The [SUSE SAP automation pilot](suse-automation/) discovers selected Azure guests, verifies read-only installation media and applies pinned SUSE Salt formulas for HANA, NetWeaver and HA.
+
 ## Summary
 
 A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (Central Services), SAP Application Servers, and SAP HANA database across a 5-subnet virtual network with optional High Availability using Pacemaker-compatible internal load balancers and Azure NetApp Files for shared volumes.
