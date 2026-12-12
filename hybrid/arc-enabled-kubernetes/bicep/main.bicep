@@ -12,6 +12,15 @@ param location string
 @secure()
 param agentPublicKeyCertificate string = ''
 
+@description('Optional public Git release containing reviewed platform and application Radius manifests.')
+param adaptiveDelivery object = {}
+
+module adaptive './adaptive-apps.bicep' = if (!empty(adaptiveDelivery)) {
+  name: 'adaptive-dispatch-${uniqueString(resourceGroup().id)}'
+  params: { clusterName: arcCluster.name, settings: adaptiveDelivery }
+  dependsOn: [ fluxExtension ]
+}
+
 @description('Log Analytics retention in days')
 param logRetentionDays int = 30
 
