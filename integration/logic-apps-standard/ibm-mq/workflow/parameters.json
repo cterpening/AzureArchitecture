@@ -1,0 +1,26 @@
+{
+  "mqOrigin": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_ORIGIN')"
+  },
+  "queueManager": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_QUEUE_MANAGER')"
+  },
+  "queueName": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_QUEUE')"
+  },
+  "mqUser": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_USER')"
+  },
+  "mqPassword": {
+    "type": "SecureString",
+    "value": "@appsetting('IBM_MQ_PASSWORD')"
+  },
+  "inboxUrl": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_INBOX_URL')"
+  }
+}
