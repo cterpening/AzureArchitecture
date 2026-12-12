@@ -56,7 +56,7 @@ terraform apply -var="project_name=myhci" -var="environment=prod"
 
 ## Known Gaps
 
-- HCI deployment (new 23H2+ API) not configured — requires additional `Microsoft.AzureStackHCI/deploymentSettings`
+- Validate the physical installation after generating settings for a three- or four-node site. [Switchless storage companion](switchless/README.md)
 - Azure Virtual Desktop on HCI not configured
 
 ## AVM compatibility

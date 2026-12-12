@@ -1,0 +1,140 @@
+{
+  "arcNodeResourceIds": [
+    "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/site/providers/Microsoft.HybridCompute/machines/node1",
+    "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/site/providers/Microsoft.HybridCompute/machines/node2",
+    "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/site/providers/Microsoft.HybridCompute/machines/node3"
+  ],
+  "physicalNodes": [
+    {
+      "name": "node1",
+      "ipv4Address": "10.8.0.10"
+    },
+    {
+      "name": "node2",
+      "ipv4Address": "10.8.0.11"
+    },
+    {
+      "name": "node3",
+      "ipv4Address": "10.8.0.12"
+    }
+  ],
+  "hostNetwork": {
+    "storageConnectivitySwitchless": true,
+    "enableStorageAutoIp": false,
+    "intents": [
+      {
+        "name": "ManagementCompute",
+        "trafficType": [
+          "Management",
+          "Compute"
+        ],
+        "adapter": [
+          "UplinkA",
+          "UplinkB"
+        ]
+      },
+      {
+        "name": "Storage",
+        "trafficType": [
+          "Storage"
+        ],
+        "adapter": [
+          "Storage1",
+          "Storage2",
+          "Storage3",
+          "Storage4"
+        ]
+      }
+    ],
+    "storageNetworks": [
+      {
+        "name": "Storage1",
+        "networkAdapterName": "Storage1",
+        "vlanId": "711",
+        "storageAdapterIPInfo": [
+          {
+            "physicalNode": "node1",
+            "ipv4Address": "10.9.1.2",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node2",
+            "ipv4Address": "10.9.1.3",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node3",
+            "ipv4Address": "10.9.3.4",
+            "subnetMask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "Storage2",
+        "networkAdapterName": "Storage2",
+        "vlanId": "711",
+        "storageAdapterIPInfo": [
+          {
+            "physicalNode": "node1",
+            "ipv4Address": "10.9.2.2",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node2",
+            "ipv4Address": "10.9.2.3",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node3",
+            "ipv4Address": "10.9.4.4",
+            "subnetMask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "Storage3",
+        "networkAdapterName": "Storage3",
+        "vlanId": "711",
+        "storageAdapterIPInfo": [
+          {
+            "physicalNode": "node1",
+            "ipv4Address": "10.9.3.2",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node2",
+            "ipv4Address": "10.9.5.3",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node3",
+            "ipv4Address": "10.9.5.4",
+            "subnetMask": "255.255.255.0"
+          }
+        ]
+      },
+      {
+        "name": "Storage4",
+        "networkAdapterName": "Storage4",
+        "vlanId": "711",
+        "storageAdapterIPInfo": [
+          {
+            "physicalNode": "node1",
+            "ipv4Address": "10.9.4.2",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node2",
+            "ipv4Address": "10.9.6.3",
+            "subnetMask": "255.255.255.0"
+          },
+          {
+            "physicalNode": "node3",
+            "ipv4Address": "10.9.6.4",
+            "subnetMask": "255.255.255.0"
+          }
+        ]
+      }
+    ]
+  }
+}
