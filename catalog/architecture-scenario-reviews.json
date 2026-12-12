@@ -1207,12 +1207,30 @@
     },
     "aac-9cd2bfd0-c8dd-03e7-5379-a6cbcfc3f0e1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/azure-virtual-desktop"
       ],
-      "assessment": "The starter deploys a regional host pool. The article requires regional disaster recovery for host pools, user profiles and application access.",
-      "next_step": "Model host pools, application groups and profile storage in two regions. Verify reconnection and profile consistency under a controlled regional failover."
+      "assessment": "Paired AVD host pools, desktop entitlements, and private Azure Files shares support active-passive recovery with FSLogix Cloud Cache. Warm session hosts, Entra Kerberos, actual AVD brokering and Windows profile attachment require a tenant and entitled accounts.",
+      "verified_implementation": {
+        "catalog_id": "compute-azure-virtual-desktop",
+        "terraform": [
+          "compute/azure-virtual-desktop/bcdr/main.tf",
+          "compute/azure-virtual-desktop/bcdr/operations.tf"
+        ],
+        "bicep": [
+          "compute/azure-virtual-desktop/bcdr/main.bicep",
+          "compute/azure-virtual-desktop/bcdr/regional.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "6ae69b0310bf7b97524ca845558dc9acd518d8f0",
+        "terraform_test": "compute/azure-virtual-desktop/bcdr/tests/infra.tftest.hcl",
+        "bicep_test": "compute/azure-virtual-desktop/bcdr/tests/test_infra.py",
+        "local_checks": "A local drill exercised entitlement switching with a broker fixture and two live Samba shares. PowerShell verified the profile markers after failover and failback. Terraform plans and compiled Bicep checked the paired regional resources and private storage.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-24723e7c-725f-b1d0-559b-2c23cfc98c31": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/certificate-lifecycle",
@@ -2313,12 +2331,28 @@
     },
     "aac-a7cf67b7-8d94-d7a2-97ef-1387e252109c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/compute/high-performance-computing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "hpc/cyclecloud-slurm"
       ],
-      "assessment": "A Slurm host or cluster is one HPC deployment option. The broad article includes additional workload, scheduler, networking and storage choices.",
-      "next_step": "Choose a representative scheduler and storage profile for one workload, run a small parallel job and compare its outputs with a serial reference."
+      "assessment": "A two-node Slurm allocation runs a heat-conduction parameter sweep on shared storage. Native and AVM infrastructure can provision a private NFSv4.1 Azure NetApp Files volume with separate export rules for the bootstrap host and workers. CycleCloud provisioning, Azure mounts and measured regional throughput require an Azure cluster.",
+      "verified_implementation": {
+        "catalog_id": "cyclecloud-slurm",
+        "terraform": [
+          "hpc/cyclecloud-slurm/terraform/heat-volume.tf"
+        ],
+        "bicep": [
+          "hpc/cyclecloud-slurm/bicep/heat-volume.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "39f575513f49ccc479863e68db25fe9ece5fc1df",
+        "terraform_test": "hpc/cyclecloud-slurm/terraform/tests/heat-volume.tftest.hcl",
+        "bicep_test": "hpc/cyclecloud-slurm/parallel-heat/tests/check_storage.py",
+        "local_checks": "Two distinct local Slurm workers ran 12 cases and reproduced all 396 serial reference temperatures. The verifier rejected an altered result. Terraform plans and compiled Bicep graphs checked the volume, its outputs, and root squashing on the worker network.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e5c6120b-eed2-660a-9cef-6598957e24c8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks",
@@ -3426,14 +3460,36 @@
     },
     "aac-2f84067d-d7d4-e715-e128-c707016a0b8b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/adaptive-apps",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located.",
-      "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns.",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "hybrid/arc-enabled-kubernetes"
+      ],
+      "assessment": "An Arc Flux delivery profile deploys one Radius dispatch application with site-specific Terraform recipes. A connected Redis journal and an intermittently connected Valkey journal support local writes, ordered replay and conflict review. Managed Arc reconciliation and a target-site Radius deployment require operator access.",
       "upstream_example": {
         "url": "https://github.com/microsoft/adaptive-apps/blob/f92778f208002357817339a4b2fd40691a1e0a44/cli/ada/src/commands/catalog.rs",
         "scope": "Rust implementation of the adaptive-apps CLI catalog commands.",
         "reviewed_on": "2026-12-09"
+      },
+      "verified_implementation": {
+        "catalog_id": "hybrid-arc-enabled-kubernetes",
+        "terraform": [
+          "hybrid/arc-enabled-kubernetes/terraform/adaptive-apps.tf",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/connected/main.tf",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/edge/main.tf"
+        ],
+        "bicep": [
+          "hybrid/arc-enabled-kubernetes/bicep/adaptive-apps.bicep",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/app.bicep",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/environment.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "7cc76b43dccc2e70073c3d630e44941b134fe3da",
+        "terraform_test": "hybrid/arc-enabled-kubernetes/terraform/tests/adaptive.tftest.hcl",
+        "bicep_test": "hybrid/arc-enabled-kubernetes/adaptive-apps/tests/check_profile.py",
+        "local_checks": "Separate local Kubernetes namespaces used Redis and Valkey. Three writes survived the disconnection, two events were forwarded and the conflicting event remained available for review. Both recipe plans, Radius compilation, release manifests and the native and AVM delivery profiles were checked.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-ef4aa2da-d397-8e1d-f4f4-e7c9f2d95bc4": {
