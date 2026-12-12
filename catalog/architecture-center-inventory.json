@@ -4489,10 +4489,10 @@
         "next_step": "On a supported Outlook desktop installation, collect a fresh MFA success, an enforced denial and the correlated witness message for a licensed pilot mailbox.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -4522,10 +4522,10 @@
         "next_step": "Use Outlook on an enrolled pilot phone to exercise discovery and synchronization, then verify the noncompliant-device denial and independent mailbox receipt.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -4555,10 +4555,10 @@
         "next_step": "Exercise Outlook on the web with a licensed mailbox and collect the enforced MFA, denial and message evidence. On-premises OWA and ECP additionally need the organization’s federation and proxy endpoints.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -7643,8 +7643,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "Generic SAP infrastructure does not establish the Windows NetWeaver application and database layout.",
-        "next_step": "Model Windows application-server and database placement, then validate instance discovery and failover using an entitled NetWeaver system."
+        "assessment": "Six private Windows VMs place the ASCS/ERS, application and SQL AG pairs across two zones. Separate probes and floating listeners select the active guests. A read-only witness collects cluster owners, healthy SAP-discovered instances, the global profile digest and synchronized SQL replica identities.",
+        "next_step": "Use an entitled NetWeaver system on domain-joined WSFC and SQL Server hosts. Authorize an application transaction, exercise ASCS and AG transitions, compare the two independently collected witnesses, and measure client recovery.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d91126ff21863060106dd1c83bada9e9a13a8ed6",
+          "terraform_test": "industry/sap-on-azure/netweaver-windows/terraform/tests/windows.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/netweaver-windows/tests/test_infrastructure.py",
+          "local_checks": "Three Terraform plans and four Bicep snapshots verified zonal roles, isolated listeners and SQL disk placement. Independent SMB3 reads recovered the same profile bytes after a real server restart. A changed profile, unhealthy or duplicated SAP discovery rows, an unchanged WSFC owner and a failed SQL role reversal were rejected using fixture role records.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -11873,8 +11881,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not configure SUSE automation for the article's SAP deployment and operations workflow.",
-        "next_step": "Validate the SUSE automation inputs and generated inventory from a test landscape. Check configuration convergence on an entitled SAP/SUSE environment."
+        "assessment": "The pilot selects SLES for SAP VMs by Azure resource ID, verifies their network, checks a read-only media share and approved hashes, and applies pinned SUSE HANA, NetWeaver and HA Salt formulas. The share reader assignment targets the approved group and share.",
+        "next_step": "On the authorized SLES and SAP hosts, mount the private SMB share with the real group identity, use the approved installation media and verify product installation, HA fencing, failover and monitoring.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "5eba3bef6fd35d2a06b24c528c18ba712b1d12cb",
+          "terraform_test": "industry/sap-on-azure/suse-automation/terraform/tests/media.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/suse-automation/tests/access.py",
+          "local_checks": "Two Terraform plans and a Bicep snapshot verified the share role. Three isolated Linux guests ran Salt 3008.6 through first apply, clean reapply and drift repair. ASCS and PAS independently ran the SUSE NetWeaver directory state and repaired a removed directory. The vendor tuning states rendered.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
