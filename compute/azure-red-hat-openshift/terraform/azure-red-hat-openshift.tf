@@ -48,12 +48,13 @@ resource "azurerm_redhat_openshift_cluster" "main" {
   cluster_profile {
     domain       = "aro${var.environment}"
     version      = var.openshift_version
-    fips_enabled = false
+    fips_enabled = var.financial_services != null
   }
 
   network_profile {
-    pod_cidr     = "10.128.0.0/14"
-    service_cidr = "172.30.0.0/16"
+    outbound_type = var.financial_services == null ? null : "UserDefinedRouting"
+    pod_cidr      = "10.128.0.0/14"
+    service_cidr  = "172.30.0.0/16"
   }
 
   main_profile {
@@ -69,15 +70,16 @@ resource "azurerm_redhat_openshift_cluster" "main" {
   }
 
   api_server_profile {
-    visibility = "Public"
+    visibility = var.financial_services == null ? "Public" : "Private"
   }
 
   ingress_profile {
-    visibility = "Public"
+    visibility = var.financial_services == null ? "Public" : "Private"
   }
 
   service_principal {
     client_id     = var.service_principal_client_id
     client_secret = var.service_principal_client_secret
   }
+  depends_on = [azurerm_subnet_route_table_association.finance, azurerm_virtual_network_peering.spoke_to_hub, azapi_resource.hub_to_spoke, azurerm_role_assignment.finance_network]
 }

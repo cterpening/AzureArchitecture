@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/).
 
+The [private financial-services profile](finance/README.md) adds firewall-routed private ARO, scoped identities and an isolated reconciliation workload with network and group-access tests.
+
 ## Terraform diagnostic export
 
 The service documents OpenShift monitoring. The HCP cluster has a different ARM resource type. The Azure Monitor indexes do not confirm log or metric export for the exact ARM type `Microsoft.RedHatOpenShift/openShiftClusters`. The default keeps the workspace and skips the resource-level diagnostic setting. [Service monitoring documentation](https://learn.microsoft.com/azure/openshift/openshift-service-definitions) · [Azure resource log index](https://learn.microsoft.com/azure/azure-monitor/reference/logs-index) · [Azure metrics index](https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index)
