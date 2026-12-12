@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 168,
+      "catalog_mapped": 169,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 38
+      "planned": 37
     },
     "catalog_status": {
       "custom": 152,
@@ -11489,22 +11489,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-sql-managed-instance"
+      ],
       "id": "aac-b459d9d4-9094-d703-5954-e374f09b3a3c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/secure-sql-managed-instance-managed-hardware-security-module",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "database/sql-managed-instance",
           "security/azure-payment-hsm"
         ],
-        "assessment": "The two starters target different services. Neither configures a SQL managed instance to use Managed HSM as its protection mechanism.",
-        "next_step": "Configure the managed instance identity and HSM-backed protector. Verify rotation and database availability against permitted nonproduction keys."
+        "assessment": "Prepares regional SQL managed instances, scoped identities, historical Managed HSM key registrations, aligned active protectors and a manual failover group. HSM key material, private routing and the Azure SQL failover need a connected deployment.",
+        "verified_implementation": {
+          "catalog_id": "database-sql-managed-instance",
+          "terraform": [
+            "database/sql-managed-instance/hsm-tde/terraform/main.tf"
+          ],
+          "bicep": [
+            "database/sql-managed-instance/hsm-tde/bicep/main.bicep",
+            "database/sql-managed-instance/hsm-tde/bicep/instance.bicep",
+            "database/sql-managed-instance/hsm-tde/bicep/keys.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "96485ef8f3fb9b363c60583ea0ddc88e603a7c9f",
+          "terraform_test": "database/sql-managed-instance/hsm-tde/terraform/tests/tde.tftest.hcl",
+          "bicep_test": "database/sql-managed-instance/hsm-tde/bicep/tests/validate.py",
+          "local_checks": "Five native Terraform mock plans and five Bicep profiles evaluated regional scopes, protectors and failover ordering. Two SQL Server Developer engines used certificates for the local drill. Pre- and post-rotation backups each failed without their matching protector and restored with matching hashes, row counts and totals after the protector was supplied.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
