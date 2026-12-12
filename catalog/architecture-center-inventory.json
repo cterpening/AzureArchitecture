@@ -3339,8 +3339,16 @@
         "candidate_paths": [
           "compute/azure-red-hat-openshift"
         ],
-        "assessment": "The ARO foundation has disjoint cluster and VNet networks, adjustable worker sizing and a tested preflight for OpenShift rollout and RWO/RWX storage claims. Installing the licensed MAS operators, chosen applications, database, SSO and recovery configuration remains open. See compute/azure-red-hat-openshift/MAXIMO.md.",
-        "next_step": "Use the checked-in readiness preflight with the chosen MAS release. A licensed tenant is needed to install the selected application and verify SSO, storage and recovery."
+        "assessment": "The ARO deployment and readiness checks cover the cluster, RWO/RWX storage and workload rollout. The Manage pilot creates a designated asset and verifies its UID, status and digest through a second restored endpoint with separate read-only credentials.",
+        "next_step": "Install the chosen licensed MAS application, exercise browser SSO and recover its database and volumes. Verify the authorized pilot asset through the restored Manage endpoint and retain the deployment and storage evidence.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e670f5edf96bb04d79a0f301db2f9aa7c712a37b",
+          "terraform_test": "compute/azure-red-hat-openshift/terraform/tests/cluster.tftest.hcl",
+          "bicep_test": "compute/azure-red-hat-openshift/bicep/tests/validate.py",
+          "local_checks": "Separate local HTTP/SQLite endpoints exercised an independent backup and restore, a missing or stale asset, a conflicting marker and a denied reader. The Manage receipt comparison runs against the real OSLC endpoints when licensed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -5334,10 +5342,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No IMS rehosting implementation with Raincode and IMSql was located.",
-        "next_step": "Select an IMS database description, program and representative transactions for a licensed IMSql trial. Compare segment traversal, updates and return codes."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "database/sql-managed-instance"
+        ],
+        "assessment": "A compiled COBOL program exercises IMS-style parent/child segment access, status codes and updates. An entitlement runner invokes the Raincode IMSql generators and executes the same workload on the signed-off target; the checked-in local adapter supplies a fixture database.",
+        "next_step": "Run the permitted native IMS job and licensed Raincode IMSql target. Compare both spools, segment order, raw data and status codes against the same independently captured source.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c92845d950b9e6591cd5f681afd91fe5b88ad514",
+          "terraform_test": "database/sql-managed-instance/ims-rehost/terraform/tests/database.tftest.hcl",
+          "bicep_test": "database/sql-managed-instance/ims-rehost/tests/database.py",
+          "local_checks": "A real compiled COBOL probe made 17 DL/I calls through a local SQLite fixture. The checks covered EBCDIC and packed numeric data, parent boundaries, a signed replacement and GE status. Two Terraform plans and a Bicep database check passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -10048,10 +10066,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located.",
-        "next_step": "Select an entitled Raincode compiler/runtime and a small COBOL fixture. Build and execute it on the target, then compare outputs and return codes with the source."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "compute/azure-container-apps-jobs"
+        ],
+        "assessment": "A manual Azure Container Apps job hosts a licensed Raincode compiler/runner adapter. It compares COBOL source, input records, output and exit codes with independent source-system evidence. GNU COBOL supplies the local comparison workload.",
+        "next_step": "Provide the permitted source and capture its expected outputs independently. Build and run it using the entitled Raincode compiler/runtime on the pilot Azure job and reconcile outputs and operating-system return codes.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "ce38cc11ce255ddc40ce088f4303a271e257d21b",
+          "terraform_test": "compute/azure-container-apps-jobs/raincode-compiler/terraform/tests/job.tftest.hcl",
+          "bicep_test": "compute/azure-container-apps-jobs/raincode-compiler/tests/job.py",
+          "local_checks": "The GNU COBOL control ran the three-input workload twice with expected exit codes 0, 0 and 8. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
