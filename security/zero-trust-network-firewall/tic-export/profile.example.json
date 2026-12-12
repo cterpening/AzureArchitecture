@@ -1,0 +1,23 @@
+{
+  "firewall_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-operate/providers/Microsoft.Network/azureFirewalls/pilot-fw",
+  "start": "2026-12-11T16:00:00Z",
+  "end": "2026-12-11T16:05:00Z",
+  "flows": {
+    "approved": {
+      "protocol": "TCP",
+      "source": "192.0.2.4",
+      "sport": 50120,
+      "destination": "198.51.100.10",
+      "dport": 443,
+      "action": "Allow"
+    },
+    "blocked": {
+      "protocol": "TCP",
+      "source": "192.0.2.4",
+      "sport": 50121,
+      "destination": "198.51.100.11",
+      "dport": 443,
+      "action": "Deny"
+    }
+  }
+}
