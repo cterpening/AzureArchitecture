@@ -2875,8 +2875,16 @@
       "candidate_paths": [
         "industry/sap-on-azure"
       ],
-      "assessment": "Generic SAP infrastructure does not establish the prescribed S/4HANA application and database layout.",
-      "next_step": "Map supported S/4HANA application and database tiers to their availability boundaries. Verify takeover and application reconnection with the chosen licensed release."
+      "assessment": "Two SUSE central-services nodes use separate ASCS and ERS owners, a private dispatcher frontend and peer-scoped fencing. The acceptance probe independently reads the expected S/4HANA business partner through the dispatcher, with TLS and the site identity.",
+      "next_step": "Install or connect to an entitled S/4HANA pilot. Exercise ENSA2 lock retention, real HANA and central-services takeover, Web Dispatcher and Fiori reconnection. Reopen the authorized business record after each transition and measure the application outage.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "d4e6cc8c9ea85e977ade86441e6ba7c65706edd7",
+        "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+        "bicep_test": "industry/sap-on-azure/application-ha/tests/check_deployment.py",
+        "local_checks": "Eight native and candidate Terraform plans and eight AVM plans passed. The native and AVM Bicep graphs checked private addresses, role scopes and overlap rejection. A real Pacemaker scheduler ordered fencing and ASCS recovery. HAProxy kept a TLS business-partner fixture reachable after dispatcher loss and rejected an invalid token, unknown key and untrusted CA.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-dd5f8e89-63df-c186-7477-29d9fcc64904": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-whole-landscape",
