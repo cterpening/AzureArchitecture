@@ -1,5 +1,7 @@
 # Enterprise application in an internal App Service Environment
 
+The optional [private expense-report application](expenses/README.md) adds a protected path on the gateway, an internal manager API, private Azure SQL persistence and a deployment agent subnet.
+
 A WAF_v2 Application Gateway exposes `GET /catalog` over HTTPS. The web app calls an API on the internal ASE v3 load balancer. The API reads its featured item from a private Cosmos DB container. The frontend uses a managed identity to call the API, and the API's separate identity has read access to that container. The gateway publishes only the web app. [Architecture Center enterprise deployment](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment)
 
 ## Deploy the application

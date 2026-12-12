@@ -15,15 +15,9 @@ Azure Arc-enabled SQL Server brings Azure SQL capabilities (Defender, Assessment
 | Resource Group | Container | `Microsoft.Resources/resourceGroups` |
 | Log Analytics | `Microsoft.OperationalInsights/workspaces` | SQL insights |
 
-## Post-Deploy Registration
+## Register and verify a SQL Server
 
-```bash
-# On the SQL Server host (Windows/Linux)
-az sql server-arc create \
-  --name sql-arcsql-dev \
-  --resource-group rg-arcsql-dev \
-  --location eastus2
-```
+Follow the [on-premises SQL management pilot](management/README.md) to connect an approved Windows host, collect its SQL Server version, configure or observe the SQL extension and check the machine-specific Azure Policy result. The optional `arc_sql_host` or `arcSqlHost` input selects the registered machine.
 
 ## References
 
@@ -33,4 +27,4 @@ az sql server-arc create \
 
 **Bicep.** The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances.
 
-**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances. The native ARM deployment is an output-only placeholder and deploys no resource of the named workload type.
+**Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances. The native starter can manage the SQL connected-machine extension, which registers SQL instances through discovery.

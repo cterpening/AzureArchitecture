@@ -116,21 +116,33 @@ RADIUS_BINDINGS = {
 }
 
 
-def output_only_binding(directory):
-    """Radius bindings only return connection values for an existing service."""
+DIRECTORY_PILOT = Path("security/pim-conditional-access/exchange-pilot/terraform")
+BINDING_BLOCK = re.compile(r'\s*(?:variable|output)\s+""\s*\{')
+DIRECTORY_BLOCK = re.compile(
+    r'\s*(?:(?:locals|terraform)|(?:variable|output)\s+"[^"]*"|provider\s+"azuread"'
+    r'|resource\s+"azuread_conditional_access_policy"\s+"[^"]*")\s*\{'
+)
+
+
+def only_reviewed_blocks(directory, allowed):
+    """Keep ARM checks active when a reviewed binding or tenant policy acquires new block types."""
     if any(directory.glob("*.tf.json")):
         return False
     for source in directory.glob("*.tf"):
         content = source.read_text(encoding="utf-8-sig")
-        content = SOURCE_TOKENS.sub(lambda token: '""' if token[0].startswith('"') else " ", content)
-        # Consume each outer block and its balanced body. A provider, child
-        # module, data lookup, or managed resource brings this root into scope.
+        def mask(token):
+            if allowed is DIRECTORY_BLOCK and token[0] in ('"azuread"', '"azuread_conditional_access_policy"'):
+                return token[0]
+            return '""' if token[0].startswith('"') else " "
+
+        content = SOURCE_TOKENS.sub(mask, content)
+        # Strings, heredocs and comments can contain braces or apparent block declarations.
         cursor = 0
         while content[cursor:].strip():
-            header = re.match(r'\s*(?:variable|output)\s+""\s*\{', content[cursor:])
+            header = allowed.match(content, cursor)
             if not header:
                 return False
-            cursor += header.end()
+            cursor = header.end()
             depth = 1
             for brace in re.finditer(r"[{}]", content[cursor:]):
                 depth += 1 if brace[0] == "{" else -1
@@ -157,8 +169,10 @@ def starter_roots(root):
 
 
 def caf_roots(root):
+    exclusions = {path: BINDING_BLOCK for path in RADIUS_BINDINGS}
+    exclusions[DIRECTORY_PILOT] = DIRECTORY_BLOCK
     return {path for path in starter_roots(root)
-            if path not in RADIUS_BINDINGS or not output_only_binding(root / path)}
+            if path not in exclusions or not only_reviewed_blocks(root / path, exclusions[path])}
 
 
 def has_azapi_diagnostics(content):

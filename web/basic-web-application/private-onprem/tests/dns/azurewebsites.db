@@ -1,0 +1,9 @@
+$ORIGIN azurewebsites.net.
+$TTL 5
+@ IN SOA ns hostmaster (1 10 10 60 5)
+@ IN NS ns
+ns IN A 172.27.17.53
+safe IN CNAME safe.privatelink
+safe.scm IN CNAME safe.scm.privatelink
+safe.privatelink IN A 172.27.18.4
+safe.scm.privatelink IN A 172.27.18.4

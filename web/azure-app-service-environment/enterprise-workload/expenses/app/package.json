@@ -1,0 +1,7 @@
+{
+  "name": "ase-expenses",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {"node": ">=22"},
+  "dependencies": {"mssql": "12.8.4"}
+}

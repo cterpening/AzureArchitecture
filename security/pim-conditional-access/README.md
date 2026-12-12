@@ -49,3 +49,7 @@ The Terraform mocks check the directory groups, Reader and policy assignment sco
 **Bicep.** The original Bicep entry point does not deploy Microsoft.Authorization/roleEligibilityScheduleRequests.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Authorization/roleEligibilityScheduleRequests. Existing groups, role grants and a tag-policy assignment do not deploy the named PIM or Conditional Access capability.
+
+## Exchange pilot
+
+The [Exchange access pilot](exchange-pilot/README.md) applies scoped Conditional Access rules and provides separate acceptance procedures for Outlook desktop, Outlook mobile and Outlook on the web.

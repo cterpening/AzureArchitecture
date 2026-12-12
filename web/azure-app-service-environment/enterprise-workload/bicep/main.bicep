@@ -10,6 +10,8 @@ param appRegistrations authApplications
 param tags object = {}
 @description('Enable single-region zone redundancy and the private Azure Managed Redis cache.')
 param highAvailability bool = false
+@description('Enable the private expenses workload with this Microsoft Entra SQL administrator group.')
+param expenseSqlAdmin {login: string, objectId: string}?
 var zones = highAvailability ? ['1', '2', '3'] : null
 var resourceTags = union({
   Environment: 'dev'
@@ -246,6 +248,22 @@ resource scm 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2024-11-01'
   name: 'scm'
   properties: { allow: false }
 }]
+module expenses './expenses.bicep' = if (expenseSqlAdmin != null) {
+  name: 'secure-expenses'
+  params: {
+    name: name
+    location: location
+    tags: resourceTags
+    admin: expenseSqlAdmin!
+    registry: appRegistrations
+    planId: plan.id
+    aseId: ase.id
+    aseDns: aseZone.name
+    vnetName: vnet.name
+    endpointSubnetId: network[2].id
+    workspaceId: workspace.id
+  }
+}
 resource waf 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies@2024-05-01' = {
   name: 'waf-${name}'
   location: location
@@ -279,7 +297,7 @@ resource gw 'Microsoft.Network/applicationGateways@2024-05-01' = {
         sslCertificate: { id: '${gatewayId}/sslCertificates/listener' }
       }
     }]
-    backendAddressPools: [{ name: 'app', properties: { backendAddresses: [{ fqdn: apps[0].properties.defaultHostName }] } }, { name: 'sink', properties: { backendAddresses: [] } }]
+    backendAddressPools: concat([{ name: 'app', properties: { backendAddresses: [{ fqdn: apps[0].properties.defaultHostName }] } }, { name: 'sink', properties: { backendAddresses: [] } }], expenseSqlAdmin != null ? [{name: 'expenses', properties: {backendAddresses: [{fqdn: expenses!.outputs.webHost}]}}] : [])
     probes: [{
       name: 'readiness'
       properties: {
@@ -308,14 +326,21 @@ resource gw 'Microsoft.Network/applicationGateways@2024-05-01' = {
       properties: {
         defaultBackendAddressPool: { id: '${gatewayId}/backendAddressPools/sink' }
         defaultBackendHttpSettings: { id: '${gatewayId}/backendHttpSettingsCollection/app' }
-        pathRules: [{
+        pathRules: concat([{
           name: 'external-only'
           properties: {
             paths: ['/catalog']
             backendAddressPool: { id: '${gatewayId}/backendAddressPools/app' }
             backendHttpSettings: { id: '${gatewayId}/backendHttpSettingsCollection/app' }
           }
-        }]
+        }], expenseSqlAdmin != null ? [{
+          name: 'expenses'
+          properties: {
+            paths: ['/expenses', '/expenses/*']
+            backendAddressPool: {id: '${gatewayId}/backendAddressPools/expenses'}
+            backendHttpSettings: {id: '${gatewayId}/backendHttpSettingsCollection/app'}
+          }
+        }] : [])
       }
     }]
     requestRoutingRules: [{
@@ -407,3 +432,4 @@ resource cacheMetrics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview'
 }
 output publicIp string = publicIps[0].properties.ipAddress
 output dataEndpoint string = cosmos.properties.documentEndpoint
+output expensePrincipals object = expenseSqlAdmin != null ? expenses!.outputs.principals : {}

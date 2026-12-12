@@ -1,0 +1,73 @@
+x-node: &node
+  image: mirror.gcr.io/library/node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+  command: [node, /fixture/fixture.cjs]
+  volumes: [./fixture.cjs:/fixture/fixture.cjs:ro, "${EXPENSE_FIXTURE_DIR:?}/tls:/tls:ro"]
+x-defaults: &defaults
+  SIGNER: ${EXPENSE_SIGNER:?}
+  NODE_EXTRA_CA_CERTS: /tls/ca.crt
+x-app: &app
+  <<: *defaults
+  FIXTURE_ROLE: app
+  SQL_SERVER: sql
+  SQL_DATABASE: expenses
+x-tool: &tool
+  image: mirror.gcr.io/library/python@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+  command: [sleep, infinity]
+services:
+  client:
+    <<: *tool
+    volumes: ["${EXPENSE_FIXTURE_DIR:?}/tls/ca.crt:/ca.crt:ro"]
+    networks: [outside]
+  edge:
+    image: nginxinc/nginx-unprivileged@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+    volumes: [./nginx.conf:/etc/nginx/nginx.conf:ro, "${EXPENSE_FIXTURE_DIR:?}/tls:/tls:ro"]
+    networks: {outside: {aliases: [expenses.example.test]}, listener: {}}
+  web-gate:
+    <<: *node
+    environment: {<<: *defaults, FIXTURE_ROLE: web-gate, UPSTREAM: "http://web:8080"}
+    networks: [listener, web-local]
+  directory-gate:
+    <<: *node
+    environment: {<<: *defaults, FIXTURE_ROLE: directory-gate, UPSTREAM: "http://directory:8080"}
+    networks: [private-api, directory-local]
+  web:
+    <<: *node
+    environment: {<<: *app, APP_ROLE: web, DIRECTORY_URL: "https://directory-gate:8443", API_RESOURCE: "api://directory", IDENTITY_ENDPOINT: "http://identity:8080/web", IDENTITY_CLIENT_ID: web, IDENTITY_HEADER: "${EXPENSE_WEB_HEADER:?}", SQL_TEST_PASSWORD: "${EXPENSE_WEB_SQL:?}"}
+    volumes: [web-package:/app:ro, ./fixture.cjs:/fixture/fixture.cjs:ro, "${EXPENSE_FIXTURE_DIR:?}/tls:/tls:ro"]
+    networks: [web-local, private-api, data, web-id]
+  directory:
+    <<: *node
+    environment: {<<: *app, APP_ROLE: directory, IDENTITY_ENDPOINT: "http://identity:8080/directory", IDENTITY_CLIENT_ID: directory, IDENTITY_HEADER: "${EXPENSE_DIR_HEADER:?}", SQL_TEST_PASSWORD: "${EXPENSE_DIR_SQL:?}"}
+    volumes: [directory-package:/app:ro, ./fixture.cjs:/fixture/fixture.cjs:ro, "${EXPENSE_FIXTURE_DIR:?}/tls:/tls:ro"]
+    networks: [directory-local, data, directory-id]
+  identity:
+    <<: *node
+    volumes: [./fixture.cjs:/fixture/fixture.cjs:ro]
+    environment: {FIXTURE_ROLE: identity, SIGNER: "${EXPENSE_SIGNER:?}", WEB_HEADER: "${EXPENSE_WEB_HEADER:?}", DIRECTORY_HEADER: "${EXPENSE_DIR_HEADER:?}"}
+    networks: [web-id, directory-id]
+  sql:
+    image: mcr.microsoft.com/mssql/server@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff
+    environment: {ACCEPT_EULA: "Y", MSSQL_PID: Developer, MSSQL_SA_PASSWORD: "${EXPENSE_SA:?}", MSSQL_MEMORY_LIMIT_MB: "1700"}
+    volumes: [../sql/schema.sql:/fixture/schema.sql:ro]
+    networks: [data]
+  agent:
+    <<: *tool
+    volumes: ["${EXPENSE_FIXTURE_DIR:?}/release:/release:ro"]
+    networks: [ci]
+  scm:
+    <<: *tool
+    command: [python, /fixture/scm.py]
+    environment: {DEPLOY_TOKEN: "${EXPENSE_DEPLOY:?}"}
+    volumes: [./scm.py:/fixture/scm.py:ro, web-package:/apps/web, directory-package:/apps/directory]
+    networks: [ci]
+volumes: {web-package: {}, directory-package: {}}
+networks:
+  outside: {internal: true}
+  listener: {internal: true}
+  web-local: {internal: true}
+  private-api: {internal: true}
+  directory-local: {internal: true}
+  data: {internal: true}
+  web-id: {internal: true}
+  directory-id: {internal: true}
+  ci: {internal: true}

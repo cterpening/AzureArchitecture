@@ -1,0 +1,9 @@
+azurewebsites.net {
+    errors
+    forward . 172.27.17.53
+}
+. {
+    template IN ANY . {
+        rcode NXDOMAIN
+    }
+}

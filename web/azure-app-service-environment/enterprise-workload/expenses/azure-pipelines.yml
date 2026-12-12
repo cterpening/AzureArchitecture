@@ -1,0 +1,55 @@
+trigger:
+  branches: {include: [main]}
+  paths: {include: [web/azure-app-service-environment/enterprise-workload/expenses/*]}
+pr:
+  branches: {include: [main]}
+parameters:
+  - {name: deployConnection, type: string, default: private-expense-deployment}
+stages:
+  - stage: Build
+    pool: {vmImage: ubuntu-latest}
+    jobs:
+      - job: Package
+        steps:
+          - checkout: self
+          - task: NodeTool@0
+            inputs: {versionSpec: '24.x'}
+          - bash: |
+              set -euo pipefail
+              root="$BUILD_SOURCESDIRECTORY/web/azure-app-service-environment/enterprise-workload/expenses"
+              node --check "$root/app/server.cjs"
+              python3 "$root/package.py" "$BUILD_ARTIFACTSTAGINGDIRECTORY/expenses"
+            displayName: Package the same application revision for both roles
+          - publish: $(Build.ArtifactStagingDirectory)/expenses
+            artifact: expenses
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+  - stage: Deploy
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    pool: {name: private-expense-agents}
+    variables: [{group: private-expense-target}]
+    jobs:
+      - deployment: PrivateSCM
+        environment: private-expense-deployment
+        workspace: {clean: all}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+                - download: current
+                  artifact: expenses
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: ${{ parameters.deployConnection }}
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      cd "$PIPELINE_WORKSPACE/expenses"
+                      sha256sum -c expenses.sha256
+                      for role in directory web; do
+                        az webapp deploy -g "$GROUP" -n "expenses-$role-$TARGET" \
+                          --type zip --src-path expenses.zip --async false --output none
+                      done
+                  env: {GROUP: '$(resourceGroup)', TARGET: '$(deploymentName)'}

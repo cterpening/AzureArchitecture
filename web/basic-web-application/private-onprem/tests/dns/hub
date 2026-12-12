@@ -1,0 +1,4 @@
+azurewebsites.net {
+    errors
+    file /dns/azurewebsites.db
+}

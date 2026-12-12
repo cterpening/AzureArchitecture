@@ -234,3 +234,22 @@ output objectShortcutContract object? = objectBucket == null
       endpoint: 'https://${objectBucket!.fqdn}'
       bucket: objectBucket!.name
     }
+import { AixCaseReader } from '../bicep/aix-case-reader.bicep'
+
+@description('Optional private RHEL 9 reader and NFS case document archive for an AIX migration.')
+param aixCaseReader AixCaseReader?
+
+module caseReader '../bicep/aix-case-reader.bicep' = if (aixCaseReader != null) {
+  name: 'aix-case-reader'
+  params: {
+    settings: aixCaseReader!
+    accountName: netappAccount.name
+    poolName: capacityPool.name
+    netappSubnetId: resourceId('Microsoft.Network/virtualNetworks/subnets', vnet.name, subnetName)
+    serviceLevel: serviceLevel
+    quotaGiB: volumeSizeGiB
+    location: location
+    tags: tags
+  }
+}
+output aixReaderPrincipalId string? = aixCaseReader == null ? null : caseReader!.outputs.principalId

@@ -1,4 +1,11 @@
 mock_provider "azurerm" {
+  mock_resource "azurerm_mssql_server" {
+    override_during = plan
+    defaults = {
+      id                          = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-enterprisesample/providers/Microsoft.Sql/servers/expenses-enterprisesample"
+      fully_qualified_domain_name = "expenses-enterprisesample.database.windows.net"
+    }
+  }
   mock_data "azurerm_client_config" {
     override_during = plan
     defaults        = { tenant_id = "00000000-0000-0000-0000-000000000099" }
@@ -106,4 +113,59 @@ run "reject_versioned_listener_secret" {
   command = plan
   variables { certificate_secret_uri = "https://fixture.vault.azure.net/secrets/tls/version" }
   expect_failures = [var.certificate_secret_uri]
+}
+run "expense_waf_private_sql_and_agents" {
+  command = plan
+  override_resource {
+    target          = azurerm_linux_web_app.app["web"]
+    values          = { default_hostname = "web-enterprisesample.ase-enterprisesample.appserviceenvironment.net" }
+    override_during = plan
+  }
+  override_resource {
+    target          = azurerm_linux_web_app.expense["web"]
+    values          = { default_hostname = "expenses-web-enterprisesample.ase-enterprisesample.appserviceenvironment.net" }
+    override_during = plan
+  }
+  variables { expense_sql_admin = { login = "expenses-admin", object_id = "00000000-0000-0000-0000-000000000090" } }
+  override_resource {
+    target = azurerm_user_assigned_identity.expense["web"]
+    values = {
+      id        = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-enterprisesample/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-expenses-web-enterprisesample"
+      client_id = "00000000-0000-0000-0000-000000000071"
+    }
+    override_during = plan
+  }
+  assert {
+    condition     = length(azurerm_linux_web_app.expense) == 2
+    error_message = "Verify the isolated expense origin and public route."
+  }
+  assert {
+    condition     = length(azurerm_linux_web_app.app) == 2
+    error_message = "Verify the isolated expense origin and public route."
+  }
+  assert {
+    condition     = local.expense_public_origins == { web = "expenses-web-enterprisesample.ase-enterprisesample.appserviceenvironment.net" }
+    error_message = "Only the expense web app can enter the gateway's additional backend pool."
+  }
+  assert {
+    condition     = toset(flatten([for r in one(azurerm_application_gateway.regional.url_path_map).path_rule : r.paths])) == toset(["/catalog", "/expenses", format("/expenses/%s", "*")])
+    error_message = "Verify the isolated expense origin and public route."
+  }
+  assert {
+    condition     = contains([for r in one(azurerm_application_gateway.regional.url_path_map).path_rule : r.backend_address_pool_name], "expenses")
+    error_message = "Verify the isolated expense origin and public route."
+  }
+  assert {
+    condition     = !azurerm_mssql_server.expenses[0].public_network_access_enabled && one(azurerm_mssql_server.expenses[0].azuread_administrator).azuread_authentication_only && azurerm_private_dns_zone.expense_sql[0].name == "privatelink.database.windows.net" && azurerm_private_endpoint.expense_sql[0].private_service_connection[0].subresource_names == tolist(["sqlServer"]) && azurerm_private_endpoint.expense_sql[0].private_service_connection[0].private_connection_resource_id == azurerm_mssql_server.expenses[0].id
+    error_message = "SQL must use private DNS, an endpoint to this server and Entra-only authentication."
+  }
+  assert {
+    condition     = alltrue([for app in azurerm_linux_web_app.expense : one(app.site_config).scm_ip_restriction_default_action == "Deny" && !one(app.site_config).scm_use_main_ip_restriction && one(one(app.site_config).scm_ip_restriction).ip_address == local.agents_cidr && !app.ftp_publish_basic_authentication_enabled && !app.webdeploy_publish_basic_authentication_enabled && app.app_settings.SQL_SERVER == "expenses-enterprisesample.database.windows.net"]) && one(one(azurerm_linux_web_app.expense["web"].site_config).ip_restriction).ip_address == local.networks.gateway && one(one(azurerm_linux_web_app.expense["directory"].site_config).ip_restriction).ip_address == "10.68.3.0/24" && toset(one(one(azurerm_linux_web_app.expense["directory"].auth_settings_v2).active_directory_v2).allowed_applications) == toset(["00000000-0000-0000-0000-000000000071"])
+    error_message = "The SQL-connected web and directory apps accept only their intended upstream and separate private SCM agents."
+  }
+}
+run "reject_unknown_sql_administrator" {
+  command = plan
+  variables { expense_sql_admin = { login = "", object_id = "wrong" } }
+  expect_failures = [var.expense_sql_admin]
 }
