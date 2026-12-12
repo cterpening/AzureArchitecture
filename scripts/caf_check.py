@@ -171,6 +171,7 @@ def starter_roots(root):
 # These companions only configure existing resources. Their workspace/group extensions
 # do not expose resource tags or diagnostic categories and run without a managed identity.
 EXTENSION_COMPANIONS = {
+    Path("industry/sap-on-azure/suse-automation/terraform"): ({"azurerm_role_assignment"}, set()),
     Path("security/defender-for-cloud/workload-benchmark/terraform"): (
         {"azapi_resource"}, {"microsoft.authorization/policyassignments"}),
     Path("security/microsoft-defender-for-cloud/xdr/terraform"): (
