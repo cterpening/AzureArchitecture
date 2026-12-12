@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 159,
+      "catalog_mapped": 161,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 47
+      "planned": 45
     },
     "catalog_status": {
       "custom": 152,
@@ -4450,19 +4450,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-vpn-gateway"
+      ],
       "id": "aac-c517c147-9591-b6d8-3451-35546330a9b3",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No on-premises Active Directory Domain Services extension into Azure with replica domain controllers was located.",
-        "next_step": "Stage a replica domain controller against a disposable forest. Verify private DNS, replication and authentication when the primary site is unavailable."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "networking/vpn-gateway"
+        ],
+        "assessment": "Two zonal Windows Server replicas extend an existing forest across the private link. Each has a static NIC, persistent disks, uncached directory storage and staged resolver settings. The Windows promotion script checks the site and prepared data disk. The target forest, Windows guest promotion and Azure routing require an approved deployment.",
+        "verified_implementation": {
+          "catalog_id": "azure-vpn-gateway",
+          "terraform": [
+            "networking/vpn-gateway/domain-replicas/terraform/main.tf",
+            "networking/vpn-gateway/domain-replicas/Promote-Replica.ps1"
+          ],
+          "bicep": [
+            "networking/vpn-gateway/domain-replicas/bicep/main.bicep",
+            "networking/vpn-gateway/domain-replicas/tests/verify.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "23e23c648f88261f7ac1ad0e786741039ded8526",
+          "terraform_test": "networking/vpn-gateway/domain-replicas/terraform/tests/domain.tftest.hcl",
+          "bicep_test": "networking/vpn-gateway/domain-replicas/tests/check_graph.py",
+          "local_checks": "Two real Samba replicas joined the Azure AD site and received a new account. With the origin and first replica offline, the client resolved the remaining DC through private DNS, obtained a fresh Kerberos service ticket and queried LDAP using GSSAPI. A group created on the surviving replica reached the origin after reconnection. Terraform plans and Bicep graphs validated both DNS phases and rejected duplicate addresses.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
@@ -11767,21 +11790,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "web-basic-web-application"
+      ],
       "id": "aac-5253ae20-9f16-817d-1a24-f4adae76abf4",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/networking/access-multitenant-web-app-from-on-premises",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "web/basic-web-application"
         ],
-        "assessment": "Regional App Service and SQL infrastructure do not configure on-premises private ingress and its DNS resolution path.",
-        "next_step": "Route a test client on the on-premises side to the private App Service endpoint. Check DNS, TLS hostnames and that no public path is required."
+        "assessment": "A branch resolves multitenant App Service and SCM names through a private resolver and reaches their private endpoint over routed transit. The application reaches approved dependencies through the firewall. Azure BGP, Private Link DNS registration, service identities, SQL and policy enforcement require a connected tenant.",
+        "verified_implementation": {
+          "catalog_id": "web-basic-web-application",
+          "terraform": [
+            "web/basic-web-application/private-onprem/terraform/main.tf",
+            "web/basic-web-application/private-onprem/dns/configure-windows-forwarder.ps1"
+          ],
+          "bicep": [
+            "web/basic-web-application/private-onprem/bicep/main.bicep",
+            "web/basic-web-application/private-onprem/bicep/firewall-rules.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d4e3ab01d7ff678317e297e7509404ea74c2cbae",
+          "terraform_test": "web/basic-web-application/private-onprem/terraform/tests/onprem.tftest.hcl",
+          "bicep_test": "web/basic-web-application/private-onprem/tests/check_deployment.py",
+          "local_checks": "Fourteen containers exercised TCP and UDP DNS, routed source addresses, TLS host validation, the SCM challenge and scoped dependency access. The drill recovered after DNS and firewall outages. Both Terraform provider sets passed four plans. Bicep checked new and existing zones and rejected two invalid configurations.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/guides/security/secure-single-page-application-authorization",
