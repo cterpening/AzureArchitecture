@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 166,
+      "catalog_mapped": 167,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 40
+      "planned": 39
     },
     "catalog_status": {
       "custom": 152,
@@ -8649,21 +8649,46 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-23553ec0-8e2f-f05f-8bfd-76e9acc8f3db",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/massive-scale-azure-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "networking/virtual-wan",
           "networking/hub-spoke-topology"
         ],
-        "assessment": "A small hub-and-spoke baseline does not implement the routing and scale-unit assumptions of the massive-scale architecture.",
-        "next_step": "Model multiple Virtual WAN scale units, route propagation and address allocation. Compare the route model with provider limits before sizing a real estate."
+        "assessment": "Deploys a four-hub Virtual WAN connectivity topology and workload spokes in separate subscriptions with regional inspection and dual carrier paths. Real ExpressRoute circuits, Azure HA Ports, zonal failure and capacity at production scale require connected infrastructure.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/massive-scale/terraform/main.tf",
+            "networking/virtual-wan/massive-scale/terraform/inspection.tf",
+            "networking/virtual-wan/massive-scale/workload-spokes/terraform/main.tf"
+          ],
+          "bicep": [
+            "networking/virtual-wan/massive-scale/bicep/main.bicep",
+            "networking/virtual-wan/massive-scale/bicep/hub.bicep",
+            "networking/virtual-wan/massive-scale/bicep/inspection.bicep",
+            "networking/virtual-wan/massive-scale/workload-spokes/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b7c79e209228a970d457c749f5979923f7af8bbc",
+          "terraform_test": "networking/virtual-wan/massive-scale/terraform/tests/topology.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/massive-scale/tests/check_deployment.py",
+          "local_checks": "Eight native Terraform plans and Bicep deployment profiles checked four hubs, eight circuits, eight or twelve spokes, expansion limits and invalid inputs. Eight local Linux guests exercised TLS, inspection counters, same-hub and cross-hub packet paths, return traffic, a denied port, SNAT and real FRRouting BGP withdrawal, failover and restoration.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan",
