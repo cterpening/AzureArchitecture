@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: silk-inference
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: silk-inference}
+  template:
+    metadata:
+      labels: {app: silk-inference}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {workload: silk-inference}
+      tolerations: [{key: workload, operator: Equal, value: silk-inference, effect: NoSchedule}]
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: inference
+          image: silk-inference:replace-with-approved-digest
+          ports: [{containerPort: 8080}]
+          envFrom:
+            - secretRef: {name: clone-reader}
+          resources:
+            requests: {cpu: 200m, memory: 256Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: config, mountPath: /config, readOnly: true}]
+          readinessProbe: {httpGet: {path: /health, port: 8080}}
+      volumes:
+        - name: config
+          configMap: {name: silk-inference-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: silk-inference
+spec:
+  type: ClusterIP
+  selector: {app: silk-inference}
+  ports: [{port: 8080, targetPort: 8080}]

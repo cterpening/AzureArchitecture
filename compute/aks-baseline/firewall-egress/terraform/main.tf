@@ -40,6 +40,26 @@ variable "enable_monitoring" {
   default     = true
 }
 
+variable "silk_placement" {
+  description = "Private source SQL address, Echo clone SQL address and clone's local availability zone."
+  type        = object({ source_sql_ip = string, clone_sql_ip = string, zone = string })
+  default     = null
+  validation {
+    condition = var.silk_placement == null ? true : (
+      contains(["1", "2", "3"], var.silk_placement.zone) &&
+      var.silk_placement.source_sql_ip != var.silk_placement.clone_sql_ip &&
+      alltrue([for ip in [var.silk_placement.source_sql_ip, var.silk_placement.clone_sql_ip] :
+        can(cidrnetmask(format("%s/32", ip))) && can(regex("^(10\\.|192\\.168\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)", ip))
+      ])
+    )
+    error_message = "Supply two distinct private IPv4 addresses and an availability zone of 1, 2 or 3."
+  }
+}
+
+locals {
+  silk_ips = var.silk_placement == null ? {} : { source = var.silk_placement.source_sql_ip, clone = var.silk_placement.clone_sql_ip }
+}
+
 variable "enable_gpu_inference" {
   description = "Create one dedicated NVIDIA T4 user node with AKS-installed drivers."
   type        = bool
@@ -127,6 +147,22 @@ resource "azurerm_firewall_policy_rule_collection_group" "egress" {
   firewall_policy_id = azurerm_firewall_policy.egress.id
   priority           = 100
 
+  dynamic "network_rule_collection" {
+    for_each = local.silk_ips
+    content {
+      name     = "silk-${network_rule_collection.key}"
+      priority = network_rule_collection.key == "source" ? 110 : 111
+      action   = network_rule_collection.key == "source" ? "Deny" : "Allow"
+      rule {
+        name                  = "sql-${network_rule_collection.key}"
+        protocols             = ["TCP"]
+        source_addresses      = [local.node_prefix]
+        destination_addresses = [network_rule_collection.value]
+        destination_ports     = ["1433"]
+      }
+    }
+  }
+
   application_rule_collection {
     name     = "node-egress"
     priority = 100
@@ -192,6 +228,15 @@ resource "azurerm_route_table" "nodes" {
   location                      = var.location
   bgp_route_propagation_enabled = false
   tags                          = local.tags
+  dynamic "route" {
+    for_each = local.silk_ips
+    content {
+      name                   = "silk-${route.key}"
+      address_prefix         = "${route.value}/32"
+      next_hop_type          = "VirtualAppliance"
+      next_hop_in_ip_address = azurerm_firewall.hub.ip_configuration[0].private_ip_address
+    }
+  }
   route {
     name                   = "default-to-hub"
     address_prefix         = "0.0.0.0/0"
@@ -291,6 +336,21 @@ resource "azurerm_kubernetes_cluster_node_pool" "inference" {
   tags                  = local.tags
 }
 
+resource "azurerm_kubernetes_cluster_node_pool" "silk" {
+  count                 = var.silk_placement == null ? 0 : 1
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.private.id
+  name                  = "silkinfer"
+  vm_size               = "Standard_D4s_v5"
+  mode                  = "User"
+  node_count            = 1
+  os_sku                = "Ubuntu"
+  zones                 = [var.silk_placement.zone]
+  vnet_subnet_id        = azurerm_subnet.nodes.id
+  node_labels           = { workload = "silk-inference" }
+  node_taints           = ["workload=silk-inference:NoSchedule"]
+  tags                  = local.tags
+}
+
 resource "azurerm_monitor_diagnostic_setting" "firewall" {
   count                          = var.enable_monitoring ? 1 : 0
   name                           = "firewall-applications"
@@ -298,6 +358,10 @@ resource "azurerm_monitor_diagnostic_setting" "firewall" {
   log_analytics_workspace_id     = azurerm_log_analytics_workspace.main[0].id
   log_analytics_destination_type = "Dedicated"
   enabled_log { category = "AZFWApplicationRule" }
+  dynamic "enabled_log" {
+    for_each = var.silk_placement == null ? [] : [1]
+    content { category = "AZFWNetworkRule" }
+  }
 }
 
 output "cluster_name" { value = azurerm_kubernetes_cluster.private.name }

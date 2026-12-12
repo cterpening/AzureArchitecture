@@ -115,6 +115,21 @@ def main():
             subprocess.run(command, check=True)
             predicted = json.loads((work / "egress.snapshot.json").read_text(encoding="utf-8-sig"))["predictedResources"]
             verify(predicted, hosts, monitoring, gpu)
+        silk = "param silkPlacementConfig = {sourceSqlIp:'10.91.2.4', cloneSqlIp:'10.91.3.4', zone:'2'}"
+        params.write_text("using './template.json'\n" + silk, encoding="utf-8")
+        subprocess.run(command, check=True)
+        predicted = json.loads((work / "egress.snapshot.json").read_text(encoding="utf-8-sig"))["predictedResources"]
+        pool, = [r["properties"] for r in predicted if r["type"].endswith("/agentPools")]
+        assert pool["availabilityZones"] == ["2"] and pool["nodeLabels"] == {"workload": "silk-inference"}
+        group, = [r["properties"] for r in predicted if r["type"].endswith("/ruleCollectionGroups")]
+        pairs = {r["action"]["type"]: r["rules"][0] for r in group["ruleCollections"] if r["name"].startswith("silk-")}
+        for action, ip in (("Deny", "10.91.2.4"), ("Allow", "10.91.3.4")):
+            assert pairs[action]["destinationAddresses"] == [ip] and pairs[action]["destinationPorts"] == ["1433"]
+        route, = [r for r in predicted if r["type"].endswith("/routeTables")]
+        assert {r["properties"]["addressPrefix"] for r in route["properties"]["routes"]} == {"0.0.0.0/0", "10.91.2.4/32", "10.91.3.4/32"}
+        params.write_text("using './template.json'\n" + silk.replace("10.91.3.4", "10.91.2.4"), encoding="utf-8")
+        rejected = subprocess.run(command, capture_output=True, text=True)
+        assert rejected.returncode and "different private" in rejected.stdout + rejected.stderr
         for invalid in ["*.example.com", "api..example.com", "Api.example.com"]:
             params.write_text(f"using './template.json'\nparam workloadHttpsHosts = ['{invalid}']\n", encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True)

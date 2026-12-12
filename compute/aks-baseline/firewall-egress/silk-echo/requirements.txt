@@ -1,0 +1,7 @@
+numpy==2.5.5
+onnx==1.23.2
+onnxruntime==1.32.0
+python-tds==1.17.1
+pyOpenSSL==26.5.1
+service-identity==26.1.0
+requests>=2.32,<3

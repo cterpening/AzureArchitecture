@@ -6,6 +6,20 @@ param enableMonitoring bool = true
 @description('Create one dedicated NVIDIA T4 user node with AKS-installed drivers.')
 param enableGpuInference bool = false
 
+type silkPlacement = {
+  sourceSqlIp: string
+  cloneSqlIp: string
+  zone: '1' | '2' | '3'
+}
+@description('Optional private SQL endpoints and availability zone of the Silk Echo clone.')
+param silkPlacementConfig silkPlacement?
+
+func privateIp(ip string) bool => startsWith(ip, '10.') || startsWith(ip, '192.168.') || (startsWith(ip, '172.') && int(split(ip, '.')[1]) >= 16 && int(split(ip, '.')[1]) <= 31)
+var silkIps = silkPlacementConfig == null ? {} : {
+  source: silkPlacementConfig!.sourceSqlIp != silkPlacementConfig!.cloneSqlIp && privateIp(silkPlacementConfig!.sourceSqlIp) ? parseCidr('${silkPlacementConfig!.sourceSqlIp}/32').network : fail('Use different private source and clone IPs.')
+  clone: privateIp(silkPlacementConfig!.cloneSqlIp) ? parseCidr('${silkPlacementConfig!.cloneSqlIp}/32').network : fail('Use a private clone IP.')
+}
+
 var prefix = 'aks-egress-${environment}'
 var nodePrefix = '10.61.1.0/24'
 func validCharacters(label string) bool => empty(filter(range(0, length(label)), index => !contains('abcdefghijklmnopqrstuvwxyz0123456789-', substring(label, index, 1))))
@@ -53,6 +67,20 @@ resource rules 'Microsoft.Network/firewallPolicies/ruleCollectionGroups@2024-05-
   properties: {
     priority: 100
     ruleCollections: [
+      ...map(items(silkIps), endpoint => {
+        name: 'silk-${endpoint.key}'
+        priority: endpoint.key == 'source' ? 110 : 111
+        ruleCollectionType: 'FirewallPolicyFilterRuleCollection'
+        action: { type: endpoint.key == 'source' ? 'Deny' : 'Allow' }
+        rules: [{
+          name: 'sql-${endpoint.key}'
+          ruleType: 'NetworkRule'
+          ipProtocols: ['TCP']
+          sourceAddresses: [nodePrefix]
+          destinationAddresses: [endpoint.value]
+          destinationPorts: ['1433']
+        }]
+      })
       {
         name: 'node-egress'
         priority: 100
@@ -116,6 +144,14 @@ resource routeTable 'Microsoft.Network/routeTables@2024-05-01' = {
   properties: {
     disableBgpRoutePropagation: true
     routes: [
+      ...map(items(silkIps), endpoint => {
+        name: 'silk-${endpoint.key}'
+        properties: {
+          addressPrefix: '${endpoint.value}/32'
+          nextHopType: 'VirtualAppliance'
+          nextHopIpAddress: firewall.properties.ipConfigurations[0].properties.privateIPAddress
+        }
+      })
       {
         name: 'default-to-hub'
         properties: {
@@ -242,6 +278,24 @@ resource gpu 'Microsoft.ContainerService/managedClusters/agentPools@2025-08-01' 
   }
 }
 
+resource silkPool 'Microsoft.ContainerService/managedClusters/agentPools@2025-02-01' = if (silkPlacementConfig != null) {
+  parent: cluster
+  name: 'silkinfer'
+  properties: {
+    count: 1
+    vmSize: 'Standard_D4s_v5'
+    mode: 'User'
+    osType: 'Linux'
+    osSKU: 'Ubuntu'
+    type: 'VirtualMachineScaleSets'
+    vnetSubnetID: '${spoke.id}/subnets/snet-aks'
+    availabilityZones: [silkPlacementConfig!.zone]
+    nodeLabels: { workload: 'silk-inference' }
+    nodeTaints: ['workload=silk-inference:NoSchedule']
+    tags: tags
+  }
+}
+
 resource workspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = if (enableMonitoring) {
   name: 'log-${prefix}'
   location: location
@@ -255,7 +309,10 @@ resource diagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' 
   properties: {
     workspaceId: workspace!.id
     logAnalyticsDestinationType: 'Dedicated'
-    logs: [{ category: 'AZFWApplicationRule', enabled: true }]
+    logs: [
+      { category: 'AZFWApplicationRule', enabled: true }
+      ...(silkPlacementConfig == null ? [] : [{ category: 'AZFWNetworkRule', enabled: true }])
+    ]
   }
 }
 

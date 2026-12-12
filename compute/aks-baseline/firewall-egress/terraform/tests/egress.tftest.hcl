@@ -11,6 +11,33 @@ mock_provider "azurerm" {
   }
 }
 
+run "isolated_silk_clone" {
+  command = plan
+  variables {
+    silk_placement = { source_sql_ip = "10.91.2.4", clone_sql_ip = "10.91.3.4", zone = "2" }
+  }
+  assert {
+    condition = (
+      one(azurerm_kubernetes_cluster_node_pool.silk[0].zones) == "2" &&
+      azurerm_kubernetes_cluster_node_pool.silk[0].node_labels.workload == "silk-inference" &&
+      length([for r in azurerm_route_table.nodes.route : r if contains(["10.91.2.4/32", "10.91.3.4/32"], r.address_prefix) && r.next_hop_type == "VirtualAppliance"]) == 2 &&
+      length([for r in azurerm_firewall_policy_rule_collection_group.egress.network_rule_collection : r if(
+        (r.name == "silk-source" && r.action == "Deny" && contains(r.rule[0].destination_addresses, "10.91.2.4")) ||
+        (r.name == "silk-clone" && r.action == "Allow" && contains(r.rule[0].destination_addresses, "10.91.3.4"))
+      ) && contains(r.rule[0].destination_ports, "1433")]) == 2
+    )
+    error_message = "Isolated scoring requires its zonal pool and two scoped SQL paths."
+  }
+}
+
+run "identical_sql_targets" {
+  command = plan
+  variables {
+    silk_placement = { source_sql_ip = "10.91.2.4", clone_sql_ip = "10.91.2.4", zone = "2" }
+  }
+  expect_failures = [var.silk_placement]
+}
+
 run "private_cluster_platform_only" {
   command = plan
 
