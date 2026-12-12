@@ -1,0 +1,4 @@
+FROM mirror.gcr.io/library/python:3.13-alpine
+RUN apk add --no-cache samba-server samba-client && mkdir -p /profiles && chmod 0777 /profiles
+COPY smb.conf /etc/samba/smb.conf
+CMD ["smbd","--foreground","--no-process-group"]
