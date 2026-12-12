@@ -8,6 +8,8 @@ Enterprise-grade, high-performance NFS/SMB file storage hosted on dedicated NetA
 
 An optional [read-only Object REST API and Fabric shortcut](OBJECT_ACCESS.md) makes a populated directory available for analytics. Both infrastructure formats and the Fabric client have local tests.
 
+The [AIX to RHEL case-document migration](aix-case-reader/README.md) provisions a private RHEL reader and a restricted NFS archive, transfers a frozen database index, and reconciles each linked file by SHA-256.
+
 ## Source
 
 [Azure NetApp Files documentation](https://learn.microsoft.com/en-us/azure/azure-netapp-files/)
