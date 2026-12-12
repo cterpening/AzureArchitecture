@@ -1,3 +1,31 @@
+run "landscape_recovery_pair" {
+  command = plan
+  variables {
+    sap_sid                 = "PRD"
+    landscape_networking    = true
+    site_code               = "dr"
+    replication_peer_prefix = "10.64.65.0/24"
+  }
+  assert {
+    condition = (
+      azurerm_linux_virtual_machine.hana[0].computer_name == "hana-prd-0dr" &&
+      azurerm_linux_virtual_machine.ascs[0].computer_name == "ascs-prd-0dr" &&
+      azurerm_linux_virtual_machine.app["0"].computer_name == "app-prd-0dr" &&
+      length([for r in azurerm_network_security_group.db.security_rule : r if r.name == "landscape-hana-dr" && r.source_address_prefix == "10.64.65.0/24" && r.destination_address_prefix == var.subnet_db_prefix && contains(r.destination_port_ranges, "40000-40099")]) == 1 &&
+      length([for r in azurerm_network_security_group.db.security_rule : r if r.name == "landscape-hana-probe" && r.source_address_prefix == "AzureLoadBalancer" && contains(r.destination_port_ranges, "62503")]) == 1 &&
+      length([for r in azurerm_network_security_group.app.security_rule : r if r.name == "landscape-ascs-probe" && contains(r.destination_port_ranges, "62100")]) == 1
+    )
+    error_message = "Production and recovery need distinct host names and scoped HANA synchronization, cluster and load-balancer probe paths."
+  }
+}
+run "standalone_has_no_landscape_ingress" {
+  command = plan
+  assert {
+    condition     = alltrue([for r in azurerm_network_security_group.db.security_rule : !startswith(r.name, "landscape-")])
+    error_message = "The standalone starter must preserve its existing network policy."
+  }
+}
+
 mock_provider "azurerm" {
   mock_data "azurerm_client_config" {
     defaults = {

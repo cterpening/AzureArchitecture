@@ -2,6 +2,7 @@ param location string
 param projectName string
 param environment string
 param sapSidLower string
+param siteCode string = ''
 param sapAscsInstanceNum int
 param adminUsername string
 @secure()
@@ -156,7 +157,7 @@ resource vmAscs 'Microsoft.Compute/virtualMachines@2023-07-01' = [
       proximityPlacementGroup: { id: ppg.id }
       hardwareProfile: { vmSize: ascsVmSize }
       osProfile: {
-        computerName: 'ascs-${sapSidLower}-${i}'
+        computerName: 'ascs-${sapSidLower}-${i}${siteCode}'
         adminUsername: adminUsername
         linuxConfiguration: {
           disablePasswordAuthentication: true
@@ -227,7 +228,7 @@ resource vmApp 'Microsoft.Compute/virtualMachines@2023-07-01' = [
       proximityPlacementGroup: { id: ppg.id }
       hardwareProfile: { vmSize: appVmSize }
       osProfile: {
-        computerName: 'app-${sapSidLower}-${i}'
+        computerName: 'app-${sapSidLower}-${i}${siteCode}'
         adminUsername: adminUsername
         linuxConfiguration: {
           disablePasswordAuthentication: true
@@ -348,7 +349,7 @@ resource vmHana 'Microsoft.Compute/virtualMachines@2023-07-01' = [
       proximityPlacementGroup: { id: ppg.id }
       hardwareProfile: { vmSize: hanaVmSize }
       osProfile: {
-        computerName: 'hana-${sapSidLower}-${i}'
+        computerName: 'hana-${sapSidLower}-${i}${siteCode}'
         adminUsername: adminUsername
         linuxConfiguration: {
           disablePasswordAuthentication: true

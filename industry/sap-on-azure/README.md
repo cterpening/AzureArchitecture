@@ -16,6 +16,8 @@ A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (C
 
 ## Architecture Overview
 
+For a six-site, three-subscription deployment with private shared files and regional recovery, see the [SAP whole landscape](landscape/README.md).
+
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Virtual Network (10.1.0.0/16)         │
