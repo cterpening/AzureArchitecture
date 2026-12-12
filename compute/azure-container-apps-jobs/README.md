@@ -1,5 +1,7 @@
 # Azure Container Apps Jobs
 
+The [Raincode COBOL compiler pilot](raincode-compiler/) compares an entitled build and execution against source job outputs and return codes.
+
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
 **Category** compute. The base starter creates a manually triggered Container Apps job. An optional scheduled job mirrors MongoDB Atlas data into Fabric. Both infrastructure paths have local tests. [Terraform](terraform/azure-container-apps-jobs.tf) · [Bicep](bicep/main.bicep) · [Architecture](ARCHITECTURE.md)
