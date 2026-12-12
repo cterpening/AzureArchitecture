@@ -36,6 +36,17 @@ resource "azurerm_role_assignment" "inbox" {
   principal_type       = "ServicePrincipal"
   role_definition_name = "Storage Blob Data Contributor"
 }
+resource "azurerm_storage_queue" "ready" {
+  name               = "ibm-mq-ready"
+  storage_account_id = data.azurerm_storage_account.account.id
+}
+resource "azurerm_role_assignment" "sender" {
+  scope                = "${data.azurerm_storage_account.account.id}/queueServices/default/queues/${azurerm_storage_queue.ready.name}"
+  principal_id         = data.azurerm_logic_app_standard.site.identity[0].principal_id
+  principal_type       = "ServicePrincipal"
+  role_definition_name = "Storage Queue Data Message Sender"
+}
+output "queue_url" { value = "${data.azurerm_storage_account.account.primary_queue_endpoint}${azurerm_storage_queue.ready.name}" }
 resource "azurerm_role_assignment" "password" {
   scope                = "${data.azurerm_key_vault.vault.id}/secrets/${var.password_secret_name}"
   principal_id         = data.azurerm_logic_app_standard.site.identity[0].principal_id

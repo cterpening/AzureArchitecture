@@ -15,6 +15,14 @@ resource dataGrant 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   name: guid(inbox.id, principalId, writer)
   properties: { principalId: principalId, roleDefinitionId: writer, principalType: 'ServicePrincipal' }
 }
+var sender = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'c6a89b2d-59bc-44d0-9896-0f6e12d7b80a')
+resource queues 'Microsoft.Storage/storageAccounts/queueServices@2023-05-01' existing = { parent: account, name: 'default' }
+resource notifications 'Microsoft.Storage/storageAccounts/queueServices/queues@2023-05-01' existing = { parent: queues, name: 'ibm-mq-ready' }
+resource queueGrant 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: notifications
+  name: guid(notifications.id, principalId, sender)
+  properties: { principalId: principalId, roleDefinitionId: sender, principalType: 'ServicePrincipal' }
+}
 resource keyGrant 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: secret
   name: guid(secret.id, principalId, secretsUser)

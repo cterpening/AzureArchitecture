@@ -16,7 +16,10 @@
         "type": "String"
       },
       "mqPassword": {
-        "type": "SecureString"
+        "type": "String"
+      },
+      "queueUrl": {
+        "type": "String"
       },
       "inboxUrl": {
         "type": "String"
@@ -205,6 +208,25 @@
                       ]
                     },
                     "actions": {
+                      "Notify": {
+                        "type": "Http",
+                        "inputs": {
+                          "uri": "@concat(parameters('queueUrl'), '/messages')",
+                          "method": "POST",
+                          "headers": {
+                            "Content-Type": "application/xml",
+                            "x-ms-version": "2023-11-03"
+                          },
+                          "body": "@concat('<QueueMessage><MessageText>', uriComponent(parameters('queueManager')), '/', uriComponent(parameters('queueName')), '/', uriComponent(outputs('Receipt')?['messageId']), '.json</MessageText></QueueMessage>')",
+                          "authentication": {
+                            "type": "ManagedServiceIdentity",
+                            "audience": "https://storage.azure.com/"
+                          },
+                          "retryPolicy": {"type": "none"}
+                        },
+                        "runAfter": {},
+                        "runtimeConfiguration": {"secureData": {"properties": ["inputs", "outputs"]}}
+                      },
                       "Acknowledge": {
                         "type": "Http",
                         "inputs": {
@@ -225,7 +247,7 @@
                             "type": "none"
                           }
                         },
-                        "runAfter": {},
+                        "runAfter": {"Notify": ["Succeeded"]},
                         "runtimeConfiguration": {
                           "secureData": {
                             "properties": [

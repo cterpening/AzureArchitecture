@@ -16,8 +16,12 @@
     "value": "@appsetting('IBM_MQ_USER')"
   },
   "mqPassword": {
-    "type": "SecureString",
+    "type": "String",
     "value": "@appsetting('IBM_MQ_PASSWORD')"
+  },
+  "queueUrl": {
+    "type": "String",
+    "value": "@appsetting('IBM_MQ_READY_QUEUE_URL')"
   },
   "inboxUrl": {
     "type": "String",
