@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 157,
+      "catalog_mapped": 159,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 49
+      "planned": 47
     },
     "catalog_status": {
       "custom": 152,
@@ -3295,21 +3295,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-app-service-environment"
+      ],
       "id": "aac-ac160993-f333-03d1-ee24-394adedbb830",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "web/azure-app-service-environment"
         ],
-        "assessment": "An isolated environment is present. The candidate does not implement the article's full secured application and gateway ingress path.",
-        "next_step": "Route a test application through the gateway to the isolated environment. Verify permitted ingress, private dependency access and denial of direct public access."
+        "assessment": "An isolated App Service expense application connects through a TLS gateway, uses private SQL and an internal manager lookup, and publishes both applications via a private deployment agent. Entra issuance, managed SQL and Kudu private endpoints, WAF behavior and pipeline approvals require an Azure tenant.",
+        "verified_implementation": {
+          "catalog_id": "azure-app-service-environment",
+          "terraform": [
+            "web/azure-app-service-environment/enterprise-workload/terraform/expenses.tf",
+            "web/azure-app-service-environment/enterprise-workload/terraform/ingress.tf"
+          ],
+          "bicep": [
+            "web/azure-app-service-environment/enterprise-workload/bicep/expenses.bicep",
+            "web/azure-app-service-environment/enterprise-workload/expenses/azure-pipelines.yml"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "7cbe40b3722074290108b5f6210a04efe7c92886",
+          "terraform_test": "web/azure-app-service-environment/enterprise-workload/terraform/tests/enterprise.tftest.hcl",
+          "bicep_test": "web/azure-app-service-environment/enterprise-workload/tests/check_deployment.py",
+          "local_checks": "The local gateway accepted authenticated submissions and rejected public access and caller identity spoofing. Real SQL Server preserved an expense through an outage, scoped database roles constrained the two apps, and the deployment fixture exercised both ZIP releases. The plans and compiled Bicep verified standard, zonal and expense deployment shapes.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/measure-azure-app-sustainability-sci-score",
@@ -4335,10 +4356,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-client",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No hybrid messaging rich-client access and multifactor authentication integration was located.",
-        "next_step": "Capture a supported desktop Outlook sign-in procedure for a test mailbox. Verify MFA, mail delivery and the outcome when the sign-in policy denies access."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "security/pim-conditional-access"
+        ],
+        "assessment": "A group-scoped Conditional Access pilot requires MFA for desktop Outlook and blocks legacy mail client categories. The evidence command checks Exchange sign-ins, policy decisions and a message in an independent mailbox.",
+        "next_step": "On a supported Outlook desktop installation, collect a fresh MFA success, an enforced denial and the correlated witness message for a licensed pilot mailbox.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
+          "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4358,10 +4389,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-mobile",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No hybrid messaging mobile access and multifactor authentication integration was located.",
-        "next_step": "Use an approved test device and mailbox to verify Outlook mobile discovery, MFA and synchronization under the intended hybrid Exchange policy."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "security/pim-conditional-access"
+        ],
+        "assessment": "Outlook mobile has a scoped MFA and compliant-device policy. The verifier checks the enforced result, client platform, device compliance and a witness-mailbox message.",
+        "next_step": "Use Outlook on an enrolled pilot phone to exercise discovery and synchronization, then verify the noncompliant-device denial and independent mailbox receipt.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
+          "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4381,10 +4422,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/secure-hybrid-messaging-web",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No hybrid messaging browser access and multifactor authentication integration was located.",
-        "next_step": "Map the published webmail endpoint and identity path. Verify a permitted browser session and a denied session against a test Exchange mailbox."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "security/pim-conditional-access"
+        ],
+        "assessment": "A browser-scoped Exchange policy requires MFA. The evidence command binds browser sign-in events and an independent delivered message to a specific pilot.",
+        "next_step": "Exercise Outlook on the web with a licensed mailbox and collect the enforced MFA, denial and message evidence. On-premises OWA and ECP additionally need the organization’s federation and proxy endpoints.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
+          "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7688,21 +7739,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "arc-sql-server"
+      ],
       "id": "aac-4006d048-4a4f-9407-7527-4300c53cb493",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-arc-sql-server",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/arc-sql-server"
         ],
-        "assessment": "The scaffolding for Arc SQL Server does not demonstrate the article's full management path on registered on-premises SQL Server instances.",
-        "next_step": "Connect one approved non-Azure SQL Server and verify inventory, extension health and the expected management policy result."
+        "assessment": "An existing approved server is enrolled in Azure Arc. The optional SQL extension records a chosen license, and a machine-scoped Azure Policy audits SQL inventory for that host. Live onboarding, subscription policy evaluation and license entitlement require an authorized environment.",
+        "verified_implementation": {
+          "catalog_id": "arc-sql-server",
+          "terraform": [
+            "hybrid/arc-sql-server/terraform/management.tf",
+            "hybrid/arc-sql-server/management/Connect-SqlHost.ps1"
+          ],
+          "bicep": [
+            "hybrid/arc-sql-server/bicep/sql-management.bicep",
+            "hybrid/arc-sql-server/bicep/audit-definition.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "060abba82adc16a088a6d283126886f874b61675",
+          "terraform_test": "hybrid/arc-sql-server/terraform/tests/management.tftest.hcl",
+          "bicep_test": "hybrid/arc-sql-server/management/test_templates.py",
+          "local_checks": "A real SQL Server 2022 Developer process supplied its edition and build. The verifier correlated the host, managed SQL instance, observation time and compliance record using Arc and Policy Insights fixtures. Seven incorrect receipts were rejected. Four provider plans and three Bicep cases covered the extension and policy.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-file-share",
