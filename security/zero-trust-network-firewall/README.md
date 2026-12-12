@@ -325,3 +325,5 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py securit
 ## AVM compatibility
 
 **Bicep.** For a new deployment the firewall uses the existing public IP resource names for its data and management IP configurations. Existing callers that address fw-ipconfig or fw-mgmt-ipconfig by child ID require a migration.
+
+A TIC 3.0 pilot exports network-rule records to a dedicated event hub and reconciles two test flows with destination receipts. [Deploy and check the export](tic-export/README.md)

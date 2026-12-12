@@ -1,0 +1,322 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "mqOrigin": {
+        "type": "String"
+      },
+      "queueManager": {
+        "type": "String"
+      },
+      "queueName": {
+        "type": "String"
+      },
+      "mqUser": {
+        "type": "String"
+      },
+      "mqPassword": {
+        "type": "String"
+      },
+      "queueUrl": {
+        "type": "String"
+      },
+      "inboxUrl": {
+        "type": "String"
+      }
+    },
+    "triggers": {
+      "Poll": {
+        "type": "Recurrence",
+        "recurrence": {
+          "frequency": "Second",
+          "interval": 1
+        },
+        "runtimeConfiguration": {
+          "concurrency": {
+            "runs": 1
+          }
+        }
+      }
+    },
+    "actions": {
+      "Browse": {
+        "type": "Http",
+        "inputs": {
+          "method": "GET",
+          "uri": "@concat(parameters('mqOrigin'), '/ibmmq/rest/v2/messaging/qmgr/', uriComponent(parameters('queueManager')), '/queue/', uriComponent(parameters('queueName')), '/message')",
+          "headers": {
+            "Accept": "text/plain"
+          },
+          "authentication": {
+            "type": "Basic",
+            "username": "@parameters('mqUser')",
+            "password": "@parameters('mqPassword')"
+          }
+        },
+        "runAfter": {},
+        "runtimeConfiguration": {
+          "secureData": {
+            "properties": [
+              "inputs",
+              "outputs"
+            ]
+          }
+        }
+      },
+      "Has_message": {
+        "type": "If",
+        "expression": {
+          "equals": [
+            "@outputs('Browse')?['statusCode']",
+            200
+          ]
+        },
+        "runAfter": {
+          "Browse": [
+            "Succeeded"
+          ]
+        },
+        "actions": {
+          "Receipt": {
+            "type": "Compose",
+            "inputs": {
+              "queueManager": "@parameters('queueManager')",
+              "queue": "@parameters('queueName')",
+              "messageId": "@coalesce(outputs('Browse')?['headers']?['ibm-mq-md-messageId'], outputs('Browse')?['headers']?['ibm-mq-md-messageid'])",
+              "correlationId": "@coalesce(outputs('Browse')?['headers']?['ibm-mq-md-correlationId'], outputs('Browse')?['headers']?['ibm-mq-md-correlationid'], '')",
+              "text": "@body('Browse')"
+            },
+            "runtimeConfiguration": {
+              "secureData": {
+                "properties": [
+                  "inputs",
+                  "outputs"
+                ]
+              }
+            }
+          },
+          "Has_id": {
+            "type": "If",
+            "expression": {
+              "equals": [
+                "@length(coalesce(outputs('Receipt')?['messageId'], ''))",
+                48
+              ]
+            },
+            "runAfter": {
+              "Receipt": [
+                "Succeeded"
+              ]
+            },
+            "actions": {
+              "Store": {
+                "type": "Http",
+                "inputs": {
+                  "uri": "@concat(parameters('inboxUrl'), '/', uriComponent(parameters('queueManager')), '/', uriComponent(parameters('queueName')), '/', uriComponent(outputs('Receipt')?['messageId']), '.json')",
+                  "method": "PUT",
+                  "headers": {
+                    "Content-Type": "application/json",
+                    "If-None-Match": "*",
+                    "x-ms-blob-type": "BlockBlob",
+                    "x-ms-version": "2023-11-03"
+                  },
+                  "body": "@outputs('Receipt')",
+                  "authentication": {
+                    "type": "ManagedServiceIdentity",
+                    "audience": "https://storage.azure.com/"
+                  },
+                  "retryPolicy": {
+                    "type": "none"
+                  }
+                },
+                "runAfter": {},
+                "runtimeConfiguration": {
+                  "secureData": {
+                    "properties": [
+                      "inputs",
+                      "outputs"
+                    ]
+                  }
+                }
+              },
+              "Stored_or_exists": {
+                "type": "If",
+                "runAfter": {
+                  "Store": [
+                    "Succeeded",
+                    "Failed"
+                  ]
+                },
+                "expression": {
+                  "or": [
+                    {
+                      "equals": [
+                        "@outputs('Store')?['statusCode']",
+                        201
+                      ]
+                    },
+                    {
+                      "equals": [
+                        "@outputs('Store')?['statusCode']",
+                        412
+                      ]
+                    },
+                    {
+                      "equals": [
+                        "@outputs('Store')?['statusCode']",
+                        409
+                      ]
+                    }
+                  ]
+                },
+                "actions": {
+                  "Readback": {
+                    "type": "Http",
+                    "inputs": {
+                      "uri": "@concat(parameters('inboxUrl'), '/', uriComponent(parameters('queueManager')), '/', uriComponent(parameters('queueName')), '/', uriComponent(outputs('Receipt')?['messageId']), '.json')",
+                      "method": "GET",
+                      "headers": {
+                        "x-ms-version": "2023-11-03"
+                      },
+                      "authentication": {
+                        "type": "ManagedServiceIdentity",
+                        "audience": "https://storage.azure.com/"
+                      }
+                    },
+                    "runAfter": {},
+                    "runtimeConfiguration": {
+                      "secureData": {
+                        "properties": [
+                          "inputs",
+                          "outputs"
+                        ]
+                      }
+                    }
+                  },
+                  "Same_receipt": {
+                    "type": "If",
+                    "expression": {
+                      "equals": [
+                        "@body('Readback')",
+                        "@outputs('Receipt')"
+                      ]
+                    },
+                    "runAfter": {
+                      "Readback": [
+                        "Succeeded"
+                      ]
+                    },
+                    "actions": {
+                      "Notify": {
+                        "type": "Http",
+                        "inputs": {
+                          "uri": "@concat(parameters('queueUrl'), '/messages')",
+                          "method": "POST",
+                          "headers": {
+                            "Content-Type": "application/xml",
+                            "x-ms-version": "2023-11-03"
+                          },
+                          "body": "@concat('<QueueMessage><MessageText>', uriComponent(parameters('queueManager')), '/', uriComponent(parameters('queueName')), '/', uriComponent(outputs('Receipt')?['messageId']), '.json</MessageText></QueueMessage>')",
+                          "authentication": {
+                            "type": "ManagedServiceIdentity",
+                            "audience": "https://storage.azure.com/"
+                          },
+                          "retryPolicy": {"type": "none"}
+                        },
+                        "runAfter": {},
+                        "runtimeConfiguration": {"secureData": {"properties": ["inputs", "outputs"]}}
+                      },
+                      "Acknowledge": {
+                        "type": "Http",
+                        "inputs": {
+                          "uri": "@concat(parameters('mqOrigin'), '/ibmmq/rest/v2/messaging/qmgr/', uriComponent(parameters('queueManager')), '/queue/', uriComponent(parameters('queueName')), '/message')",
+                          "method": "DELETE",
+                          "queries": {
+                            "messageId": "@outputs('Receipt')?['messageId']"
+                          },
+                          "headers": {
+                            "ibm-mq-rest-csrf-token": "pilot"
+                          },
+                          "authentication": {
+                            "type": "Basic",
+                            "username": "@parameters('mqUser')",
+                            "password": "@parameters('mqPassword')"
+                          },
+                          "retryPolicy": {
+                            "type": "none"
+                          }
+                        },
+                        "runAfter": {"Notify": ["Succeeded"]},
+                        "runtimeConfiguration": {
+                          "secureData": {
+                            "properties": [
+                              "inputs",
+                              "outputs"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "else": {
+                      "actions": {
+                        "Collision": {
+                          "type": "Terminate",
+                          "inputs": {
+                            "runStatus": "Failed",
+                            "runError": {
+                              "code": "ReceiptCollision",
+                              "message": "Stored receipt differs from the browsed IBM MQ message."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "actions": {
+                    "Storage_failed": {
+                      "type": "Terminate",
+                      "inputs": {
+                        "runStatus": "Failed",
+                        "runError": {
+                          "code": "StorageFailure",
+                          "message": "Storage did not accept the receipt."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "actions": {
+                "Missing_id": {
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Failed",
+                    "runError": {
+                      "code": "InvalidMessageId",
+                      "message": "IBM MQ did not return its 24-byte message ID."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "actions": {
+            "Idle": {
+              "type": "Compose",
+              "inputs": "No message"
+            }
+          }
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "kind": "Stateful"
+}

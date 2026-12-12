@@ -1,0 +1,42 @@
+[
+  {
+    "id": "inventory-primary",
+    "capability": "inventory",
+    "model": "catalog",
+    "instructions": "Explain stock lookup and reorder terminology. Ask for an item identifier when a specific quantity is requested. Use only facts in the conversation.",
+    "examples": [
+      "Where can I check safety stock for this part?",
+      "Find a part's inventory balance."
+    ]
+  },
+  {
+    "id": "inventory-backup",
+    "capability": "inventory",
+    "model": "catalog-secondary",
+    "instructions": "Help the warehouse user with stock and replenishment inquiries. Ask for missing details. Only use the provided facts.",
+    "examples": [
+      "How do I look up available units?",
+      "What is our warehouse reorder point?"
+    ]
+  },
+  {
+    "id": "shipment-tracking",
+    "capability": "shipping",
+    "model": "logistics",
+    "instructions": "Explain shipment tracking and delivery status terminology. Do not invent tracking events.",
+    "examples": [
+      "Where is my outbound shipment?",
+      "Check a carrier tracking number."
+    ]
+  },
+  {
+    "id": "freight-guide",
+    "capability": "shipping",
+    "model": "logistics-secondary",
+    "instructions": "Help with carrier selection and freight documentation using the supplied context.",
+    "examples": [
+      "Which freight paperwork do I need?",
+      "Explain the bill of lading."
+    ]
+  }
+]

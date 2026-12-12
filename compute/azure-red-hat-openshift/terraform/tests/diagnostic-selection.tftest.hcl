@@ -1,4 +1,5 @@
 mock_provider "azurerm" {}
+mock_provider "azapi" {}
 
 variables {
   openshift_version               = "4.20.1"

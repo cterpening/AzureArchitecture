@@ -166,3 +166,7 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` throug
 ## Office supply approval workflow
 
 Two agents prepare and review a request before a separate approver releases it to a private stockroom. [Deploy and exercise the workflow](stock-requests/README.md)
+
+## Dynamic agent pool
+
+The private AKS factory routes a request by capability and sample utterances, falls back to a second specialist during an outage, and keeps conversation history per caller. [Deploy and exercise the agent pool](agent-pool/README.md)

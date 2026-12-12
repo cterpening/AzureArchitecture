@@ -1,0 +1,56 @@
+{
+  "openingBalances": {
+    "A100": 10000,
+    "B200": 2000
+  },
+  "units": [
+    {
+      "requestId": "T01",
+      "debitAccount": "A100",
+      "creditAccount": "B200",
+      "minorUnits": 725,
+      "action": "SYNCPOINT",
+      "terminal": "TRANSFER COMPLETE",
+      "balancesAfter": {
+        "A100": 9275,
+        "B200": 2725
+      }
+    },
+    {
+      "requestId": "T02",
+      "debitAccount": "B200",
+      "creditAccount": "A100",
+      "minorUnits": 300,
+      "action": "BACKOUT",
+      "terminal": "TRANSFER BACKED OUT",
+      "balancesAfter": {
+        "A100": 9275,
+        "B200": 2725
+      }
+    },
+    {
+      "requestId": "T03",
+      "debitAccount": "B200",
+      "creditAccount": "A100",
+      "minorUnits": 8000,
+      "action": "SYNCPOINT",
+      "terminal": "INSUFFICIENT FUNDS",
+      "balancesAfter": {
+        "A100": 9275,
+        "B200": 2725
+      }
+    },
+    {
+      "requestId": "T04",
+      "debitAccount": "B200",
+      "creditAccount": "A100",
+      "minorUnits": 200,
+      "action": "SYNCPOINT",
+      "terminal": "TRANSFER COMPLETE",
+      "balancesAfter": {
+        "A100": 9475,
+        "B200": 2525
+      }
+    }
+  ]
+}

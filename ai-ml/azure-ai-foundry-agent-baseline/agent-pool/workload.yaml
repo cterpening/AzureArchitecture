@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-pool
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: factory
+  namespace: agent-pool
+  annotations:
+    azure.workload.identity/client-id: "$FACTORY_CLIENT_ID"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: factory
+  namespace: agent-pool
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: factory}
+  template:
+    metadata:
+      labels: {app: factory, azure.workload.identity/use: "true"}
+    spec:
+      serviceAccountName: factory
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: factory
+          image: "$IMAGE"
+          ports: [{containerPort: 8080}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          env:
+            - {name: AUDIENCE, value: "$AUDIENCE"}
+            - {name: OPENAI_NAME, value: "$OPENAI_NAME"}
+            - {name: EMBEDDING, value: "$EMBEDDING"}
+            - {name: SELECTOR, value: "$SELECTOR"}
+            - {name: DIMENSIONS, value: "$DIMENSIONS"}
+            - {name: SEARCH_NAME, value: "$SEARCH_NAME"}
+            - {name: SEARCH_INDEX, value: "$SEARCH_INDEX"}
+            - {name: COSMOS_NAME, value: "$COSMOS_NAME"}
+            - {name: DATABASE, value: "$DATABASE"}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: factory
+  namespace: agent-pool
+spec:
+  type: ClusterIP
+  selector: {app: factory}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: factory
+  namespace: agent-pool
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: factory}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 70}

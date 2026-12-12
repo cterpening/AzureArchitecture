@@ -1,5 +1,7 @@
 # SQL Database security module
 
+The [z/OS online transfer pilot](zos-oltp/) replays a sanitized terminal trace on private Azure SQL and reconciles commit, backout and balances.
+
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
 Provision a single-region SQL logical server and DTU database in an existing resource group. Both [Terraform](terraform/main.tf) and [Bicep](bicep/main.bicep) configure a Microsoft Entra administrator, SQL authentication, TLS 1.2, transparent data encryption, backup policies and optional private connectivity, audit destinations and diagnostics.

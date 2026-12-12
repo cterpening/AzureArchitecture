@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+The [IBM MQ durable inbox](ibm-mq/) adds a stateful workflow that consumes a dedicated IBM MQ queue and archives receipts in Azure Blob Storage.
+
 ## Summary
 
 Azure Logic Apps Standard (WS1 plan) with VNet integration, enabling workflow access to private resources without public IP exposure. Includes storage account, App Insights with workspace-based logging, and system-assigned identity for credential-less Azure service connections.

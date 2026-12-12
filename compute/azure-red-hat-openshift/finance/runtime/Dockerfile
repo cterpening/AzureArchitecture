@@ -1,0 +1,3 @@
+FROM mirror.gcr.io/library/python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+USER 65532:65532
+ENV PYTHONDONTWRITEBYTECODE=1

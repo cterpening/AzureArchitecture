@@ -39,6 +39,14 @@ param spClientId string = '00000000-0000-0000-0000-000000000001'
 @description('Service principal client secret for ARO')
 param spClientSecret string
 
+@description('Optional private financial-services cluster and two-way peering to an existing firewall hub.')
+param financialServices {
+  hub_vnet_id: string
+  firewall_private_ip: string
+  cluster_principal_id: string
+  aro_provider_principal_id: string
+}?
+
 var tags = {
   Environment: environment
   Workload: workload
@@ -50,6 +58,17 @@ var tags = {
 
 var vnetName = 'vnet-${workload}-${environment}'
 var aroName = 'aro-${workload}-${environment}'
+var hubId = financialServices.?hub_vnet_id ?? resourceId('Microsoft.Network/virtualNetworks', 'unused')
+var financialNet = financialServices != null
+
+resource egressRoutes 'Microsoft.Network/routeTables@2024-05-01' = if (financialNet) {
+  name: 'rt-${workload}-${environment}-egress'
+  location: location
+  tags: tags
+  properties: {
+    routes: [{ name: 'default-to-hub-firewall', properties: { addressPrefix: '0.0.0.0/0', nextHopType: 'VirtualAppliance', nextHopIpAddress: financialServices!.firewall_private_ip } }]
+  }
+}
 
 resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   name: vnetName
@@ -66,6 +85,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
         name: 'snet-master'
         properties: {
           addressPrefix: '10.0.0.0/23'
+          ...(financialNet ? { routeTable: { id: egressRoutes!.id } } : {})
           serviceEndpoints: [
             {
               service: 'Microsoft.ContainerRegistry'
@@ -78,6 +98,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
         name: 'snet-worker'
         properties: {
           addressPrefix: '10.0.2.0/23'
+          ...(financialNet ? { routeTable: { id: egressRoutes!.id } } : {})
           serviceEndpoints: [
             {
               service: 'Microsoft.ContainerRegistry'
@@ -89,6 +110,28 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
   }
 }
 
+resource toHub 'Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-05-01' = if (financialNet) {
+  parent: vnet
+  name: 'to-platform'
+  properties: { remoteVirtualNetwork: { id: hubId }, allowVirtualNetworkAccess: true, allowForwardedTraffic: true }
+}
+module hubReturn 'finance-hub.bicep' = if (financialNet) {
+  name: 'aro-finance-return-peering'
+  scope: resourceGroup(split(hubId, '/')[2], split(hubId, '/')[4])
+  params: { hubName: last(split(hubId, '/')), spokeId: vnet.id, peeringName: 'to-${vnetName}' }
+}
+var networkRole = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4d97b98b-1d4f-4787-a291-c67834d212e7')
+var networkPrincipals = financialNet ? [financialServices!.cluster_principal_id, financialServices!.aro_provider_principal_id] : []
+resource financeGrants 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for principal in networkPrincipals: {
+  scope: vnet
+  name: guid(vnet.id, principal, networkRole)
+  properties: {
+    principalId: length(union(networkPrincipals, [])) == 2 ? principal : fail('Supply both distinct service principal object IDs.')
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: networkRole
+  }
+}]
+
 resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
   name: aroName
   location: location
@@ -97,9 +140,10 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
     clusterProfile: {
       domain: domain
       version: openShiftVersion
-      fipsValidatedModules: 'Disabled'
+      fipsValidatedModules: financialNet ? 'Enabled' : 'Disabled'
     }
     networkProfile: {
+      ...(financialNet ? { outboundType: 'UserDefinedRouting' } : {})
       podCidr: '10.128.0.0/14'
       serviceCidr: '172.30.0.0/16'
     }
@@ -117,12 +161,12 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
       }
     ]
     apiserverProfile: {
-      visibility: 'Public'
+      visibility: financialNet ? 'Private' : 'Public'
     }
     ingressProfiles: [
       {
         name: 'default'
-        visibility: 'Public'
+        visibility: financialNet ? 'Private' : 'Public'
       }
     ]
     servicePrincipalProfile: {
@@ -130,4 +174,5 @@ resource aroCluster 'Microsoft.RedHatOpenShift/openShiftClusters@2023-09-04' = {
       clientSecret: spClientSecret
     }
   }
+  dependsOn: [toHub, hubReturn, financeGrants]
 }

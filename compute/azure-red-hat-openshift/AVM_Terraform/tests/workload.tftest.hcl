@@ -65,3 +65,39 @@ run "monitoring_disabled" {
     error_message = "Workspace creation must follow the workload monitoring input."
   }
 }
+
+override_resource {
+  target          = azurerm_virtual_network.main
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.Network/virtualNetworks/vnet-aro-dev" }
+}
+override_resource {
+  target          = azurerm_route_table.finance
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.Network/routeTables/aro-rt" }
+}
+override_resource {
+  target          = azurerm_subnet.master
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.Network/virtualNetworks/vnet-aro-dev/subnets/master" }
+}
+override_resource {
+  target          = azurerm_subnet.worker
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.Network/virtualNetworks/vnet-aro-dev/subnets/worker" }
+}
+run "financial_profile" {
+  command = plan
+  variables {
+    financial_services = {
+      hub_vnet_id               = "/subscriptions/00000000-0000-0000-0000-000000000009/resourceGroups/hub/providers/Microsoft.Network/virtualNetworks/platform"
+      firewall_private_ip       = "10.18.0.4"
+      cluster_principal_id      = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+      aro_provider_principal_id = "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+    }
+  }
+  assert {
+    condition     = length(azurerm_role_assignment.finance_network) == 2 && length(azurerm_subnet_route_table_association.finance) == 2 && one(azurerm_route_table.finance[0].route).next_hop_in_ip_address == var.financial_services.firewall_private_ip && azapi_resource.hub_to_spoke[0].parent_id == var.financial_services.hub_vnet_id
+    error_message = "The module must have the same two network principals, two routed subnets and cross-subscription return peering."
+  }
+}
