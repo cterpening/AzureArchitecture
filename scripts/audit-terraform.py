@@ -462,7 +462,9 @@ def check(root, files, temp, cli, plugin_dir):
                                               detail=(init.stderr or init.stdout).strip()))
             return result
         result["init"] = "passed"
-        lock = (work / ".terraform.lock.hcl").read_text()
+        # Provider-free modules produce no dependency lock file after a successful init.
+        lockfile = work / ".terraform.lock.hcl"
+        lock = lockfile.read_text() if lockfile.is_file() else ""
         result["providers"] = dict(re.findall(r'provider "registry\.terraform\.io/([^"]+)"\s*\{\s*version\s*=\s*"([^"]+)"', lock))
         validated = run(["validate", "-json"])
         validation = json.loads(validated.stdout)
