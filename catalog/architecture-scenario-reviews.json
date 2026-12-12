@@ -120,13 +120,30 @@
     },
     "aac-31d79e7e-ab5d-94cd-642e-14625aac5066": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "ai-ml/basic-foundry-chat",
         "ai-ml/azure-ai-foundry-agent-baseline",
         "ai-ml/aks-azure-ai-foundry"
       ],
-      "assessment": "The first provisions a workspace and models. The second uses AKS. Neither establishes the Foundry Agent Service and App Service chat workload across the landing-zone boundary.",
-      "next_step": "Connect the hosted chat app to an agent using its workload identity. Verify that an authorized call succeeds and an unassigned caller cannot invoke the agent."
+      "assessment": "Publishes a pinned Foundry agent for a private App Service in a vended spoke. The site identity can invoke one Agent Application. Live central DNS, network routing, hosted inference and managed identity issuance need a connected landing zone.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-basic-foundry-chat",
+        "terraform": [
+          "ai-ml/basic-foundry-chat/landing-zone/terraform/main.tf"
+        ],
+        "bicep": [
+          "ai-ml/basic-foundry-chat/landing-zone/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "1efcbee8e16f1c297aacf3c1bf68e2dfb43a7c48",
+        "terraform_test": "ai-ml/basic-foundry-chat/landing-zone/terraform/tests/landing-zone.tftest.hcl",
+        "bicep_test": "ai-ml/basic-foundry-chat/landing-zone/bicep/tests/validate.py",
+        "local_checks": "Six Terraform mock plans and six Bicep profiles evaluated publication, private endpoints and application-scoped RBAC. A running Linux site used the Azure Identity SDK and signed local token and TLS services. The assigned application returned 200. Anonymous, unassigned, sibling application and wrong-audience calls returned 401 or 403.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-1391e258-4196-73f1-4696-18054d301cce": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
