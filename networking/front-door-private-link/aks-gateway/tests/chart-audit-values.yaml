@@ -1,0 +1,2 @@
+originHostname: origin.example.test
+privateLinkServiceName: pls-origin-pilot

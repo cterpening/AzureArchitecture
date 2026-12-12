@@ -60,6 +60,48 @@ resource "azurerm_subnet" "bastion" {
 # ---------------------------------------------------------------------------
 
 resource "azurerm_network_security_group" "app" {
+  dynamic "security_rule" {
+    for_each = var.sap_application[*]
+    content {
+      name                         = "private-web-dispatchers"
+      priority                     = 180
+      direction                    = "Inbound"
+      access                       = "Allow"
+      protocol                     = "Tcp"
+      source_port_range            = "*"
+      destination_port_range       = "443"
+      source_address_prefixes      = security_rule.value.client_prefixes
+      destination_address_prefixes = security_rule.value.dispatcher_ips
+    }
+  }
+  dynamic "security_rule" {
+    for_each = var.sap_application[*]
+    content {
+      name                       = "sap-enqueue-replication"
+      priority                   = 190
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_ranges    = [format("39%02d", var.sap_ascs_instance_num), format("39%02d", local.ers_instance)]
+      source_address_prefix      = var.subnet_app_prefix
+      destination_address_prefix = var.subnet_app_prefix
+    }
+  }
+  dynamic "security_rule" {
+    for_each = local.sap_edge_rules
+    content {
+      name                         = security_rule.key
+      priority                     = security_rule.value.priority
+      direction                    = "Inbound"
+      access                       = "Allow"
+      protocol                     = "Tcp"
+      source_port_range            = "*"
+      destination_port_range       = security_rule.value.port
+      source_address_prefix        = security_rule.value.source
+      destination_address_prefixes = security_rule.value.targets
+    }
+  }
   name                = "nsg-app-${local.sap_sid_lower}-${var.environment}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
@@ -102,7 +144,7 @@ resource "azurerm_network_security_group" "app" {
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || local.application_ha ? [1] : []
     content {
       name                       = "landscape-ascs-probe"
       priority                   = 130
@@ -110,14 +152,14 @@ resource "azurerm_network_security_group" "app" {
       access                     = "Allow"
       protocol                   = "Tcp"
       source_port_range          = "*"
-      destination_port_ranges    = [tostring(local.ascs_probe_port)]
+      destination_port_ranges    = local.application_ha ? [tostring(local.ascs_probe_port), tostring(local.ers_probe), "443"] : [tostring(local.ascs_probe_port)]
       source_address_prefix      = "AzureLoadBalancer"
       destination_address_prefix = var.subnet_app_prefix
     }
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || local.application_ha ? [1] : []
     content {
       name                       = "landscape-ascs-cluster"
       priority                   = 140
@@ -187,7 +229,7 @@ resource "azurerm_network_security_group" "db" {
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || local.hana_protected ? [1] : []
     content {
       name                       = "landscape-hana-probe"
       priority                   = 130
@@ -202,7 +244,7 @@ resource "azurerm_network_security_group" "db" {
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || local.hana_protected ? [1] : []
     content {
       name                       = "landscape-hana-cluster"
       priority                   = 140

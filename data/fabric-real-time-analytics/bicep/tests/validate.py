@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 
@@ -15,12 +14,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bicep", default="bicep")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory() as temp:
+    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
         root = Path(temp)
-        shutil.copyfile(ROOT / "main.bicep", root / "main.bicep")
         for enabled in (False, True):
             params = root / "case.bicepparam"
-            config = "using 'main.bicep'\n"
+            config = "using '../main.bicep'\n"
             if enabled:
                 config += ("param capacityAdministrators = ['admin@example.org']\nparam mediaQoE = {\n"
                            f" workspaceIdentityId: '{RECEIVER}'\n producerIdentityId: '{SENDER}'\n}}\n")

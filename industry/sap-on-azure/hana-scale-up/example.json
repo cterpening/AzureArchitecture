@@ -1,0 +1,20 @@
+{
+  "sid": "PRD",
+  "instance": "00",
+  "subscription": "22222222-2222-2222-2222-222222222222",
+  "resource_group": "rg-sap-production",
+  "probe_port": 62500,
+  "virtual_ip": "10.64.65.10",
+  "nodes": [
+    {
+      "hostname": "hana-prd-0pr",
+      "vm_name": "vm-hana-prd-0-prod",
+      "address": "10.64.65.4"
+    },
+    {
+      "hostname": "hana-prd-1pr",
+      "vm_name": "vm-hana-prd-1-prod",
+      "address": "10.64.65.5"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "subscription": "11111111-1111-1111-1111-111111111111",
+  "resourceGroup": "rg-sap-qas",
+  "region": "eastus2",
+  "sid": "QAS",
+  "image": {"publisher":"SUSE","offer":"sles-sap-15-sp5","sku":"gen2"},
+  "ha": false,
+  "hosts": [
+    {"vm":"vm-hana-qas-0-dev","role":"hana","instance":"10"},
+    {"vm":"vm-ascs-qas-0-dev","role":"ascs","instance":"00"},
+    {"vm":"vm-app-qas-0-dev","role":"pas","instance":"01"}
+  ],
+  "mediaShareId": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-sap-media/providers/Microsoft.Storage/storageAccounts/stsapmedia/fileServices/default/shares/install",
+  "media": {
+    "HANA/approved.SAR": "REPLACE_WITH_APPROVED_SHA256",
+    "NW/SWPM.SAR": "REPLACE_WITH_APPROVED_SHA256"
+  }
+}

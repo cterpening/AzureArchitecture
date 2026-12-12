@@ -1,0 +1,26 @@
+{
+  "product": "s4hana",
+  "sid": "PRD",
+  "subscription": "22222222-2222-2222-2222-222222222222",
+  "resource_group": "rg-prd",
+  "shared_export": "10.1.3.4:/sapmnt-prd",
+  "ascs_instance": "00",
+  "ers_instance": "01",
+  "ascs_ip": "10.1.0.10",
+  "ers_ip": "10.1.0.41",
+  "web_ip": "10.1.0.40",
+  "ascs_probe": 62100,
+  "ers_probe": 62101,
+  "nodes": [
+    {
+      "hostname": "ascs-prd-0pr",
+      "vm_name": "vm-ascs-prd-0-prod",
+      "address": "10.1.0.5"
+    },
+    {
+      "hostname": "ascs-prd-1pr",
+      "vm_name": "vm-ascs-prd-1-prod",
+      "address": "10.1.0.6"
+    }
+  ]
+}

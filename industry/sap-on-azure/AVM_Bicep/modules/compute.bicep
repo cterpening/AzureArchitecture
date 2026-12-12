@@ -8,6 +8,13 @@ param adminUsername string
 @secure()
 param adminSshPublicKey string
 param enableHa bool
+param fenceHana bool = false
+import { sapApplicationSettings } from '../../bicep/modules/sap-application-type.bicep'
+param sapApplication sapApplicationSettings?
+var ersInstance = (sapAscsInstanceNum + 1) % 98
+var ersProbePort = 62100 + ersInstance
+var applicationSelected = sapApplication != null
+var configuredApplication = !applicationSelected || (enableHa && length(sapApplication!.dispatcher_ips) == appServerCount && length(union(sapApplication!.dispatcher_ips, [sapApplication!.ers_vip, sapApplication!.web_vip])) == appServerCount + 2)
 param ascsVmSize string
 param ascsOsDiskSizeGb int
 param appServerCount int
@@ -27,7 +34,7 @@ param tags object
 param enableAvmTelemetry bool = false
 
 var ascsProbePort = 62100 + sapAscsInstanceNum
-var hanaProbePort = 62503
+var hanaProbePort = fenceHana ? 62500 : 62503
 var ascsCount = enableHa ? 2 : 1
 var hanaCount = enableHa ? 2 : 1
 var appIndices = [for i in range(0, appServerCount): i]
@@ -73,11 +80,13 @@ resource avsetAscs 'Microsoft.Compute/availabilitySets@2023-07-01' = {
 // ---------------------------------------------------------------------------
 
 // The load balancer module preserves the original frontend placement and backend pool identifiers. Probes and load-balancing rules explicitly request the standard service defaults where the original omitted them.
+var ascsLbId = resourceId('Microsoft.Network/loadBalancers','ilb-ascs-${sapSidLower}-${environment}')
 module ilbAscsAvm 'br/public:avm/res/network/load-balancer:0.8.0' = if (enableHa) {
   name: 'avm-${uniqueString(deployment().name, 'ilb-ascs-${sapSidLower}-${environment}', 'ilbAscs')}'
   params: {
     skuName: 'Standard'
     frontendIPConfigurations: [
+      ...map(applicationSelected ? [{ name: 'ers-frontend', ip: sapApplication!.ers_vip },{ name: 'web-frontend', ip: sapApplication!.web_vip }] : [], f => { name: f.name, subnetResourceId: subnetAppId, privateIPAddress: f.ip, availabilityZones: [] })
       {
         name: 'ascs-frontend'
         subnetResourceId: subnetAppId
@@ -85,6 +94,10 @@ module ilbAscsAvm 'br/public:avm/res/network/load-balancer:0.8.0' = if (enableHa
       }
     ]
     loadBalancingRules: [
+      ...(applicationSelected ? [
+        { name: 'ers-ha-rule', protocol: 'All', frontendPort: 0, backendPort: 0, frontendIPConfigurationName: 'ers-frontend', backendAddressPoolName: 'ascs-backend', probeName: 'ers-health-probe', enableFloatingIP: true, idleTimeoutInMinutes: 30, disableOutboundSnat: false }
+        { name: 'private-web', protocol: 'Tcp', frontendPort: 443, backendPort: 443, frontendIPConfigurationName: 'web-frontend', backendAddressPoolName: 'web-dispatchers', probeName: 'web-ping', enableFloatingIP: false, idleTimeoutInMinutes: 30, disableOutboundSnat: false }
+      ] : [])
       {
         name: 'ascs-ha-rule'
         protocol: 'All'
@@ -99,6 +112,10 @@ module ilbAscsAvm 'br/public:avm/res/network/load-balancer:0.8.0' = if (enableHa
       }
     ]
     probes: [
+      ...(applicationSelected ? [
+        { name: 'ers-health-probe', protocol: 'Tcp', port: ersProbePort, intervalInSeconds: 5, numberOfProbes: 2 }
+        { name: 'web-ping', protocol: 'Https', port: 443, requestPath: '/sap/public/ping', intervalInSeconds: 5, numberOfProbes: 2 }
+      ] : [])
       {
         name: 'ascs-health-probe'
         protocol: 'Tcp'
@@ -110,7 +127,7 @@ module ilbAscsAvm 'br/public:avm/res/network/load-balancer:0.8.0' = if (enableHa
     name: 'ilb-ascs-${sapSidLower}-${environment}'
     location: location
     tags: tags
-    backendAddressPools: [{ name: 'ascs-backend' }]
+    backendAddressPools: concat([{ name: 'ascs-backend' }], applicationSelected ? [{ name: 'web-dispatchers' }] : [])
     enableTelemetry: enableAvmTelemetry
   }
 }
@@ -203,13 +220,18 @@ resource nicApp 'Microsoft.Network/networkInterfaces@2023-05-01' = [
     name: 'nic-app-${sapSidLower}-${i}-${environment}'
     location: location
     tags: tags
-    properties: {
+    dependsOn: [ilbAscsAvm]
+  properties: {
       ipConfigurations: [
         {
           name: 'ipconfig'
           properties: {
             subnet: { id: subnetAppId }
-            privateIPAllocationMethod: 'Dynamic'
+            privateIPAllocationMethod: applicationSelected ? 'Static' : 'Dynamic'
+            ...(applicationSelected ? {
+              privateIPAddress: sapApplication!.dispatcher_ips[i]
+              loadBalancerBackendAddressPools: [{ id: '${ascsLbId}/backendAddressPools/web-dispatchers' }]
+            } : {})
           }
         }
       ]
@@ -411,3 +433,45 @@ resource vmHana 'Microsoft.Compute/virtualMachines@2023-07-01' = [
 output ppgId string = ppg.id
 output ascsVmIds array = [for i in range(0, ascsCount): vmAscs[i].id]
 output hanaVmIds array = [for i in range(0, hanaCount): vmHana[i].id]
+
+var hanaNames = [for i in range(0, hanaCount): 'vm-hana-${sapSidLower}-${i}-${environment}']
+module fencing '../../bicep/modules/hana-fencing.bicep' = if (fenceHana) {
+  name: enableHa && configuredApplication ? 'hana-peer-fencing' : fail('Enable HANA HA and supply one reserved IP per SAP application server and two distinct VIPs.')
+  params: {
+    names: hanaNames
+    principals: [vmHana[0].identity.principalId, vmHana[1].identity.principalId]
+    appNames: applicationSelected ? [vmAscs[0].name,vmAscs[1].name] : []
+    appPrincipals: applicationSelected ? [vmAscs[0].identity.principalId, vmAscs[1].identity.principalId] : []
+  }
+}
+output hanaCluster object? = fenceHana && enableHa ? {
+  sid: toUpper(sapSidLower)
+  instance: '00'
+  subscription: subscription().subscriptionId
+  resource_group: resourceGroup().name
+  probe_port: hanaProbePort
+  virtual_ip: ilbHana!.properties.frontendIPConfigurations[0].properties.privateIPAddress
+  nodes: [
+    { hostname: 'hana-${sapSidLower}-0${siteCode}', vm_name: hanaNames[0], address: nicHana[0].properties.ipConfigurations[0].properties.privateIPAddress }
+    { hostname: 'hana-${sapSidLower}-1${siteCode}', vm_name: hanaNames[1], address: nicHana[1].properties.ipConfigurations[0].properties.privateIPAddress }
+  ]
+} : null
+
+output sapApplicationCluster object? = applicationSelected && enableHa ? {
+  product: sapApplication!.product
+  sid: toUpper(sapSidLower)
+  subscription: subscription().subscriptionId
+  resource_group: resourceGroup().name
+  shared_export: sapApplication!.shared_export
+  ascs_instance: padLeft(string(sapAscsInstanceNum),2,'0')
+  ers_instance: padLeft(string(ersInstance),2,'0')
+  ascs_ip: first(filter(ilbAscs!.properties.frontendIPConfigurations, f => f.name == 'ascs-frontend')).properties.privateIPAddress
+  ers_ip: sapApplication!.ers_vip
+  web_ip: sapApplication!.web_vip
+  ascs_probe: ascsProbePort
+  ers_probe: ersProbePort
+  nodes: [
+    { hostname: 'ascs-${sapSidLower}-0${siteCode}', vm_name: vmAscs[0].name, address: nicAscs[0].properties.ipConfigurations[0].properties.privateIPAddress }
+    { hostname: 'ascs-${sapSidLower}-1${siteCode}', vm_name: vmAscs[1].name, address: nicAscs[1].properties.ipConfigurations[0].properties.privateIPAddress }
+  ]
+} : null

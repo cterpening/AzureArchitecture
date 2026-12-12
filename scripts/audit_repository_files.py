@@ -8,8 +8,10 @@ from io import StringIO
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -79,18 +81,73 @@ def published_copy(path, root):
                  if candidate.read_bytes() == contents), None)
 
 
-def audit(root):
+def chart_files(files):
+    charts = {Path(name).parent: [] for name in files if Path(name).name == "Chart.yaml"}
+    templates = set()
+    for name in files:
+        path = Path(name)
+        # A nested dependency is also input to its parent chart.
+        for parent in path.parents:
+            if parent not in charts:
+                continue
+            relative = path.relative_to(parent)
+            charts[parent].append(relative)
+            if relative.parts[0] == "templates":
+                templates.add(path)
+    return charts, templates
+
+
+def render_chart(helm, root, chart, members, fixture):
+    with TemporaryDirectory() as temp:
+        stage = Path(temp) / "chart"
+        for member in members:
+            target = stage / member
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / chart / member, target)
+        command = [helm, "template", "audit", str(stage), "--namespace", "helm-audit", "--include-crds"]
+        if fixture is not None:
+            command.extend(["--values", str(root / fixture)])
+        output = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=90)
+        if output.returncode:
+            raise ValueError(output.stderr.strip() or f"Helm exited with code {output.returncode}")
+        documents = [doc for doc in yaml.safe_load_all(output.stdout) if doc is not None]
+        for doc in documents:
+            if not isinstance(doc, dict) or not doc.get("apiVersion") or not doc.get("kind"):
+                raise ValueError("Rendered YAML contains a document without a Kubernetes apiVersion or kind.")
+        return len(documents)
+
+
+def audit(root, helm=None):
     files = os.fsdecode(subprocess.check_output(["git", "ls-files", "-z"], cwd=root)).split("\0")[:-1]
     markdown = MarkdownIt("commonmark").enable("table")
     totals = Counter()
     checked = Counter()
     errors = []
+    charts, templates = chart_files(files)
+    helm_charts = []
+    tracked = set(files)
+    for chart, members in sorted(charts.items()):
+        fixture = chart.parent / "tests" / (chart.name + "-audit-values.yaml")
+        if fixture.as_posix() not in tracked:
+            fixture = None
+        report = {"chart": chart.as_posix(), "template_files": sum(f.parts[0] == "templates" for f in members),
+                  "status": "not_run", "rendered_manifests": None}
+        if helm is not None:
+            try:
+                report["rendered_manifests"] = render_chart(helm, root, chart, members, fixture)
+                report["status"] = "rendered"
+            except (OSError, ValueError, subprocess.TimeoutExpired, yaml.YAMLError) as error:
+                report["status"] = "failed"
+                errors.append({"file": (chart / "Chart.yaml").as_posix(), "reason": str(error)})
+        helm_charts.append(report)
     missing = []
     previews = []
     for name in files:
         path = root / name
         ext = path.suffix.lower()
         totals[ext or "(no extension)"] += 1
+        if Path(name) in templates:
+            continue
         try:
             links = []
             if ext == ".json":
@@ -129,18 +186,28 @@ def audit(root):
             errors.append({"file": name, "reason": str(error)})
     return {"tracked_files": len(files), "tracked_by_extension": dict(sorted(totals.items())),
             "parsed_by_extension": dict(sorted(checked.items())), "parse_errors": errors,
+            "helm_template_files": len(templates), "helm_charts": helm_charts,
             "archived_previews": previews, "unresolved_local_links": missing}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--helm", help="Helm executable for chart rendering (auto-detected by default)")
+    selection.add_argument("--skip-helm", action="store_true", help="Run static checks and report charts as unrendered")
     args = parser.parse_args()
-    report = audit(ROOT)
+    helm = None if args.skip_helm else args.helm or shutil.which("helm")
+    report = audit(ROOT, helm)
     if args.output:
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{report['tracked_files']} tracked files; {len(report['parse_errors'])} parse errors; "
           f"{len(report['unresolved_local_links'])} unresolved local links.")
+    charts = report["helm_charts"]
+    rendered = [chart for chart in charts if chart["status"] == "rendered"]
+    print(f"{report['helm_template_files']} tracked Helm template files across {len(charts)} charts. "
+          f"Rendered {len(rendered)} charts and verified {sum(c['rendered_manifests'] for c in rendered)} manifests. "
+          f"{sum(c['status'] == 'not_run' for c in charts)} charts unrendered.")
     for error in report["parse_errors"]:
         print(error)
     return bool(report["parse_errors"] or report["unresolved_local_links"])

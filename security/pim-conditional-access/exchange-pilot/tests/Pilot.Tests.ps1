@@ -12,9 +12,15 @@ function Invoke-MgGraphRequest($Method,$Uri,$Body,$ContentType) {
             $name = ([Uri]::UnescapeDataString($Uri) -split "'")[1]
             return @{value=@($lookup.Values | Where-Object { $_.displayName -eq $name })}
         }
-        if ($Uri -match '/signIns/([^?]+)') { return $events[$Matches[1]] }
-        if ($Uri -match '/messages/') { return $delivery }
-        if ($Uri -match '/users/') { return $pilotUser }
+        if ($Uri -match '^https://graph\.microsoft\.com/beta/auditLogs/signIns/([^?]+)\?\$select=(.+)$') {
+            $eventId, $fields = $Matches[1], $Matches[2].Split(',')
+            foreach ($required in 'authenticationDetails','authenticationRequirement','resourceTenantId','isInteractive') {
+                if ($required -notin $fields) { throw "Missing sign-in field $required" }
+            }
+            return $events[$eventId]
+        }
+        if ($Uri -match '^https://graph\.microsoft\.com/v1\.0/users/[^/]+/messages/') { return $delivery }
+        if ($Uri -match '^https://graph\.microsoft\.com/v1\.0/users/') { return $pilotUser }
         throw "Unexpected read $Uri"
     }
     $doc = $Body | ConvertFrom-Json -AsHashtable
@@ -70,20 +76,42 @@ foreach ($client in 'desktop','mobile','web') {
             id=$id.ToString();userId=$pilotUser.id;resourceTenantId=$tenant.ToString();appId=$params.ClientAppId.ToString()
             resourceId='00000002-0000-0ff1-ce00-000000000000';createdDateTime=[DateTimeOffset]::UtcNow.AddMinutes(-4).ToString('o')
             clientAppUsed=$(if($client -eq 'web'){'Browser'}else{'Mobile Apps and Desktop clients'})
-            deviceDetail=@{operatingSystem=$(if($client -eq 'mobile'){'iOS'}else{'Windows 11'});isCompliant=$true}
-            status=@{errorCode=$(if($pass){0}else{53003})};conditionalAccessStatus=$decision
+            isInteractive=$true
+            deviceDetail=@{operatingSystem=$(if($client -eq 'mobile'){'iOS'}else{'Windows 11'});isCompliant=$pass;deviceId=[Guid]::NewGuid().ToString()}
+            status=@{errorCode=$(if($pass){0}elseif($client -eq 'mobile'){53000}else{500121})};conditionalAccessStatus=$decision
             appliedConditionalAccessPolicies=@(@{id=$params.PolicyId.ToString();result=$decision})
             authenticationRequirement='multiFactorAuthentication'
-            authenticationDetails=@(@{succeeded=$true;authenticationStepRequirement='Multifactor authentication'})
+            authenticationDetails=@(@{succeeded=($pass -or $client -eq 'mobile');authenticationMethod='Mobile app notification';authenticationStepRequirement='Multifactor authentication'})
         }
     }
     $record = & $evidence @params
     if ($record.Client -ne $client) { throw 'Incorrect client receipt.' }
     $event = $events[$params.AllowedSignInId.ToString()]
+    $denied = $events[$params.DeniedSignInId.ToString()]
+    $event.authenticationDetails[0].authenticationMethod = 'Previously satisfied'
+    Expect-Rejection { & $evidence @params }
+    $event.authenticationDetails[0].authenticationMethod = 'Mobile app notification'
+    $event.isInteractive=$false
+    Expect-Rejection { & $evidence @params }
+    $event.isInteractive=$true
     if ($client -eq 'mobile') {
         $event.deviceDetail.isCompliant=$false
         Expect-Rejection { & $evidence @params }
         $event.deviceDetail.isCompliant=$true
+        $denied.deviceDetail.isCompliant=$true
+        Expect-Rejection { & $evidence @params }
+        $denied.deviceDetail.isCompliant=$false
+        $denied.status.errorCode=500121
+        Expect-Rejection { & $evidence @params }
+        $denied.status.errorCode=53003
+        $null = & $evidence @params
+        $denied.authenticationDetails[0].succeeded=$false
+        Expect-Rejection { & $evidence @params }
+        $denied.authenticationDetails[0].succeeded=$true
+    } else {
+        $denied.authenticationDetails[0].succeeded=$true
+        Expect-Rejection { & $evidence @params }
+        $denied.authenticationDetails[0].succeeded=$false
     }
     $event.appliedConditionalAccessPolicies[0].result = 'reportOnlySuccess'
     Expect-Rejection { & $evidence @params }

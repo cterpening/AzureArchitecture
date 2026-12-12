@@ -97,7 +97,7 @@ resource "azurerm_linux_virtual_machine" "hana" {
   count = var.enable_ha ? 2 : 1
 
   name                         = "vm-hana-${local.sap_sid_lower}-${count.index}-${var.environment}"
-  computer_name                = var.landscape_networking ? "hana-${local.sap_sid_lower}-${count.index}${var.site_code}" : null
+  computer_name                = var.landscape_networking || local.hana_protected ? "hana-${local.sap_sid_lower}-${count.index}${var.site_code}" : null
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.hana_vm_size

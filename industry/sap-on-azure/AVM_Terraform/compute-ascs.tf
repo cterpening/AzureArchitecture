@@ -33,13 +33,17 @@ module "lb_ascs" {
   version = "0.6.1"
   count   = var.enable_ha ? 1 : 0
 
-  name                       = local.ilb_ascs_name
-  tags                       = local.common_tags
-  enable_telemetry           = var.enable_avm_telemetry
-  parent_id                  = azurerm_resource_group.main.id
-  location                   = azurerm_resource_group.main.location
-  sku                        = "Standard"
-  frontend_ip_configurations = { main = { name = "ascs-frontend", frontend_private_ip_subnet_resource_id = azurerm_subnet.app.id, frontend_private_ip_address_allocation = "Dynamic", zones = null } }
+  name             = local.ilb_ascs_name
+  tags             = local.common_tags
+  enable_telemetry = var.enable_avm_telemetry
+  parent_id        = azurerm_resource_group.main.id
+  location         = azurerm_resource_group.main.location
+  sku              = "Standard"
+  frontend_ip_configurations = merge({ main = { name = "ascs-frontend", frontend_private_ip_subnet_resource_id = azurerm_subnet.app.id, frontend_private_ip_address_allocation = "Dynamic", zones = null } },
+    local.application_ha ? { for label, ip in { ers = var.sap_application.ers_vip, web = var.sap_application.web_vip } : label => {
+      name                                          = "${label}-frontend", frontend_private_ip_subnet_resource_id = azurerm_subnet.app.id,
+      frontend_private_ip_address_allocation        = "Static", frontend_private_ip_address = ip, zones = null
+  } } : {})
 }
 
 resource "azurerm_lb_backend_address_pool" "ascs" {
@@ -109,7 +113,7 @@ resource "azurerm_linux_virtual_machine" "ascs" {
   count = var.enable_ha ? 2 : 1
 
   name                         = "vm-ascs-${local.sap_sid_lower}-${count.index}-${var.environment}"
-  computer_name                = var.landscape_networking ? "ascs-${local.sap_sid_lower}-${count.index}${var.site_code}" : null
+  computer_name                = var.landscape_networking || local.application_ha ? "ascs-${local.sap_sid_lower}-${count.index}${var.site_code}" : null
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.ascs_vm_size

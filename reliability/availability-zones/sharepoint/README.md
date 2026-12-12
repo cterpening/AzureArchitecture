@@ -11,6 +11,8 @@ Use a region with three availability zones, two distinct workload zones, existin
 
 ## Planned SQL failover acceptance
 
+Run the farm collector from the repository checkout so it can load the shared [SQL connection script](../../../scripts/New-SqlWitnessConnection.ps1).
+
 Use a dedicated library and a Windows account with permission to contribute one pilot document. The farm administrator runs `Get-FarmWitness.ps1` in the SharePoint Management Shell before and after an independently approved, planned failover. The script reads the site's configured content database, records online MinRoles, queries SQL metadata through the same listener and confirms a primary with a synchronized secondary. The primary and secondary must have resynchronized when taking the second witness. Keep the library URL and listener constant.
 
 ```powershell
@@ -30,5 +32,7 @@ $run = [guid]::NewGuid()
 Capture adds a unique document with overwrite disabled, then downloads it through the public SharePoint REST interface. Verify requires a different SQL primary, the original farm, database group, document unique ID, URL and SHA-256. Both probes use Windows credentials over HTTPS. Retain the receipt, witness files, DBA change record, farm build, search availability and independent browser read. Delete the pilot document through the library only after approval. [SharePoint file REST operations](https://learn.microsoft.com/en-us/sharepoint/dev/sp-add-ins/working-with-folders-and-files-with-rest)
 
 ## Local checks
+
+Run `../../../scripts/tests/Test-SqlWitnessConnection.ps1` to exercise the listener connection settings using the installed .NET SQL client.
 
 Run `terraform test` after initialization, `python tests/test_infrastructure.py --bicep <bicep-cli>` and `python -m unittest discover -s tests -p test_farm.py -v` with PowerShell 7 installed. The fixture persists the file and its identity across separate local HTTP server processes and exercises the original PowerShell probe, including rejection of an unchanged primary and corrupted bytes. These offline checks cover placement and the acceptance protocol. Installing the licensed farm, observing a real SQL role transition, checking service and search continuity, and measuring downtime require an authorized site.

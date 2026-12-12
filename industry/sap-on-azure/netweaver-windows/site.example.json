@@ -1,0 +1,40 @@
+{
+  "sid": "PRD",
+  "cluster": "prdcs.contoso.example",
+  "ascsGroup": "SAP PRD",
+  "ersGroup": "SAP PRD ERS",
+  "clusterNodes": [
+    "nw-central1",
+    "nw-central2"
+  ],
+  "discoveryHost": "prd-ascs.contoso.example",
+  "instances": [
+    {
+      "hostname": "prd-ascs",
+      "number": "00",
+      "feature": "MESSAGESERVER"
+    },
+    {
+      "hostname": "prd-ers",
+      "number": "01",
+      "feature": "ENQREP"
+    },
+    {
+      "hostname": "nw-app1",
+      "number": "02",
+      "feature": "ABAP"
+    },
+    {
+      "hostname": "nw-app2",
+      "number": "02",
+      "feature": "ABAP"
+    }
+  ],
+  "sqlListener": "prd-sql.contoso.example",
+  "database": "PRD",
+  "sqlNodes": [
+    "nw-sql1",
+    "nw-sql2"
+  ],
+  "profileFile": "\\\\prdshare.file.core.windows.net\\sapmnt\\PRD\\SYS\\profile\\DEFAULT.PFL"
+}

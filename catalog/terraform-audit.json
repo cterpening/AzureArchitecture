@@ -8,7 +8,7 @@
   "init_command": "terraform init -backend=false -input=false -no-color -plugin-dir=<mirror>",
   "validate_command": "terraform validate -json",
   "mock_command": "terraform test -json -no-color",
-  "scope": "Native Terraform for 279 catalogued starters, 52 standalone companions and the reusable template.",
+  "scope": "Native Terraform for 279 catalogued starters, 57 standalone companions and the reusable template.",
   "checking": "Provider schema validation and credential-free mock plans. Live Azure deployment and service availability are unverified.",
   "suites": {
     "shared-workspace-contract": "Default and monitoring-off plans with assertions for the Log Analytics workspace.",
@@ -19,17 +19,17 @@
   },
   "counts": {
     "fmt": {
-      "passed": 332
+      "passed": 337
     },
     "init": {
-      "passed": 332
+      "passed": 337
     },
     "validate": {
-      "passed": 332
+      "passed": 337
     },
     "mock": {
       "no-suite": 1,
-      "passed": 331
+      "passed": 336
     }
   },
   "roots": [
@@ -4638,6 +4638,48 @@
       }
     },
     {
+      "root": "industry/sap-on-azure/internet-connectivity/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "6a0446a517423b9de60587f06061d12d530beb99c927b9227f66cd4e5246c844",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 5,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "industry/sap-on-azure/internet-connectivity/workload-side/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "cd192fbf0d7e2553519a04a34ebe3ba58492c5a7de87ccf5c8d4ff58c2b47f7a",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 4,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "industry/sap-on-azure/landscape/terraform",
       "init": "passed",
       "validate": "passed",
@@ -4660,11 +4702,74 @@
       }
     },
     {
+      "root": "industry/sap-on-azure/netweaver-windows/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "00a9292f0aad6b4764ef8babcbd0d714b0aa06570b820c3b1bfc1b2b1b16d144",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "industry/sap-on-azure/oracle-production",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "8ce094acb84a4f42e8a907319f499f1ff19bd40d0151e75063f0e98406d7bc75",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 3,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "root": "industry/sap-on-azure/suse-automation/terraform",
+      "init": "passed",
+      "validate": "passed",
+      "mock": "passed",
+      "input_sha256": "72e3075867b75ae6fc4eb13af3606a34eb9cab00862e5fe01a765b12c375f24f",
+      "diagnostics": [],
+      "fmt": "passed",
+      "providers": {
+        "hashicorp/azurerm": "5.16.0"
+      },
+      "suite": "starter-specific",
+      "mock_scope": "full-plan",
+      "mock_runs": {
+        "status": "pass",
+        "passed": 2,
+        "failed": 0,
+        "errored": 0,
+        "skipped": 0
+      }
+    },
+    {
       "root": "industry/sap-on-azure/terraform",
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b4b267bdf7b24d6fe57b0f40f911d75fab4a033734e3ca7d12538eff69133139",
+      "input_sha256": "b6e8acb735f738884d6f0e5a9c9d252beaa664cad29af467f4e1a75dbeb5a32a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4675,7 +4780,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 4,
+        "passed": 9,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6155,7 +6260,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c11a67ca0aab956dfdb6ca8e92a0f3fcb1cbde2d387ef82080c497654889c1f8",
+      "input_sha256": "f087c13b3356edde17c76a19dc65b05f26cd077f0b365a7fe617f9ef0c52f6b6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7556,9 +7661,9 @@
       }
     }
   ],
-  "commit": "16f1722dd6270bed55ad7dfab26c496e7ff62c44",
+  "commit": "cdde1a9b53cbd1a44c1dfeb77f0a0ccccaf89b9a",
   "verification": {
     "previous_full_sweep": "a8a7cb34ae856454c51e5bbaa0a87ef55b5dd703",
-    "method": "Reran 11 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
+    "method": "Reran 7 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
   }
 }

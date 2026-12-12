@@ -1,31 +1,39 @@
 {
   "bicep": "Bicep CLI version 0.49.2 (b34271ac51)",
-  "checkoutCommit": "8f9f455e9cb7f5f558f04853d74661b5d4bb41b3",
-  "checkedUtc": "2026-12-09T13:57:55+00:00",
+  "checkoutCommit": "e9a2faa9380bc081b3b4f8a6b4640c3b01dc02e6",
+  "checkedUtc": "2026-12-12T04:16:15+00:00",
   "mode": "Local compilation (--no-restore), ARM structural and parameter checks, and starter suites. No Azure deployment.",
   "summary": {
-    "files": 384,
-    "active": 377,
+    "files": 757,
+    "active": 750,
     "activeCompileFailures": 0,
     "activeStructuralFailures": 0,
     "legacyFragments": 7,
     "legacyCompileFailures": 7,
     "checkedJsonSamples": 37,
     "legacyJsonSamples": 1,
-    "suitesPassed": 59,
-    "suites": 59,
-    "compilerWarningsAcrossInvocations": 95,
+    "suitesPassed": 293,
+    "suites": 293,
+    "compilerWarningsAcrossInvocations": 217,
     "warningsByCode": {
-      "BCP037": 1,
+      "BCP034": 3,
+      "BCP036": 2,
+      "BCP037": 7,
       "BCP053": 1,
-      "BCP318": 19,
-      "BCP334": 18,
-      "adminusername-should-not-be-literal": 5,
-      "no-hardcoded-env-urls": 9,
-      "no-unused-params": 33,
-      "no-unused-vars": 7,
-      "prefer-unquoted-property-names": 1,
-      "use-resource-symbol-reference": 1
+      "BCP081": 3,
+      "BCP225": 2,
+      "BCP318": 38,
+      "BCP334": 35,
+      "adminusername-should-not-be-literal": 9,
+      "no-hardcoded-env-urls": 21,
+      "no-unnecessary-dependson": 27,
+      "no-unused-existing-resources": 2,
+      "no-unused-params": 47,
+      "no-unused-vars": 10,
+      "prefer-unquoted-property-names": 2,
+      "secure-secrets-in-params": 2,
+      "use-resource-symbol-reference": 2,
+      "use-safe-access": 4
     }
   },
   "legacyJsonSamples": [
@@ -33,155 +41,1035 @@
   ],
   "suites": [
     {
+      "path": "ai-ml/ai-content-safety/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/ai-document-intelligence/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "ai-ml/ai-document-intelligence/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "ai-ml/ai-foundry-llm-fine-tuning/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/ai-search-semantic/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/ai-search-vector-rag/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "ai-ml/ai-search-vector-rag/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "ai-ml/aks-azure-ai-foundry/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/aml-batch-inference/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "ai-ml/aml-batch-inference/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-rag/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-applied-ai-services/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-form-recognizer/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-machine-learning-studio/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "ai-ml/azure-openai-chat-baseline/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "ai-ml/azure-openai-embeddings/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/azure-search/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "ai-ml/azure-video-indexer/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "ai-ml/basic-foundry-chat/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "ai-ml/basic-foundry-chat/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "ai-ml/basic-foundry-chat/landing-zone/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "ai-ml/cognitive-services/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/document-intelligence-pipeline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "ai-ml/document-intelligence-pipeline/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "ai-ml/mlops-v2/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/multimodal-vision-language/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/multimodal-vision-language/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "ai-ml/openai-apim-gateway/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "ai-ml/openai-apim-gateway/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "ai-ml/openai-assistants/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/openai-batch/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "ai-ml/responsible-ai-dashboard/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/aks-baseline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/aks-dapr-microservices/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "compute/aks-dapr-microservices/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "compute/aks-keda-autoscaling/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/aks-microservices-service-mesh/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/aks-secure-baseline-pci/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/aks-workload-identity/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/azure-batch/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/azure-batch-rendering/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/azure-container-apps-jobs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "compute/azure-container-apps-jobs/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "compute/azure-digital-twins/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "compute/azure-red-hat-openshift/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "compute/azure-virtual-desktop/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/azure-vmss-autoscale/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/batch-processing-azure-batch/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "compute/batch-processing-azure-batch/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "compute/container-apps-dapr/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/container-apps-jobs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/container-apps-microservices/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "compute/functions-durable/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "compute/functions-durable/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "compute/functions-flex-consumption/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "compute/functions-flex-consumption/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "compute/functions-premium-event-driven/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "compute/quantum-classical-integration/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "compute/service-fabric-stateful/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-cache-redis/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-data-explorer/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-data-factory/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-databricks/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-purview/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/azure-synapse-analytics/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/cosmos-db-multi-region/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/cosmos-db-serverless/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "data/cosmos-db-serverless/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "data/cosmos-db-synapse-link/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/data-factory-etl/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/data-lake-with-azure-data-lake-storage/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/databricks-delta-lake/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "data/databricks-delta-lake/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "data/databricks-modern-analytics/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "data/databricks-modern-analytics/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "data/databricks-unity-catalog/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/etl-data-factory-synapse/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/etl-data-factory-synapse/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "data/event-hubs-capture/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/event-hubs-kafka/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/fabric-real-time-analytics/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "data/fabric-real-time-analytics/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "data/microsoft-fabric-analytics/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "data/microsoft-fabric-analytics/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "data/purview-data-governance/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/real-time-analytics-stream-analytics/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/stream-analytics-powerbi/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/synapse-analytics-end-to-end/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "data/synapse-link-cosmos/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/azure-cosmosdb-cassandra/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/azure-postgresql-geo-redundant/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/azure-sql-managed-instance-auto/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/cache-aside-redis-postgresql/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "database/cache-aside-redis-postgresql/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "database/event-driven-redis-cosmos/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "database/event-driven-redis-cosmos/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "database/managed-redis/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/mysql-flexible-ha/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/mysql-flexible-server/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/postgresql-flexible-server/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/sql-database-security-module/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "database/sql-database-security-module/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "database/sql-elastic-pools/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/sql-hyperscale/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/sql-ledger/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/sql-managed-instance/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "database/write-through-redis-sql/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "database/write-through-redis-sql/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "devops/acr-premium/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/acr-tasks/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/app-configuration-feature-flags/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-dashboard/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-dev-box/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-load-testing/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-load-testing/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "devops/azure-load-testing-new/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-monitor-baseline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/azure-monitor-baseline/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "devops/azure-monitor-logs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/backup-disaster-recovery/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/backup-recovery-vault/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/cicd-pipeline-azure-devops/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "devops/cicd-pipeline-azure-devops/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "devops/container-registry-geo-replication/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/deployment-environments/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/devtest-labs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/grafana-prometheus/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "devops/image-builder/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/image-builder/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "devops/monitor-alerts-action-groups/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/service-health-alerts/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "devops/site-recovery/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "disaster-recovery/aks-cross-region/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "disaster-recovery/aks-cross-region/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "disaster-recovery/backup-policy-vms/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "disaster-recovery/backup-policy-vms/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "disaster-recovery/backup-vault/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "disaster-recovery/backup-vms/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "disaster-recovery/site-recovery/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "disaster-recovery/site-recovery-avs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "disaster-recovery/sql-auto-failover/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/azure-advisor/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/azure-policy-initiatives/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "governance/azure-sandbox/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "governance/azure-sandbox/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "governance/enterprise-scale-landing-zone/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/management-groups/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "governance/management-groups/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "governance/policy-exemptions/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/resource-graph/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/sovereign-landing-zone/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "governance/waf-governance/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "hpc/cyclecloud-hpc/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "hpc/cyclecloud-slurm/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "hybrid/arc-data-services/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "hybrid/arc-enabled-kubernetes/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "hybrid/arc-kubernetes/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "hybrid/azure-migrate/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "industry/azure-arc/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/azure-digital-twins/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/azure-maps/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/connected-factory-iiot/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/finance-payment-fraud/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/gaming-backend/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/healthcare-apis-fhir/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "industry/healthcare-apis-fhir/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "industry/iot-hub-architecture/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/iot-hub-dps/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/retail-personalization/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/sap-on-azure/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "industry/swift-on-azure/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/api-gateway-application-gateway/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/apim-consumption/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/apim-developer-portal/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/apim-event-grid-fanout/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "integration/apim-event-grid-fanout/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "integration/azure-communication-services/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/azure-event-grid/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/azure-logic-apps-consumption/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/azure-service-bus-geo-dr/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/communication-services/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/event-driven-architecture/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "integration/event-driven-architecture/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "integration/event-grid-driven/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/event-grid-mqtt/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/event-hubs-functions-performance/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "integration/event-hubs-functions-performance/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "integration/event-hubs-schema-registry/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/logic-apps-enterprise/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/logic-apps-standard/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/serverless-api/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "integration/serverless-api/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "integration/service-bus-dlq/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/service-bus-messaging/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "integration/service-bus-premium/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/agic-aks/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/apim-internal-vnet/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/application-gateway-v2/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/azure-bastion/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/azure-firewall-manager/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/azure-private-dns-resolver/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/azure-virtual-network-manager/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/ddos-protection/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/dns-private-resolver/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/dns-private-resolver/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "networking/expressroute-vpn-coexist/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/expressroute-vpn-coexist/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/expressroute-vpn-failover/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/firewall-premium/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/front-door-private-link/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/front-door-waf/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/hub-spoke-topology/AVM_Bicep/tests/validate.py",
       "status": "passed"
     },
     {
@@ -189,72 +1077,343 @@
       "status": "passed"
     },
     {
+      "path": "networking/ipv6-dual-stack/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/ipv6-dual-stack/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "networking/load-balancer-internal/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/nat-gateway-secure-egress/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "networking/nat-gateway-secure-egress/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "networking/network-security-module/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/network-security-module/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "networking/network-watcher/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "networking/network-watcher/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "networking/private-dns-zones/AVM_Bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/private-endpoint-hub/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/private-endpoint-hub/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "networking/private-link-service/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/secure-hybrid-network/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "networking/secure-hybrid-network/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "networking/traffic-manager/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/traffic-manager/bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "networking/virtual-wan/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "networking/virtual-wan-hub-spoke/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "networking/vpn-gateway/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "reliability/availability-zones/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "reliability/deployment-stamps/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "reliability/health-endpoint-monitoring/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "reliability/health-endpoint-monitoring/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "reliability/mission-critical-baseline/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "reliability/mission-critical-web/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "reliability/multi-region-active-active/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/azure-confidential-computing/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/azure-ddos-ip-protection/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/azure-key-vault-advanced/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/azure-sentinel/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/defender-for-containers/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/defender-for-iot/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/managed-identity-federation/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "security/pim-conditional-access/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
+      "status": "passed"
+    },
+    {
+      "path": "security/zero-trust-access/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "storage/azure-backup-blobs/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "storage/azure-container-storage/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "storage/azure-elastic-san/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "storage/azure-file-sync/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "storage/azure-netapp-files/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "storage/azure-netapp-files/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "storage/azure-storage-account-secure/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "storage/managed-disks-zrs/AVM_Bicep/tests/validate.py",
+      "status": "passed"
+    },
+    {
+      "path": "storage/netapp-cross-region/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "storage/storage-lifecycle-mgmt/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "web/api-center/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/api-management-developer-portal/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/app-gateway-waf-v2/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/app-service-autoscale/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/app-service-landing-zone/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "web/app-service-landing-zone/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "web/azure-app-service-environment/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/azure-front-door-cdn/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "web/azure-front-door-cdn/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "web/azure-static-web-apps-api/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/azure-web-pubsub/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/basic-web-application/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "web/basic-web-application/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "web/cdn-blob-static-site/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/moodle-netapp-files/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "web/moodle-netapp-files/bicep/tests/validate.py",
       "status": "passed"
     },
     {
+      "path": "web/multi-region-web-app/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
       "path": "web/multi-region-web-app/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "web/signalr-realtime/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/static-web-apps-cdn/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/static-web-apps-hybrid/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
+    },
+    {
+      "path": "web/static-website/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "web/static-website/bicep/tests/validate.py",
@@ -263,6 +1422,11 @@
     {
       "path": "web/wordpress-aks/bicep/tests/validate.py",
       "status": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/AVM_Bicep/main.bicep",
+      "status": "passed",
+      "runner": "scripts/avm-bicep-batches/check.py"
     },
     {
       "path": "web/wordpress-app-service/bicep/tests/validate.py",
@@ -281,7 +1445,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/ai-content-safety/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/ai-content-safety/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/ai-document-intelligence/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -312,6 +1490,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/ai-document-intelligence/bicep/object-ocr.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/ai-foundry-llm-fine-tuning/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/ai-foundry-llm-fine-tuning/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -322,12 +1514,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/ai-search-semantic/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/ai-search-semantic/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "BCP334": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/ai-search-vector-rag/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -373,6 +1581,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/aks-azure-ai-foundry/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "prefer-unquoted-property-names": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/aks-azure-ai-foundry/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -382,6 +1599,13 @@
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/aml-batch-inference/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -402,6 +1626,27 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/aml-batch-inference/bicep/online-inference.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/agent-pool/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/azure-ai-foundry-agent-baseline/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -409,6 +1654,20 @@
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-agent-baseline/stock-requests/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-ai-foundry-rag/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -422,7 +1681,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/azure-ai-foundry/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/azure-ai-foundry/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-applied-ai-services/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -443,7 +1716,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/azure-form-recognizer/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/azure-form-recognizer/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-machine-learning-studio/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -452,6 +1739,20 @@
     {
       "path": "ai-ml/azure-machine-learning-studio/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-openai-chat-baseline/AVM_Bicep/workload.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -495,7 +1796,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/azure-openai-embeddings/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/azure-openai-embeddings/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/azure-search/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -518,6 +1833,13 @@
     {
       "path": "ai-ml/azure-video-indexer/bicep/storage-role.bicep",
       "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/basic-foundry-chat/AVM_Bicep/main.bicep",
+      "kind": "starter",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -551,7 +1873,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/basic-foundry-chat/landing-zone/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/basic-foundry-chat/landing-zone/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/cognitive-services/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/cognitive-services/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/document-intelligence-pipeline/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -567,6 +1917,20 @@
     {
       "path": "ai-ml/document-intelligence-pipeline/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/mlops-v2/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/mlops-v2/AVM_Bicep/modules/aml.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -624,7 +1988,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/multimodal-vision-language/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/multimodal-vision-language/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/openai-apim-gateway/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -641,10 +2019,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/openai-assistants/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/openai-assistants/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "ai-ml/openai-batch/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -657,7 +2051,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "ai-ml/responsible-ai-dashboard/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "ai-ml/responsible-ai-dashboard/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/aks-baseline/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -681,6 +2089,23 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/aks-baseline/firewall-egress/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/aks-dapr-microservices/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1,
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/aks-dapr-microservices/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -697,7 +2122,23 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/aks-keda-autoscaling/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/aks-keda-autoscaling/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/aks-microservices-service-mesh/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -714,6 +2155,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/aks-secure-baseline-pci/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/aks-secure-baseline-pci/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -724,7 +2172,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/aks-secure-baseline-pci/supply-chain/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/aks-workload-identity/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/aks-workload-identity/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/aks-workload-identity/bicep/transaction-batch.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-batch-rendering/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -738,7 +2214,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-batch/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-batch/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-container-apps-jobs/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-container-apps-jobs/atlas-private-link/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -766,6 +2263,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-container-apps-jobs/raincode-compiler/bicep/job.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-container-instances/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -774,6 +2278,13 @@
     },
     {
       "path": "compute/azure-cyclecloud/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-digital-twins/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -801,6 +2312,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-red-hat-openshift/bicep/finance-hub.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-red-hat-openshift/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -822,6 +2340,34 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-virtual-desktop/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-virtual-desktop/azure-local/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-virtual-desktop/bcdr/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-virtual-desktop/bcdr/regional.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-virtual-desktop/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -832,12 +2378,49 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/azure-virtual-desktop/windows-365/network.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-virtual-desktop/windows-365/reader.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/azure-vmss-autoscale/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/azure-vmss-autoscale/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "adminusername-should-not-be-literal": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/batch-processing-azure-batch/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 4
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/batch-processing-azure-batch/bicep/ledger-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -853,6 +2436,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/container-apps-dapr/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/container-apps-dapr/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -862,10 +2454,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/container-apps-jobs/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/container-apps-jobs/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/container-apps-microservices/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP036": 2
+      },
       "structuralChecks": "passed"
     },
     {
@@ -886,6 +2494,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/functions-durable/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/functions-durable/bicep/classification-example.bicepparam",
       "kind": "parameter-file",
       "compile": "passed",
@@ -903,6 +2520,15 @@
     },
     {
       "path": "compute/functions-durable/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "compute/functions-flex-consumption/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
@@ -936,6 +2562,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/functions-premium-event-driven/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/functions-premium-event-driven/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -964,7 +2597,23 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "compute/service-fabric-stateful/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP081": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "compute/service-fabric-stateful/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/azure-cache-redis/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -978,6 +2627,22 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/azure-data-explorer/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/azure-data-explorer/bicep/iot-consumer.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/azure-data-explorer/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -985,7 +2650,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/azure-data-factory/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/azure-data-factory/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/azure-databricks/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1006,7 +2685,23 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/azure-purview/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/azure-purview/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/azure-synapse-analytics/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1020,6 +2715,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/cosmos-db-multi-region/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/cosmos-db-multi-region/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1027,6 +2729,13 @@
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/cosmos-db-serverless/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1065,6 +2774,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/cosmos-db-synapse-link/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/cosmos-db-synapse-link/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1072,7 +2788,48 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/data-factory-etl/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 7
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/data-factory-etl/AVM_Bicep/recovery-factory.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/data-factory-etl/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 8
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/data-factory-etl/bicep/mainframe-sync.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 5
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/data-factory-etl/bicep/recovery-factory.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/data-lake-with-azure-data-lake-storage/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1108,7 +2865,7 @@
         },
         "BCP018": {
           "count": 1,
-          "firstLocation": "data/data-lake-with-azure-data-lake-storage/bicep/main_caf_compliant_datalake_part1.bicep:334",
+          "firstLocation": "data/data-lake-with-azure-data-lake-storage/bicep/main_caf_compliant_datalake_part1.bicep:335",
           "example": "Expected the \"}\" character at this location."
         }
       }
@@ -1157,8 +2914,31 @@
       }
     },
     {
+      "path": "data/databricks-delta-lake/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/databricks-delta-lake/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/databricks-modern-analytics/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/databricks-modern-analytics/bicep/fabric-publication.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1167,7 +2947,18 @@
       "path": "data/databricks-modern-analytics/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
-      "warnings": {},
+      "warnings": {
+        "no-unnecessary-dependson": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/databricks-unity-catalog/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1176,6 +2967,15 @@
       "compile": "passed",
       "warnings": {
         "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/etl-data-factory-synapse/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-hardcoded-env-urls": 1
       },
       "structuralChecks": "passed"
     },
@@ -1189,12 +2989,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/event-hubs-capture/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/event-hubs-capture/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "BCP334": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/event-hubs-kafka/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1205,7 +3021,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/event-hubs-kafka/mainframe-cdc/bicep/hub.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/fabric-real-time-analytics/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/fabric-real-time-analytics/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/fabric-real-time-analytics/bicep/retail-service-bus.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/microsoft-fabric-analytics/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1233,10 +3077,27 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/purview-data-governance/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/purview-data-governance/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/real-time-analytics-stream-analytics/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 1,
+        "BCP334": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1250,6 +3111,20 @@
       "samples": {
         "parameters.example.json": "passed"
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/real-time-analytics-stream-analytics/bicep/sensor-services.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/stream-analytics-powerbi/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1267,6 +3142,22 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "data/synapse-analytics-end-to-end/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/synapse-analytics-end-to-end/bicep/cdc-capture.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "data/synapse-analytics-end-to-end/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1275,6 +3166,15 @@
       },
       "samples": {
         "parameters.example.json": "passed"
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "data/synapse-link-cosmos/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-hardcoded-env-urls": 1
       },
       "structuralChecks": "passed"
     },
@@ -1288,7 +3188,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/azure-cosmosdb-cassandra/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/azure-cosmosdb-cassandra/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/azure-postgresql-geo-redundant/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1302,7 +3216,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/azure-sql-managed-instance-auto/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/azure-sql-managed-instance-auto/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/cache-aside-redis-postgresql/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1337,6 +3265,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/event-driven-redis-cosmos/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/event-driven-redis-cosmos/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1346,6 +3281,13 @@
     {
       "path": "database/event-driven-redis-cosmos/bicep/parameters.bicepparam",
       "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/managed-redis/AVM_Bicep/main.bicep",
+      "kind": "starter",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1365,7 +3307,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/mysql-flexible-ha/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/mysql-flexible-ha/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/mysql-flexible-server/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1379,10 +3335,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/postgresql-flexible-server/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/postgresql-flexible-server/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-database-security-module/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 2
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1398,7 +3370,42 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/sql-database-security-module/bicep/polyglot.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-database-security-module/bicep/pricing-identity.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-database-security-module/zos-oltp/bicep/identity.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-elastic-pools/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/sql-elastic-pools/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-hyperscale/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1412,6 +3419,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/sql-ledger/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/sql-ledger/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1421,7 +3437,63 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "database/sql-managed-instance/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "database/sql-managed-instance/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/audit.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/instance.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/keys.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/hsm-tde/bicep/main.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/sql-managed-instance/ims-rehost/bicep/database.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "database/write-through-redis-sql/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1442,10 +3514,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/acr-premium/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/acr-premium/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/acr-tasks/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1458,10 +3546,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/app-configuration-feature-flags/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/app-configuration-feature-flags/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/azure-dashboard/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP081": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1472,7 +3576,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/azure-dev-box/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/azure-dev-box/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/azure-load-testing-new/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1493,6 +3611,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/azure-load-testing/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/azure-load-testing/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1507,7 +3632,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/azure-monitor-baseline/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/azure-monitor-baseline/bicep/arc-performance.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/azure-monitor-baseline/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/azure-monitor-logs/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1521,7 +3667,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/backup-disaster-recovery/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/backup-disaster-recovery/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/backup-recovery-vault/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1542,7 +3702,25 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/cicd-pipeline-azure-devops/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 7,
+        "BCP334": 1,
+        "no-unnecessary-dependson": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/cicd-pipeline-azure-devops/bicep/apiops-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/cicd-pipeline-azure-devops/bicep/m365-dsc.bicep",
       "kind": "module",
       "compile": "passed",
       "warnings": {},
@@ -1554,7 +3732,8 @@
       "compile": "passed",
       "warnings": {
         "BCP318": 7,
-        "BCP334": 1
+        "BCP334": 1,
+        "no-unnecessary-dependson": 1
       },
       "samples": {
         "parameters.example.json": "passed"
@@ -1576,10 +3755,33 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/bicep/main.bicep",
+      "kind": "example",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/container-registry-geo-replication/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/container-registry-geo-replication/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/deployment-environments/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-vars": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1588,6 +3790,15 @@
       "compile": "passed",
       "warnings": {
         "no-unused-vars": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/devtest-labs/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 1
       },
       "structuralChecks": "passed"
     },
@@ -1601,6 +3812,20 @@
     {
       "path": "devops/grafana-prometheus/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/image-builder/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/image-builder/bicep/gallery-policy-definition.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1627,6 +3852,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/monitor-alerts-action-groups/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/monitor-alerts-action-groups/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1641,6 +3873,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/service-health-alerts/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 2
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/service-health-alerts/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1650,7 +3891,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "devops/site-recovery/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "devops/site-recovery/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "devops/site-recovery/bicep/multitier.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/aks-cross-region/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1685,7 +3947,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/backup-policy-vms/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/backup-policy-vms/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/backup-policy-vms/independent-copies/guard.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/backup-vault/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1699,10 +3982,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/backup-vms/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/backup-vms/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "disaster-recovery/site-recovery-avs/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1715,6 +4014,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/site-recovery/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/site-recovery/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1722,7 +4028,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "disaster-recovery/sql-auto-failover/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "disaster-recovery/sql-auto-failover/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/azure-advisor/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1761,6 +4081,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "governance/azure-policy-initiatives/bicep/tag-inheritance.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/azure-sandbox/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "governance/azure-sandbox/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1791,6 +4125,13 @@
         "no-unused-params": 1,
         "no-unused-vars": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/enterprise-scale-landing-zone/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1829,6 +4170,27 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "governance/enterprise-scale-landing-zone/examples/tenant-migration/bicep/main.bicep",
+      "kind": "example",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/enterprise-scale-landing-zone/examples/tenant-migration/bicep/reader.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/management-groups/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "governance/management-groups/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1850,6 +4212,16 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "governance/policy-exemptions/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 3,
+        "no-unused-vars": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "governance/policy-exemptions/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1860,10 +4232,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "governance/resource-graph/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP081": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "governance/resource-graph/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "governance/sovereign-landing-zone/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-vars": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -1876,7 +4266,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "governance/waf-governance/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "governance/waf-governance/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hpc/cyclecloud-hpc/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1889,6 +4293,22 @@
       "warnings": {
         "adminusername-should-not-be-literal": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hpc/cyclecloud-slurm/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-existing-resources": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hpc/cyclecloud-slurm/bicep/heat-volume.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -1915,14 +4335,55 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "hybrid/arc-enabled-kubernetes/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP034": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/arc-enabled-kubernetes/adaptive-apps/app.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/arc-enabled-kubernetes/adaptive-apps/environment.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/arc-enabled-kubernetes/bicep/adaptive-apps.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "BCP034": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "hybrid/arc-enabled-kubernetes/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP034": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/arc-enabled-sql/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
     },
     {
-      "path": "hybrid/arc-enabled-sql/bicep/main.bicep",
+      "path": "hybrid/arc-kubernetes/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -1936,6 +4397,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "hybrid/arc-sql-server/bicep/audit-definition.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "hybrid/arc-sql-server/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -1943,8 +4411,61 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "hybrid/arc-sql-server/bicep/sql-management.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "hybrid/azure-migrate/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "adminusername-should-not-be-literal": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-migrate/bicep/oracle-hub-peer.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-migrate/bicep/oracle-target.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "adminusername-should-not-be-literal": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-migrate/skytap-power/bicep/landing.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-stack-hci/aks-baseline/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-stack-hci/aks-baseline/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "hybrid/azure-stack-hci/bicep/aks-local.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1957,8 +4478,29 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "hybrid/azure-stack-hci/bicep/switchless.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "hybrid/azure-vmware-solution/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/azure-arc/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/azure-arc/AVM_Bicep/modules/arc-kubernetes.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -1999,7 +4541,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/azure-digital-twins/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/azure-digital-twins/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/azure-maps/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2027,7 +4583,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/connected-factory-iiot/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/connected-factory-iiot/bicep/edge-telemetry.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/connected-factory-iiot/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/finance-payment-fraud/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2036,6 +4613,22 @@
     {
       "path": "industry/finance-payment-fraud/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/gaming-backend/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 3
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/gaming-backend/AVM_Bicep/modules/game-servers.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2087,6 +4680,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/healthcare-apis-fhir/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/healthcare-apis-fhir/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2096,6 +4696,20 @@
     {
       "path": "industry/iot-central/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/iot-hub-architecture/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/iot-hub-architecture/AVM_Bicep/modules/iot-hub.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2174,12 +4788,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/iot-hub-dps/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "use-resource-symbol-reference": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/iot-hub-dps/bicep/edge-models.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/iot-hub-dps/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "use-resource-symbol-reference": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/retail-personalization/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -2190,16 +4827,61 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/sap-on-azure/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 1,
+        "no-unused-params": 3,
+        "use-safe-access": 2
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/AVM_Bicep/modules/compute.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/sap-on-azure/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
-        "no-unused-params": 3
+        "BCP318": 1,
+        "no-unused-params": 3,
+        "use-safe-access": 2
       },
       "structuralChecks": "passed"
     },
     {
       "path": "industry/sap-on-azure/bicep/modules/compute.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "BCP318": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/bicep/modules/gallery-image.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/bicep/modules/hana-fencing.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/bicep/modules/internet-edge-type.bicep",
       "kind": "module",
       "compile": "passed",
       "warnings": {},
@@ -2227,7 +4909,121 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "industry/sap-on-azure/bicep/modules/sap-application-type.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/internet-connectivity/bicep/firewall.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/internet-connectivity/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-hardcoded-env-urls": 1,
+        "secure-secrets-in-params": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/internet-connectivity/bicep/secret-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {
+        "secure-secrets-in-params": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/internet-connectivity/bicep/types.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/internet-connectivity/workload-side/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "adminusername-should-not-be-literal": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/landscape/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/landscape/bicep/peering.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/landscape/bicep/sapmnt.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/landscape/bicep/types.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/netweaver-windows/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/oracle-production/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/sap-on-azure/suse-automation/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "industry/swift-on-azure/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "industry/swift-on-azure/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/api-gateway-application-gateway/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2244,7 +5040,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/apim-consumption/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/apim-consumption/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/apim-developer-portal/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2261,10 +5071,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/apim-event-grid-fanout/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/apim-event-grid-fanout/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/azure-communication-services/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -2277,7 +5103,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/azure-event-grid/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/azure-event-grid/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/azure-logic-apps-consumption/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2298,7 +5138,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/azure-service-bus-geo-dr/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/azure-service-bus-geo-dr/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/communication-services/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2319,6 +5173,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/event-driven-architecture/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/event-driven-architecture/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2329,6 +5190,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/event-grid-driven/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/event-grid-driven/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2336,7 +5204,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/event-grid-mqtt/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/event-grid-mqtt/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/event-hubs-functions-performance/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2353,7 +5235,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/event-hubs-schema-registry/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/event-hubs-schema-registry/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/logic-apps-enterprise/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2367,6 +5263,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/logic-apps-standard/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/logic-apps-standard/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2376,8 +5281,36 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/logic-apps-standard/ibm-mq/bicep/grants.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/logic-apps-standard/ibm-mq/bicep/inbox.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/notification-hubs-mobile-push/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/serverless-api/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/serverless-api/bicep/bff-access.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2393,7 +5326,30 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/serverless-api/bicep/spa-bff.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/service-bus-dlq/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/service-bus-dlq/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "integration/service-bus-messaging/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2407,7 +5363,23 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "integration/service-bus-premium/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP037": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "integration/service-bus-premium/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/agic-aks/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2421,6 +5393,27 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/agic-aks/multitenant-gateway/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/agic-aks/multitenant-gateway/bicep/node-reader.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/apim-internal-vnet/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/apim-internal-vnet/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2428,7 +5421,42 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/apim-internal-vnet/protected-api/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/application-gateway-v2/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/application-gateway-v2/bicep/gateway-network.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/application-gateway-v2/bicep/inspected-backend.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/application-gateway-v2/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-bastion/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2442,7 +5470,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/azure-firewall-manager/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/azure-firewall-manager/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-private-dns-resolver/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2463,7 +5505,49 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/azure-route-server/routed-appliances/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-route-server/routed-appliances/bicep/node.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-route-server/routed-appliances/bicep/peers.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-route-server/routed-appliances/bicep/secrets.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/azure-virtual-network-manager/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/azure-virtual-network-manager/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/ddos-protection/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2472,6 +5556,20 @@
     {
       "path": "networking/ddos-protection/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/dns-private-resolver/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/dns-private-resolver/bicep/hybrid-zone.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2498,7 +5596,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/expressroute-vpn-coexist/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/expressroute-vpn-coexist/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/expressroute-vpn-coexist/private-peering/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/expressroute-vpn-failover/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2512,7 +5631,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/firewall-premium/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/firewall-premium/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-private-link/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-private-link/aks-gateway/cluster/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-private-link/aks-gateway/edge/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2526,8 +5673,57 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/front-door-private-link/mission-critical-http/global/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-private-link/mission-critical-http/regional/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-waf/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/front-door-waf/bicep/main.bicep",
       "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-waf/multi-cdn-content/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/front-door-waf/regional-private-origins/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/hub-spoke-topology/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/hub-spoke-topology/AVM_Bicep/peerings.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2543,6 +5739,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/hub-spoke-topology/direct-peering.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/ipv6-dual-stack/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/ipv6-dual-stack/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2553,6 +5763,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/load-balancer-internal/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/load-balancer-internal/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2560,7 +5777,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/nat-gateway-secure-egress/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/nat-gateway-secure-egress/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/network-security-module/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2577,6 +5808,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/network-watcher/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/network-watcher/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2586,11 +5826,27 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/private-dns-zones/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/private-dns-zones/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "no-hardcoded-env-urls": 2
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/private-endpoint-hub/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-hardcoded-env-urls": 5
       },
       "structuralChecks": "passed"
     },
@@ -2607,7 +5863,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/private-endpoint-hub/cross-tenant-app/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/private-link-service/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/private-link-service/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/secure-hybrid-network/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2624,7 +5901,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/traffic-manager/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/traffic-manager/bicep/gateway-origins.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/traffic-manager/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan-hub-spoke/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2638,7 +5936,91 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/virtual-wan/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "networking/virtual-wan/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/department-routing/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/bicep/hub.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/bicep/inspection.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/workload-spokes/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/workload-spokes/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/massive-scale/workload-spokes/bicep/spokes.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/private-link-dns/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/virtual-wan/private-link-dns/bicep/probe.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "networking/vpn-gateway/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2652,6 +6034,22 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "networking/vpn-gateway/domain-replicas/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/availability-zones/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "adminusername-should-not-be-literal": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "reliability/availability-zones/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2661,7 +6059,49 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "reliability/availability-zones/sharepoint/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/availability-zones/vm-workload/bicep/grant.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/availability-zones/vm-workload/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/availability-zones/vm-workload/platform/hub-peering.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/deployment-stamps/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "reliability/deployment-stamps/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/health-endpoint-monitoring/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2675,6 +6115,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "reliability/mission-critical-baseline/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "reliability/mission-critical-baseline/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2682,7 +6129,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "reliability/mission-critical-web/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "reliability/mission-critical-web/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "reliability/multi-region-active-active/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2703,6 +6164,15 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/azure-confidential-computing/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-existing-resources": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/azure-confidential-computing/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2712,7 +6182,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/azure-confidential-computing/operator-path/access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/azure-ddos-ip-protection/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/azure-ddos-ip-protection/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/azure-key-vault-advanced/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2734,6 +6225,20 @@
     },
     {
       "path": "security/azure-sentinel-siem/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/azure-sentinel-siem/incident-response/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/azure-sentinel/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2772,7 +6277,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/defender-for-cloud/workload-benchmark/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/defender-for-containers/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/defender-for-containers/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/defender-for-iot/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2809,6 +6335,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/managed-identity-federation/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/managed-identity-federation/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2817,6 +6350,20 @@
     },
     {
       "path": "security/microsoft-defender-for-cloud/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/microsoft-defender-for-cloud/xdr/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/pim-conditional-access/aws-federation/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2844,6 +6391,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/pim-conditional-access/exchange-pilot/main.bicep",
+      "kind": "graph-policy-payload",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/pim/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2865,7 +6419,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/zero-trust-access/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "security/zero-trust-access/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "security/zero-trust-network-firewall/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2882,7 +6450,28 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "security/zero-trust-network-firewall/tic-export/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-backup-blobs/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/azure-backup-blobs/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-container-storage/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2893,6 +6482,15 @@
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-elastic-san/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unnecessary-dependson": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -2910,6 +6508,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "storage/azure-file-sync/bicep/hybrid-access.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/azure-file-sync/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -2919,6 +6524,27 @@
     {
       "path": "storage/azure-file-sync/bicep/main.bicepparam",
       "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-file-sync/bicep/private-endpoint.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/aix-case-reader.bicep",
+      "kind": "module",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"
@@ -2945,6 +6571,20 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "storage/azure-netapp-files/bicep/oracle-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/oracle-layout.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/azure-netapp-files/bicep/producer-export-example.bicepparam",
       "kind": "parameter-file",
       "compile": "passed",
@@ -2952,7 +6592,63 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "storage/azure-netapp-files/bicep/sql-server-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/sql-server-layout.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/teamcenter-example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/bicep/teamcenter-fsc.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/sas-grid/sasdata.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-netapp-files/teamcenter/baseline/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/azure-storage-account-secure/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/azure-storage-account-secure/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/managed-disks-zrs/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -2966,10 +6662,48 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "storage/netapp-cross-region/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "storage/netapp-cross-region/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/netapp-cross-region/enterprise-share/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/netapp-cross-region/enterprise-share/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/netapp-cross-region/enterprise-share/bicep/volume.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "storage/storage-lifecycle-mgmt/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1,
+        "no-unnecessary-dependson": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -2989,7 +6723,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/api-center/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/api-center/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/api-management-developer-portal/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3003,6 +6751,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/app-gateway-waf-v2/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/app-gateway-waf-v2/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -3010,7 +6765,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/app-service-autoscale/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/app-service-autoscale/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/app-service-landing-zone/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3031,7 +6800,35 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/azure-app-service-environment/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/azure-app-service-environment/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/azure-app-service-environment/enterprise-workload/bicep/expenses.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/azure-app-service-environment/enterprise-workload/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/azure-front-door-cdn/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3045,6 +6842,13 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/azure-static-web-apps-api/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/azure-static-web-apps-api/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
@@ -3052,7 +6856,21 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/azure-web-pubsub/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/azure-web-pubsub/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/basic-web-application/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3109,12 +6927,69 @@
       }
     },
     {
+      "path": "web/basic-web-application/private-onprem/bicep/example.bicepparam",
+      "kind": "parameter-file",
+      "compile": "passed",
+      "warnings": {
+        "BCP225": 1,
+        "no-hardcoded-env-urls": 2
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/basic-web-application/private-onprem/bicep/firewall-rules.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/basic-web-application/private-onprem/bicep/hub-peerings.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/basic-web-application/private-onprem/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP225": 1,
+        "no-hardcoded-env-urls": 2
+      },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/basic-web-application/private-onprem/bicep/zones.bicep",
+      "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/cdn-blob-static-site/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "BCP334": 1
+      },
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/cdn-blob-static-site/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {
         "BCP334": 1
       },
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/moodle-netapp-files/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
       "structuralChecks": "passed"
     },
     {
@@ -3126,6 +7001,13 @@
     },
     {
       "path": "web/moodle-netapp-files/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/multi-region-web-app/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3201,7 +7083,21 @@
       }
     },
     {
+      "path": "web/signalr-realtime/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/signalr-realtime/bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/static-web-apps-cdn/AVM_Bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
@@ -3215,10 +7111,26 @@
       "structuralChecks": "passed"
     },
     {
+      "path": "web/static-web-apps-hybrid/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
       "path": "web/static-web-apps-hybrid/bicep/main.bicep",
       "kind": "starter",
       "compile": "passed",
       "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/static-website/AVM_Bicep/main.bicep",
+      "kind": "starter",
+      "compile": "passed",
+      "warnings": {
+        "no-unused-params": 1
+      },
       "structuralChecks": "passed"
     },
     {
@@ -3248,6 +7160,13 @@
     {
       "path": "web/wordpress-aks/bicep/secret-access.bicep",
       "kind": "module",
+      "compile": "passed",
+      "warnings": {},
+      "structuralChecks": "passed"
+    },
+    {
+      "path": "web/wordpress-app-service/AVM_Bicep/main.bicep",
+      "kind": "starter",
       "compile": "passed",
       "warnings": {},
       "structuralChecks": "passed"

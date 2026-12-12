@@ -3,22 +3,22 @@
 ## Design Decisions
 
 ### Public Network Disabled
-`public_network_access_enabled = false` prevents public internet access. Connect via VNet service endpoint or Private Endpoint (add post-deploy).
+`public_network_access_enabled = false` disabled public internet access. The starter did not provision a private client connection.
 
 ### Basic SKU
-B_Gen5_1 (1 vCore, Basic tier) is suitable for dev/test. For production, use General Purpose or Memory Optimized tiers.
+The original example selected B_Gen5_1 (1 vCore, Basic tier) for development and testing.
 
 ### Retirement Notice
-Azure Database for MariaDB retires September 19, 2025. New workloads should use Azure Database for MySQL Flexible Server which has full MariaDB compatibility.
+Azure Database for MariaDB retired on September 19, 2025. Microsoft identifies Azure Database for MySQL Flexible Server as the migration target. Validate engine-specific schema, data and application behavior against the selected MySQL version. [Microsoft lifecycle and migration guidance](https://learn.microsoft.com/lifecycle/announcements/azure-products-retirement-september-2025)
 
 ## Migration Path (MariaDB → MySQL Flexible)
 
 ```
-MariaDB Server (retiring Sept 2025)
-   │  mysqldump / Azure DMS
+MariaDB logical backup
+   │  restore and reconcile records
    ▼
-MySQL Flexible Server (General Purpose Burstable)
-   │  Compatible with MariaDB 10.x workloads
+MySQL Flexible Server
+   │  test application reads and writes
    ▼
 Update connection string: host suffix changes from
   .mariadb.database.azure.com → .mysql.database.azure.com

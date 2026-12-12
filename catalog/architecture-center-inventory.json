@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 179,
+      "catalog_mapped": 180,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 27
+      "planned": 26
     },
     "catalog_status": {
       "custom": 152,
@@ -3466,8 +3466,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter describes SAP hosting infrastructure. It does not deploy the article's production application, database and availability layout.",
-        "next_step": "Plan the SAP application, Oracle database and availability layout. Verify service continuity and recovery with a supported SAP/Oracle installation and its owners."
+        "assessment": "Ten private zonal hosts separate SAP and Oracle duties, with separate Oracle data, redo and recovery disks. Read-only SAP and Oracle probes compare a business document and the protected database identity after transition.",
+        "next_step": "Use a licensed SAP production pilot and Oracle Data Guard pair. Perform the approved role transition, verify the original SAP document and new transaction, and record redo synchronization, observer health and application outage.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d0e9ad6c96cb8a92570779ad7b2044b694b5b3d8",
+          "terraform_test": "industry/sap-on-azure/oracle-production/tests/placement.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/oracle-production/tests/test_infrastructure.py",
+          "local_checks": "Three Terraform mock plans and four Bicep snapshots exercised roles, disks and separation. A real Oracle Database Free Data Pump export and import restored three committed lines totaling 16,250 minor units. A fresh connection confirmed the result and the live primary gate rejected the unprotected Free database.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -4481,10 +4489,10 @@
         "next_step": "On a supported Outlook desktop installation, collect a fresh MFA success, an enforced denial and the correlated witness message for a licensed pilot mailbox.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -4514,10 +4522,10 @@
         "next_step": "Use Outlook on an enrolled pilot phone to exercise discovery and synchronization, then verify the noncompliant-device denial and independent mailbox receipt.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -4547,10 +4555,10 @@
         "next_step": "Exercise Outlook on the web with a licensed mailbox and collect the enforced MFA, denial and message evidence. On-premises OWA and ECP additionally need the organization’s federation and proxy endpoints.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "9d4eef28a3270a9dafcb08f48867ceb5301eb91b",
+          "evidence_commit": "f1c2ebb2609c5d8d19e1c18e8027df3d0e0aaf39",
           "terraform_test": "security/pim-conditional-access/exchange-pilot/terraform/tests/access.tftest.hcl",
           "bicep_test": "security/pim-conditional-access/exchange-pilot/tests/test_policy.py",
-          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client.",
+          "local_checks": "Compiled both Bicep rollout modes and exercised four Graph policy bodies, simulated tenant promotion and denial controls. Three Terraform plans passed with selected and candidate providers. Sign-in and witness-mailbox validation passed fixture cases for each client. The reader now requests the sign-in fields from Microsoft Graph beta and identifies a noncompliant device for the mobile denial.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -7578,21 +7586,45 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "industry-sap-on-azure"
+      ],
       "id": "aac-fdf95a78-b354-11c7-de36-2bc0787c930c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-internet-inbound-outbound",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The SAP starter does not implement the article's internet ingress and egress design across SAP tiers.",
-        "next_step": "Define ingress and egress routes separately for the SAP web, application and database tiers. Verify permitted flows against the SAP team’s approved endpoints."
+        "assessment": "A zonal web gateway sends verified HTTPS traffic to private SAP dispatchers. A perimeter hub carries restricted SAP support and BTP traffic. Guest configuration, customer certificates, Fiori sign-in and Azure probe health require a licensed deployment.",
+        "verified_implementation": {
+          "catalog_id": "industry-sap-on-azure",
+          "terraform": [
+            "industry/sap-on-azure/internet-connectivity/terraform/main.tf",
+            "industry/sap-on-azure/internet-connectivity/terraform/firewall.tf",
+            "industry/sap-on-azure/internet-connectivity/workload-side/terraform/main.tf",
+            "industry/sap-on-azure/terraform/internet-edge.tf"
+          ],
+          "bicep": [
+            "industry/sap-on-azure/internet-connectivity/bicep/main.bicep",
+            "industry/sap-on-azure/internet-connectivity/workload-side/bicep/main.bicep",
+            "industry/sap-on-azure/bicep/modules/networking.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "dc76a04b351266783a28b5fb45540cf87636fb37",
+          "terraform_test": "industry/sap-on-azure/internet-connectivity/terraform/tests/edge.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/internet-connectivity/tests/check_deployment.py",
+          "local_checks": "Hub, workload and SAP Terraform plans passed with both provider selections. Native and AVM Bicep profiles verified the deployment wiring. A real packet drill verified two TLS hops, blocked administration requests, dispatcher failover, restricted support traffic, BTP SNI and outage and recovery when the application return route changed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-netweaver",
@@ -7611,8 +7643,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "Generic SAP infrastructure does not establish the Windows NetWeaver application and database layout.",
-        "next_step": "Model Windows application-server and database placement, then validate instance discovery and failover using an entitled NetWeaver system."
+        "assessment": "Six private Windows VMs place the ASCS/ERS, application and SQL AG pairs across two zones. Separate probes and floating listeners select the active guests. A read-only witness collects cluster owners, healthy SAP-discovered instances, the global profile digest and synchronized SQL replica identities.",
+        "next_step": "Use an entitled NetWeaver system on domain-joined WSFC and SQL Server hosts. Authorize an application transaction, exercise ASCS and AG transitions, compare the two independently collected witnesses, and measure client recovery.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "15f85e209780a57b52edb5749098586bf0074f3c",
+          "terraform_test": "industry/sap-on-azure/netweaver-windows/terraform/tests/windows.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/netweaver-windows/tests/test_infrastructure.py",
+          "local_checks": "Three Terraform plans and five Bicep snapshots checked zonal roles, scoped listeners, SQL disk placement and the pinned Windows image. Independent SMB3 reads recovered the profile after server restart and detected a changed source. WSFC, SAP and SQL fixtures rejected co-located central services, aliased hosts, unhealthy or duplicate instances and an unchanged primary. Windows PowerShell 5.1 and PowerShell 7 built the secure listener connection.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7635,8 +7675,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "Generic SAP infrastructure does not establish the prescribed S/4HANA application and database layout.",
-        "next_step": "Map supported S/4HANA application and database tiers to their availability boundaries. Verify takeover and application reconnection with the chosen licensed release."
+        "assessment": "Two SUSE central-services nodes use separate ASCS and ERS owners, a private dispatcher frontend and peer-scoped fencing. The acceptance probe independently reads the expected S/4HANA business partner through the dispatcher, with TLS and the site identity.",
+        "next_step": "Install or connect to an entitled S/4HANA pilot. Exercise ENSA2 lock retention, real HANA and central-services takeover, Web Dispatcher and Fiori reconnection. Reopen the authorized business record after each transition and measure the application outage.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d4e6cc8c9ea85e977ade86441e6ba7c65706edd7",
+          "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/application-ha/tests/check_deployment.py",
+          "local_checks": "Eight native and candidate Terraform plans and eight AVM plans passed. The native and AVM Bicep graphs checked private addresses, role scopes and overlap rejection. A real Pacemaker scheduler ordered fencing and ASCS recovery. HAProxy kept a TLS business-partner fixture reachable after dispatcher loss and rejected an invalid token, unknown key and untrusted CA.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -10165,10 +10213,10 @@
         "next_step": "Provide the permitted source and capture its expected outputs independently. Build and run it using the entitled Raincode compiler/runtime on the pilot Azure job and reconcile outputs and operating-system return codes.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "ce38cc11ce255ddc40ce088f4303a271e257d21b",
+          "evidence_commit": "e1cd3c8bdddf7b1416f02d234b0c897ede8a354c",
           "terraform_test": "compute/azure-container-apps-jobs/raincode-compiler/terraform/tests/job.tftest.hcl",
           "bicep_test": "compute/azure-container-apps-jobs/raincode-compiler/tests/job.py",
-          "local_checks": "The GNU COBOL control ran the three-input workload twice with expected exit codes 0, 0 and 8. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
+          "local_checks": "The reference COBOL workload compiled with GnuCOBOL and returned expected codes 0, 0 and 8. The packaged /pilot layout accepted its explicit source from another working directory, matched the independent ledger digest and rejected a mismatch. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -10829,8 +10877,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not install and configure BW/4HANA on Linux with the article's application and database design.",
-        "next_step": "Define the supported Linux, storage and SAP BW/4HANA database topology. Run installation and recovery checks only with the approved media and landscape."
+        "assessment": "Private BW/4HANA application and database tiers use paired Web Dispatchers and ENSA2 central services. A read-only reporting probe reconciles fiscal-year totals through the application endpoint using approved credentials and TLS.",
+        "next_step": "Install or connect the licensed BW/4HANA landscape. Reconcile the real BW query with approved source controls, exercise database and application recovery, and verify the corporate connection and Power BI refresh.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e9a2faa9380bc081b3b4f8a6b4640c3b01dc02e6",
+          "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/application-ha/tests/check_deployment.py",
+          "local_checks": "Nine native and candidate Terraform plans and nine AVM plans passed with both Bicep profiles. A real Pacemaker simulation exercised ENSA2 fencing. Two TLS application peers and a read-only PostgreSQL reporting role reconciled two fiscal years after dispatcher loss, and detected a wrong total, invalid token, missing year and database outage. The local reporting source used PostgreSQL.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -10854,8 +10910,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "SAP infrastructure scaffolding does not install HANA on Linux or establish the prescribed database availability design.",
-        "next_step": "Validate supported HANA VM sizing, Linux and data/log storage layout. Verify replication and takeover with an entitled HANA installation."
+        "assessment": "Zonal scale-up guests use separate data and log storage, a floating database listener and peer-scoped VM power fencing. SUSE Pacemaker configuration and HANA system replication commands stage a protected write endpoint.",
+        "next_step": "On the entitled HANA pair, complete the HANA replication registration and hooks. Exercise Azure fencing, observe takeover and primary-only writes through the listener, and record data loss and user-visible recovery time.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "33aa8104d164fa84e89a5f080d4613e94f5d94aa",
+          "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/hana-scale-up/tests/check_deployment.py",
+          "local_checks": "Seven selected and candidate native plans, seven AVM plans and both Bicep variants checked fencing permissions, disk and listener placement. The real Pacemaker scheduler required fencing before promotion and rejected an ineligible secondary. A real synchronous PostgreSQL pair retained exact committed data across promotion and permitted fresh writes on the new primary. HANA SQL and real VM power operations require the pilot.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -11449,10 +11513,10 @@
         "next_step": "Install the licensed SharePoint Subscription Edition farm and SQL Server availability group. Rehearse the node and SQL primary failovers, read the document through the farm endpoint and record observed recovery time.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "53c6661e300aa1b5e6c42cd9b14dcb2f296eb9ca",
+          "evidence_commit": "15f85e209780a57b52edb5749098586bf0074f3c",
           "terraform_test": "reliability/availability-zones/sharepoint/tests/placement.tftest.hcl",
           "bicep_test": "reliability/availability-zones/sharepoint/tests/test_infrastructure.py",
-          "local_checks": "Two Terraform plans and two ARM snapshots checked placement. The PowerShell witness performed an actual HTTP round trip across a restarted fixture with SQLite persistence. It rejected an unchanged primary and corrupted content. The local fixture does not provide SharePoint service health.",
+          "local_checks": "Two Terraform plans and two ARM snapshots checked private placement. The PowerShell document witness ran an HTTP round trip across a restarted fixture with SQLite persistence and rejected an unchanged SQL primary and changed content. Windows PowerShell 5.1 and PowerShell 7 constructed the integrated-authentication listener connection. The licensed farm and actual synchronized SQL failover remain outstanding.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -11841,8 +11905,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not configure SUSE automation for the article's SAP deployment and operations workflow.",
-        "next_step": "Validate the SUSE automation inputs and generated inventory from a test landscape. Check configuration convergence on an entitled SAP/SUSE environment."
+        "assessment": "The pilot selects SLES for SAP VMs by Azure resource ID, verifies their network, checks a read-only media share and approved hashes, and applies pinned SUSE HANA, NetWeaver and HA Salt formulas. The share reader assignment targets the approved group and share.",
+        "next_step": "On the authorized SLES and SAP hosts, mount the private SMB share with the real group identity, use the approved installation media and verify product installation, HA fencing, failover and monitoring.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "4f5dc00b9eb59075a952cb360f793dfb17f9b388",
+          "terraform_test": "industry/sap-on-azure/suse-automation/terraform/tests/media.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/suse-automation/tests/access.py",
+          "local_checks": "Two Terraform plans and a Bicep snapshot checked the share-scoped group role. Five isolated Salt guests exercised configuration, clean reapply, drift repair and rendering of the primary and secondary HANA replication states with the selected peer. Twelve mismatched HA profiles on each HANA guest failed before Salt ran. Azure instance-view fixtures rejected stopped, deallocated and ambiguous VM states. Licensed activation and live replication remain open.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",

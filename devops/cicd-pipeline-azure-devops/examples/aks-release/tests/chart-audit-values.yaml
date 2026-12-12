@@ -1,0 +1,2 @@
+image: "registry.example.test/aks-release@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+revision: "v1"

@@ -27,7 +27,7 @@ locals {
 
   # SAP probe ports (standard convention: 621xx for ASCS, 625xx for HANA)
   ascs_probe_port = 62100 + tonumber(var.sap_ascs_instance_num)
-  hana_probe_port = 62503
+  hana_probe_port = local.hana_protected ? 62500 : 62503
 
   common_tags = merge(
     {

@@ -1,5 +1,14 @@
 targetScope = 'subscription'
 
+import { internetEdgeConfig } from './modules/internet-edge-type.bicep'
+@description('Optional SAP Web Dispatcher, support and Cloud Connector paths.')
+param internetEdge internetEdgeConfig?
+
+import { sapApplicationSettings } from './modules/sap-application-type.bicep'
+@description('Private Linux SAP application tier with ENSA2 high availability.')
+param sapApplication sapApplicationSettings?
+var hanaProtected = fenceHana || sapApplication != null
+
 @description('Project identifier for resource naming (lowercase alphanumeric, max 12 chars)')
 @maxLength(12)
 param projectName string
@@ -30,6 +39,8 @@ param adminSshPublicKey string
 
 @description('Deploy HA pair with internal load balancers')
 param enableHa bool = true
+@description('Use the HANA instance 00 pair with Azure power fencing, private cluster inventory and load-balancer probe 62500.')
+param fenceHana bool = false
 
 @description('VM size for ASCS/ERS nodes')
 param ascsVmSize string = 'Standard_D4s_v5'
@@ -161,7 +172,10 @@ module networking 'modules/networking.bicep' = {
     subnetAnfPrefix: subnetAnfPrefix
     subnetBastionPrefix: subnetBastionPrefix
     enableBastion: enableBastion
-    landscapeNetworking: landscapeNetworking
+    landscapeNetworking: landscapeNetworking || sapApplication != null
+    fenceHana: hanaProtected
+    sapApplication: sapApplication
+    internetEdge: internetEdge
     replicationPeerPrefix: replicationPeerPrefix
     ascsInstance: sapAscsInstanceNum
     tags: commonTags
@@ -184,7 +198,9 @@ module compute 'modules/compute.bicep' = {
     adminUsername: adminUsername
     adminSshPublicKey: adminSshPublicKey
     enableHa: enableHa
-    siteCode: landscapeNetworking ? siteCode : ''
+    fenceHana: hanaProtected
+    sapApplication: sapApplication
+    siteCode: landscapeNetworking || hanaProtected ? siteCode : ''
     ascsVmSize: ascsVmSize
     ascsOsDiskSizeGb: ascsOsDiskSizeGb
     appServerCount: appServerCount
@@ -244,6 +260,8 @@ module monitoring 'modules/monitoring.bicep' = {
 // ---------------------------------------------------------------------------
 
 output resourceGroupName string = rg.name
+output sapApplicationCluster object? = sapApplication != null ? compute.outputs.sapApplicationCluster : null
+output hanaCluster object? = hanaProtected ? compute.outputs.hanaCluster : null
 output vnetId string = networking.outputs.vnetId
 output keyVaultUri string = keyVault.outputs.keyVaultUri
 output logAnalyticsWorkspaceId string = monitoring.outputs.workspaceId

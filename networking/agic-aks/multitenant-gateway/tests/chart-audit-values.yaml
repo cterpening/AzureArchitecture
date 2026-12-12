@@ -1,0 +1,7 @@
+gatewayId: /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-pilot/providers/Microsoft.ServiceNetworking/trafficControllers/pilot
+wafId: /subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-pilot/providers/Microsoft.Network/ApplicationGatewayWebApplicationFirewallPolicies/waf-pilot
+tenants:
+  tenant-a:
+    groupId: "00000000-0000-0000-0000-000000000011"
+  tenant-b:
+    groupId: "00000000-0000-0000-0000-000000000022"

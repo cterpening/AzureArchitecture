@@ -53,6 +53,21 @@ class CredentialSamples(unittest.TestCase):
         self.assertEqual(audit.check_template(template, "module", path), [])
 
 class ModuleWorkloads(unittest.TestCase):
+    def test_existing_cosmos_reference_has_no_offer_to_validate(self):
+        path = Path("demo/bicep/account.bicep")
+        account = {"type": "Microsoft.DocumentDB/databaseAccounts"}
+        for symbolic in (True, False):
+            def check(*resources):
+                declarations = {str(i): r for i, r in enumerate(resources)} if symbolic else list(resources)
+                return audit.check_template({"resources": declarations}, "module", path)
+            reference = dict(account, existing=True)
+            self.assertEqual(check(reference), [])
+            self.assertEqual(check(reference, dict(account, properties={"databaseAccountOfferType": "Standard"})), [])
+            for bad in ({}, {"databaseAccountOfferType": "Other"}):
+                self.assertIn("Cosmos DB account must select its Standard offer",
+                              check(reference, dict(account, properties=bad)))
+
+
     def test_nested_symbolic_resources_must_deploy_the_expected_workload(self):
         path = Path("networking/private-dns-zones/AVM_Bicep/main.bicep")
         link = {"type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"}
@@ -61,6 +76,21 @@ class ModuleWorkloads(unittest.TestCase):
         self.assertEqual(audit.check_template(template, "starter", path), [])
         link["existing"] = True
         self.assertIn(f"missing workload resource: {link['type']}", audit.check_template(template, "starter", path))
+
+
+class OutputTemplates(unittest.TestCase):
+    def test_only_the_exchange_graph_payload_is_output_only(self):
+        path = audit.EXCHANGE_PILOT / "main.bicep"
+        self.assertEqual(audit.kind(path), "graph-policy-payload")
+        template = {"resources": {}, "outputs": {"policies": {"type": "array", "copy": {"count": 4, "input": {}}}}}
+        self.assertEqual(audit.check_template(template, audit.kind(path), path), [])
+        for invalid in ({}, {"policies": {"type": "array"}}, {"policies": {"type": "string", "value": "wrong"}}):
+            self.assertTrue(audit.check_template({**template, "outputs": invalid}, audit.kind(path), path))
+        template["resources"]["unexpected"] = {"type": "Microsoft.Storage/storageAccounts"}
+        self.assertTrue(audit.check_template(template, audit.kind(path), path))
+        ordinary = Path("example/deploy/bicep/main.bicep")
+        self.assertIn("starter contains no resource declarations",
+                      audit.check_template({"resources": []}, audit.kind(ordinary), ordinary))
 
 
 class RegionalClusterTemplates(unittest.TestCase):

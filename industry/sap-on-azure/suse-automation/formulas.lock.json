@@ -1,0 +1,6 @@
+{
+  "hana": {"repository":"saphanabootstrap-formula","commit":"49309439a5427550f3483c39d5ad1bd61acf7b40","tree":"hana"},
+  "netweaver": {"repository":"sapnwbootstrap-formula","commit":"5ed78f4537516c91641cea0096e09461b2921d1c","tree":"netweaver"},
+  "cluster": {"repository":"habootstrap-formula","commit":"50edfd7267d93f887276c9213c6f2158b2015472","tree":"cluster"},
+  "salt-shaptools": {"repository":"salt-shaptools","commit":"33fff4c58c68361b2bdbbf15cba3defb03e628aa","tree":"salt","extensions":true}
+}

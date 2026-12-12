@@ -15,10 +15,13 @@ def main(cli):
     assert not result.stderr.strip(), result.stderr
     arm = json.loads(result.stdout)
     assert arm["parameters"]["enableOrderForecast"]["defaultValue"] is False
-    module, = [r for r in arm["resources"] if r.get("name") == "order-forecast-stores"]
+    resources = arm["resources"]
+    if isinstance(resources, dict):
+        resources = resources.values()
+    module, = [r for r in resources if r.get("name") == "order-forecast-stores"]
     assert module["condition"] == "[parameters('enableOrderForecast')]"
     assert "principalId" in module["properties"]["parameters"]["computePrincipalId"]["value"]
-    video, = [r for r in arm["resources"] if r.get("name") == "video-analysis-stores"]
+    video, = [r for r in resources if r.get("name") == "video-analysis-stores"]
     assert arm["parameters"]["enableVideoAnalysis"]["defaultValue"] is False
     assert video["condition"] == "[parameters('enableVideoAnalysis')]"
     video_params = video["properties"]["parameters"]

@@ -10,13 +10,23 @@ For an existing installation, save the state and lock file, set `ARM_SUBSCRIPTIO
 **Status:** Implemented  
 **Source:** [SAP on Azure Architecture Guide](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/sap/sap-overview)
 
+The [SUSE SAP automation pilot](suse-automation/) discovers selected Azure guests, verifies read-only installation media and applies pinned SUSE Salt formulas for HANA, NetWeaver and HA.
+
 ## Summary
 
-A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (Central Services), SAP Application Servers, and SAP HANA database across a 5-subnet virtual network with optional High Availability using Pacemaker-compatible internal load balancers and Azure NetApp Files for shared volumes.
+The starter provisions private Azure hosts and storage for SAP Central Services (ASCS/ERS), application servers and HANA across five subnets. Optional internal load balancers serve the Pacemaker clusters, and Azure NetApp Files supplies shared volumes. The product runbooks cover guest installation and the recovery checks for a licensed landscape.
 
 ## Architecture Overview
 
 For a six-site, three-subscription deployment with private shared files and regional recovery, see the [SAP whole landscape](landscape/README.md).
+
+The [Windows NetWeaver pilot](netweaver-windows/README.md) places ASCS, application servers and SQL Server on zonal pairs. The [Oracle pilot](oracle-production/README.md) checks document continuity across a Data Guard transition.
+
+For public Fiori HTTPS and source-restricted SAProuter and Cloud Connector traffic, see [SAP internet connectivity](internet-connectivity/README.md).
+
+For a scale-up HANA system with peer-scoped Azure fencing and SUSE Pacemaker configuration, see [fenced scale-up HANA](hana-scale-up/README.md).
+
+For private S/4HANA ingress and a second fenced pair for ENSA2 central services, see [SAP application high availability](application-ha/README.md).
 
 ```
 ┌─────────────────────────────────────────────────────────┐
