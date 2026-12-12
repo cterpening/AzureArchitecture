@@ -87,3 +87,7 @@ az deployment sub create \
 **Bicep.** The original Bicep entry point does not deploy Microsoft.Security/pricings, Microsoft.Security/securityContacts.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Security/pricings, Microsoft.Security/securityContacts.
+
+## Pilot workload benchmark
+
+Observe seven benchmark controls for a Linux VM and its storage account, then evaluate the Azure Policy results against the workload inventory. [Deploy and collect evidence](workload-benchmark/README.md)

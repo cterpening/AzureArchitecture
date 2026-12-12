@@ -1,0 +1,118 @@
+[
+  {
+    "key": "network",
+    "benchmark": "NS-2",
+    "definitionId": "b2982f36-99f2-4db5-8eff-283140c09693",
+    "version": "1.1.*",
+    "resourceTypes": [
+      "Microsoft.Storage/storageAccounts"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "Audit"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Storage/StoragePublicNetworkAccess_AuditDeny.json",
+    "reviewedVersion": "1.1.0"
+  },
+  {
+    "key": "identity",
+    "benchmark": "IM-1",
+    "definitionId": "8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54",
+    "version": "2.1.*",
+    "resourceTypes": [
+      "Microsoft.Storage/storageAccounts"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "Audit"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Storage/StorageAccountAllowSharedKeyAccess_Audit.json",
+    "reviewedVersion": "2.1.0"
+  },
+  {
+    "key": "transport",
+    "benchmark": "DP-3",
+    "definitionId": "fe83a0eb-a853-422d-aac2-1bffd182c5d0",
+    "version": "1.0.*",
+    "resourceTypes": [
+      "Microsoft.Storage/storageAccounts"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "Audit"
+      },
+      "minimumTlsVersion": {
+        "value": "TLS1_2"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Storage/StorageAccountMinimumTLSVersion_Audit.json",
+    "reviewedVersion": "1.0.0"
+  },
+  {
+    "key": "monitor-agent",
+    "benchmark": "LT-3",
+    "definitionId": "1afdc4b6-581a-45fb-b630-f1e6051e3e7a",
+    "version": "3.13.*",
+    "resourceTypes": [
+      "Microsoft.Compute/virtualMachines"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "AuditIfNotExists"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Monitoring/AzureMonitor_Agent_Linux_VM_Audit.json",
+    "reviewedVersion": "3.13.0"
+  },
+  {
+    "key": "backup",
+    "benchmark": "BR-1",
+    "definitionId": "013e242c-8828-4970-87b3-ab247555486d",
+    "version": "3.0.*",
+    "resourceTypes": [
+      "Microsoft.Compute/virtualMachines"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "AuditIfNotExists"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Backup/VirtualMachines_EnableAzureBackup_Audit.json",
+    "reviewedVersion": "3.0.0"
+  },
+  {
+    "key": "trusted-launch",
+    "benchmark": "PV-3",
+    "definitionId": "c95b54ad-0614-4633-ab29-104b01235cbf",
+    "version": "1.0.*",
+    "resourceTypes": [
+      "Microsoft.Compute/virtualMachines"
+    ],
+    "parameters": {
+      "effect": {
+        "value": "Audit"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Trusted%20Launch/VirtualMachine_Should_Have_TrustedLaunch%20enabled.json",
+    "reviewedVersion": "1.0.0"
+  },
+  {
+    "key": "owner",
+    "benchmark": "AM-1",
+    "definitionId": "871b6d14-10aa-478d-b590-94f262ecfa99",
+    "version": "1.0.*",
+    "resourceTypes": [
+      "Microsoft.Compute/virtualMachines",
+      "Microsoft.Storage/storageAccounts"
+    ],
+    "parameters": {
+      "tagName": {
+        "value": "Owner"
+      }
+    },
+    "source": "https://github.com/Azure/azure-policy/blob/f00a11fea9d0ed9db48f9eed7d1fa04ff7a9810e/built-in-policies/policyDefinitions/Tags/RequireTag_Deny.json",
+    "reviewedVersion": "1.0.1"
+  }
+]
