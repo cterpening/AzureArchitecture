@@ -71,3 +71,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py reliabi
 ## Private VM workload
 
 [The two-tier VM workload](vm-workload/README.md) adds private HTTPS ingress, zone-spanning front-end and API scale sets, a per-instance data disk and an optional shared platform hub.
+
+## SharePoint Server farm
+
+The [SharePoint Server companion](sharepoint/README.md) places four private Windows hosts across zones and checks document continuity through a planned SQL availability-group failover.
