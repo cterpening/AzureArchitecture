@@ -55,17 +55,21 @@ def run(cli, variant):
         assert os["linuxConfiguration"]["disablePasswordAuthentication"]
         if variant == "AVM_Bicep":
             # Snapshot preserves references to secure parameters. Verify the caller binds
-            # the empty value on the enabled branch and the VM consumes that parameter.
+            # the supplied empty value and the key binding rejects a nonempty value.
             compiled = json.loads(parent.read_text(encoding="utf-8-sig"))["resources"]
             resources = compiled.values() if isinstance(compiled, dict) else compiled
-            (binding,) = [
-                r["properties"]["parameters"]["adminPassword"]
+            (module_params,) = [
+                r["properties"]["parameters"]
                 for r in resources
                 if "adminPassword" in r.get("properties", {}).get("parameters", {})
             ]
-            assert binding.startswith(
-                "[if(equals(parameters('operatorAccess'), null()),"
-            ) and binding.endswith(", createObject('value', ''))]")
+            assert module_params["adminPassword"] == {"value": "[parameters('adminPassword')]"}
+            profile_keys = json.dumps(module_params["publicKeys"])
+            assert (
+                "empty(parameters('adminPassword'))" in profile_keys
+                and "fail(" in profile_keys
+                and "bootstrapPublicKey" in profile_keys
+            )
             assert os.get("adminPassword") in (
                 None,
                 "",
@@ -78,10 +82,9 @@ def run(cli, variant):
             and vm["identity"]["type"] == "SystemAssigned"
         )
         nic = one("networkInterfaces")["properties"]
-        assert (
-            nic["networkSecurityGroup"]["id"].endswith("/nsg-operator-dev")
-            and not nic["ipConfigurations"][0]["properties"].get("publicIPAddress")
-        )
+        assert nic["networkSecurityGroup"]["id"].endswith(
+            "/nsg-operator-dev"
+        ) and not nic["ipConfigurations"][0]["properties"].get("publicIPAddress")
         acl = sorted(
             (
                 r["properties"]

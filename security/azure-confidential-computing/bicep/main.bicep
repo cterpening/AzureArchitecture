@@ -123,11 +123,11 @@ resource sgxVm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     osProfile: {
       computerName: vmName
       adminUsername: 'azureadmin'
-      ...(operatorAccess == null ? {adminPassword: !empty(adminPassword) ? adminPassword : fail('Supply an administrator password or select the operator profile.')} : {})
+      ...(operatorAccess == null ? {adminPassword: adminPassword} : {})
       linuxConfiguration: {
         disablePasswordAuthentication: operatorAccess != null
         ...(operatorAccess == null ? {} : {
-          ssh: { publicKeys: [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: operatorAccess!.bootstrapPublicKey}] }
+          ssh: { publicKeys: [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: empty(adminPassword) ? operatorAccess!.bootstrapPublicKey : fail('Supply an empty adminPassword when selecting operatorAccess.')}] }
         })
       }
     }

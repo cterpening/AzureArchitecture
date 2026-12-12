@@ -119,9 +119,9 @@ module sgxVmAvm 'br/public:avm/res/compute/virtual-machine:0.23.0' = {
     }
     computerName: vmName
     adminUsername: 'azureadmin'
-    adminPassword: operatorAccess == null ? (!empty(adminPassword) ? adminPassword : fail('Supply an administrator password or select the operator profile.')) : ''
+    adminPassword: adminPassword
     disablePasswordAuthentication: operatorAccess != null
-    publicKeys: operatorAccess == null ? [] : [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: operatorAccess!.bootstrapPublicKey}]
+    publicKeys: operatorAccess == null ? [] : [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: empty(adminPassword) ? operatorAccess!.bootstrapPublicKey : fail('Supply an empty adminPassword when selecting operatorAccess.')}]
     nicConfigurations: [
       {
         ipConfigurations: [
