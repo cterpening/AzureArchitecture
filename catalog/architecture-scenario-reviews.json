@@ -2146,10 +2146,20 @@
     },
     "aac-056c56a2-548b-4d39-c1f3-9b80c9877ba7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Qlik replication configuration for a mainframe or midrange source was located.",
-      "next_step": "Configure one licensed Qlik Replicate task. Verify full load and change capture, including a source update and recovery after interrupting the target."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/event-hubs-kafka"
+      ],
+      "assessment": "A Qlik Enterprise Manager adapter imports and controls a pilot task. Its Kafka target and durable consumer can reconcile initial load, ordered changes and restart position. Native Qlik, Db2 and Fabric need the target environment.",
+      "next_step": "Run an enterprise-issued Qlik Replicate task against permitted Db2 data. Verify the actual full-load completion, interruption, saved position, resume and materialized Fabric target against independent controls.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c3c622dc9ca74bc3d49da348d725f499939d571f",
+        "terraform_test": "data/event-hubs-kafka/mainframe-cdc/terraform/tests/hub.tftest.hcl",
+        "bicep_test": "data/event-hubs-kafka/mainframe-cdc/tests/hub.py",
+        "local_checks": "Real Apache Kafka and the production consumer exercised a full load, outage, update, insert, delete, durable restart, duplicates and conflicts. HTTP fixtures checked the Enterprise Manager session/import/stop/resume contracts. Terraform and Bicep verified the scoped Event Hubs target.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-4fac5538-80c5-d8ff-adde-ca8f58ae83c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
@@ -2840,10 +2850,20 @@
     },
     "aac-1263da59-b247-1de4-1357-0a549c67d41e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No SAS analytics installation and its compute or storage layout was located.",
-      "next_step": "Choose SAS Grid or Viya, the licensed release and a representative SAS job. Verify supported compute/storage placement and measure data throughput under that job."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The SAS Grid profile provisions a 2 TiB Azure NetApp Files Ultra NFSv3 volume with restricted, root-squashed access for shared SASDATA. A SAS job measures both the shared data read and local SASWORK sort phases.",
+      "next_step": "Use the licensed SAS 9.4M8 and Platform Suite 13.1 installation on an LSF worker. Mount the intended ANF export, run the checked-in sort and record the measured read/write rates and control totals.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "9081805065159aa2fe32d2526b88e7616859420e",
+        "terraform_test": "storage/azure-netapp-files/terraform/tests/sas-grid.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/sas-grid/tests/test_infrastructure.py",
+        "local_checks": "A native plan and both Bicep variants checked the storage profile. Two local workload tests reconciled 250,000 SQL rows across 32 regions totaling 124,408,125 minor units. SAS throughput and scheduler behavior remain tenant checks.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-20b348b1-4c2f-bd67-4467-5e0e57975431": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/testing/load-testing/load-testing-with-custom-plugins",
@@ -3554,10 +3574,20 @@
     },
     "aac-a6b08461-26fb-d148-a749-9b61217af0f8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No federation and access control topology between AWS and Azure directory services was located.",
-      "next_step": "Configure federation to a sandbox AWS account. Verify the assigned Entra user receives the expected AWS role and an unassigned user is denied."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/pim-conditional-access"
+      ],
+      "assessment": "An AWS CloudFormation template establishes a single-provider SAML trust and one pilot role. Terraform and Microsoft Graph Bicep bind a designated Entra user to that matching role. A read-only witness checks fresh sign-in records, the returned STS session and an independent caller identity.",
+      "next_step": "Use the dedicated Entra gallery application and sandbox AWS account to observe a real successful session, an excluded-user 50105 denial and the AWS-issued caller identity. Preserve the receipt with its two event IDs.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "701ccb91ce620988ddb8bdea72e789ff00ff9ff9",
+        "terraform_test": "security/pim-conditional-access/terraform/tests/groups.tftest.hcl",
+        "bicep_test": "security/pim-conditional-access/aws-federation/tests/check_deployment.py",
+        "local_checks": "Five parent Terraform plans and a compiled Graph v1.0 assignment verified the pilot grant. The IAM trust and metadata validator rejected a different issuer, wrong login endpoint and expired signing certificate. Four SDK fixture tests checked STS calls and rejected mismatched sign-ins, users and role sessions.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-c9d96e8f-7a82-4faa-639a-b1f6f0e0371f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-gpu/gpu-aks",
@@ -4097,10 +4127,20 @@
     },
     "aac-bcb38d19-d412-9878-c8c6-06404c3f722f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No SharePoint farm application or associated farm availability deployment was located.",
-      "next_step": "Select a supported SharePoint Server release, farm roles and SQL availability configuration. Verify a document round trip during a planned application-node or database failover."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "reliability/availability-zones"
+      ],
+      "assessment": "Four private Windows hosts form two SharePoint MinRole pairs across two zones. HTTPS reaches just the web pair. A PowerShell document witness checks source and recovered bytes and verifies the independent SQL primary transition.",
+      "next_step": "Install the licensed SharePoint Subscription Edition farm and SQL Server availability group. Rehearse the node and SQL primary failovers, read the document through the farm endpoint and record observed recovery time.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "53c6661e300aa1b5e6c42cd9b14dcb2f296eb9ca",
+        "terraform_test": "reliability/availability-zones/sharepoint/tests/placement.tftest.hcl",
+        "bicep_test": "reliability/availability-zones/sharepoint/tests/test_infrastructure.py",
+        "local_checks": "Two Terraform plans and two ARM snapshots checked placement. The PowerShell witness performed an actual HTTP round trip across a restarted fixture with SQLite persistence. It rejected an unchanged primary and corrupted content. The local fixture does not provide SharePoint service health.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-3bc2d027-a2ca-cacf-0a0e-baacb39971ba": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
