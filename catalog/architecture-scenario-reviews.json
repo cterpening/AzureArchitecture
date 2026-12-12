@@ -3229,14 +3229,24 @@
     },
     "aac-436fd1f1-044d-d8c4-59b4-d95590050ef4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/trusted-internet-connections",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No implementation of the Trusted Internet Connections architecture and its specialized controls was located.",
-      "next_step": "Map one agency-approved telemetry use case to its required export, destination and evidence of receipt. Have the control owner validate the result against the applicable TIC profile.",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/zero-trust-network-firewall"
+      ],
+      "assessment": "Azure Firewall network-rule logs export to a dedicated Event Hub. A managed-identity receiver can verify two source flow tuples against broker positions and timestamps. The local exercise used representative records and an actual Kafka broker.",
+      "next_step": "Select the agency-approved TIC telemetry use case and receiver, generate the test flows through the pilot firewall and have the control owner accept receipts from the agency's destination against its profile.",
       "upstream_example": {
         "url": "https://github.com/Azure/trusted-internet-connection/blob/08581d34e924d7fbfd6b1e3471ae8d813cc06a36/Architecture/Azure-Firewall/Complete/azuredeploy.json",
         "scope": "Azure Firewall deployment from the Trusted Internet Connection examples.",
         "reviewed_on": "2026-12-09"
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "2add0c74cd7e9c7d1629ee9c95b660cbb3277d9f",
+        "terraform_test": "security/zero-trust-network-firewall/tic-export/terraform/tests/export.tftest.hcl",
+        "bicep_test": "security/zero-trust-network-firewall/tic-export/tests/check_infra.py",
+        "local_checks": "Three Terraform plans and a Bicep compilation check verified the export and receiver scope. Two Kafka receipts matched source flows at offsets 0 and 2. Replay, stale records, a different firewall, a wrong port and late delivery were exercised. The actual Event Hubs SDK client and callback also ran with a local delivery.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-67d3ee06-3a31-f15d-050a-6dc615b3f54d": {
@@ -3521,17 +3531,34 @@
     },
     "aac-16c53f22-b733-94d7-c483-fa81979005c2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aro/azure-redhat-openshift-financial-services-workloads",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/azure-red-hat-openshift"
       ],
-      "assessment": "The starter creates a general public-ingress cluster. It does not implement the financial-services workload isolation and regulatory design.",
+      "assessment": "A private Azure Red Hat OpenShift profile configures private API and application ingress, FIPS, hub firewall routes and identity grants for the workload network. A private payments service checks and reconciles balanced batches. Managed OpenShift admission, Entra, FIPS assurance and institutional acceptance need the real tenant.",
       "upstream_example": {
         "url": "https://github.com/Azure/ARO-Landing-Zone-Accelerator/blob/0a9bddd5785448604b3c47232ad969b06186a291/Scenarios/Secure-Baseline/bicep/04-ARO/main.bicep",
         "scope": "OpenShift cluster deployment from the secure landing-zone accelerator.",
         "reviewed_on": "2026-12-09"
       },
-      "next_step": "Add the private cluster, network isolation and identity boundaries required for a representative financial workload. Validate the design against the institution’s actual controls."
+      "verified_implementation": {
+        "catalog_id": "azure-red-hat-openshift",
+        "terraform": [
+          "compute/azure-red-hat-openshift/terraform/finance.tf"
+        ],
+        "bicep": [
+          "compute/azure-red-hat-openshift/bicep/main.bicep",
+          "compute/azure-red-hat-openshift/bicep/finance-hub.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "540bd1fcd81b5a4ce72e5e03e41697c33e6c278f",
+        "terraform_test": "compute/azure-red-hat-openshift/terraform/tests/finance.tftest.hcl",
+        "bicep_test": "compute/azure-red-hat-openshift/bicep/tests/validate.py",
+        "local_checks": "Ten native Terraform plans, three AVM plans and three Bicep profiles verified private endpoints and routing. A live local Kubernetes cluster with Calico denied two unauthorized ingress paths and an egress path. The gateway reconciled 12,500 minor units and rejected an unbalanced batch. Five real RBAC decisions were checked.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-42385d9e-bf16-c83f-4cc4-bc7819b7c72a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/data/stream-processing-databricks",
