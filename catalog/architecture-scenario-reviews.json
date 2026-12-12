@@ -2058,10 +2058,29 @@
     },
     "aac-600321a5-3245-b82b-1fe7-76f9406d83b2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/integrate-ibm-message-queues-azure",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No IBM MQ bridge to the Azure messaging infrastructure was located.",
-      "next_step": "Connect an IBM MQ test queue to the selected Azure messaging path. Verify correlation IDs, acknowledgments, duplicate delivery and recovery after a disconnect."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "integration/logic-apps-standard"
+      ],
+      "assessment": "A stateful Logic Apps Standard workflow receives pilot text messages from IBM MQ, archives receipts by physical message ID, publishes Azure Queue pointers and acknowledges matching messages after verified delivery. Managed Logic Apps, enterprise TLS and MQ permissions require the target environment.",
+      "verified_implementation": {
+        "catalog_id": "catalog-integration-logic-apps-standard",
+        "terraform": [
+          "integration/logic-apps-standard/ibm-mq/terraform/inbox.tf"
+        ],
+        "bicep": [
+          "integration/logic-apps-standard/ibm-mq/bicep/inbox.bicep",
+          "integration/logic-apps-standard/ibm-mq/bicep/grants.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "79b6dcafeb25b00b39d6ee4dbbe4806ce2cd6d0c",
+        "terraform_test": "integration/logic-apps-standard/ibm-mq/terraform/tests/inbox.tftest.hcl",
+        "bicep_test": "integration/logic-apps-standard/ibm-mq/tests/bicep_inbox.py",
+        "local_checks": "A real IBM MQ 9.4 Developer queue manager and Azurite exercised two physical messages sharing a correlation ID. A pre-acknowledgment disconnect followed by a broker restart produced two distinct receipts and three notifications. Conflicting stored contents prevented acknowledgment. The workflow package, scoped Bicep resources and Terraform plan passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-636e321c-03c5-1916-e90b-fe3715fae4fb": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
@@ -2093,17 +2112,37 @@
     },
     "aac-147e8985-1830-a3ab-0e74-34eb3eccaa20": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Skytap AIX target or AIX migration configuration was located.",
-      "next_step": "Inventory one AIX logical partition and its storage dependencies. Restore a permitted test image into Skytap and verify the application starts and sees its data."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/azure-migrate"
+      ],
+      "assessment": "The companion provisions a scoped transfer container, verifies an AIX mksysb archive against an external digest, checks the Skytap Power VM inventory and compares source and restored application evidence.",
+      "next_step": "Restore the permitted source mksysb through the customer's NIM environment into a licensed Skytap Power VM and run the AIX application check on the restored guest.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "a40a7c22bb39cc36691020f441b5491c43b627e0",
+        "terraform_test": "hybrid/azure-migrate/skytap-power/terraform/tests/landing.tftest.hcl",
+        "bicep_test": "hybrid/azure-migrate/skytap-power/tests/check_landing.py",
+        "local_checks": "Two Terraform plans, compiled Bicep grant checks and two real Azurite transfer paths verified replay and corrupted bytes. Linux fixtures exercised native AIX command sequencing and source/target comparison.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-69687474-c1aa-d3ce-62b8-2361e303cd77": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-ibm-i-series-to-azure-with-skytap",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No IBM i target and migration workflow on Skytap was located.",
-      "next_step": "Record the IBM i save set and prerequisites for a test partition. Rehearse native restore into Skytap and verify objects, authorities and a sample job."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "hybrid/azure-migrate"
+      ],
+      "assessment": "The companion stages an IBM i save file, checks a Skytap Power target and compares library objects, authorities, ASP, CCSID and the result of a pilot batch job.",
+      "next_step": "Restore a permitted SAVLIB archive using RSTLIB on a licensed IBM i Skytap partition. Run the pilot through SBMJOB under the selected user and compare native authority and SQL evidence.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "4ee3a62df04847aef7add1b90ac36ab15d33c384",
+        "terraform_test": "hybrid/azure-migrate/skytap-power/terraform/tests/landing.tftest.hcl",
+        "bicep_test": "hybrid/azure-migrate/skytap-power/tests/check_landing.py",
+        "local_checks": "The shared Terraform, Bicep and Azurite checks cover the transfer. Four local tests exercised IBM i operator commands and negative cases, including executing the sample SQL against received rows.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-c507fc69-d557-40ef-a757-fb543c867a03": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/modernize-mainframe-data-to-azure",
@@ -3756,12 +3795,28 @@
     },
     "aac-ef4aa2da-d397-8e1d-f4f4-e7c9f2d95bc4": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-agents-at-scale",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "ai-ml/azure-ai-foundry-agent-baseline"
       ],
-      "assessment": "The model and agent platform starter does not supply dynamic selection and orchestration from a pool of agents.",
-      "next_step": "Route representative requests among a registered pool of agents. Test an unavailable agent, capability mismatch and bounded retries."
+      "assessment": "A private AKS service searches a versioned catalog of agent utterances, selects a specialist by confidence and capability, and keeps short-lived conversation history per caller. The cloud pilot needs private Azure AI Search, Cosmos DB, model deployments, workload identity and representative load.",
+      "verified_implementation": {
+        "catalog_id": "ai-ml-azure-ai-foundry-agent-baseline",
+        "terraform": [
+          "ai-ml/azure-ai-foundry-agent-baseline/agent-pool/terraform/main.tf"
+        ],
+        "bicep": [
+          "ai-ml/azure-ai-foundry-agent-baseline/agent-pool/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "6049aa70b6f45116a4bf9f5fcd5761fd18429916",
+        "terraform_test": "ai-ml/azure-ai-foundry-agent-baseline/agent-pool/terraform/tests/factory.tftest.hcl",
+        "bicep_test": "ai-ml/azure-ai-foundry-agent-baseline/agent-pool/tests/verify_infra.py",
+        "local_checks": "Three Terraform plans and a compiled Bicep/AKS check verified identity scope, history retention and a private service. A real Redis HNSW index held 248 utterances from 244 agents. HTTP inference fixtures exercised direct and ambiguous routing, role denial, an invalid selector choice, two failed calls, catalog replay and scoped history.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fa51dd26-a100-8712-2fcc-166e92784dce": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ai-search-skillsets",
