@@ -62,6 +62,13 @@ resource "azurerm_application_gateway" "regional" {
     fqdns = [azurerm_linux_web_app.app["web"].default_hostname]
   }
   backend_address_pool { name = "sink" }
+  dynamic "backend_address_pool" {
+    for_each = local.expense_public_origins
+    content {
+      name  = "expenses"
+      fqdns = [backend_address_pool.value]
+    }
+  }
   probe {
     name                                      = "readiness"
     protocol                                  = "Https"
@@ -90,6 +97,15 @@ resource "azurerm_application_gateway" "regional" {
       paths                      = ["/catalog"]
       backend_address_pool_name  = "app"
       backend_http_settings_name = "app"
+    }
+    dynamic "path_rule" {
+      for_each = local.expenses_enabled ? [1] : []
+      content {
+        name                       = "expenses"
+        paths                      = ["/expenses", "/expenses/*"]
+        backend_address_pool_name  = "expenses"
+        backend_http_settings_name = "app"
+      }
     }
   }
   request_routing_rule {
