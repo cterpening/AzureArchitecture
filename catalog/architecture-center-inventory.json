@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 161,
+      "catalog_mapped": 163,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 45
+      "planned": 43
     },
     "catalog_status": {
       "custom": 152,
@@ -4278,21 +4278,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "hybrid-azure-stack-hci"
+      ],
       "id": "aac-98d7d9fa-e29d-7d46-f49a-740ee546a8d1",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/azure-stack-hci"
         ],
-        "assessment": "The Azure Local foundation does not deploy hybrid AKS and the associated workload cluster.",
-        "next_step": "Validate the Azure Local prerequisites and create the AKS cluster manifest. Use an authorized Azure Local instance to check workload scheduling and storage."
+        "assessment": "Deploys a workload cluster on a prepared Azure Local site and reconciles a stateful application through Flux. Physical scheduling, Azure Local CSI and Arc connectivity require the target site.",
+        "verified_implementation": {
+          "catalog_id": "hybrid-azure-stack-hci",
+          "terraform": [
+            "hybrid/azure-stack-hci/terraform/aks-local.tf"
+          ],
+          "bicep": [
+            "hybrid/azure-stack-hci/bicep/aks-local.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "63f14c6421d2eebf60a892e358c4719a8ab173f3",
+          "terraform_test": "hybrid/azure-stack-hci/terraform/tests/aks-local.tftest.hcl",
+          "bicep_test": "hybrid/azure-stack-hci/aks-local/tests/verify_profile.py",
+          "local_checks": "Five native Terraform plans, four Bicep profiles and a local Flux drill against an SSH Git repository verified digest-pinned releases, rollback and persistent data across pod replacement.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication",
@@ -7737,21 +7756,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "arc-data-services"
+      ],
       "id": "aac-f73dea68-93e6-9a2b-bd9a-332f618f6174",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-sql-managed-instance-disaster-recovery",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/arc-data-services"
         ],
-        "assessment": "The data controller foundation does not implement the paired Arc-enabled SQL managed instances and failover group.",
-        "next_step": "Configure the two Arc SQL managed instances and a failover group. Verify committed test data and client reconnection after a planned failover."
+        "assessment": "Prepares independent Arc data-controller sites and a planned failover procedure for their paired SQL managed instances. Arc distributed availability group replication and role changes require licensed instances and two connected sites.",
+        "verified_implementation": {
+          "catalog_id": "arc-data-services",
+          "terraform": [
+            "hybrid/arc-data-services/terraform/controller-site.tf"
+          ],
+          "bicep": [
+            "hybrid/arc-data-services/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a001c8092578762bb19cc335f6067d6fda7792af",
+          "terraform_test": "hybrid/arc-data-services/terraform/tests/controller.tftest.hcl",
+          "bicep_test": "hybrid/arc-data-services/bicep/tests/validate.py",
+          "local_checks": "Seven native Terraform plans, compiled Bicep profiles and six Arc workflow tests passed. Two local SQL engines exercised backup and tail-log recovery behind a stable client address, checked the committed receipt after source shutdown and accepted an idempotent write on the recovered database.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-arc-sql-server",

@@ -60,7 +60,7 @@ resource "azurerm_arc_kubernetes_cluster_extension" "delivery" {
   extension_type = "microsoft.flux"
   release_train  = "stable"
   identity { type = "SystemAssigned" }
-  depends_on     = [azapi_resource.edge_instance]
+  depends_on = [azapi_resource.edge_instance]
 }
 
 resource "azurerm_arc_kubernetes_flux_configuration" "delivery" {
