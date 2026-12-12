@@ -4,7 +4,7 @@ The optional profile enrolls the starter's confidential VM in Microsoft Entra SS
 
 ## Deploy and exercise the pilot
 
-Use a new pilot VM with a supported regional SKU. Prepare an Entra group, a Log Analytics workspace and a bootstrap SSH public key held by the recovery operator. The group membership, conditional access rules, SSH certificate validity and egress for the Entra and Azure Monitor agents need to be in place. Select `operator_access` in Terraform or `operatorAccess` in Bicep at the parent starter. A changed SSH authentication profile can replace an existing VM. Review the plan against the intended pilot. [Microsoft Entra SSH prerequisites](https://learn.microsoft.com/entra/identity/devices/howto-vm-sign-in-azure-ad-linux)
+Use a new pilot VM with a supported regional SKU. Prepare an Entra group, a Log Analytics workspace and a bootstrap SSH public key held by the recovery operator. The group membership, conditional access rules, SSH certificate validity and egress for the Entra and Azure Monitor agents need to be in place. Select `operator_access` in Terraform or `operatorAccess` in Bicep at the parent starter. In Bicep, pass an empty string for the existing secure adminPassword parameter when selecting operatorAccess. A changed SSH authentication profile can replace an existing VM. Review the plan against the intended pilot. [Microsoft Entra SSH prerequisites](https://learn.microsoft.com/entra/identity/devices/howto-vm-sign-in-azure-ad-linux)
 
 | Terraform input | Bicep input | Value |
 | --- | --- | --- |

@@ -10,10 +10,10 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT.parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS / "avm-bicep-batches"))
-from check import build, snapshot
+from check import build, snapshot, make_compute_snapshot_readable
 
 
-def run(cli):
+def run(cli, variant):
     module = json.loads(
         subprocess.check_output(
             [cli, "build", str(ROOT / "operator-path/access.bicep"), "--stdout"],
@@ -23,7 +23,8 @@ def run(cli):
     assert module == json.loads((ROOT / "operator-path/access.json").read_text())
     with tempfile.TemporaryDirectory() as folder:
         parent = Path(folder) / "parent.json"
-        build(cli, ROOT / "bicep/main.bicep", parent)
+        build(cli, ROOT / variant / "main.bicep", parent)
+        parent = make_compute_snapshot_readable(parent)
         default = snapshot(
             cli, parent, {"adminPassword": "Mock-Test-Only-123!"}, "default"
         )["predictedResources"]
@@ -32,13 +33,14 @@ def run(cli):
             for r in default
         )
         params = {
+            "adminPassword": "",
             "operatorAccess": {
                 "groupId": "00000000-0000-0000-0000-000000000002",
                 "workspaceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-ops/providers/Microsoft.OperationalInsights/workspaces/pilot",
                 "bootstrapPublicKey": (SCRIPTS / "fixtures/terraform-test.pub")
                 .read_text()
                 .strip(),
-            }
+            },
         }
         rows = snapshot(cli, parent, params, "operator")["predictedResources"]
 
@@ -50,10 +52,27 @@ def run(cli):
 
         vm = one("virtualMachines")
         os = vm["properties"]["osProfile"]
-        assert (
-            "adminPassword" not in os
-            and os["linuxConfiguration"]["disablePasswordAuthentication"]
-        )
+        assert os["linuxConfiguration"]["disablePasswordAuthentication"]
+        if variant == "AVM_Bicep":
+            # Snapshot preserves references to secure parameters. Verify the caller binds
+            # the empty value on the enabled branch and the VM consumes that parameter.
+            compiled = json.loads(parent.read_text(encoding="utf-8-sig"))["resources"]
+            resources = compiled.values() if isinstance(compiled, dict) else compiled
+            (binding,) = [
+                r["properties"]["parameters"]["adminPassword"]
+                for r in resources
+                if "adminPassword" in r.get("properties", {}).get("parameters", {})
+            ]
+            assert binding.startswith(
+                "[if(equals(parameters('operatorAccess'), null()),"
+            ) and binding.endswith(", createObject('value', ''))]")
+            assert os.get("adminPassword") in (
+                None,
+                "",
+                "[parameters('adminPassword')]",
+            )
+        else:
+            assert not os.get("adminPassword")
         assert (
             len(os["linuxConfiguration"]["ssh"]["publicKeys"]) == 1
             and vm["identity"]["type"] == "SystemAssigned"
@@ -61,7 +80,7 @@ def run(cli):
         nic = one("networkInterfaces")["properties"]
         assert (
             nic["networkSecurityGroup"]["id"].endswith("/nsg-operator-dev")
-            and "publicIPAddress" not in nic["ipConfigurations"][0]["properties"]
+            and not nic["ipConfigurations"][0]["properties"].get("publicIPAddress")
         )
         acl = sorted(
             (
@@ -119,4 +138,6 @@ def run(cli):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bicep", default="bicep")
-    run(p.parse_args().bicep)
+    cli = p.parse_args().bicep
+    for variant in ("bicep", "AVM_Bicep"):
+        run(cli, variant)

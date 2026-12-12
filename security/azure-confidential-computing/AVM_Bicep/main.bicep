@@ -17,7 +17,7 @@ param costCenter string = 'CC-001'
 param dataClassification string = 'Confidential'
 
 @secure()
-param adminPassword string = ''
+param adminPassword string
 
 type operatorProfile = {
   groupId: string
