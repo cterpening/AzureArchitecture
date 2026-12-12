@@ -1,8 +1,10 @@
 # Terraform provider compatibility review
 
+Across the 337 current native configurations, 333 validate with the four candidate providers and 331 pass mock suites totaling 953 cases. The four retired or historical resource schemas require their selected providers. The Grafana Essential suite also requires its historical provider. All 337 validate on their selected versions. [Current per-root results](terraform-provider-compatibility.json) · [Native validation and test scope](terraform-audit.json)
+
 ## December 11 remaining native migrations
 
-At `712f6195`, Terraform 1.13.5 ran the four candidate providers across all 283 native configurations. **279 validated and 277 passed their complete mock suites**, with 685 passing cases. The template validated and has no suite. Sixteen previous validation failures now pass, along with the five AKS suites that previously stopped before the registry assignment. [Per-root results and diagnostics](terraform-provider-compatibility.json)
+At `712f6195`, Terraform 1.13.5 ran the four candidate providers across all 283 native configurations. **279 validated and 277 passed their complete mock suites**, with 685 passing cases. The template validated and has no suite. Sixteen previous validation failures now pass, along with the five AKS suites that previously stopped before the registry assignment. [Results at that revision](https://github.com/cterpening/AzureArchitecture/blob/a0bd1cc8c644eb3c2fc38db3aa0ff03df5a02031/catalog/terraform-provider-compatibility.json)
 
 | Change | Verification and adoption |
 | --- | --- |
