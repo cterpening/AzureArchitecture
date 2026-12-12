@@ -10894,8 +10894,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "SAP infrastructure scaffolding does not install HANA on Linux or establish the prescribed database availability design.",
-        "next_step": "Validate supported HANA VM sizing, Linux and data/log storage layout. Verify replication and takeover with an entitled HANA installation."
+        "assessment": "Zonal scale-up guests use separate data and log storage, a floating database listener and peer-scoped VM power fencing. SUSE Pacemaker configuration and HANA system replication commands stage a protected write endpoint.",
+        "next_step": "On the entitled HANA pair, complete the HANA replication registration and hooks. Exercise Azure fencing, observe takeover and primary-only writes through the listener, and record data loss and user-visible recovery time.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "33aa8104d164fa84e89a5f080d4613e94f5d94aa",
+          "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/hana-scale-up/tests/check_deployment.py",
+          "local_checks": "Seven selected and candidate native plans, seven AVM plans and both Bicep variants checked fencing permissions, disk and listener placement. The real Pacemaker scheduler required fencing before promotion and rejected an ineligible secondary. A real synchronous PostgreSQL pair retained exact committed data across promotion and permitted fresh writes on the new primary. HANA SQL and real VM power operations require the pilot.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
