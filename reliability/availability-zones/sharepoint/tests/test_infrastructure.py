@@ -15,7 +15,7 @@ BASE = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups"
 def run(cli):
     with tempfile.TemporaryDirectory() as folder:
         arm = Path(folder) / "farm.json"
-        subprocess.run([cli, "build", str(ROOT / "farm.bicep"), "--outfile", str(arm)], check=True)
+        subprocess.run([cli, "build", str(ROOT / "main.bicep"), "--outfile", str(arm)], check=True)
         values = dict(prefix="sp", webSubnetId=BASE + "/net/providers/Microsoft.Network/virtualNetworks/farm/subnets/web",
                       appSubnetId=BASE + "/net/providers/Microsoft.Network/virtualNetworks/farm/subnets/app", frontendIp="10.0.2.4",
                       adminUsername="farmadmin", adminPassword="Mock-Only!F1xture",
