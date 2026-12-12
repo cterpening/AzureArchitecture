@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
 
 Pattern #168 — Cloud migration assessment and planning using Azure Migrate.
 
+The [Skytap Power migration pilot](skytap-power/) stages permitted LPAR backups in a private Azure container and verifies the restored workload on its target partition.
+
 ## Overview
 
 Azure Migrate provides a centralized hub to assess and migrate servers, databases, and web apps to Azure. This pattern deploys a Migrate Project with supporting Log Analytics workspace and storage.
