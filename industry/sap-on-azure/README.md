@@ -14,7 +14,7 @@ The [SUSE SAP automation pilot](suse-automation/) discovers selected Azure guest
 
 ## Summary
 
-A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (Central Services), SAP Application Servers, and SAP HANA database across a 5-subnet virtual network with optional High Availability using Pacemaker-compatible internal load balancers and Azure NetApp Files for shared volumes.
+The starter provisions private Azure hosts and storage for SAP Central Services (ASCS/ERS), application servers and HANA across five subnets. Optional internal load balancers serve the Pacemaker clusters, and Azure NetApp Files supplies shared volumes. The product runbooks cover guest installation and the recovery checks for a licensed landscape.
 
 ## Architecture Overview
 

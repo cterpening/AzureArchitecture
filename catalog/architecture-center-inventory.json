@@ -10877,8 +10877,16 @@
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not install and configure BW/4HANA on Linux with the article's application and database design.",
-        "next_step": "Define the supported Linux, storage and SAP BW/4HANA database topology. Run installation and recovery checks only with the approved media and landscape."
+        "assessment": "Private BW/4HANA application and database tiers use paired Web Dispatchers and ENSA2 central services. A read-only reporting probe reconciles fiscal-year totals through the application endpoint using approved credentials and TLS.",
+        "next_step": "Install or connect the licensed BW/4HANA landscape. Reconcile the real BW query with approved source controls, exercise database and application recovery, and verify the corporate connection and Power BI refresh.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e9a2faa9380bc081b3b4f8a6b4640c3b01dc02e6",
+          "terraform_test": "industry/sap-on-azure/terraform/tests/sap.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/application-ha/tests/check_deployment.py",
+          "local_checks": "Nine native and candidate Terraform plans and nine AVM plans passed with both Bicep profiles. A real Pacemaker simulation exercised ENSA2 fencing. Two TLS application peers and a read-only PostgreSQL reporting role reconciled two fiscal years after dispatcher loss, and detected a wrong total, invalid token, missing year and database outage. The local reporting source used PostgreSQL.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
