@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "type": "Object"
+    },
+    "workspaceId": {
+      "type": "String"
+    },
+    "automationId": {
+      "type": "String"
+    },
+    "runbookName": {
+      "type": "String"
+    },
+    "subjectId": {
+      "type": "String"
+    },
+    "storageAccount": {
+      "type": "String"
+    }
+  },
+  "triggers": {
+    "Sentinel_incident": {
+      "type": "ApiConnectionWebhook",
+      "inputs": {
+        "host": {
+          "connection": {
+            "name": "@parameters('$connections')['azuresentinel']['connectionId']"
+          }
+        },
+        "body": {
+          "callback_url": "@{listCallbackUrl()}"
+        },
+        "path": "/incident-creation"
+      }
+    }
+  },
+  "actions": {
+    "Start_response": {
+      "type": "Http",
+      "inputs": {
+        "method": "PUT",
+        "uri": "@concat('https://management.azure.com', parameters('automationId'), '/jobs/', outputs('Job_id'), '?api-version=2024-10-23')",
+        "authentication": {
+          "type": "ManagedServiceIdentity",
+          "audience": "https://management.azure.com/"
+        },
+        "body": {
+          "properties": {
+            "runbook": {
+              "name": "@parameters('runbookName')"
+            },
+            "parameters": {
+              "IncidentId": "@triggerBody()?['object']?['id']",
+              "WorkspaceId": "@parameters('workspaceId')",
+              "SubjectId": "@parameters('subjectId')",
+              "StorageAccount": "@parameters('storageAccount')"
+            }
+          }
+        }
+      },
+      "runAfter": {
+        "Job_id": [
+          "Succeeded"
+        ]
+      }
+    },
+    "Job_id": {
+      "type": "Compose",
+      "inputs": "@guid()",
+      "runAfter": {}
+    }
+  },
+  "outputs": {}
+}
