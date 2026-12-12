@@ -28,7 +28,11 @@ def main():
         shutil.copytree(STARTER / "tests/fixtures", work / "tests/fixtures")
         sample = work / "bicep/tests/synthetic.bicepparam"
         compiled = run(cli, "build", work / "bicep/main.bicep", "--stdout")
-        params = json.loads(compiled.stdout)["parameters"]
+        template = json.loads(compiled.stdout)
+        site = template["outputs"]["recoverySite"]["value"]
+        assert set(site) == {"subscription", "resourceGroup", "customLocation", "controller"}
+        assert "customLocations" in site["customLocation"] and "dcName" in site["controller"]
+        params = template["parameters"]
         assert all("defaultValue" not in params[k] for k in ("controllerProfile", "customLocationId", "controllerImage", "location"))
         original = sample.read_text(encoding="utf-8")
         run(cli, "build-params", sample, "--stdout")

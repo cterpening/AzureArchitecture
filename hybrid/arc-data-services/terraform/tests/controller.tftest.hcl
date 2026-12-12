@@ -23,6 +23,15 @@ run "direct_controller" {
   command = plan
   assert {
     condition = (
+      output.recovery_site.subscription == "11111111-1111-1111-1111-111111111111" &&
+      output.recovery_site.resourceGroup == "test-arc" &&
+      output.recovery_site.customLocation == var.custom_location_id &&
+      output.recovery_site.controller == local.controller_name
+    )
+    error_message = "The recovery workflow must target this controller and custom location."
+  }
+  assert {
+    condition = (
       azurerm_resource_group_template_deployment.arc_data_controller.resource_group_name == "test-arc" &&
       jsondecode(azurerm_resource_group_template_deployment.arc_data_controller.template_content).resources[0].apiVersion == "2026-01-01" &&
       jsondecode(azurerm_resource_group_template_deployment.arc_data_controller.template_content).resources[0].extendedLocation.name == "[parameters('customLocationId')]" &&
