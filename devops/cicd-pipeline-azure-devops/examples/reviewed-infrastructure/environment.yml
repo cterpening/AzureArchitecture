@@ -1,0 +1,61 @@
+parameters:
+  - {name: target, type: string}
+  - {name: engine, type: string}
+  - {name: dependsOn, type: object}
+  - {name: planConnection, type: string}
+  - {name: signConnection, type: string}
+  - {name: applyConnection, type: string}
+stages:
+  - stage: Plan_${{ parameters.target }}
+    pool: {name: reviewed-plan-agents}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    variables: [{group: 'reviewed-infrastructure-${{ parameters.target }}'}]
+    jobs:
+      - job: Prepare
+        workspace: {clean: all}
+        steps:
+          - checkout: self
+          - template: command.yml
+            parameters: {action: prepare, target: '${{ parameters.target }}', engine: '${{ parameters.engine }}', connection: '${{ parameters.planConnection }}'}
+          - publish: $(Build.ArtifactStagingDirectory)/candidate
+            artifact: candidate-${{ parameters.target }}
+  - stage: Review_${{ parameters.target }}
+    pool: {name: reviewed-signing-agents}
+    dependsOn: Plan_${{ parameters.target }}
+    variables: [{group: 'reviewed-infrastructure-${{ parameters.target }}'}]
+    jobs:
+      - deployment: Approve
+        workspace: {clean: all}
+        environment: reviewed-${{ parameters.target }}-approval
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - download: none
+                - task: DownloadPipelineArtifact@2
+                  inputs: {artifact: 'candidate-${{ parameters.target }}', path: '$(Pipeline.Workspace)/incoming-${{ parameters.target }}'}
+                - template: command.yml
+                  parameters: {action: sign, target: '${{ parameters.target }}', engine: '${{ parameters.engine }}', connection: '${{ parameters.signConnection }}'}
+                - publish: $(Build.ArtifactStagingDirectory)/signed
+                  artifact: signed-${{ parameters.target }}
+  - stage: Apply_${{ parameters.target }}
+    pool: {name: reviewed-deployment-agents}
+    dependsOn: Review_${{ parameters.target }}
+    lockBehavior: sequential
+    variables: [{group: 'reviewed-infrastructure-${{ parameters.target }}'}]
+    jobs:
+      - deployment: Deploy
+        workspace: {clean: all}
+        environment: reviewed-${{ parameters.target }}-deployment
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - download: none
+                - task: DownloadPipelineArtifact@2
+                  inputs: {artifact: 'signed-${{ parameters.target }}', path: '$(Pipeline.Workspace)/incoming-${{ parameters.target }}'}
+                - template: command.yml
+                  parameters: {action: apply, target: '${{ parameters.target }}', engine: '${{ parameters.engine }}', connection: '${{ parameters.applyConnection }}'}

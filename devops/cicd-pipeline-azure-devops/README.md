@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Summary
 
+The [reviewed infrastructure pipeline](examples/reviewed-infrastructure/README.md) applies signed Terraform plans or reviewed Bicep changes through staging and production.
+
 The [Microsoft 365 tenant policy pipeline](examples/m365-teams/) compiles a Microsoft365DSC Teams policy, compares staging and production state, and supports an approved rollback through Azure DevOps.
 
 The [AKS release pipeline](examples/aks-release/README.md) promotes an immutable image through staging and production. Choose its Helm delivery mode to publish a versioned OCI chart, verify the live service response and roll back failed upgrades.
