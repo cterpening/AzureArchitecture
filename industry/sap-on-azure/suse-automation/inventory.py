@@ -65,7 +65,7 @@ def run_az(*args):
 def discover(p):
     result = []
     for h in p["hosts"]:
-        vm = run_az("vm", "show", "--ids", vm_id(p,h["vm"]))
+        vm = run_az("vm", "get-instance-view", "--ids", vm_id(p,h["vm"]))
         links = vm["networkProfile"]["networkInterfaces"]
         primary = links if len(links) == 1 else [n for n in links if n.get("primary")]
         if len(primary) != 1:
@@ -83,6 +83,10 @@ def inventory(p, exports):
         h = selected.pop(vm["id"].lower(), None)
         if h is None or vm["location"].lower() != p["region"] or vm["provisioningState"] != "Succeeded":
             raise ValueError("Unexpected, duplicate or unprovisioned Azure VM.")
+        power = [s.get("code", "") for s in vm.get("instanceView", {}).get("statuses", [])
+                 if s.get("code", "").lower().startswith("powerstate/")]
+        if [code.lower() for code in power] != ["powerstate/running"]:
+            raise ValueError("The selected Azure VM must report a running power state.")
         storage = vm["storageProfile"]
         image = storage["imageReference"]
         if (storage["osDisk"]["osType"] != "Linux" or
@@ -116,7 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile",type=Path)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--exports",type=Path,help="Existing sanitized az vm show and az network nic show pairs")
+    parser.add_argument("--exports",type=Path,help="Sanitized az vm get-instance-view and az network nic show pairs")
     args = parser.parse_args()
     config = profile(json.loads(args.profile.read_text()))
     data = json.loads(args.exports.read_text()) if args.exports else discover(config)

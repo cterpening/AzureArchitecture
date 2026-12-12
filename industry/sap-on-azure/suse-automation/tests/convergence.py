@@ -8,11 +8,12 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from bundle import bundle, bundle_digest
-from inventory import inventory, profile, vm_id
+from inventory import discover, inventory, profile, vm_id
 
 
 def fixtures(p):
@@ -22,6 +23,7 @@ def fixtures(p):
         vm = vm_id(p,h["vm"])
         nic = vm.split("/providers/")[0] + "/providers/Microsoft.Network/networkInterfaces/nic-" + h["vm"]
         exports.append({"vm":{"id":vm,"vmId":f"cccccccc-cccc-cccc-cccc-{i+1:012d}","location":p["region"],"provisioningState":"Succeeded",
+                              "instanceView":{"statuses":[{"code":"ProvisioningState/succeeded"},{"code":"PowerState/running"}]},
                               "storageProfile":{"osDisk":{"osType":"Linux"},"imageReference":dict(p["image"],exactVersion="15.5.20261201")},
                               "osProfile":{"computerName":names[h["role"]]},
                               "networkProfile":{"networkInterfaces":[{"id":nic}]}},
@@ -38,12 +40,12 @@ def rejects(function):
     raise AssertionError("Unexpected acceptance")
 
 
-def start(host, directory, image):
-    volumes = {"pilot":ROOT,"bundle":directory/"bundle","sapmedia":directory/"media"}
+def start(host, directory, image, bundle_name="bundle", trial="guest_trial.py"):
+    volumes = {"pilot":ROOT,"bundle":directory/bundle_name,"sapmedia":directory/"media"}
     cmd = ["docker","run","--rm","--network","none","--hostname",host]
     for dest,path in volumes.items():
         cmd += ["--mount",f"type=bind,source={path.resolve()},target=/{dest},readonly"]
-    subprocess.run([*cmd,image,"python","/pilot/tests/guest_trial.py"],check=True,timeout=260)
+    subprocess.run([*cmd,image,"python","/pilot/tests/"+trial],check=True,timeout=260)
 
 
 if __name__ == "__main__":
@@ -61,6 +63,14 @@ if __name__ == "__main__":
             p["media"][filename] = sha256(file.read_bytes()).hexdigest()
         config = profile(p)
         exports = fixtures(p)
+        lookup = {item["vm"]["id"]:("vm","get-instance-view",item["vm"]) for item in exports}
+        lookup.update({item["nic"]["id"]:("network","nic","show",item["nic"]) for item in exports})
+        def az_get(*args):
+            entry = lookup[args[-1]]
+            assert args[:-1] == (*entry[:-1],"--ids")
+            return entry[-1]
+        with patch("inventory.run_az",side_effect=az_get):
+            assert discover(config) == exports
         inv = inventory(config,list(reversed(exports)))
         bad = deepcopy(exports)
         bad[0]["vm"]["storageProfile"]["imageReference"]["publisher"] = "other"
@@ -69,6 +79,11 @@ if __name__ == "__main__":
         bad[0]["nic"]["virtualMachine"]["id"] = bad[1]["vm"]["id"]
         rejects(lambda: inventory(config,bad))
         rejects(lambda: inventory(config, exports[1:]))
+        for statuses in ([], [{"code":"PowerState/deallocated"}], [{"code":"PowerState/stopped"}],
+                         [{"code":"PowerState/running"},{"code":"PowerState/deallocating"}]):
+            bad = deepcopy(exports)
+            bad[0]["vm"]["instanceView"]["statuses"] = statuses
+            rejects(lambda: inventory(config,bad))
         bad = deepcopy(config)
         bad["media"]["../escape"] = "a"*64
         rejects(lambda: profile(bad))
@@ -77,7 +92,9 @@ if __name__ == "__main__":
         rejects(lambda: profile(ha))
         ha["hosts"].extend([dict(vm="vm-hana-qas-1-dev",role="hana-secondary",instance="10"),
                             dict(vm="vm-ascs-qas-1-dev",role="ers",instance="20")])
-        assert len(inventory(profile(ha),fixtures(ha))["hosts"]) == 5
+        ha_inventory = inventory(profile(ha),fixtures(ha))
+        assert len(ha_inventory["hosts"]) == 5
+        bundle(ha_inventory,args.repositories,directory/"ha-bundle")
         bundle(inv,args.repositories,directory/"bundle")
         digest = bundle_digest(directory/"bundle")
         assert len(digest) == 64 and (directory/"bundle"/"states"/"_states"/"hanamod.py").is_file()
@@ -90,4 +107,6 @@ if __name__ == "__main__":
         assert not (directory/"invalid").exists()
         with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(lambda h:start(h,directory,args.image), inv["hosts"]))
-    print("Three-tier Salt convergence, native NetWeaver directories, HA selection and negative cases passed.")
+            hana_pair = [h for h,n in ha_inventory["hosts"].items() if n["role"] in ("hana","hana-secondary")]
+            list(pool.map(lambda h:start(h,directory,args.image,"ha-bundle","ha_trial.py"), hana_pair))
+    print("Three-tier Salt convergence, native NetWeaver directories, both HANA replication roles and Azure power checks passed.")

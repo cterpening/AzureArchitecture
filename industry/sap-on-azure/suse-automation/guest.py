@@ -102,6 +102,44 @@ def verify_vendor_media(section, inv, mount):
             raise ValueError("Vendor media directory or archive has unapproved contents.")
 
 
+def matches_instance(value, instance):
+    return type(value) in (int, str) and re.fullmatch("[0-9]{1,2}",str(value)) is not None and str(value).zfill(2) == instance
+
+
+def validate_hana_replication(inv, nodes):
+    if not inv["ha"]:
+        if any("primary" in node or "secondary" in node for node in nodes):
+            raise ValueError("A single-node HANA inventory cannot activate system replication.")
+        return
+    expected = {name: guest for name, guest in inv["hosts"].items() if VENDOR[guest["role"]] == "hana"}
+    pair = {node["host"]: node for node in nodes}
+    if len(pair) != len(nodes) or pair.keys() != expected.keys():
+        raise ValueError("Bind exactly one HANA pillar entry to each selected replication guest.")
+    sites = {}
+    for hostname, guest in expected.items():
+        node = pair[hostname]
+        role = "primary" if guest["role"] == "hana" else "secondary"
+        other = "secondary" if role == "primary" else "primary"
+        settings = node.get(role)
+        if not isinstance(settings,dict) or other in node or not matches_instance(node.get("instance"),guest["instance"]):
+            raise ValueError("HANA replication role and instance must match the selected Azure guest.")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", str(settings.get("name") or "")):
+            raise ValueError("Provide the HANA replication site name.")
+        if node.get("install_checkbox") is False or node.get("add_exporter") is False:
+            raise ValueError("The selected HANA install and exporter must be enabled.")
+        selector = node.get("system_replication",{}).get("system_replication_options",role.title())
+        if selector != role.title():
+            raise ValueError("The SUSE replication selector disagrees with the selected role.")
+        sites[role] = (hostname, settings)
+    primary_host, primary = sites["primary"]
+    _, secondary = sites["secondary"]
+    if (primary["name"].casefold() == secondary["name"].casefold() or secondary.get("remote_host") != primary_host
+            or not matches_instance(secondary.get("remote_instance"),expected[primary_host]["instance"])
+            or secondary.get("replication_mode") not in ("sync","syncmem","async")
+            or secondary.get("operation_mode") not in ("logreplay","logreplay_readaccess","delta_datashipping")):
+        raise ValueError("Bind the secondary site and replication modes to the selected primary host and instance.")
+
+
 def licensed_pillar(path, inv, host, mount):
     if path.is_symlink() or path.stat().st_uid != 0 or path.stat().st_mode & 0o077:
         raise ValueError("Use a root-owned, owner-only vendor pillar supplied by your protected configuration.")
@@ -119,7 +157,11 @@ def licensed_pillar(path, inv, host, mount):
     for n in native["nodes"]:
         if str(n["sid"]).upper() != inv["sid"]:
             raise ValueError("Unexpected SAP SID in vendor pillar.")
-    chosen = [n for n in native["nodes"] if n["host"] == host and str(n["instance"]).zfill(2) == node["instance"]]
+    if formula == "hana":
+        validate_hana_replication(inv,native["nodes"])
+    chosen = [n for n in native["nodes"] if n["host"] == host and matches_instance(n.get("instance"),node["instance"])]
+    if formula == "hana" and inv["ha"] and not any(n.get("password") for n in chosen):
+        raise ValueError("The selected HANA replication guest needs its protected runtime credentials.")
     if formula == "hana" and not any(n.get("exporter") for n in chosen):
         raise ValueError("Provide a release-approved exporter configuration for the selected instance.")
     if formula == "hana" and not any(n.get("install") for n in chosen):
@@ -131,6 +173,35 @@ def licensed_pillar(path, inv, host, mount):
         raise ValueError("Use the dedicated disposable SWPM work directory.")
     verify_vendor_media(native, inv, mount)
     return {**contents,"sap_pilot":base_pillar(inv,host)["sap_pilot"]}
+
+
+def rendered_replication(args, inv, host, native):
+    primary = inv["hosts"][host]["role"] == "hana"
+    role = "primary" if primary else "secondary"
+    operation = "sr_primary_enabled" if primary else "sr_secondary_registered"
+    node, = [item for item in native["nodes"] if item["host"] == host]
+    state = "hana.enable_" + role
+    result = subprocess.run([*args,"state.show_sls",state], capture_output=True, timeout=90)
+    if result.returncode:
+        raise ValueError("The SUSE HANA replication formula failed to render for the selected host.")
+    states = json.loads(result.stdout)["local"]
+    site = node[role]["name"]
+    entries = states.get(site, {}).get("hana", []) if isinstance(states,dict) else []
+    values = {key: value for entry in entries if isinstance(entry,dict) for key,value in entry.items()}
+    if (operation not in entries or str(values.get("sid","")).upper() != inv["sid"] or
+            not matches_instance(values.get("inst"),inv["hosts"][host]["instance"]) or not values.get("password")):
+        raise ValueError("The vendor formula did not render the selected HANA replication operation.")
+    if not primary:
+        if not values.get("primary_pass"):
+            raise ValueError("The secondary registration is missing its protected primary credential.")
+        settings = node[role]
+        for key in ("remote_host","remote_instance","operation_mode","replication_mode"):
+            actual, expected = values.get(key), settings[key]
+            if key == "remote_instance":
+                actual, expected = str(actual).zfill(2), str(expected).zfill(2)
+            if actual != expected:
+                raise ValueError("The rendered secondary registration does not match its selected primary.")
+    return {"host":host,"formula":state,"operation":"hana."+operation,"site":site}
 
 
 @contextmanager
@@ -163,7 +234,9 @@ def run(bundle, media, operation, secret=None, fixture=False, expected_digest=No
     verified_media(inv, media, fixture)
     formula = VENDOR[node["role"]]
     pillar = base_pillar(inv, host)
-    if operation in ("install","cluster"):
+    if operation == "review-replication" and (formula != "hana" or not inv["ha"]):
+        raise ValueError("Select an HA HANA guest for a native replication review.")
+    if operation in ("install","cluster","review-replication"):
         if secret is None:
             raise ValueError("Provide the protected product-specific vendor pillar.")
         pillar = licensed_pillar(secret,inv,host,media)
@@ -181,8 +254,13 @@ def run(bundle, media, operation, secret=None, fixture=False, expected_digest=No
             raise ValueError("Select the matching HA pair for initialization and retain all peer nodes.")
     command, state = {"prepare":("state.apply","sap_pilot"),"review":("state.show_sls",formula+".saptune"),
                       "layout":("state.apply","netweaver.setup.mount"),
+                      "review-replication":("state.show_sls",formula),
                       "install":("state.apply",formula),"cluster":("state.apply","cluster")}[operation]
     with salt_config(bundle,host,pillar) as args:
+        if inv["ha"] and formula == "hana" and operation in ("install","cluster","review-replication"):
+            receipt = rendered_replication(args, inv, host, pillar[formula])
+            if operation == "review-replication":
+                return receipt
         if operation in ("install","cluster"):
             sync = subprocess.run([*args,"saltutil.sync_all"],capture_output=True)
             if sync.returncode:
@@ -206,7 +284,7 @@ def run(bundle, media, operation, secret=None, fixture=False, expected_digest=No
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("operation",choices=["prepare","review","layout","install","cluster"])
+    p.add_argument("operation",choices=["prepare","review","review-replication","layout","install","cluster"])
     p.add_argument("bundle",type=Path)
     p.add_argument("media",type=Path)
     p.add_argument("--vendor-pillar",type=Path)
