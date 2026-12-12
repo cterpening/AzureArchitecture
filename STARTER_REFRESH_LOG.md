@@ -410,3 +410,9 @@ All 298 native Terraform configurations validated, and 297 suites passed 802 cas
 The isolated App Service catalog survived a cache node failure. A JMS batch redelivered an interrupted payment without duplicating its database receipt. FRRouting and WireGuard exercised two distinct routing failures across the NVA and SD-WAN scenarios. COBOL and Java pricing results reconciled through TDS, and an object-detection and OCR workflow indexed the matching text. The SharePoint connector, hosted models and the Azure routing and service deployments require their target environments. [Scenario verification](catalog/architecture-scenario-reviews.json)
 
 Coverage reached 142 of 206 scenarios. All 299 native roots validated and 298 suites passed 809 cases. The candidate providers validated 295 roots and passed 293 suites with 797 cases. The complete AVM matrix passed 219 Terraform and 224 Bicep jobs. The CAF scan passed 513 entries, and the inventory, AVM parser and site export checks passed.
+
+## 2026-12-11 — Private ingress, immutable recovery and policy promotion
+
+Db2 changes reached a SQL target in bounded windows. An Envoy gateway reached a private cluster, and the Helm release pipeline rolled back unhealthy releases. Independent object-locked stores recovered four PostgreSQL records while the source and primary backup were offline. Microsoft365DSC compiled staged Teams policies, and a Chromium client completed the API Management authorization flow. Tenant deployment, hosted reconciliation and licensed service checks remain with the matching implementation records. [Scenario verification](catalog/architecture-scenario-reviews.json)
+
+Coverage reached 148 of 206 scenarios. All 301 native roots validated and 300 suites passed 821 cases. The candidate providers validated 297 roots and passed 295 suites with 809 cases. All ten affected AVM jobs, 515 CAF entries, the inventory fixtures and site export passed.
