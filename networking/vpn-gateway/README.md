@@ -33,6 +33,10 @@ az network local-gateway create --name lgw-onprem \
   --local-address-prefixes 192.168.0.0/24
 ```
 
+## Extend an existing AD domain
+
+The [two-replica domain-services pilot](domain-replicas/README.md) uses the private connection for replication and verifies that a client can authenticate through the surviving replica during an outage.
+
 ## References
 
 - [Azure VPN Gateway overview](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways)
