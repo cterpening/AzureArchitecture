@@ -131,3 +131,7 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py storage/azure-netapp-files/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/net-app/net-app-account 0.12.5](https://github.com/Azure/bicep-registry-modules/tree/avm/res/net-app/net-app-account/0.12.5/avm/res/net-app/net-app-account).
+
+## SAS Grid
+
+The [SAS Grid profile](sas-grid/README.md) pairs a restricted shared NFS SASDATA volume with worker-local SASWORK and a licensed sort and aggregation pilot.
