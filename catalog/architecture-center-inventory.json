@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 178,
+      "catalog_mapped": 179,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 28
+      "planned": 27
     },
     "catalog_status": {
       "custom": 152,
@@ -3673,14 +3673,24 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located.",
-        "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend.",
+        "outcome": "related_only",
+        "candidate_paths": [
+          "compute/azure-virtual-desktop"
+        ],
+        "assessment": "A gallery image version and GPU sizing are pinned for ArcGIS Pro on Azure Virtual Desktop. Desktop access is scoped to an Entra group. An edit witness reconciles a pilot feature against the correct federated service after an independent refresh.",
+        "next_step": "Use a licensed ArcGIS Pro user on a brokered Windows desktop, confirm GPU rendering, save the edit to the federated geodatabase and verify a fresh independent read.",
         "upstream_example": {
           "url": "https://github.com/Azure/missionlz/blob/31545b31b8ba08c6acc35e2114f68864917c5e38/src/add-ons/arcgis-pro/modules/azure-virtual-desktop.bicep",
           "scope": "Azure Virtual Desktop module in the ArcGIS Pro add-on.",
           "reviewed_on": "2026-12-09"
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "914853cda332c4cfc4b262ff62beb4fa9450570c",
+          "terraform_test": "compute/azure-virtual-desktop/terraform/tests/monitoring-contract.tftest.hcl",
+          "bicep_test": "compute/azure-virtual-desktop/arcgis/tests/test_infrastructure.py",
+          "local_checks": "Four plans in each Terraform variant, six focused Bicep profiles and default/custom AVM parity covered the desktop topology. Four persistent SQLite-backed edit tests covered the expected change, wrong service, stale data and altered geometry.",
+          "sandbox_deployment": "not_verified"
         }
       },
       "implementation": "planned",
@@ -5036,10 +5046,20 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No mainframe replication path using the article's RDRS integration was located.",
-        "next_step": "Define an RDRS source and Azure target for a test table. Check initial copy, ordered changes and restart from the saved replication position."
+        "outcome": "related_only",
+        "candidate_paths": [
+          "database/sql-database-security-module"
+        ],
+        "assessment": "Db2 source DDL, an ordered workload and a target-side SQL audit capture transaction boundaries. The witness compares committed source units and Rocket restart positions against an independent target snapshot.",
+        "next_step": "In the licensed Rocket Control Board configure the source capture and target apply pair. Run an initial copy, interrupt and resume at the vendor position, then compare the target commit sequence and control totals.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "e489fee292d54db7fa500c07b993b0f8859c1ef7",
+          "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+          "bicep_test": "database/sql-database-security-module/bicep/tests/validate.py",
+          "local_checks": "A real SQL Server observed four committed units and no audit entry for the rollback. The comparison rejected a split unit and the wrong restart position. The licensed source and Rocket processes remain to be exercised.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -7600,21 +7620,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "industry-sap-on-azure"
+      ],
       "id": "aac-dd5f8e89-63df-c186-7477-29d9fcc64904",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-whole-landscape",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "industry/sap-on-azure"
         ],
-        "assessment": "The starter does not deploy the article's complete SAP landscape and shared services.",
-        "next_step": "Model development, test, production and shared services. Check isolation and which dependencies remain reachable during a production recovery exercise."
+        "assessment": "A three-subscription topology places sandbox, non-production, production and shared services across six scoped sites. Direct replication paths connect peer regions. Azure NetApp Files supplies a SAP share with regional replication. SAP installation, Azure replication state and measured business recovery require entitled systems.",
+        "verified_implementation": {
+          "catalog_id": "industry-sap-on-azure",
+          "terraform": [
+            "industry/sap-on-azure/landscape/terraform/main.tf"
+          ],
+          "bicep": [
+            "industry/sap-on-azure/bicep/main.bicep",
+            "industry/sap-on-azure/landscape/bicep/main.bicep",
+            "industry/sap-on-azure/landscape/bicep/sapmnt.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b5ade34f2f1635dc4dd15d0fc993f54c2ddbcd85",
+          "terraform_test": "industry/sap-on-azure/landscape/terraform/tests/landscape.tftest.hcl",
+          "bicep_test": "industry/sap-on-azure/landscape/tests/check_landscape.py",
+          "local_checks": "Six fabric Terraform plans and six site and six fabric Bicep snapshots verified 12 regional and two replication peerings. Real NFSv4 servers and private networks exercised source write/read, sandbox access denial and byte-exact recovery after source shutdown. The local transfer reproduced data movement with a controlled copy.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
