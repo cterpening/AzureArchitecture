@@ -1,0 +1,13 @@
+{
+  "FACTORY_CLIENT_ID": "00000000-0000-0000-0000-000000000001",
+  "AUDIENCE": "00000000-0000-0000-0000-000000000002",
+  "SEARCH_NAME": "pilot-search",
+  "SEARCH_INDEX": "agents",
+  "OPENAI_NAME": "pilot-models",
+  "SELECTOR": "selector",
+  "EMBEDDING": "embedding",
+  "DIMENSIONS": 256,
+  "COSMOS_NAME": "pilot-history",
+  "DATABASE": "pilot-pool",
+  "IMAGE": "pilotregistry.azurecr.io/factory@sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}
