@@ -1,0 +1,20 @@
+{
+  "if": {
+    "field": "type",
+    "equals": "Microsoft.HybridCompute/machines"
+  },
+  "then": {
+    "effect": "auditIfNotExists",
+    "details": {
+      "type": "Microsoft.HybridCompute/machines/extensions",
+      "name": "[concat(field('name'), '/WindowsAgent.SqlServer')]",
+      "existenceCondition": {
+        "allOf": [
+          { "field": "Microsoft.HybridCompute/machines/extensions/publisher", "equals": "Microsoft.AzureData" },
+          { "field": "Microsoft.HybridCompute/machines/extensions/type", "equals": "WindowsAgent.SqlServer" },
+          { "field": "Microsoft.HybridCompute/machines/extensions/provisioningState", "equals": "Succeeded" }
+        ]
+      }
+    }
+  }
+}
