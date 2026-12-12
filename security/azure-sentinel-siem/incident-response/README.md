@@ -23,7 +23,7 @@ The first run records `AwaitingApproval`. From the case in the assigned workspac
 }
 ```
 
-Rerun the playbook from the same incident after recording approval. Observe the Automation job and the blobs under `receipts/<incident-guid>/`. The first valid decision is locked. A denied decision stays denied. A failed block write records `ActionDenied` when receipt storage remains writable. A subsequent job can retry while the approval is valid. A successful job creates one `blocks/<subject-id>/<incident-guid>.json` marker and records `Applied`. Each case owns its own marker. An authorized operator can remove that case's marker after recovery. Rerunning a completed case preserves that release.
+Rerun the playbook from the same incident after recording approval. Check WorkflowRuntime in the Sentinel workspace, the Automation job and the blobs under `receipts/<incident-guid>/`. The first valid decision is locked. A denied decision stays denied. A failed block write records `ActionDenied` when receipt storage remains writable. A subsequent job can retry while the approval is valid. A successful job creates one `blocks/<subject-id>/<incident-guid>.json` marker and records `Applied`. Each case owns its own marker. An authorized operator can remove that case's marker after recovery. Rerunning a completed case preserves that release.
 
 ## Verification
 

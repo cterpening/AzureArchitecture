@@ -150,3 +150,10 @@ resource "azapi_resource" "automation_rule" {
 }
 output "rule_id" { value = azapi_resource.automation_rule.id }
 output "playbook_name" { value = azapi_resource.playbook.name }
+
+resource "azurerm_monitor_diagnostic_setting" "workflow" {
+  name                       = "${var.prefix}-workflow"
+  target_resource_id         = azapi_resource.playbook.id
+  log_analytics_workspace_id = local.workspace
+  enabled_log { category = "WorkflowRuntime" }
+}

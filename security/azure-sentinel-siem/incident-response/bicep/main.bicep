@@ -200,3 +200,12 @@ resource automationRule 'Microsoft.SecurityInsights/automationRules@2024-03-01' 
 }
 output ruleId string = automationRule.id
 output playbookName string = playbook.name
+
+resource workflowDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  scope: playbook
+  name: '${prefix}-workflow'
+  properties: {
+    workspaceId: workspace.id
+    logs: [{ category: 'WorkflowRuntime', enabled: true }]
+  }
+}
