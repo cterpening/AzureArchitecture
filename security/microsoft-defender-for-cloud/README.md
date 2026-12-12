@@ -30,3 +30,7 @@ terraform -chdir=terraform plan
 **Bicep.** The original Bicep entry point does not deploy Microsoft.Security/securityContacts, Microsoft.Security/pricings.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Security/securityContacts, Microsoft.Security/pricings.
+
+## Defender XDR and Sentinel integration
+
+Connect approved signal sources and compare an incident with its original product alerts and the Sentinel workspace record. [Workspace setup and collector](xdr/README.md)

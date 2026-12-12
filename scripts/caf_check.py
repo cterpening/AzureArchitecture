@@ -168,11 +168,51 @@ def starter_roots(root):
     return roots
 
 
+# These companions only configure existing resources. Their workspace/group extensions
+# do not expose resource tags or diagnostic categories and run without a managed identity.
+EXTENSION_COMPANIONS = {
+    Path("security/defender-for-cloud/workload-benchmark/terraform"): (
+        {"azapi_resource"}, {"microsoft.authorization/policyassignments"}),
+    Path("security/microsoft-defender-for-cloud/xdr/terraform"): (
+        {"azapi_resource", "azurerm_role_assignment"},
+        {"microsoft.securityinsights/dataconnectors", "microsoft.operationalinsights/workspaces/savedsearches"}),
+}
+EXTENSION_TOKENS = re.compile(
+    r'(?P<type>\btype\s*=\s*"(?P<arm>Microsoft\.[^"@]+)@\d{4}-\d{2}-\d{2}(?:-preview)?")'
+    r'|"(?:\\.|[^"\\])*"|[{}]', re.I)
+
+
+def reviewed_extensions(directory, expected):
+    if any(directory.glob("*.tf.json")):
+        return False
+    inputs = "\n".join(p.read_text(encoding="utf-8-sig") for p in sorted(directory.glob("*.tf")))
+    content = SOURCE_TOKENS.sub(lambda m: m[0] if m[0].startswith('"') else "\n", inputs)
+    if MODULE_START.search(content) or IDENTITY.search(content) or set(RESOURCE.findall(content)) != expected[0]:
+        return False
+    kinds = set()
+    for block in AZAPI.finditer(content):
+        depth, kind = 1, None
+        for token in EXTENSION_TOKENS.finditer(content, block.end()):
+            if token[0] == "{":
+                depth += 1
+            elif token[0] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif depth == 1 and token["arm"]:
+                kind = token["arm"].lower()
+        if depth or kind not in expected[1]:
+            return False
+        kinds.add(kind)
+    return kinds == expected[1]
+
+
 def caf_roots(root):
     exclusions = {path: BINDING_BLOCK for path in RADIUS_BINDINGS}
     exclusions[DIRECTORY_PILOT] = DIRECTORY_BLOCK
     return {path for path in starter_roots(root)
-            if path not in exclusions or not only_reviewed_blocks(root / path, exclusions[path])}
+            if (path not in exclusions or not only_reviewed_blocks(root / path, exclusions[path]))
+            and (path not in EXTENSION_COMPANIONS or not reviewed_extensions(root / path, EXTENSION_COMPANIONS[path]))}
 
 
 def has_azapi_diagnostics(content):

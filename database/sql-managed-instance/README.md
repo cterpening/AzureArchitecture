@@ -14,6 +14,8 @@ Deploys **Azure SQL Managed Instance** — a fully managed PaaS SQL Server with 
 
 ## Resources Deployed
 
+For two-region SQL MI with hardware-protected customer-managed TDE, see the [Managed HSM rotation and recovery companion](hsm-tde/README.md). It provisions the regional identities, private endpoints, protected managed instances and failover group, and includes a repeatable restore exercise.
+
 - SQL Managed Instance (GP_Gen5, 4 vCores, 32 GB by default)
 - Dedicated VNet + subnet with SQL MI delegation
 - NSG + Route Table (required for SQL MI)

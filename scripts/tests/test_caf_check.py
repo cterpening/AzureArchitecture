@@ -61,6 +61,18 @@ class CafTests(unittest.TestCase):
     def test_empty_scan_fails(self):
         self.assertFalse(caf.scan(self.root, self.root / "scan.md", True))
 
+    def test_reviewed_extensions_restore_checks_when_a_workload_is_added(self):
+        for root in caf.EXTENSION_COMPANIONS:
+            self.put(root / "main.tf", (caf.ROOT / root / "main.tf").read_text(encoding="utf-8"))
+            self.assertNotIn(root, caf.caf_roots(self.root))
+            for addition in ('resource "azurerm_virtual_machine" "app" {}', 'module "unexpected" {}',
+                             'resource "azapi_resource" "app" { type = "Microsoft.Compute/virtualMachines@2024-03-01" }',
+                             'resource "azapi_resource" "app" { type = var.kind }'):
+                with self.subTest(root=root, addition=addition):
+                    self.put(root / "more.tf", addition)
+                    self.assertIn(root, caf.caf_roots(self.root))
+            (self.root / root / "more.tf").unlink()
+
     def test_radius_recipes_only_skip_caf_when_they_are_pure_bindings(self):
         for name in caf.RADIUS_BINDINGS:
             source = (caf.ROOT / name / "main.tf").read_text(encoding="utf-8")

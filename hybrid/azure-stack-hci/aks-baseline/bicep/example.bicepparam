@@ -1,0 +1,10 @@
+using './main.bicep'
+var source=loadJsonContent('../example.tfvars.json')
+param name=source.name
+param location=source.location
+param site={customLocationId:source.site.custom_location_id,logicalNetworkId:source.site.logical_network_id,subnet:source.site.subnet}
+param kubernetesVersion=source.kubernetes_version
+param adminGroupObjectId=source.admin_group_object_id
+param runtimePrincipalId=source.runtime_principal_id
+param sshPublicKey=source.ssh_public_key
+param gitSource=source.git_source

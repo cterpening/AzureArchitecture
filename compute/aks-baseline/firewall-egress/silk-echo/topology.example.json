@@ -1,0 +1,9 @@
+{
+  "sourceHost": "sql-ops",
+  "cloneHost": "sql-inference",
+  "sourceSqlServer": "SQL-OPS",
+  "cloneSqlServer": "SQL-INFERENCE",
+  "sourceDbId": "5",
+  "sourceDb": "Inventory",
+  "cloneDb": "pilot_inventory_v1"
+}

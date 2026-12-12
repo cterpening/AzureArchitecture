@@ -1,5 +1,7 @@
 # Azure Stack HCI
 
+The [AKS baseline on Azure Local](aks-baseline/) provisions an Arc-managed Kubernetes cluster through an existing custom location and logical network.
+
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
 
 The [AKS workload cluster and GitOps release](aks-local/README.md) adds an Arc-managed Kubernetes cluster on a prepared Azure Local site and a stateful application that Flux deploys from Git.
@@ -54,8 +56,7 @@ terraform apply -var="project_name=myhci" -var="environment=prod"
 
 ## Known Gaps
 
-- HCI deployment (new 23H2+ API) not configured — requires additional `Microsoft.AzureStackHCI/deploymentSettings`
-- AKS on HCI not configured — add `Microsoft.HybridContainerService` resources
+- Validate the physical installation after generating settings for a three- or four-node site. [Switchless storage companion](switchless/README.md)
 - Azure Virtual Desktop on HCI not configured
 
 ## AVM compatibility

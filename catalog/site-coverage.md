@@ -4,7 +4,7 @@ The companion website uses the reviewed article-to-starter relationships in the 
 
 Articles use their stable inventory IDs on the website. An existing public ID such as `hub-spoke` can be retained through an alias. [Public ID aliases](site-mappings.json)
 
-The December 9 Microsoft index snapshot covers 505 English Architecture Center pages. After the December 11 implementation review, 167 of its 206 architecture scenarios map to a starter in both infrastructure formats. Seven guidance articles also map to starters. Together these 174 articles link to 104 distinct starter folders. Of the remaining 39 architecture scenarios, 22 have related code with a documented gap and 17 have no matching starter. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
+The December 9 Microsoft index snapshot covers 505 English Architecture Center pages. After the December 11 implementation review, 174 of its 206 architecture scenarios map to a starter in both infrastructure formats. Seven guidance articles also map to starters. Together these 181 articles link to 108 distinct starter folders. Of the remaining 32 architecture scenarios, 16 have related code with a documented gap and 16 have no matching starter. [Coverage report](architecture-center-coverage.md) · [Active backlog](../BACKLOG.md)
 
 The AVM assessment covers all 279 starter folders. The exporter reads verification for the reviewed article mappings in this repository. The Hub-spoke export includes all four implementations. [Catalog-wide AVM assessment](avm-assessment.md)
 

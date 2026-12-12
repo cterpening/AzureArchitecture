@@ -87,3 +87,11 @@ module edgeCluster './aks-local.bicep' = if (aksLocal != null) {
   name: 'azure-local-workload-cluster'
   params: { settings: aksLocal!, location: location, tags: commonTags }
 }
+
+import { SwitchlessSettings } from './switchless.bicep'
+@description('Optional validated three- or four-node dual-link switchless deployment settings.')
+param switchless SwitchlessSettings?
+module physicalNetwork './switchless.bicep' = if (switchless != null) {
+  name: 'azure-local-switchless'
+  params: { clusterName: hciCluster.name, settings: switchless! }
+}

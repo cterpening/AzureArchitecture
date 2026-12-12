@@ -4,6 +4,8 @@ Deploy one of the two native implementations to create a private AKS cluster in 
 
 The [GPU inference workload](gpu-inference/README.md) adds an optional NVIDIA T4 user pool and a CUDA model service. Its node-driver egress rule is enabled with the pool.
 
+The [Silk Echo inference pilot](silk-echo/README.md) adds a zonal pool and separate SQL paths for the protected source and the inference clone. It verifies clone lineage, scores inventory with ONNX and measures SQL load on both hosts.
+
 | Component | Traffic path |
 | --- | --- |
 | Private API | AKS manages the private endpoint and private DNS zone. The spoke uses Azure-provided DNS. An operator needs a private route and DNS resolution for the cluster FQDN. |

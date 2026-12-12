@@ -69,3 +69,7 @@ az deployment group create \
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.SecurityInsights/onboardingStates.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates.
+
+## Approved incident response
+
+An incident-triggered Logic App and Automation runbook restrict access to one pilot application after independent approval. The receipt records the decision, denied writes and completed recovery. [Deploy and exercise the response](incident-response/README.md)

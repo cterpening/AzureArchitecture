@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 167,
+      "catalog_mapped": 174,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 39
+      "planned": 32
     },
     "catalog_status": {
       "custom": 152,
@@ -93,19 +93,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "compute-aks-baseline"
+      ],
       "id": "aac-017ca009-3444-6aa3-b813-f93750771a92",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No starter serves inference reads from a Silk Echo clone of live production data on Azure IaaS.",
-        "next_step": "Prototype inference reads from a Silk Echo clone. With a licensed Silk environment, compare clone freshness, inference latency and source-database load."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "compute/aks-baseline"
+        ],
+        "assessment": "Adds an isolated AKS inference pool and a read-only SQL clone workflow with a Silk API adapter. Licensed Silk thin cloning, physical I/O offload, OneLake, Azure networking and production throughput require the selected environment.",
+        "verified_implementation": {
+          "catalog_id": "compute-aks-baseline",
+          "terraform": [
+            "compute/aks-baseline/firewall-egress/terraform/main.tf"
+          ],
+          "bicep": [
+            "compute/aks-baseline/firewall-egress/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "08299f6937de528ab65ea733b247594b2b2ef378",
+          "terraform_test": "compute/aks-baseline/firewall-egress/terraform/tests/egress.tftest.hcl",
+          "bicep_test": "compute/aks-baseline/firewall-egress/tests/check_egress.py",
+          "local_checks": "Six native Terraform plans, Bicep profiles, and SQL TLS DNS/IP verification passed. Two real SQL Server engines supplied the local source and restored clone. An ONNX predictor on Kubernetes served a ClusterIP request with verified TLS. The host benchmark measured eight tagged queries and 16 logical reads on the clone and zero on the source after its watermark advanced.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
@@ -4292,21 +4313,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "hybrid-azure-stack-hci"
+      ],
       "id": "aac-e5f08254-cb46-df35-5f19-9566845d183e",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-baseline",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "hybrid/azure-stack-hci",
           "compute/aks-baseline"
         ],
-        "assessment": "The managed Azure AKS baseline differs from the hybrid AKS deployment and on-premises Azure Local platform.",
-        "next_step": "Define the baseline workload cluster on Azure Local with its identity, network and storage inputs. On supported hardware verify an isolated app can start, persist data and recover."
+        "assessment": "Deploys the Azure Local AKS control plane, network, role and extension configuration for a pinned GitOps workload. Registered physical hosts, site networking, CSI storage and live Entra, Azure Policy and telemetry integration need the target site.",
+        "verified_implementation": {
+          "catalog_id": "hybrid-azure-stack-hci",
+          "terraform": [
+            "hybrid/azure-stack-hci/aks-baseline/terraform/main.tf"
+          ],
+          "bicep": [
+            "hybrid/azure-stack-hci/aks-baseline/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c0dd288a7de047544071e23eda1e0417b4152e3e",
+          "terraform_test": "hybrid/azure-stack-hci/aks-baseline/terraform/tests/baseline.tftest.hcl",
+          "bicep_test": "hybrid/azure-stack-hci/aks-baseline/tests/check_deployment.py",
+          "local_checks": "Five native Terraform plans and Bicep profiles checked site settings and three- or five-member control planes. A real three-node Kubernetes cluster used Calico, MetalLB and Flux to reconcile a pinned release, enforce private-store isolation and restricted admission, restore replicas after drift and recover persistent data after eviction.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
@@ -7995,21 +8036,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "hybrid-azure-stack-hci"
+      ],
       "id": "aac-b4b964fc-b56a-f8a6-f619-ffc955204c55",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-switchless",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/azure-stack-hci"
         ],
-        "assessment": "The foundation does not configure three or four physical nodes, direct storage links and redundant top-of-rack switches.",
-        "next_step": "Document and validate the physical node-to-node storage links and redundant uplinks. Compare the intended port map with a supported hardware inventory and link-failure test."
+        "assessment": "Compiles per-port three- and four-node switchless site schedules and installs Azure Local deployment settings, Network ATC intents and static addresses. OEM certification, physical RDMA, Storage Spaces Direct and independent switch failures need the target hardware.",
+        "verified_implementation": {
+          "catalog_id": "hybrid-azure-stack-hci",
+          "terraform": [
+            "hybrid/azure-stack-hci/terraform/switchless.tf"
+          ],
+          "bicep": [
+            "hybrid/azure-stack-hci/bicep/switchless.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "bbdc46e9ab700cc896e84c1cda31eac4b9bceaae",
+          "terraform_test": "hybrid/azure-stack-hci/terraform/tests/switchless.tftest.hcl",
+          "bicep_test": "hybrid/azure-stack-hci/switchless/tests/test_bicep.py",
+          "local_checks": "Nine native Terraform plans and four Bicep profiles checked both site sizes and invalid inventory. A Linux packet drill exercised six or twelve direct links, removed a storage link and an uplink network, recovered the original payload hash and restored both paths.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-workload-virtual-desktop",
@@ -10997,21 +11057,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-policy-defender-cloud"
+      ],
       "id": "aac-9f109dd4-32f9-ca47-f475-6c9d762503c8",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/azure-security-build-first-layer-defense",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/defender-for-cloud"
         ],
-        "assessment": "The Defender starter provides platform configuration. The article's benchmark-driven first-layer protection across the IT estate requires additional controls.",
-        "next_step": "Map a representative workload to the benchmark controls and implement one measurable policy per relevant control family. Exercise the compliance evidence on fixtures."
+        "assessment": "Assigns seven benchmark controls to a resource group containing a supported Linux VM and storage account. Two storage policies can deny incompatible network and identity settings after a pilot. Live Azure Policy evaluation, guest telemetry and recovery require the target workload.",
+        "verified_implementation": {
+          "catalog_id": "azure-policy-defender-cloud",
+          "terraform": [
+            "security/defender-for-cloud/workload-benchmark/terraform/main.tf"
+          ],
+          "bicep": [
+            "security/defender-for-cloud/workload-benchmark/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "f752ee14b1fc558a5cebe6973ac579227c684645",
+          "terraform_test": "security/defender-for-cloud/workload-benchmark/terraform/tests/controls.tftest.hcl",
+          "bicep_test": "security/defender-for-cloud/workload-benchmark/tests/verify_deployment.py",
+          "local_checks": "Three native Terraform mock plans and two Bicep profiles verified observation mode, the two opt-in storage denials and assignment versions. Five evidence tests reconciled eight expected resource-control pairs, including stale, missing, exempt and conflicting results, a patch rollout and a successful rescan.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/compute-get-started",
@@ -11300,21 +11379,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "microsoft-defender-for-cloud"
+      ],
       "id": "aac-62175cce-cea0-9002-1315-85554cacd44a",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/microsoft-defender-for-cloud"
         ],
-        "assessment": "The Azure posture-management starter does not deploy the Defender XDR integration across Microsoft 365 and Azure.",
-        "next_step": "Map the required Azure and Microsoft 365 data sources, permissions and connector configuration. Compare a permitted sample alert with its normalized incident."
+        "assessment": "Installs a workspace membership query and scoped analyst access. Supports the Defender portal's managed XDR connection or a manual Azure portal connector, plus optional Defender for Cloud alerts from a nominated subscription. Production signal ingestion requires licensed products and tenant permissions.",
+        "verified_implementation": {
+          "catalog_id": "microsoft-defender-for-cloud",
+          "terraform": [
+            "security/microsoft-defender-for-cloud/xdr/terraform/main.tf"
+          ],
+          "bicep": [
+            "security/microsoft-defender-for-cloud/xdr/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "58055fdb4c7190299e05e5b4947789d2493db417",
+          "terraform_test": "security/microsoft-defender-for-cloud/xdr/terraform/tests/integration.tftest.hcl",
+          "bicep_test": "security/microsoft-defender-for-cloud/xdr/tests/check_deployment.py",
+          "local_checks": "Three native Terraform plans and three Bicep profiles evaluated portal ownership and connector scopes. Five fixture tests matched endpoint, Office 365 and cloud alerts using source IDs, workspace membership and activity times. They rejected incomplete results, incorrect products, access denial, cross-host pagination and missing members.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-defender-xdr-build-second-layer-defense",
@@ -11332,10 +11430,19 @@
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-defender-xdr-build-second-layer-defense",
         "outcome": "related_only",
         "candidate_paths": [
+          "security/microsoft-defender-for-cloud",
           "security/azure-sentinel"
         ],
-        "assessment": "Sentinel workspace onboarding does not implement the article's Defender XDR cross-product detection and second-layer defense.",
-        "next_step": "Correlate benign test alerts from two licensed workloads. Verify incident membership, timestamps and analyst access in the permitted Defender XDR tenant."
+        "assessment": "A read-only collector and deployed Sentinel query compare an actual Defender XDR incident with its workspace members by alert IDs, product and activity timestamps. Three product signals and analyst authorization failures have fixture coverage.",
+        "next_step": "Select a benign incident produced by two licensed workloads. Run the collector as the assigned analyst and check that an unassigned analyst receives an authorization denial for the same incident.",
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "58055fdb4c7190299e05e5b4947789d2493db417",
+          "terraform_test": "security/microsoft-defender-for-cloud/xdr/terraform/tests/integration.tftest.hcl",
+          "bicep_test": "security/microsoft-defender-for-cloud/xdr/tests/check_deployment.py",
+          "local_checks": "Three Terraform and three Bicep profiles, plus five incident reconciliation tests with synthetic Graph and Kusto responses. Real Defender XDR correlation and tenant analyst access remain open.",
+          "sandbox_deployment": "not_verified"
+        }
       },
       "implementation": "planned",
       "terraform": "planned",
@@ -11350,21 +11457,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-sentinel-siem"
+      ],
       "id": "aac-9ed9cfd8-5117-569c-1764-b5afb38cb168",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-sentinel-automated-response",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/azure-sentinel-siem"
         ],
-        "assessment": "Sentinel onboarding and analytics do not establish the article's incident-triggered response playbook and action workflow.",
-        "next_step": "Deliver a synthetic Sentinel incident to a narrowly scoped playbook. Verify approval, idempotent handling and a recorded failure when the action is denied."
+        "assessment": "Installs an incident-triggered Logic App and a PowerShell Automation runbook that restrict one preselected user's access to a pilot application after independent approval. Directory-wide account blocking and live Sentinel and Automation execution are outside the tested subset.",
+        "verified_implementation": {
+          "catalog_id": "azure-sentinel-siem",
+          "terraform": [
+            "security/azure-sentinel-siem/incident-response/terraform/main.tf"
+          ],
+          "bicep": [
+            "security/azure-sentinel-siem/incident-response/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d006432c1ee76097c04509c8f1e62c1113ffb6cb",
+          "terraform_test": "security/azure-sentinel-siem/incident-response/terraform/tests/response.tftest.hcl",
+          "bicep_test": "security/azure-sentinel-siem/incident-response/tests/check_deployment.py",
+          "local_checks": "Three Terraform and three Bicep profiles checked opt-in triggering, management scopes, connector identity and the release hash. The published runbook ran against Azurite and a real HTTP workload. Approved access changed from 200 to 403, a second user retained access, a denied action produced a durable receipt and replay after operator release preserved the restored access.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
@@ -11470,22 +11596,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-sql-managed-instance"
+      ],
       "id": "aac-b459d9d4-9094-d703-5954-e374f09b3a3c",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/secure-sql-managed-instance-managed-hardware-security-module",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "database/sql-managed-instance",
           "security/azure-payment-hsm"
         ],
-        "assessment": "The two starters target different services. Neither configures a SQL managed instance to use Managed HSM as its protection mechanism.",
-        "next_step": "Configure the managed instance identity and HSM-backed protector. Verify rotation and database availability against permitted nonproduction keys."
+        "assessment": "Prepares regional SQL managed instances, scoped identities, historical Managed HSM key registrations, aligned active protectors and a manual failover group. HSM key material, private routing and the Azure SQL failover need a connected deployment.",
+        "verified_implementation": {
+          "catalog_id": "database-sql-managed-instance",
+          "terraform": [
+            "database/sql-managed-instance/hsm-tde/terraform/main.tf"
+          ],
+          "bicep": [
+            "database/sql-managed-instance/hsm-tde/bicep/main.bicep",
+            "database/sql-managed-instance/hsm-tde/bicep/instance.bicep",
+            "database/sql-managed-instance/hsm-tde/bicep/keys.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "96485ef8f3fb9b363c60583ea0ddc88e603a7c9f",
+          "terraform_test": "database/sql-managed-instance/hsm-tde/terraform/tests/tde.tftest.hcl",
+          "bicep_test": "database/sql-managed-instance/hsm-tde/bicep/tests/validate.py",
+          "local_checks": "Five native Terraform mock plans and five Bicep profiles evaluated regional scopes, protectors and failover ordering. Two SQL Server Developer engines used certificates for the local drill. Pre- and post-rotation backups each failed without their matching protector and restored with matching hashes, row counts and totals after the protector was supplied.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/small-medium-modern-data-platform",
