@@ -18,7 +18,17 @@ python render_ensa2.py --outputs outputs.json --directory central-services
 
 Create private DNS records for `<sid>ascs` and `<sid>ers` using their exported virtual addresses. Register the private user-facing name against the web VIP and provision a trusted TLS server identity for that name on each dispatcher. Install central services with SWPM and ENSA2 support using those virtual names. Merge the generated profile fragments into the corresponding SAP profiles, keeping any required release-specific and existing numbered entries. The fragments specify both enqueue ports, the HTTPS message-server discovery port and encrypted application routing. Install each SAP Web Dispatcher, register the application servers with ASCS, configure HTTPS service ports on the application instances, and distribute the CA trust chains and SAP PSEs. Grant the required privileged-port binding for the dispatcher service account. Configure the probe path `/sap/public/ping` to answer HTTP 200 to Azure Load Balancer without customer credentials. Limit that anonymous response to the readiness service. [Web Dispatcher SSL settings](https://help.sap.com/docs/ABAP_PLATFORM_NEW/683d6a1797a34730a6e005d1e8de6f22/493e9e2382a33e90e10000000a42189c.html)
 
-On both central services nodes, install SUSE HA, Corosync, Pacemaker, the SAP and Azure resource agents, and the Azure ARM fence agent with managed-identity support. Configure the two matching physical hostnames, shared Corosync authentication key, generated `corosync.conf`, private name resolution, host time synchronization and Azure management connectivity. Disable competing instance autostart on the physical nodes. With both cluster members online, check `crm_verify -x central-services/cluster.xml` and review `crm configure load update central-services/configuration.xml` against the live configuration in maintenance mode. Confirm the peer grants and actual fence operation separately under the site's change procedure before releasing maintenance mode. The generated ENSA2 groups prefer separate hosts and may share the surviving host following fencing. [Microsoft SUSE ENSA2 installation and HA guide](https://learn.microsoft.com/azure/sap/workloads/high-availability-guide-suse?tabs=lb-portal,ensa2)
+On both central services nodes, install SUSE HA, Corosync, Pacemaker, the SAP and Azure resource agents, and the Azure ARM fence agent with managed-identity support. Configure the two matching physical hostnames, shared Corosync authentication key, generated `corosync.conf`, private name resolution, host time synchronization and Azure management connectivity. Disable competing instance autostart on the physical nodes. For a new, dedicated central-services cluster, bring both members online and confirm quorum. Save the current CIB, enable maintenance mode, import the generated XML and verify it against live membership.
+
+```sh
+cibadmin --query > central-services/before-import.xml
+crm configure property maintenance-mode=true
+cibadmin --modify --scope configuration --xml-file central-services/configuration.xml
+crm_verify --live-check
+crm status
+```
+
+Confirm peer grants, DNS, NFS mounts and an actual fencing operation under the site's change procedure before releasing maintenance mode with `crm configure property maintenance-mode=false`. The generated ENSA2 groups prefer separate hosts and may share the surviving host following fencing. [Microsoft SUSE ENSA2 installation and HA guide](https://learn.microsoft.com/azure/sap/workloads/high-availability-guide-suse?tabs=lb-portal,ensa2)
 
 ## Verify
 
