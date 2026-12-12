@@ -1,12 +1,15 @@
 """Licensed SAP Gateway contract fixture. Run only within the disposable test network."""
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import closing
 import json
 import os
 import re
 import sqlite3
 import ssl
 from urllib.parse import parse_qs, urlsplit
+from pg8000.native import Connection
+from pg8000.exceptions import InterfaceError
 
 
 class Gateway(BaseHTTPRequestHandler):
@@ -17,6 +20,44 @@ class Gateway(BaseHTTPRequestHandler):
             return self.reply(200, {"node": os.environ["NODE"]})
         if self.headers.get("Authorization") != "Bearer disposable-local-token":
             return self.reply(401, {})
+        if target.path == "/sap/opu/odata/sap/ZBW_TRANSACTIONS_SRV/AnnualVolumeSet":
+            match = re.fullmatch(
+                r"FiscalYear eq '([0-9]{4})'", query.get("$filter", [""])[0]
+            )
+            if (
+                not match
+                or query.get("$select") != ["FiscalYear,TransactionCount"]
+                or query.get("$format") != ["json"]
+            ):
+                return self.reply(400, {})
+            try:
+                with closing(
+                    Connection(
+                        user="report_reader",
+                        password="local-fixture-only",
+                        database="postgres",
+                        host="bw-db",
+                        timeout=3,
+                        ssl_context=ssl.create_default_context(cafile="/work/cert.pem"),
+                    )
+                ) as db:
+                    rows = db.run(
+                        "SELECT fiscal_year, COUNT(*) FROM sales WHERE fiscal_year=:year GROUP BY fiscal_year",
+                        year=match[1],
+                    )
+            except (OSError, InterfaceError):
+                return self.reply(503, {})
+            return self.reply(
+                200,
+                {
+                    "d": {
+                        "results": [
+                            {"FiscalYear": year, "TransactionCount": str(count)}
+                            for year, count in rows
+                        ]
+                    }
+                },
+            )
         match = re.fullmatch(
             r"/sap/opu/odata/SAP/API_BUSINESS_PARTNER/A_BusinessPartner\(BusinessPartner='([A-Za-z0-9]+)'\)",
             target.path,

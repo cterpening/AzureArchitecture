@@ -13,8 +13,21 @@ sys.path.insert(0, str(ROOT))
 from render_ensa2 import render
 
 
-def exercise(image, work):
+def exercise(image, work, product="s4hana"):
     data = json.loads((ROOT / "tests/cluster.json").read_text())
+    profile = json.loads((ROOT / (product + ".tfvars.json")).read_text())
+    sid = profile["sap_sid"]
+    application = profile["sap_application"]
+    data.update(
+        product=product,
+        sid=sid,
+        ers_ip=application["ers_vip"],
+        web_ip=application["web_vip"],
+        shared_export=application["shared_export"],
+    )
+    for i, node in enumerate(data["nodes"]):
+        node["hostname"] = f"ascs-{sid.lower()}-{i}{profile['site_code']}"
+        node["vm_name"] = f"vm-ascs-{sid.lower()}-{i}-{profile['environment']}"
     render(data, work)
     sid = data["sid"]
     defaults = (work / "default.pfl.fragment").read_text()
@@ -138,6 +151,7 @@ def exercise(image, work):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--image", default="sap-hana-pacemaker:local")
+    p.add_argument("--product", choices=["s4hana", "bw4hana"], default="s4hana")
     args = p.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        exercise(args.image, Path(work))
+        exercise(args.image, Path(work), args.product)

@@ -1,3 +1,27 @@
+run "bw4hana_analytics_tier" {
+  command = plan
+  variables {
+    sap_sid = "BWP"
+    sap_application = {
+      product        = "bw4hana", client_prefixes = ["172.16.48.0/24"],
+      dispatcher_ips = ["10.1.0.42", "10.1.0.43"], web_vip = "10.1.0.44", ers_vip = "10.1.0.45",
+      shared_export  = "10.1.3.4:/sapmnt-bwp"
+    }
+  }
+  assert {
+    condition = (
+      output.sap_application_cluster.product == "bw4hana" && output.sap_application_cluster.sid == "BWP" &&
+      output.sap_application_cluster.web_ip == "10.1.0.44" && output.sap_application_cluster.ers_ip == "10.1.0.45" &&
+      output.sap_application_cluster.shared_export == "10.1.3.4:/sapmnt-bwp" &&
+      alltrue([for k, nic in azurerm_network_interface.app : nic.ip_configuration[0].private_ip_address == var.sap_application.dispatcher_ips[tonumber(k)]]) &&
+      length(azurerm_role_assignment.hana_fence_peer) == 2 && length(azurerm_role_assignment.central_services_fence) == 2 &&
+      length(azurerm_network_interface_backend_address_pool_association.dispatcher) == 2 &&
+      one(azurerm_lb_probe.dispatchers).request_path == "/sap/public/ping"
+    )
+    error_message = "The BW query tier requires its own SAP identity, shared export, private dispatchers and both fenced clusters."
+  }
+}
+
 run "private_s4hana_application" {
   command = plan
   variables {

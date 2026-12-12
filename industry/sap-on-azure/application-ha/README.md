@@ -1,5 +1,7 @@
 # Private S/4HANA application availability
 
+For the BW/4HANA deployment profile and authenticated annual transaction-volume query, follow [BW/4HANA reporting](bw4hana.md).
+
 This opt-in profile adds two SAP central services VMs in an availability set across fault domains with separate private ASCS and ERS virtual endpoints. Two SAP application VMs also host Web Dispatchers and share a third, private HTTPS endpoint. The database uses the starter's fenced, synchronous scale-up HANA pair. Corporate clients reach the private frontend through an existing routed ExpressRoute or VPN connection. The source prefixes identify the client networks as observed at the Azure application subnet. [S/4HANA reference architecture](https://learn.microsoft.com/azure/architecture/guide/sap/sap-s4hana)
 
 ## Deploy

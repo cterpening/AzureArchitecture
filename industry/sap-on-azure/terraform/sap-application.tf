@@ -1,5 +1,5 @@
 variable "sap_application" {
-  description = "Private S/4HANA application tier with ENSA2, two Web Dispatchers and an existing NFSv4.1 SAP share."
+  description = "Private S/4HANA or BW/4HANA application tier with ENSA2, Web Dispatchers and an existing NFSv4.1 SAP share."
   type = object({
     product = string, client_prefixes = list(string), dispatcher_ips = list(string),
     web_vip = string, ers_vip = string, shared_export = string
@@ -7,7 +7,7 @@ variable "sap_application" {
   default = null
   validation {
     condition = var.sap_application == null || try(
-      var.sap_application.product == "s4hana" && length(var.sap_application.client_prefixes) > 0 &&
+      contains(["s4hana", "bw4hana"], var.sap_application.product) && length(var.sap_application.client_prefixes) > 0 &&
       alltrue([for c in var.sap_application.client_prefixes : can(cidrhost(c, 0)) && tonumber(split("/", c)[1]) > 0]) &&
       length(var.sap_application.dispatcher_ips) >= 2 &&
       length(distinct(concat(var.sap_application.dispatcher_ips, [var.sap_application.web_vip, var.sap_application.ers_vip]))) == length(var.sap_application.dispatcher_ips) + 2 &&

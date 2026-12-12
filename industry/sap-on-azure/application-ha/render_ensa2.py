@@ -18,8 +18,8 @@ def application_inventory(raw):
         if key in raw:
             raw = raw[key]["value"]
             break
-    if not isinstance(raw, dict) or raw.get("product") != "s4hana":
-        raise ValueError("Supply a deployed S/4HANA application profile.")
+    if not isinstance(raw, dict) or raw.get("product") not in ("s4hana", "bw4hana"):
+        raise ValueError("Supply a deployed S/4HANA or BW/4HANA application profile.")
     UUID(raw["subscription"])
     sid = raw["sid"]
     if not re.fullmatch(r"[A-Z][A-Z0-9]{2}", sid) or not re.fullmatch(

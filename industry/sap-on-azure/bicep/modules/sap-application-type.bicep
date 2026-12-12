@@ -1,6 +1,6 @@
 @export()
 type sapApplicationSettings = {
-  product: 's4hana'
+  product: 's4hana' | 'bw4hana'
   @minLength(1)
   client_prefixes: string[]
   @minLength(2)
