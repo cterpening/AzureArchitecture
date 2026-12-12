@@ -2163,10 +2163,20 @@
     },
     "aac-4fac5538-80c5-d8ff-adde-ca8f58ae83c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Precisely Connect mainframe replication configuration was located.",
-      "next_step": "Set up a Precisely Connect test capture and apply path. Compare a transaction sequence at both ends and verify restart preserves the capture position."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/event-hubs-kafka"
+      ],
+      "assessment": "A Precisely replication configuration and bookmark witness support Db2 capture into a Kafka-compatible Event Hubs target. The consumer reconciles complete transactions with independent source balances.",
+      "next_step": "Run the licensed z/OS capture and Precisely apply process pair. Collect the real SQDMON positions and startup bookmarks, interrupt and resume processing, and compare transactions and balances on the Azure target.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "29a0fda2a97b0d57231c6438e04b0bd638d1a1f0",
+        "terraform_test": "data/event-hubs-kafka/mainframe-cdc/terraform/tests/hub.tftest.hcl",
+        "bicep_test": "data/event-hubs-kafka/mainframe-cdc/tests/hub.py",
+        "local_checks": "A real Kafka broker carried four committed transactions and excluded the rollback. Tests checked two-leg atomicity, replay, an interrupted consumer and independent balances. Two Terraform plans and two Bicep profiles exercised the shared hub configuration.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-147e8985-1830-a3ab-0e74-34eb3eccaa20": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
@@ -2326,10 +2336,20 @@
     },
     "aac-63a9bea9-9e45-27cb-b7af-ec3e5c429eb0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Siemens Teamcenter deployment was located.",
-      "next_step": "Choose a supported Teamcenter release and database. Validate a client sign-in and a product revision through the web, enterprise and resource tiers in a licensed environment."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The baseline provisions privately routed Teamcenter listener boundaries and compares stable identifiers and revision metadata from two independently reopened PLM XML product exports. A file-cache witness is separately documented.",
+      "next_step": "Use a certified Siemens Teamcenter release and supported database. Sign in through the real web and enterprise tiers, revise a designated product and verify its independently reopened revision, persistence and audit on the licensed system.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "acd5e35290b448fdcf6730ec86ca6824f08246eb",
+        "terraform_test": "storage/azure-netapp-files/teamcenter/baseline/tests/tiers.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/teamcenter/baseline/tests/test_infrastructure.py",
+        "local_checks": "Two Terraform plans and Bicep evaluation covered three permitted and twelve denied source-to-listener paths. Two local revision tests compared reopened persisted objects and rejected mismatches. Real application identity and revision storage still need the licensed site.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-29a0e1ee-1e2a-9e03-db3f-904ce0b382de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
