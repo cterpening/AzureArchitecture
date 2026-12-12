@@ -78,6 +78,21 @@ class ModuleWorkloads(unittest.TestCase):
         self.assertIn(f"missing workload resource: {link['type']}", audit.check_template(template, "starter", path))
 
 
+class OutputTemplates(unittest.TestCase):
+    def test_only_the_exchange_graph_payload_is_output_only(self):
+        path = audit.EXCHANGE_PILOT / "main.bicep"
+        self.assertEqual(audit.kind(path), "graph-policy-payload")
+        template = {"resources": {}, "outputs": {"policies": {"type": "array", "copy": {"count": 4, "input": {}}}}}
+        self.assertEqual(audit.check_template(template, audit.kind(path), path), [])
+        for invalid in ({}, {"policies": {"type": "array"}}, {"policies": {"type": "string", "value": "wrong"}}):
+            self.assertTrue(audit.check_template({**template, "outputs": invalid}, audit.kind(path), path))
+        template["resources"]["unexpected"] = {"type": "Microsoft.Storage/storageAccounts"}
+        self.assertTrue(audit.check_template(template, audit.kind(path), path))
+        ordinary = Path("example/deploy/bicep/main.bicep")
+        self.assertIn("starter contains no resource declarations",
+                      audit.check_template({"resources": []}, audit.kind(ordinary), ordinary))
+
+
 class RegionalClusterTemplates(unittest.TestCase):
     def test_existing_cluster_companions_do_not_select_a_kubernetes_version(self):
         companion = Path("compute/aks-baseline/examples/gitops/bicep/main.bicep")

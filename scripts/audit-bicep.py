@@ -17,6 +17,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+EXCHANGE_PILOT = Path("security/pim-conditional-access/exchange-pilot")
 DIAGNOSTIC = re.compile(r"^(.*?)\((\d+),(\d+)\) : (Warning|Error) ([^:]+): (.*)$")
 CREDENTIAL_KEYS = {
     "adminpassword", "administratorloginpassword", "sqladministratorloginpassword",
@@ -81,6 +82,8 @@ def kind(path):
         return "parameter-file"
     if path.as_posix() == "governance/azure-blueprints/bicep/main.bicep":
         return "guidance-only"
+    if path == EXCHANGE_PILOT / "main.bicep":
+        return "graph-policy-payload"
     if path.name == "main.bicep":
         return "example" if "examples" in path.parts else "starter"
     return "module"
@@ -188,6 +191,10 @@ def check_template(template, classification, path):
     if classification in {"starter", "example"} and not resources:
         errors.append("starter contains no resource declarations")
     declarations = deployed_resources(template)
+    if classification == "graph-policy-payload":
+        policies = template.get("outputs", {}).get("policies", {})
+        if declarations or policies.get("type", "").lower() != "array" or not ("value" in policies or "copy" in policies):
+            errors.append("Exchange pilot must render the policies array for its Graph writer without deploying ARM resources.")
     region_default_entry = (path.name == "main.bicep" and path.parent.name == "bicep"
                             and path.parents[1].as_posix() in REGIONAL_AKS_STARTERS)
     if region_default_entry or path.as_posix() == "industry/gaming-backend/bicep/modules/game-servers.bicep":
@@ -332,7 +339,8 @@ def main():
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         suites = []
-        dedicated = tracked("*/bicep/tests/validate.py", "*/AVM_Bicep/tests/validate.py")
+        dedicated = tracked("*/bicep/tests/validate.py", "*/AVM_Bicep/tests/validate.py",
+                            (EXCHANGE_PILOT / "tests/test_policy.py").as_posix())
         dedicated_roots = {suite.parents[1] for suite in dedicated}
         shared = [path for path in inputs if path.parent.name == "AVM_Bicep" and path.name == "main.bicep"
                   and path.parent not in dedicated_roots]
