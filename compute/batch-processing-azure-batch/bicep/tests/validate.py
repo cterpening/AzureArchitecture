@@ -10,7 +10,10 @@ def verify(template):
     os_type = template["parameters"]["osType"]
     assert os_type["defaultValue"] == "Linux"
     assert set(os_type["allowedValues"]) == {"Linux", "Windows"}
-    pool, = [r for r in template["resources"] if r["type"] == "Microsoft.Batch/batchAccounts/pools"]
+    resources = template["resources"]
+    if isinstance(resources, dict):
+        resources = resources.values()
+    pool, = [r for r in resources if r["type"] == "Microsoft.Batch/batchAccounts/pools"]
     config = pool["properties"]["deploymentConfiguration"]["virtualMachineConfiguration"]
     assert config == "[variables('poolImages')[parameters('osType')]]"
     expected = {

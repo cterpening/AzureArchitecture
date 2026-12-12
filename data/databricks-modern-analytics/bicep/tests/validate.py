@@ -10,4 +10,4 @@ from verify_template import verify
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--bicep", default="bicep")
-    verify(parser.parse_args().bicep, ROOT)
+    verify(parser.parse_args().bicep, ROOT, shipment_mlops=False)

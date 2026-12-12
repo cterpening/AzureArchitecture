@@ -1,6 +1,7 @@
 """Inspect the compiled main entry point and evaluate the shared ARM module."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -10,23 +11,36 @@ IDENTITY = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/o
 PRINCIPAL = "00000000-0000-0000-0000-000000000002"
 
 
-def verify(bicep, root):
+def check_registration(compiled, resource, setting, notebook):
+    assert setting in resource["condition"] and compiled["parameters"][setting].get("defaultValue") is None
+    params = resource["properties"]["parameters"]
+    assert params["settings"]["value"] == f"[parameters('{setting}')]"
+    assert "workspaceUrl" in params["workspaceHost"]["value"]
+    for name, source in (("publisher", SOURCE / "register.py"), ("notebook", notebook)):
+        content = params[name]["value"]
+        variable = re.fullmatch(r"\[variables\('([^']+)'\)\]", content)
+        if variable:
+            content = compiled["variables"][variable.group(1)]
+        assert content.splitlines() == source.read_text(encoding="utf-8").splitlines(), source
+
+
+def verify(bicep, root, *, shipment_mlops):
     compiled = json.loads(subprocess.check_output([bicep, "build", str(root / "main.bicep"), "--stdout"]))
     resources = compiled["resources"]
     if isinstance(resources, dict):
         resources = resources.values()
     registration, = [r for r in resources if r["name"] == "register-taxi-stream"]
-    assert "taxiJob" in registration["condition"] and compiled["parameters"]["taxiJob"].get("defaultValue") is None
-    params = registration["properties"]["parameters"]
-    mlops, = [r for r in resources if r["name"] == "register-shipment-mlops"]
-    assert "mlopsJob" in mlops["condition"] and compiled["parameters"]["mlopsJob"].get("defaultValue") is None
-    assert mlops["properties"]["parameters"]["profile"]["value"] == "shipment-mlops"
-    assert "workspaceUrl" in params["workspaceHost"]["value"]
-    assert "/api/2.2/jobs/create" in params["publisher"]["value"] or "loadTextContent" in params["publisher"]["value"] or "variables(" in params["publisher"]["value"]
+    check_registration(compiled, registration, "taxiJob", SOURCE / "pipeline.py")
+    scenarios = [("taxi-stream", False), ("taxi-stream", True)]
+    if shipment_mlops:
+        mlops, = [r for r in resources if r["name"] == "register-shipment-mlops"]
+        check_registration(compiled, mlops, "mlopsJob", SOURCE.parent / "mlops" / "model_workflow.py")
+        assert mlops["properties"]["parameters"]["profile"]["value"] == "shipment-mlops"
+        scenarios.append(("shipment-mlops", False))
     with tempfile.TemporaryDirectory() as temp:
         target = Path(temp)
         shutil.copy(SOURCE / "registration.json", target)
-        for profile, brokers in (("taxi-stream", False), ("taxi-stream", True), ("shipment-mlops", False)):
+        for profile, brokers in scenarios:
             job = {"name": "taxi-check", "identityId": IDENTITY, "cliVersion": "2.77.0",
                    "clusterId": "existing", "runAsApplicationId": PRINCIPAL,
                    "configuration": {"mode": "autoloader"}}
@@ -58,4 +72,4 @@ def verify(bicep, root):
                 grant, = [r for r in grants if r["id"].startswith(hub["id"] + "/providers/")]
                 assert grant["properties"]["principalId"] == PRINCIPAL
                 assert grant["properties"]["roleDefinitionId"].endswith("/a638d3c7-ab3a-418d-83e6-5f17a39d4fde")
-    print("Taxi and MLOps opt-in gates and all three registration snapshots passed.")
+    print(f"{root.parent.name} registration gates and {len(scenarios)} snapshots passed.")
