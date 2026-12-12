@@ -7,6 +7,12 @@ mock_provider "azapi" {
   }
 }
 
+override_resource {
+  target          = module.vault_main.azapi_resource.this
+  override_during = plan
+  values          = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-dr/providers/Microsoft.RecoveryServices/vaults/primary" }
+}
+
 variables {
   independent_copy = {
     guard_id       = "/subscriptions/00000000-0000-0000-0000-000000000003/resourceGroups/rg-sec/providers/Microsoft.DataProtection/resourceGuards/guard-east"
