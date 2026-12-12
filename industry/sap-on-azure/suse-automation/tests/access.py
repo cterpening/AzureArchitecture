@@ -11,7 +11,7 @@ from check import snapshot
 cli = os.getenv("BICEP_CLI","bicep")
 with TemporaryDirectory() as temp:
     arm = Path(temp)/"share.json"
-    subprocess.run([cli,"build",str(ROOT/"bicep/media.bicep"),"--outfile",str(arm)],check=True)
+    subprocess.run([cli,"build",str(ROOT/"bicep/main.bicep"),"--outfile",str(arm)],check=True)
     params = {"storageAccountName":"stpilot","shareName":"install","readerGroupId":"11111111-1111-1111-1111-111111111111"}
     planned = snapshot(cli,arm,params,"pilot")
     grant, = planned["predictedResources"]
