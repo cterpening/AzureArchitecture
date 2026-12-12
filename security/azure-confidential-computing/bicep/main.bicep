@@ -17,7 +17,15 @@ param costCenter string = 'CC-001'
 param dataClassification string = 'Confidential'
 
 @secure()
-param adminPassword string
+param adminPassword string = ''
+
+type operatorProfile = {
+  groupId: string
+  workspaceId: string
+  bootstrapPublicKey: string
+}
+
+param operatorAccess operatorProfile?
 
 type researchProfile = {
   releaseSubnetId: string
@@ -70,14 +78,14 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
         '10.0.0.0/16'
       ]
     }
-    subnets: [
+    subnets: concat([
       {
         name: 'snet-confidential'
         properties: {
           addressPrefix: '10.0.1.0/24'
         }
       }
-    ]
+    ], operatorAccess == null ? [] : [{name: 'AzureBastionSubnet', properties: {addressPrefix: '10.0.2.0/26'}}])
   }
 }
 
@@ -86,6 +94,7 @@ resource nic 'Microsoft.Network/networkInterfaces@2023-04-01' = {
   location: location
   tags: tags
   properties: {
+    ...(operatorAccess == null ? {} : {networkSecurityGroup: {id: guestNsg!.id}})
     ipConfigurations: [
       {
         name: 'internal'
@@ -114,9 +123,12 @@ resource sgxVm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
     osProfile: {
       computerName: vmName
       adminUsername: 'azureadmin'
-      adminPassword: adminPassword
+      ...(operatorAccess == null ? {adminPassword: !empty(adminPassword) ? adminPassword : fail('Supply an administrator password or select the operator profile.')} : {})
       linuxConfiguration: {
-        disablePasswordAuthentication: false
+        disablePasswordAuthentication: operatorAccess != null
+        ...(operatorAccess == null ? {} : {
+          ssh: { publicKeys: [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: operatorAccess!.bootstrapPublicKey}] }
+        })
       }
     }
     storageProfile: {
@@ -141,5 +153,53 @@ resource sgxVm 'Microsoft.Compute/virtualMachines@2023-03-01' = {
         }
       ]
     }
+  }
+}
+
+resource guestNsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = if (operatorAccess != null) {
+  name: 'nsg-operator-${environment}'
+  location: location
+  tags: tags
+  properties: {
+    securityRules: [
+      {
+        name: 'AllowBastionSSH'
+        properties: {
+          priority: 100
+          access: 'Allow'
+          direction: 'Inbound'
+          protocol: 'Tcp'
+          sourceAddressPrefix: '10.0.2.0/26'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '22'
+        }
+      }
+      {
+        name: 'DenyOtherInbound'
+        properties: {
+          priority: 110
+          access: 'Deny'
+          direction: 'Inbound'
+          protocol: '*'
+          sourceAddressPrefix: '*'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '*'
+        }
+      }
+    ]
+  }
+}
+module operator '../operator-path/access.bicep' = if (operatorAccess != null) {
+  name: 'operator-guest-audit'
+  params: {
+    vmName: sgxVm.name
+    nicName: nic.name
+    bastionSubnetId: '${vnet.id}/subnets/AzureBastionSubnet'
+    operatorId: operatorAccess!.groupId
+    workspaceId: operatorAccess!.workspaceId
+    location: location
+    tags: tags
   }
 }

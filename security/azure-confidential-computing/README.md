@@ -61,3 +61,5 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py securit
 ## Controlled research export
 
 The optional research profile provides private input and release accounts, separate researcher and reviewer access, and a worked approval using synthetic study data. [Run the controlled export](research/README.md)
+
+A private operator profile adds Bastion, scoped Entra guest login, restricted SSH ingress and guest authentication logs. [Deploy and exercise operator access](operator-path/README.md)
