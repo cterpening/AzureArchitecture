@@ -51,7 +51,9 @@ def snapshot(cli, template, inputs, work, subscription, location, group):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bicep", default="bicep")
-    cli = parser.parse_args().bicep
+    parser.add_argument("--variant", choices=["bicep", "AVM_Bicep"], default="bicep")
+    args = parser.parse_args()
+    cli = args.bicep
     example = json.loads((HERE / "topology.example.json").read_text())
     for field in ("location", "subscription", "operatorGroup", "guardId"):
         bad = copy.deepcopy(example)
@@ -71,7 +73,7 @@ def main():
             group = "rg-vault-" + role
             resources = snapshot(
                 cli,
-                HERE.parent / "bicep/main.bicep",
+                HERE.parent / args.variant / "main.bicep",
                 inputs["bicep"],
                 work,
                 cfg["subscription"],
