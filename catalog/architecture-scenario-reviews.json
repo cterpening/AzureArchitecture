@@ -2303,12 +2303,30 @@
     },
     "aac-e5c6120b-eed2-660a-9cef-6598957e24c8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/aks-secure-baseline-pci"
       ],
-      "assessment": "The hardened cluster does not provide the article's integrated DevSecOps build, image checks, policy and deployment workflow.",
-      "next_step": "Build and scan a fixture image, evaluate its admission policy and publish the approved digest. Verify a policy failure prevents promotion."
+      "assessment": "An Azure Pipelines supply chain scans images in a quarantine registry and promotes approved immutable digests to AKS. Tenant federation, private registry networking, managed kubelet pulls and hosted security telemetry need live verification.",
+      "verified_implementation": {
+        "catalog_id": "compute-aks-secure-baseline-pci",
+        "terraform": [
+          "compute/aks-secure-baseline-pci/supply-chain/terraform/main.tf",
+          "compute/aks-secure-baseline-pci/supply-chain/admission.yaml"
+        ],
+        "bicep": [
+          "compute/aks-secure-baseline-pci/supply-chain/bicep/main.bicep",
+          "compute/aks-secure-baseline-pci/supply-chain/azure-pipelines.yml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3f9047b7b48558e12e20987036bb95a0be5a9d2d",
+        "terraform_test": "compute/aks-secure-baseline-pci/supply-chain/terraform/tests/trust.tftest.hcl",
+        "bicep_test": "compute/aks-secure-baseline-pci/supply-chain/tests/check_access.py",
+        "local_checks": "Trivy, ORAS, two local registries and a Kubernetes cluster exercised admission of a scanned digest. An image with a synthetic high finding stayed in quarantine. Tagged, unapproved and incorrect container references were denied. The restricted promotion principal could update only the allowlist. Native and candidate Terraform plans and Bicep scopes passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-430deafe-37bc-8e9f-8f77-09f2c629dc6b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access",
@@ -3721,12 +3739,30 @@
     },
     "aac-4e4ef771-18cb-0e06-5574-d4c4a3cb9fb1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/windows-365-azure-network-connection",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/azure-virtual-desktop"
       ],
-      "assessment": "An Azure Virtual Desktop host pool does not provision Windows 365 Cloud PCs, Azure network connections or provisioning policies.",
-      "next_step": "Define a Windows 365 network connection and provisioning policy. With the required license, verify health checks, Cloud PC provisioning and network reachability."
+      "assessment": "A Windows 365 Azure network connection links a dedicated subnet to a pilot provisioning policy and assigned group. Live tenant health checks, Windows 365 licensing, a provisioned Cloud PC, Windows App sign-in and private routing require a pilot tenant.",
+      "verified_implementation": {
+        "catalog_id": "compute-azure-virtual-desktop",
+        "terraform": [
+          "compute/azure-virtual-desktop/windows-365/network.tf",
+          "compute/azure-virtual-desktop/windows-365/cloud_pc.py"
+        ],
+        "bicep": [
+          "compute/azure-virtual-desktop/windows-365/network.bicep",
+          "compute/azure-virtual-desktop/windows-365/reader.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "5b5433719108d4075eeed795a061f93633b0b7f6",
+        "terraform_test": "compute/azure-virtual-desktop/windows-365/tests/network.tftest.hcl",
+        "bicep_test": "compute/azure-virtual-desktop/windows-365/tests/test_network.py",
+        "local_checks": "Five HTTPS lifecycle and host-probe fixtures exercised the Microsoft Graph v1.0 requests, error paths, replay and concurrency. Two evaluated Bicep profiles and two Terraform plans verified the network resources and access scopes.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-7b872f2a-2a2b-318d-f4af-ecc1e55f8c54": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline",
