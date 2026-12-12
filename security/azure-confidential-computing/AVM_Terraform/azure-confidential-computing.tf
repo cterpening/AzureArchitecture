@@ -37,9 +37,10 @@ module "vm_sgx" {
     admin_credentials = {
       username                           = "azureadmin"
       generate_admin_password_or_ssh_key = false
-      password                           = var.admin_password
+      password                           = var.operator_access == null ? var.admin_password : null
+      ssh_keys                           = var.operator_access == null ? [] : [var.operator_access.bootstrap_public_key]
     }
-    password_authentication_disabled = false
+    password_authentication_disabled = var.operator_access != null
   }
   sku_size = "Standard_DC2s_v3"
   os_disk = {
@@ -57,8 +58,9 @@ module "vm_sgx" {
   }
   network_interfaces = {
     primary = {
-      name = "nic-sgx-${var.environment}"
-      tags = local.tags
+      name                    = "nic-sgx-${var.environment}"
+      tags                    = local.tags
+      network_security_groups = var.operator_access == null ? {} : { guest = { network_security_group_resource_id = azurerm_network_security_group.operator[0].id } }
       ip_configurations = {
         primary = {
           name                          = "internal"
