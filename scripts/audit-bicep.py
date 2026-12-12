@@ -164,11 +164,14 @@ def credential_issues(obj, parameters):
             yield from credential_issues(value, parameters)
 
 
-def workload_types(template):
+def deployed_resources(template):
     resources = template.get("resources", [])
-    for resource in resources.values() if isinstance(resources, dict) else resources:
-        if resource.get("existing"):
-            continue
+    declarations = resources.values() if isinstance(resources, dict) else resources
+    return [resource for resource in declarations if not resource.get("existing")]
+
+
+def workload_types(template):
+    for resource in deployed_resources(template):
         resource_type = resource["type"].lower()
         yield resource_type
         if resource_type == "microsoft.resources/deployments":
@@ -184,7 +187,7 @@ def check_template(template, classification, path):
     resources = template["resources"]
     if classification in {"starter", "example"} and not resources:
         errors.append("starter contains no resource declarations")
-    declarations = resources.values() if isinstance(resources, dict) else resources
+    declarations = deployed_resources(template)
     region_default_entry = (path.name == "main.bicep" and path.parent.name == "bicep"
                             and path.parents[1].as_posix() in REGIONAL_AKS_STARTERS)
     if region_default_entry or path.as_posix() == "industry/gaming-backend/bicep/modules/game-servers.bicep":
