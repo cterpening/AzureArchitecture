@@ -13,6 +13,8 @@ The inventory tracks 505 English Architecture Center pages. Of 206 concrete scen
 | Enterprise applications | 5 | Use a licensed Maximo, ArcGIS Pro, Teamcenter, SAS Grid or SharePoint pilot. Verify the application's own record, rendering, measured throughput or recovery as specified in its review. [Maximo](compute/azure-red-hat-openshift/MAXIMO.md) · [SharePoint](reliability/availability-zones/sharepoint/README.md) |
 | Identity and security operations | 6 | Supply licensed Outlook clients and mailboxes, a cross-workload Defender incident, or an Entra and AWS pilot, as applicable. The TIC review requires an agency-approved use case, receiver and control owner. [Exchange pilot](security/pim-conditional-access/exchange-pilot/README.md) · [TIC export](security/zero-trust-network-firewall/tic-export/README.md) |
 
+The [live validation guide](catalog/live-validation-requirements.md) lists the owner, access, test inputs and evidence needed for each of the 26 scenarios. One can run in Entra and AWS sandboxes, three can share a Microsoft 365 test tenant, and one needs an existing Defender and Sentinel lab. The other 21 can wait for a customer, vendor or agency with the relevant environment.
+
 ## Azure Verified Modules (AVM) starter variants
 
 All 279 starters have a recorded decision for each language. 237 have a locally verified alternative, including 204 with both languages, 14 with Terraform only and 19 with Bicep only. For the 42 starters with native implementations in both languages and no suitable AVM, the assessment records the specific module, service or interface gap. [Starter lookup and tested releases](catalog/avm-assessment.md)
