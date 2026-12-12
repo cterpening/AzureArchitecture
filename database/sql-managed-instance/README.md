@@ -1,5 +1,7 @@
 # Azure SQL Managed Instance
 
+The [Raincode IMSql pilot](ims-rehost/) provisions an isolated database and compares IMS hierarchy, updates and return codes.
+
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
 > **Source**: [Azure Architecture Center — SQL Managed Instance](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/sql-managed-instance-landing-zone)
