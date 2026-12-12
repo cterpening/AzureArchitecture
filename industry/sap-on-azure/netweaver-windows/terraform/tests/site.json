@@ -1,0 +1,36 @@
+{
+  "prefix": "nw",
+  "resource_group_name": "netweaver",
+  "location": "eastus2",
+  "layout": {
+    "app_subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/sap/subnets/app",
+    "db_subnet_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/network/providers/Microsoft.Network/virtualNetworks/sap/subnets/database",
+    "ascs_ip": "10.32.1.10",
+    "ers_ip": "10.32.1.11",
+    "sql_ip": "10.32.2.10",
+    "zones": [
+      "1",
+      "2"
+    ]
+  },
+  "profiles": {
+    "central": {
+      "image_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/source/providers/Microsoft.Compute/galleries/site/images/win-central/versions/1.0.1",
+      "size": "Standard_D8s_v5"
+    },
+    "sql": {
+      "image_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/source/providers/Microsoft.Compute/galleries/site/images/win-sql/versions/1.0.1",
+      "size": "Standard_E32ds_v5"
+    },
+    "app": {
+      "image_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/source/providers/Microsoft.Compute/galleries/site/images/win-app/versions/1.0.1",
+      "size": "Standard_D8s_v5"
+    }
+  },
+  "admin_username": "nwoperator",
+  "sql_disk_gib": {
+    "data": 512,
+    "log": 128
+  },
+  "log_analytics_workspace_id": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/ops/providers/Microsoft.OperationalInsights/workspaces/ops"
+}
