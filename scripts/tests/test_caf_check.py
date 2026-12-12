@@ -79,6 +79,20 @@ class CafTests(unittest.TestCase):
         self.put(unknown / "main.tf", source)
         self.assertIn(unknown, caf.caf_roots(self.root))
 
+    def test_directory_policy_reopens_caf_for_arm_and_child_modules(self):
+        name = caf.DIRECTORY_PILOT
+        self.put(name / "main.tf", (caf.ROOT / name / "main.tf").read_text(encoding="utf-8"))
+        self.assertIn(name, caf.starter_roots(self.root))
+        self.assertNotIn(name, caf.caf_roots(self.root))
+        for block in ('resource "azurerm_storage_account" "new" {}', 'module "child" {}',
+                      'provider "azurerm" {}', 'data "azurerm_client_config" "current" {}'):
+            with self.subTest(block=block):
+                self.put(name / "extra.tf", block)
+                self.assertIn(name, caf.caf_roots(self.root))
+        (self.root / name / "extra.tf").unlink()
+        self.put(name / "extra.tf.json", '{}')
+        self.assertIn(name, caf.caf_roots(self.root))
+
     def test_identity_exception_is_limited_to_reviewed_network_resources(self):
         name = "networking/network-security-module"
         resources = "\n".join(f'resource "{kind}" "example" {{}}'
