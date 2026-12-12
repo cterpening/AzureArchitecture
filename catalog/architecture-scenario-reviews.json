@@ -2102,10 +2102,20 @@
     },
     "aac-636e321c-03c5-1916-e90b-fe3715fae4fb": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located.",
-      "next_step": "Select one representative dataset and copybook for a licensed LIBER*IRIS trial. Verify encoding, numeric fields, record counts and resumable transfer."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/storage-lifecycle-mgmt"
+      ],
+      "assessment": "An archive companion provides a COBOL layout and extraction job, resumable block upload and an independent Azure SQL comparison for a LIBER IRIS pilot. The local checks use generated COBOL data and real Azure Storage emulator writes.",
+      "next_step": "Generate an authorized extract with licensed LIBER IRIS on z/OS, execute the vendor load and compare a real Azure SQL export with independent source counts and signed totals.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c34fec1e369a5dca55079ccebce96e3ac36d9611",
+        "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
+        "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
+        "local_checks": "The COBOL generator passed syntax checks. An actual Azurite transfer reused two existing blocks and sent one. Three rows reconciled to 925 net minor units, including a negative record. Altered numeric sign and Unicode data were rejected.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-1406b380-cc5b-7aab-e655-5a1d8f39cdc2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
@@ -4234,12 +4244,30 @@
     },
     "aac-540f7a8b-c5b6-4620-d274-2e0dc166c9de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/azure-confidential-computing"
       ],
-      "assessment": "A confidential VM protects data in use. It does not implement the reference architecture's layered identity, network and operational access controls.",
-      "next_step": "Combine identity, restricted management ingress and guest monitoring on the VM. Verify the approved operator path and evidence for a denied access attempt."
+      "assessment": "An opt-in private Linux guest accepts SSH only from its Azure Bastion subnet. A scoped Entra group receives VM User Login. Entra SSH and Azure Monitor extensions, guest syslog and Bastion diagnostics connect the session path to a workspace. Managed access and log delivery need the tenant pilot.",
+      "verified_implementation": {
+        "catalog_id": "azure-confidential-computing--security-azure-confidential-computing",
+        "terraform": [
+          "security/azure-confidential-computing/terraform/operator-pilot.tf",
+          "security/azure-confidential-computing/terraform/azure-confidential-computing.tf"
+        ],
+        "bicep": [
+          "security/azure-confidential-computing/bicep/main.bicep",
+          "security/azure-confidential-computing/operator-path/access.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "a6f50d6609fcada4c5d58abcef542e6cb93986aa",
+        "terraform_test": "security/azure-confidential-computing/terraform/tests/operator.tftest.hcl",
+        "bicep_test": "security/azure-confidential-computing/operator-path/tests/verify_infra.py",
+        "local_checks": "Seven native Terraform plans and two Bicep deployment profiles exercised default and operator configurations. A real OpenSSH gateway on two isolated networks allowed an assigned certificate to open a guest session, refused a different signed principal and prevented direct ingress. The guest log contained both certificate IDs and the gateway address.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fde89e6f-2684-269c-fa80-8d87a072504e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/sap-workload-automation-suse",
