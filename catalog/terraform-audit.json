@@ -4769,7 +4769,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "b25c7bdcaa205747bb0b3c763c4f378002bf7f82bb4b8acecf54ee5c301b2c8e",
+      "input_sha256": "b6e8acb735f738884d6f0e5a9c9d252beaa664cad29af467f4e1a75dbeb5a32a",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -4780,7 +4780,7 @@
       "mock_scope": "full-plan",
       "mock_runs": {
         "status": "pass",
-        "passed": 7,
+        "passed": 9,
         "failed": 0,
         "errored": 0,
         "skipped": 0
@@ -6260,7 +6260,7 @@
       "init": "passed",
       "validate": "passed",
       "mock": "passed",
-      "input_sha256": "c11a67ca0aab956dfdb6ca8e92a0f3fcb1cbde2d387ef82080c497654889c1f8",
+      "input_sha256": "f087c13b3356edde17c76a19dc65b05f26cd077f0b365a7fe617f9ef0c52f6b6",
       "diagnostics": [],
       "fmt": "passed",
       "providers": {
@@ -7661,9 +7661,9 @@
       }
     }
   ],
-  "commit": "768949a49d8f643f292342bfcc990969c4a7cc47",
+  "commit": "cdde1a9b53cbd1a44c1dfeb77f0a0ccccaf89b9a",
   "verification": {
     "previous_full_sweep": "a8a7cb34ae856454c51e5bbaa0a87ef55b5dd703",
-    "method": "Reran 6 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
+    "method": "Reran 7 affected roots and matched every root's Terraform input fingerprint to this checkout. The two targeted suites and the static-only template are identified per root."
   }
 }

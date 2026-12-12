@@ -1,5 +1,5 @@
 {
-  "commit": "768949a49d8f643f292342bfcc990969c4a7cc47",
+  "commit": "cdde1a9b53cbd1a44c1dfeb77f0a0ccccaf89b9a",
   "terraform": "1.13.5",
   "candidates": {
     "hashicorp/azurerm": "5.16.0",
@@ -8,7 +8,7 @@
     "hashicorp/random": "3.9.1"
   },
   "verification": {
-    "method": "Reran 6 affected roots and matched every root's Terraform input fingerprint to this checkout.",
+    "method": "Reran 7 affected roots and matched every root's Terraform input fingerprint to this checkout.",
     "previous_full_sweep": "e8f8cc13b566750d74b00c655a47ae86bfef80ab",
     "scope": "Native Terraform for 279 catalogued starters, 57 standalone companions and the reusable template."
   },
@@ -213,7 +213,7 @@
     {"root":"industry/sap-on-azure/netweaver-windows/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"00a9292f0aad6b4764ef8babcbd0d714b0aa06570b820c3b1bfc1b2b1b16d144","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":3,"failed":0,"errored":0,"skipped":0}},
     {"root":"industry/sap-on-azure/oracle-production","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"8ce094acb84a4f42e8a907319f499f1ff19bd40d0151e75063f0e98406d7bc75","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":3,"failed":0,"errored":0,"skipped":0}},
     {"root":"industry/sap-on-azure/suse-automation/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"72e3075867b75ae6fc4eb13af3606a34eb9cab00862e5fe01a765b12c375f24f","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
-    {"root":"industry/sap-on-azure/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"b25c7bdcaa205747bb0b3c763c4f378002bf7f82bb4b8acecf54ee5c301b2c8e","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":7,"failed":0,"errored":0,"skipped":0}},
+    {"root":"industry/sap-on-azure/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"b6e8acb735f738884d6f0e5a9c9d252beaa664cad29af467f4e1a75dbeb5a32a","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":9,"failed":0,"errored":0,"skipped":0}},
     {"root":"industry/swift-on-azure/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"275bb15a20d61a86b475e4864db825034882485b5d14f065402afff4b649e563","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"integration/api-gateway-application-gateway/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"0d322d3faf0640a26b7114b52082abfd1c0039b53e27ba3353fdbacf790ddc43","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"integration/apim-consumption/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"24d3cd30af7b86c2ee11e88bf5d5bae105d0993493ac9f36a1b206aecb3c6421","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
@@ -284,7 +284,7 @@
     {"root":"networking/virtual-wan/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"c8b0ab6591ac144514c2e6ab056d3cb30843bf2cb120621bbd1c255eaef2da13","providers":{"hashicorp/azurerm":"5.16.0","hashicorp/random":"3.9.1"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"networking/vpn-gateway/domain-replicas/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"1d9fa34654077a8b4aa04a6243d4d06a2631a12f980d3efe2f81ac453ee45a43","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":3,"failed":0,"errored":0,"skipped":0}},
     {"root":"networking/vpn-gateway/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"352fa2a1fb9dae66b1dfee5d4318edbf46d82fb322ccb47ce62acf1ea6b530b3","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":1,"failed":0,"errored":0,"skipped":0}},
-    {"root":"reliability/availability-zones/sharepoint","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"c11a67ca0aab956dfdb6ca8e92a0f3fcb1cbde2d387ef82080c497654889c1f8","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
+    {"root":"reliability/availability-zones/sharepoint","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"f087c13b3356edde17c76a19dc65b05f26cd077f0b365a7fe617f9ef0c52f6b6","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"reliability/availability-zones/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"b3d61946233f981221348a4ee6b8a7cc0f9593dd3edd5f5ec511ddebfde52cf7","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
     {"root":"reliability/availability-zones/vm-workload/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"9e4426688353c66320755f1c0613acf13a577b0e3a5aab446390d6cb4f89c57e","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"starter-specific","runs":{"status":"pass","passed":4,"failed":0,"errored":0,"skipped":0}},
     {"root":"reliability/deployment-stamps/terraform","validate":"passed","mock":"passed","diagnostics":[],"input_sha256":"0b06ecb54f6a65dc57456237434d596f4433f1702db14db7fe255e8cca495f7f","providers":{"hashicorp/azurerm":"5.16.0"},"suite":"shared-workspace-contract","runs":{"status":"pass","passed":2,"failed":0,"errored":0,"skipped":0}},
