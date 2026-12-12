@@ -3986,21 +3986,46 @@
     },
     "aac-62175cce-cea0-9002-1315-85554cacd44a": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-365-defender-security-integrate-azure",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/microsoft-defender-for-cloud"
       ],
-      "assessment": "The Azure posture-management starter does not deploy the Defender XDR integration across Microsoft 365 and Azure.",
-      "next_step": "Map the required Azure and Microsoft 365 data sources, permissions and connector configuration. Compare a permitted sample alert with its normalized incident."
+      "assessment": "Installs a workspace membership query and scoped analyst access. Supports the Defender portal's managed XDR connection or a manual Azure portal connector, plus optional Defender for Cloud alerts from a nominated subscription. Production signal ingestion requires licensed products and tenant permissions.",
+      "verified_implementation": {
+        "catalog_id": "microsoft-defender-for-cloud",
+        "terraform": [
+          "security/microsoft-defender-for-cloud/xdr/terraform/main.tf"
+        ],
+        "bicep": [
+          "security/microsoft-defender-for-cloud/xdr/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "58055fdb4c7190299e05e5b4947789d2493db417",
+        "terraform_test": "security/microsoft-defender-for-cloud/xdr/terraform/tests/integration.tftest.hcl",
+        "bicep_test": "security/microsoft-defender-for-cloud/xdr/tests/check_deployment.py",
+        "local_checks": "Three native Terraform plans and three Bicep profiles evaluated portal ownership and connector scopes. Five fixture tests matched endpoint, Office 365 and cloud alerts using source IDs, workspace membership and activity times. They rejected incomplete results, incorrect products, access denial, cross-host pagination and missing members.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-85226990-21e1-5ac0-de3d-344c70afe371": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-defender-xdr-build-second-layer-defense",
       "outcome": "related_only",
       "candidate_paths": [
+        "security/microsoft-defender-for-cloud",
         "security/azure-sentinel"
       ],
-      "assessment": "Sentinel workspace onboarding does not implement the article's Defender XDR cross-product detection and second-layer defense.",
-      "next_step": "Correlate benign test alerts from two licensed workloads. Verify incident membership, timestamps and analyst access in the permitted Defender XDR tenant."
+      "assessment": "A read-only collector and deployed Sentinel query compare an actual Defender XDR incident with its workspace members by alert IDs, product and activity timestamps. Three product signals and analyst authorization failures have fixture coverage.",
+      "next_step": "Select a benign incident produced by two licensed workloads. Run the collector as the assigned analyst and check that an unassigned analyst receives an authorization denial for the same incident.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "58055fdb4c7190299e05e5b4947789d2493db417",
+        "terraform_test": "security/microsoft-defender-for-cloud/xdr/terraform/tests/integration.tftest.hcl",
+        "bicep_test": "security/microsoft-defender-for-cloud/xdr/tests/check_deployment.py",
+        "local_checks": "Three Terraform and three Bicep profiles, plus five incident reconciliation tests with synthetic Graph and Kusto responses. Real Defender XDR correlation and tenant analyst access remain open.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-9ed9cfd8-5117-569c-1764-b5afb38cb168": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-sentinel-automated-response",
