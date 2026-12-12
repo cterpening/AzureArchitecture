@@ -7647,10 +7647,10 @@
         "next_step": "Use an entitled NetWeaver system on domain-joined WSFC and SQL Server hosts. Authorize an application transaction, exercise ASCS and AG transitions, compare the two independently collected witnesses, and measure client recovery.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "d91126ff21863060106dd1c83bada9e9a13a8ed6",
+          "evidence_commit": "15f85e209780a57b52edb5749098586bf0074f3c",
           "terraform_test": "industry/sap-on-azure/netweaver-windows/terraform/tests/windows.tftest.hcl",
           "bicep_test": "industry/sap-on-azure/netweaver-windows/tests/test_infrastructure.py",
-          "local_checks": "Three Terraform plans and four Bicep snapshots verified zonal roles, isolated listeners and SQL disk placement. Independent SMB3 reads recovered the same profile bytes after a real server restart. A changed profile, unhealthy or duplicated SAP discovery rows, an unchanged WSFC owner and a failed SQL role reversal were rejected using fixture role records.",
+          "local_checks": "Three Terraform plans and five Bicep snapshots checked zonal roles, scoped listeners, SQL disk placement and the pinned Windows image. Independent SMB3 reads recovered the profile after server restart and detected a changed source. WSFC, SAP and SQL fixtures rejected co-located central services, aliased hosts, unhealthy or duplicate instances and an unchanged primary. Windows PowerShell 5.1 and PowerShell 7 built the secure listener connection.",
           "sandbox_deployment": "not_verified"
         }
       },
@@ -11505,10 +11505,10 @@
         "next_step": "Install the licensed SharePoint Subscription Edition farm and SQL Server availability group. Rehearse the node and SQL primary failovers, read the document through the farm endpoint and record observed recovery time.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "53c6661e300aa1b5e6c42cd9b14dcb2f296eb9ca",
+          "evidence_commit": "15f85e209780a57b52edb5749098586bf0074f3c",
           "terraform_test": "reliability/availability-zones/sharepoint/tests/placement.tftest.hcl",
           "bicep_test": "reliability/availability-zones/sharepoint/tests/test_infrastructure.py",
-          "local_checks": "Two Terraform plans and two ARM snapshots checked placement. The PowerShell witness performed an actual HTTP round trip across a restarted fixture with SQLite persistence. It rejected an unchanged primary and corrupted content. The local fixture does not provide SharePoint service health.",
+          "local_checks": "Two Terraform plans and two ARM snapshots checked private placement. The PowerShell document witness ran an HTTP round trip across a restarted fixture with SQLite persistence and rejected an unchanged SQL primary and changed content. Windows PowerShell 5.1 and PowerShell 7 constructed the integrated-authentication listener connection. The licensed farm and actual synchronized SQL failover remain outstanding.",
           "sandbox_deployment": "not_verified"
         }
       },
