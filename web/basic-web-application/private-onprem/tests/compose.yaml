@@ -1,0 +1,81 @@
+x-tool: &tool
+  image: mirror.gcr.io/library/python@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
+  command: [sleep, infinity]
+x-namespace: &namespace
+  <<: *tool
+  cap_add: [NET_ADMIN]
+x-dns: &dns
+  image: registry.k8s.io/coredns/coredns@sha256:1391544c978029fcddc65068f6ad67f396e55585b664ecccd7fefba029b9b706
+  volumes: [./dns:/dns:ro]
+x-nginx: &nginx
+  image: nginxinc/nginx-unprivileged@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+services:
+  corp:
+    <<: *namespace
+    volumes: ["${ONPREM_FIXTURE:?}/ca.crt:/ca.crt:ro", ./client.py:/probe.py:ro]
+    networks: {office: {ipv4_address: 172.27.16.8}}
+    dns: [172.27.16.53]
+  public:
+    <<: *tool
+    volumes: ["${ONPREM_FIXTURE:?}/ca.crt:/ca.crt:ro", ./client.py:/probe.py:ro]
+    networks: [outside]
+  unauthorized:
+    <<: *namespace
+    volumes: ["${ONPREM_FIXTURE:?}/ca.crt:/ca.crt:ro"]
+    networks: {other: {ipv4_address: 172.27.19.8}}
+  router:
+    <<: *namespace
+    sysctls: {net.ipv4.ip_forward: "1"}
+    networks: {office: {ipv4_address: 172.27.16.254}, hub: {ipv4_address: 172.27.17.254}, endpoint: {ipv4_address: 172.27.18.254}, other: {ipv4_address: 172.27.19.254}}
+  forwarder-net:
+    <<: *namespace
+    networks: {office: {ipv4_address: 172.27.16.53}}
+  forwarder:
+    <<: *dns
+    network_mode: service:forwarder-net
+    command: [-conf, /dns/office]
+  resolver-net:
+    <<: *namespace
+    networks: {hub: {ipv4_address: 172.27.17.53}}
+  resolver:
+    <<: *dns
+    network_mode: service:resolver-net
+    command: [-conf, /dns/hub]
+  endpoint-net:
+    <<: *namespace
+    networks: {endpoint: {ipv4_address: 172.27.18.4}, appservice: {}}
+  endpoint-tls:
+    <<: *nginx
+    network_mode: service:endpoint-net
+    volumes: [./endpoint.conf:/etc/nginx/nginx.conf:ro, "${ONPREM_FIXTURE:?}/tls:/tls:ro"]
+  app:
+    image: mirror.gcr.io/library/node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+    volumes: [../app.cjs:/app.cjs:ro, "${ONPREM_FIXTURE:?}/ca.crt:/ca.crt:ro"]
+    command: [node, /app.cjs]
+    environment: {NODE_EXTRA_CA_CERTS: /ca.crt, IDENTITY_ENDPOINT: "http://identity:8090/", IDENTITY_HEADER: "${ONPREM_IDENTITY:?}", BLOB_HOST: safe.blob.core.windows.net, VAULT_HOST: safe.vault.azure.net}
+    networks: [appservice, integration]
+  identity:
+    <<: *tool
+    command: [python, /standin.py, identity]
+    environment: {IDENTITY_HEADER: "${ONPREM_IDENTITY:?}", BLOB_TOKEN: "${ONPREM_BLOB:?}", VAULT_TOKEN: "${ONPREM_VAULT:?}"}
+    volumes: [./standin.py:/standin.py:ro]
+    networks: [integration]
+  firewall:
+    <<: *nginx
+    volumes: [./firewall.conf:/etc/nginx/nginx.conf:ro, "${ONPREM_FIXTURE:?}/tls:/tls:ro"]
+    networks: {integration: {aliases: [safe.blob.core.windows.net, safe.vault.azure.net]}, data: {}}
+  dependencies:
+    <<: *tool
+    command: [python, /standin.py, dependencies]
+    environment: {BLOB_TOKEN: "${ONPREM_BLOB:?}", VAULT_TOKEN: "${ONPREM_VAULT:?}"}
+    volumes: [./standin.py:/standin.py:ro, "${ONPREM_FIXTURE:?}/tls:/tls:ro"]
+    networks: [data]
+networks:
+  office: {driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}, ipam: {config: [{subnet: 172.27.16.0/24}]}}
+  hub: {driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}, ipam: {config: [{subnet: 172.27.17.0/24}]}}
+  endpoint: {driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}, ipam: {config: [{subnet: 172.27.18.0/24}]}}
+  other: {driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}, ipam: {config: [{subnet: 172.27.19.0/24}]}}
+  outside: {internal: true}
+  integration: {internal: true}
+  appservice: {internal: true}
+  data: {internal: true}

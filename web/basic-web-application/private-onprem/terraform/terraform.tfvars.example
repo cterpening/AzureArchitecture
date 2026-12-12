@@ -1,0 +1,16 @@
+name        = "exampleweb01"
+location    = "eastus2"
+onprem_cidr = "192.168.10.0/24"
+sql_admin = {
+  login     = "Private SQL Administrators"
+  object_id = "00000000-0000-4000-8000-000000000001"
+}
+hub = {
+  resource_group      = "rg-hybrid-hub"
+  vnet_name           = "vnet-hybrid-hub"
+  firewall_ip         = "10.1.0.4"
+  resolver_ip         = "10.1.1.4"
+  rule_group_priority = 450
+  firewall_policy_id  = "/subscriptions/00000000-0000-4000-8000-000000000000/resourceGroups/rg-hybrid-hub/providers/Microsoft.Network/firewallPolicies/hybrid"
+}
+# existing_zone_group = "rg-existing-private-dns"

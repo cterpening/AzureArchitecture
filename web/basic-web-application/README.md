@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 This starter contains Terraform and Bicep implementations of a basic Linux App Service web app, backed by Azure SQL Database and Key Vault. Deploy the bundled .NET sample separately to serve its home page, `/health` endpoint and optional SQL items API. [Sample application](examples/README.md)
 
+The [on-premises private access deployment](private-onprem/) connects a multitenant App Service and its private data dependencies to an existing hybrid network.
+
 - Microsoft reference: [Basic web application](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-service-web-app/basic-web-app)
 - Terraform: [entry point](terraform/main.tf) and [example inputs](terraform/terraform.tfvars.example)
 - Bicep: [entry point](bicep/main.bicep), [example parameters](bicep/parameters.example.json), and [deployment notes](bicep/README.md)
