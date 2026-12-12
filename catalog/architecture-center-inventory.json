@@ -10213,10 +10213,10 @@
         "next_step": "Provide the permitted source and capture its expected outputs independently. Build and run it using the entitled Raincode compiler/runtime on the pilot Azure job and reconcile outputs and operating-system return codes.",
         "verification": {
           "date": "2026-12-11",
-          "evidence_commit": "ce38cc11ce255ddc40ce088f4303a271e257d21b",
+          "evidence_commit": "e1cd3c8bdddf7b1416f02d234b0c897ede8a354c",
           "terraform_test": "compute/azure-container-apps-jobs/raincode-compiler/terraform/tests/job.tftest.hcl",
           "bicep_test": "compute/azure-container-apps-jobs/raincode-compiler/tests/job.py",
-          "local_checks": "The GNU COBOL control ran the three-input workload twice with expected exit codes 0, 0 and 8. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
+          "local_checks": "The reference COBOL workload compiled with GnuCOBOL and returned expected codes 0, 0 and 8. The packaged /pilot layout accepted its explicit source from another working directory, matched the independent ledger digest and rejected a mismatch. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
           "sandbox_deployment": "not_verified"
         }
       },
