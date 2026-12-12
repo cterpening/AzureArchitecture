@@ -116,6 +116,19 @@ def check(binary):
                 assert "Use distinct subnets" in str(error)
             else:
                 raise AssertionError(f"Invalid layout accepted: {changes}")
+        sql = site["profiles"]["sql"]
+        unpinned = {**sql, "image_id": sql["image_id"].rsplit("/", 1)[0] + "/latest"}
+        try:
+            snapshot(
+                binary,
+                template,
+                {**params, "profiles": site["profiles"] | {"sql": unpinned}},
+                "unpinned_sql",
+            )
+        except (ValueError, RuntimeError) as error:
+            assert "immutable gallery image" in str(error)
+        else:
+            raise AssertionError("Accepted a floating Windows SQL image")
     print(
         "Six Windows guests, three floating listeners, four SQL disks and three rejected placements verified."
     )

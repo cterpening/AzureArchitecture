@@ -1,3 +1,5 @@
+import { imageVersion } from '../bicep/modules/gallery-image.bicep'
+
 param prefix string
 param location string = resourceGroup().location
 param appSubnetId string
@@ -28,12 +30,6 @@ var roles = [
 var nodes = flatten(map(roles, role => map(range(0,2), i => { key: '${role.role}-${i+1}', zone: zonePair[i], role: role.role, subnet: role.subnet, profile: role.profile })))
 var diskNames = ['data','redo_a','redo_b','recovery']
 var disks = flatten(map(range(0,2), i => map(range(0, length(diskNames)), lun => { key: '${i+1}-${replace(diskNames[lun], '_', '-')}', zone: zonePair[i], kind: diskNames[lun], lun: lun })))
-func digits(part string) bool => !empty(part) && reduce(range(0,length(part)),true,(ok,i) => ok && contains('0123456789',substring(part,i,1)))
-func numericVersion(parts array) bool => length(parts) == 3 && reduce(parts,true,(ok,part) => ok && digits(part))
-func galleryPath(parts array) bool => length(parts) == 13 && parts[?0] == '' && parts[?1] == 'subscriptions' && !empty(parts[?2]) && parts[?3] == 'resourcegroups' && !empty(parts[?4]) && parts[?5] == 'providers' && parts[?6] == 'microsoft.compute' && parts[?7] == 'galleries' && !empty(parts[?8]) && parts[?9] == 'images' && !empty(parts[?10]) && parts[?11] == 'versions'
-func imageVersion(id string) string => galleryPath(split(toLower(id),'/')) && numericVersion(split(last(split(id, '/')), '.'))
-  ? id
-  : fail('Supply an immutable gallery image version for every role.')
 resource nics 'Microsoft.Network/networkInterfaces@2024-05-01' = [for node in nodes: {
   name: '${prefix}-${node.key}-nic'
   location: location

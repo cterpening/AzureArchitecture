@@ -1,3 +1,5 @@
+import { imageVersion } from '../../bicep/modules/gallery-image.bicep'
+
 type VmProfile = {
   image_id: string
   size: string
@@ -97,7 +99,7 @@ resource hosts 'Microsoft.Compute/virtualMachines@2024-11-01' = [for (n, i) in n
     hardwareProfile: { vmSize: profiles[n.tier].size }
     osProfile: { computerName: n.name, adminUsername: adminUsername, adminPassword: adminPassword, windowsConfiguration: { provisionVMAgent: true } }
     storageProfile: {
-      imageReference: { id: profiles[n.tier].image_id }
+      imageReference: { id: imageVersion(profiles[n.tier].image_id) }
       osDisk: { createOption: 'FromImage', caching: 'ReadWrite', managedDisk: { storageAccountType: 'Premium_LRS' } }
       dataDisks: n.tier == 'sql' ? map(diskTypes, (kind, lun) => {
         name: '${n.name}-${kind}'
