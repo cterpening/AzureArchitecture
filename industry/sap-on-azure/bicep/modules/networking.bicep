@@ -15,6 +15,7 @@ param subnetBastionPrefix string
 param enableBastion bool
 param tags object
 param landscapeNetworking bool = false
+param fenceHana bool = false
 param replicationPeerPrefix string?
 param ascsInstance int = 0
 
@@ -167,10 +168,10 @@ resource nsgDb 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
   tags: tags
   properties: {
     securityRules: [
-      ...(landscapeNetworking ? [
+      ...(landscapeNetworking || fenceHana ? [
         inbound('landscape-hana-from-app', 110, subnetAppPrefix, subnetDbPrefix, ['30013-30015', '30040-30044', '1128', '1129'], 'Tcp')
         inbound('landscape-hana-replication', 120, subnetDbPrefix, subnetDbPrefix, ['40000-40099'], 'Tcp')
-        inbound('landscape-hana-probe', 130, 'AzureLoadBalancer', subnetDbPrefix, ['62503'], 'Tcp')
+        inbound('landscape-hana-probe', 130, 'AzureLoadBalancer', subnetDbPrefix, [fenceHana ? '62500' : '62503'], 'Tcp')
         inbound('landscape-hana-cluster', 140, subnetDbPrefix, subnetDbPrefix, ['5405'], 'Udp')
       ] : [])
       ...(landscapeNetworking && replicationPeerPrefix != null ? [

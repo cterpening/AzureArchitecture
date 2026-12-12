@@ -201,7 +201,7 @@ resource "azurerm_network_security_group" "db" {
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || var.fence_hana ? [1] : []
     content {
       name                       = "landscape-hana-probe"
       priority                   = 130
@@ -216,7 +216,7 @@ resource "azurerm_network_security_group" "db" {
   }
 
   dynamic "security_rule" {
-    for_each = var.landscape_networking ? [1] : []
+    for_each = var.landscape_networking || var.fence_hana ? [1] : []
     content {
       name                       = "landscape-hana-cluster"
       priority                   = 140

@@ -8,6 +8,7 @@ param adminUsername string
 @secure()
 param adminSshPublicKey string
 param enableHa bool
+param fenceHana bool = false
 param ascsVmSize string
 param ascsOsDiskSizeGb int
 param appServerCount int
@@ -24,7 +25,7 @@ param subnetDbId string
 param tags object
 
 var ascsProbePort = 62100 + sapAscsInstanceNum
-var hanaProbePort = 62503
+var hanaProbePort = fenceHana ? 62500 : 62503
 var ascsCount = enableHa ? 2 : 1
 var hanaCount = enableHa ? 2 : 1
 var appIndices = [for i in range(0, appServerCount): i]
@@ -387,3 +388,21 @@ resource vmHana 'Microsoft.Compute/virtualMachines@2023-07-01' = [for i in range
 output ppgId string = ppg.id
 output ascsVmIds array = [for i in range(0, ascsCount): vmAscs[i].id]
 output hanaVmIds array = [for i in range(0, hanaCount): vmHana[i].id]
+
+var hanaNames = [for i in range(0, hanaCount): 'vm-hana-${sapSidLower}-${i}-${environment}']
+module fencing './hana-fencing.bicep' = if (fenceHana) {
+  name: enableHa ? 'hana-peer-fencing' : fail('Enable high availability for HANA power fencing.')
+  params: { names: hanaNames, principals: [vmHana[0].identity.principalId, vmHana[1].identity.principalId] }
+}
+output hanaCluster object? = fenceHana && enableHa ? {
+  sid: toUpper(sapSidLower)
+  instance: '00'
+  subscription: subscription().subscriptionId
+  resource_group: resourceGroup().name
+  probe_port: hanaProbePort
+  virtual_ip: ilbHana!.properties.frontendIPConfigurations[0].properties.privateIPAddress
+  nodes: [
+    { hostname: 'hana-${sapSidLower}-0${siteCode}', vm_name: hanaNames[0], address: nicHana[0].properties.ipConfigurations[0].properties.privateIPAddress }
+    { hostname: 'hana-${sapSidLower}-1${siteCode}', vm_name: hanaNames[1], address: nicHana[1].properties.ipConfigurations[0].properties.privateIPAddress }
+  ]
+} : null

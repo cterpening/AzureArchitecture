@@ -24,6 +24,8 @@ The [Windows NetWeaver pilot](netweaver-windows/README.md) places ASCS, applicat
 
 For public Fiori HTTPS and source-restricted SAProuter and Cloud Connector traffic, see [SAP internet connectivity](internet-connectivity/README.md).
 
+For a scale-up HANA system with peer-scoped Azure fencing and SUSE Pacemaker configuration, see [fenced scale-up HANA](hana-scale-up/README.md).
+
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Virtual Network (10.1.0.0/16)         │

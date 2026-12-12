@@ -34,6 +34,8 @@ param adminSshPublicKey string
 
 @description('Deploy HA pair with internal load balancers')
 param enableHa bool = true
+@description('Use the HANA instance 00 pair with Azure power fencing, private cluster inventory and load-balancer probe 62500.')
+param fenceHana bool = false
 
 @description('VM size for ASCS/ERS nodes')
 param ascsVmSize string = 'Standard_D4s_v5'
@@ -172,6 +174,7 @@ module networking '../bicep/modules/networking.bicep' = {
     subnetBastionPrefix: subnetBastionPrefix
     enableBastion: enableBastion
     landscapeNetworking: landscapeNetworking
+    fenceHana: fenceHana
     internetEdge: internetEdge
     replicationPeerPrefix: replicationPeerPrefix
     ascsInstance: sapAscsInstanceNum
@@ -197,7 +200,8 @@ module compute 'modules/compute.bicep' = {
     adminUsername: adminUsername
     adminSshPublicKey: adminSshPublicKey
     enableHa: enableHa
-    siteCode: landscapeNetworking ? siteCode : ''
+    fenceHana: fenceHana
+    siteCode: landscapeNetworking || fenceHana ? siteCode : ''
     ascsVmSize: ascsVmSize
     ascsOsDiskSizeGb: ascsOsDiskSizeGb
     appServerCount: appServerCount
@@ -257,6 +261,7 @@ module monitoring '../bicep/modules/monitoring.bicep' = {
 // ---------------------------------------------------------------------------
 
 output resourceGroupName string = rg.name
+output hanaCluster object? = fenceHana ? compute.outputs.hanaCluster : null
 output vnetId string = networking.outputs.vnetId
 output keyVaultUri string = keyVault.outputs.keyVaultUri
 output logAnalyticsWorkspaceId string = monitoring.outputs.workspaceId

@@ -1,3 +1,26 @@
+run "hana_fencing_with_probe" {
+  command = plan
+  variables { fence_hana = true }
+  assert {
+    condition = (
+      length(azurerm_role_assignment.hana_fence_peer) == 2 && length(azurerm_role_assignment.hana_fence_discovery) == 2 &&
+      toset(one(azurerm_role_definition.hana_fence[0].permissions).actions) == toset(["Microsoft.Compute/virtualMachines/read", "Microsoft.Compute/virtualMachines/instanceView/read", "Microsoft.Compute/virtualMachines/powerOff/action", "Microsoft.Compute/virtualMachines/start/action"]) &&
+      alltrue([for action in one(azurerm_role_definition.hana_discovery[0].permissions).actions : endswith(action, "/read")]) &&
+      local.hana_probe_port == 62500 && azurerm_linux_virtual_machine.hana[0].computer_name != azurerm_linux_virtual_machine.hana[1].computer_name &&
+      length([for rule in azurerm_network_security_group.db.security_rule : rule if rule.name == "landscape-hana-probe" && rule.source_address_prefix == "AzureLoadBalancer" && contains(rule.destination_port_ranges, "62500")]) == 1
+    )
+    error_message = "The HANA pair needs separate OS names, peer power grants, read-only discovery and a port 62500 probe."
+  }
+}
+run "reject_fencing_single_database" {
+  command = plan
+  variables {
+    fence_hana = true
+    enable_ha  = false
+  }
+  expect_failures = [azurerm_role_definition.hana_fence]
+}
+
 run "internet_edge_return_and_private_paths" {
   command = plan
   variables { internet_edge = {
