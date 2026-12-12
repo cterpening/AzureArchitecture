@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 169,
+      "catalog_mapped": 171,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 37
+      "planned": 35
     },
     "catalog_status": {
       "custom": 152,
@@ -4292,21 +4292,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "hybrid-azure-stack-hci"
+      ],
       "id": "aac-e5f08254-cb46-df35-5f19-9566845d183e",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-baseline",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "hybrid/azure-stack-hci",
           "compute/aks-baseline"
         ],
-        "assessment": "The managed Azure AKS baseline differs from the hybrid AKS deployment and on-premises Azure Local platform.",
-        "next_step": "Define the baseline workload cluster on Azure Local with its identity, network and storage inputs. On supported hardware verify an isolated app can start, persist data and recover."
+        "assessment": "Deploys the Azure Local AKS control plane, network, role and extension configuration for a pinned GitOps workload. Registered physical hosts, site networking, CSI storage and live Entra, Azure Policy and telemetry integration need the target site.",
+        "verified_implementation": {
+          "catalog_id": "hybrid-azure-stack-hci",
+          "terraform": [
+            "hybrid/azure-stack-hci/aks-baseline/terraform/main.tf"
+          ],
+          "bicep": [
+            "hybrid/azure-stack-hci/aks-baseline/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "c0dd288a7de047544071e23eda1e0417b4152e3e",
+          "terraform_test": "hybrid/azure-stack-hci/aks-baseline/terraform/tests/baseline.tftest.hcl",
+          "bicep_test": "hybrid/azure-stack-hci/aks-baseline/tests/check_deployment.py",
+          "local_checks": "Five native Terraform plans and Bicep profiles checked site settings and three- or five-member control planes. A real three-node Kubernetes cluster used Calico, MetalLB and Flux to reconcile a pinned release, enforce private-store isolation and restricted admission, restore replicas after drift and recover persistent data after eviction.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
@@ -11369,21 +11389,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-sentinel-siem"
+      ],
       "id": "aac-9ed9cfd8-5117-569c-1764-b5afb38cb168",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/microsoft-sentinel-automated-response",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "security/azure-sentinel-siem"
         ],
-        "assessment": "Sentinel onboarding and analytics do not establish the article's incident-triggered response playbook and action workflow.",
-        "next_step": "Deliver a synthetic Sentinel incident to a narrowly scoped playbook. Verify approval, idempotent handling and a recorded failure when the action is denied."
+        "assessment": "Installs an incident-triggered Logic App and a PowerShell Automation runbook that restrict one preselected user's access to a pilot application after independent approval. Directory-wide account blocking and live Sentinel and Automation execution are outside the tested subset.",
+        "verified_implementation": {
+          "catalog_id": "azure-sentinel-siem",
+          "terraform": [
+            "security/azure-sentinel-siem/incident-response/terraform/main.tf"
+          ],
+          "bicep": [
+            "security/azure-sentinel-siem/incident-response/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "d006432c1ee76097c04509c8f1e62c1113ffb6cb",
+          "terraform_test": "security/azure-sentinel-siem/incident-response/terraform/tests/response.tftest.hcl",
+          "bicep_test": "security/azure-sentinel-siem/incident-response/tests/check_deployment.py",
+          "local_checks": "Three Terraform and three Bicep profiles checked opt-in triggering, management scopes, connector identity and the release hash. The published runbook ran against Azurite and a real HTTP workload. Approved access changed from 200 to 403, a second user retained access, a denied action produced a durable receipt and replay after operator release preserved the restored access.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
