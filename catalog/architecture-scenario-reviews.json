@@ -2154,10 +2154,10 @@
       "next_step": "Run an enterprise-issued Qlik Replicate task against permitted Db2 data. Verify the actual full-load completion, interruption, saved position, resume and materialized Fabric target against independent controls.",
       "verification": {
         "date": "2026-12-11",
-        "evidence_commit": "c3c622dc9ca74bc3d49da348d725f499939d571f",
+        "evidence_commit": "3fc29296427ccb61bf83ba9c5db7b4ff1912f38b",
         "terraform_test": "data/event-hubs-kafka/mainframe-cdc/terraform/tests/hub.tftest.hcl",
         "bicep_test": "data/event-hubs-kafka/mainframe-cdc/tests/hub.py",
-        "local_checks": "Real Apache Kafka and the production consumer exercised a full load, outage, update, insert, delete, durable restart, duplicates and conflicts. HTTP fixtures checked the Enterprise Manager session/import/stop/resume contracts. Terraform and Bicep verified the scoped Event Hubs target.",
+        "local_checks": "Real Apache Kafka and the production consumer exercised a full load, outage, update, insert, delete, durable restart, duplicates and conflicts. HTTP fixtures checked the Enterprise Manager session/import/stop/resume contracts. Terraform and Bicep verified the scoped Event Hubs target. The import guard also rejected missing-server, permission and ambiguous lookup responses.",
         "sandbox_deployment": "not_verified"
       }
     },
