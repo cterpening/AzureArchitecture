@@ -53,3 +53,5 @@ The Terraform mocks check the directory groups, Reader and policy assignment sco
 ## Exchange pilot
 
 The [Exchange access pilot](exchange-pilot/README.md) applies scoped Conditional Access rules and provides separate acceptance procedures for Outlook desktop, Outlook mobile and Outlook on the web.
+
+The single-account AWS pilot grants a dedicated SAML role to one Entra user and verifies the assigned session and the excluded-user sign-in decision. [Configure and exercise AWS federation](aws-federation/README.md)

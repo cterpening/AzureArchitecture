@@ -70,3 +70,34 @@ run "monitoring_off" {
     error_message = "Disabling monitoring must omit the optional workspace and subscription export."
   }
 }
+
+run "aws_pilot_role" {
+  command = plan
+  variables { aws_federation = { application_id = "00000000-0000-0000-0000-000000000002", assigned_user_id = "00000000-0000-0000-0000-000000000003", excluded_user_id = "00000000-0000-0000-0000-000000000004", aws_account_id = "111122223333" } }
+  override_data {
+    target = data.azuread_service_principal.aws[0]
+    values = { object_id = "00000000-0000-0000-0000-000000000007", app_role_assignment_required = true, preferred_single_sign_on_mode = "saml", app_roles = [{ allowed_member_types = ["User"], description = "Pilot", display_name = "Pilot", enabled = true, id = "00000000-0000-0000-0000-000000000008", value = "arn:aws:iam::111122223333:role/EntraFederationWitness,arn:aws:iam::111122223333:saml-provider/EntraPilot" }] }
+  }
+  assert {
+    condition     = azuread_app_role_assignment.aws_pilot[0].app_role_id == "00000000-0000-0000-0000-000000000008" && azuread_app_role_assignment.aws_pilot[0].principal_object_id == var.aws_federation.assigned_user_id && azuread_app_role_assignment.aws_pilot[0].resource_object_id == "00000000-0000-0000-0000-000000000007"
+    error_message = "Only the assigned pilot user receives the matching AWS role."
+  }
+}
+run "aws_open_signin" {
+  command = plan
+  variables { aws_federation = { application_id = "00000000-0000-0000-0000-000000000002", assigned_user_id = "00000000-0000-0000-0000-000000000003", excluded_user_id = "00000000-0000-0000-0000-000000000004", aws_account_id = "111122223333" } }
+  override_data {
+    target = data.azuread_service_principal.aws[0]
+    values = { object_id = "00000000-0000-0000-0000-000000000007", app_role_assignment_required = false, preferred_single_sign_on_mode = "saml", app_roles = [{ allowed_member_types = ["User"], description = "Pilot", display_name = "Pilot", enabled = true, id = "00000000-0000-0000-0000-000000000008", value = "arn:aws:iam::111122223333:role/EntraFederationWitness,arn:aws:iam::111122223333:saml-provider/EntraPilot" }] }
+  }
+  expect_failures = [azuread_app_role_assignment.aws_pilot]
+}
+run "aws_wrong_account_role" {
+  command = plan
+  variables { aws_federation = { application_id = "00000000-0000-0000-0000-000000000002", assigned_user_id = "00000000-0000-0000-0000-000000000003", excluded_user_id = "00000000-0000-0000-0000-000000000004", aws_account_id = "111122223333" } }
+  override_data {
+    target = data.azuread_service_principal.aws[0]
+    values = { object_id = "00000000-0000-0000-0000-000000000007", app_role_assignment_required = true, preferred_single_sign_on_mode = "saml", app_roles = [{ allowed_member_types = ["User"], description = "Pilot", display_name = "Pilot", enabled = true, id = "00000000-0000-0000-0000-000000000008", value = "arn:aws:iam::333322221111:role/EntraFederationWitness,arn:aws:iam::333322221111:saml-provider/EntraPilot" }] }
+  }
+  expect_failures = [azuread_app_role_assignment.aws_pilot]
+}
