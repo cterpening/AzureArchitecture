@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "sapSid": {
+      "value": "PRD"
+    },
+    "projectName": {
+      "value": "s4prd"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "siteCode": {
+      "value": "pr"
+    },
+    "enableHa": {
+      "value": true
+    },
+    "appServerCount": {
+      "value": 2
+    },
+    "hanaVmSize": {
+      "value": "Standard_M64s"
+    },
+    "sapApplication": {
+      "value": {
+        "product": "s4hana",
+        "client_prefixes": [
+          "172.16.32.0/24"
+        ],
+        "dispatcher_ips": [
+          "10.1.0.32",
+          "10.1.0.33"
+        ],
+        "web_vip": "10.1.0.40",
+        "ers_vip": "10.1.0.41",
+        "shared_export": "10.1.3.4:/sapmnt-prd"
+      }
+    }
+  }
+}

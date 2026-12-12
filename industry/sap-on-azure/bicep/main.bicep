@@ -4,6 +4,11 @@ import { internetEdgeConfig } from './modules/internet-edge-type.bicep'
 @description('Optional SAP Web Dispatcher, support and Cloud Connector paths.')
 param internetEdge internetEdgeConfig?
 
+import { sapApplicationSettings } from './modules/sap-application-type.bicep'
+@description('Private Linux SAP application tier with ENSA2 high availability.')
+param sapApplication sapApplicationSettings?
+var hanaProtected = fenceHana || sapApplication != null
+
 @description('Project identifier for resource naming (lowercase alphanumeric, max 12 chars)')
 @maxLength(12)
 param projectName string
@@ -167,8 +172,9 @@ module networking 'modules/networking.bicep' = {
     subnetAnfPrefix: subnetAnfPrefix
     subnetBastionPrefix: subnetBastionPrefix
     enableBastion: enableBastion
-    landscapeNetworking: landscapeNetworking
-    fenceHana: fenceHana
+    landscapeNetworking: landscapeNetworking || sapApplication != null
+    fenceHana: hanaProtected
+    sapApplication: sapApplication
     internetEdge: internetEdge
     replicationPeerPrefix: replicationPeerPrefix
     ascsInstance: sapAscsInstanceNum
@@ -192,8 +198,9 @@ module compute 'modules/compute.bicep' = {
     adminUsername: adminUsername
     adminSshPublicKey: adminSshPublicKey
     enableHa: enableHa
-    fenceHana: fenceHana
-    siteCode: landscapeNetworking || fenceHana ? siteCode : ''
+    fenceHana: hanaProtected
+    sapApplication: sapApplication
+    siteCode: landscapeNetworking || hanaProtected ? siteCode : ''
     ascsVmSize: ascsVmSize
     ascsOsDiskSizeGb: ascsOsDiskSizeGb
     appServerCount: appServerCount
@@ -253,7 +260,8 @@ module monitoring 'modules/monitoring.bicep' = {
 // ---------------------------------------------------------------------------
 
 output resourceGroupName string = rg.name
-output hanaCluster object? = fenceHana ? compute.outputs.hanaCluster : null
+output sapApplicationCluster object? = sapApplication != null ? compute.outputs.sapApplicationCluster : null
+output hanaCluster object? = hanaProtected ? compute.outputs.hanaCluster : null
 output vnetId string = networking.outputs.vnetId
 output keyVaultUri string = keyVault.outputs.keyVaultUri
 output logAnalyticsWorkspaceId string = monitoring.outputs.workspaceId

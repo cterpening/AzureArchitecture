@@ -86,7 +86,7 @@ def primitive(parent, name, agent, params, operations):
     return resource
 
 
-def cib(data):
+def fenced_cluster(data):
     doc = ET.Element(
         "cib",
         {
@@ -132,6 +132,14 @@ def cib(data):
         },
         [("monitor", 3600, 120)],
     )
+    ET.SubElement(config, "constraints")
+    ET.SubElement(doc, "status")
+    return doc
+
+
+def cib(data):
+    doc = fenced_cluster(data)
+    res = doc.find("configuration/resources")
     sap = {"SID": data["sid"], "InstanceNumber": data["instance"]}
     topology = ET.SubElement(res, "clone", id="hana-topology")
     primitive(
@@ -195,7 +203,7 @@ def cib(data):
         {"port": data["probe_port"]},
         [("monitor", 10, 20)],
     )
-    rules = ET.SubElement(config, "constraints")
+    rules = doc.find("configuration/constraints")
     ET.SubElement(
         rules,
         "rsc_colocation",
@@ -217,14 +225,11 @@ def cib(data):
             "kind": "Mandatory",
         },
     )
-    ET.SubElement(doc, "status")
     return doc
 
 
-def render(document, directory):
-    data = checked_inventory(document)
+def write_cluster(data, directory, doc, cluster_name):
     directory.mkdir(exist_ok=True, parents=True)
-    doc = cib(data)
     ET.indent(doc)
     for file, node in (
         ("cluster.xml", doc),
@@ -239,7 +244,7 @@ def render(document, directory):
     )
     config = f"""totem {{
   version: 2
-  cluster_name: hana-{data["sid"].lower()}
+  cluster_name: {cluster_name}
   transport: knet
   crypto_cipher: aes256
   crypto_hash: sha256
@@ -258,6 +263,11 @@ logging {{
 }}
 """
     (directory / "corosync.conf").write_text(config, encoding="utf-8", newline="\n")
+
+
+def render(document, directory):
+    data = checked_inventory(document)
+    write_cluster(data, directory, cib(data), "hana-" + data["sid"].lower())
 
 
 if __name__ == "__main__":

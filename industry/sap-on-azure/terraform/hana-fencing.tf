@@ -4,11 +4,11 @@ variable "fence_hana" {
   default     = false
 }
 locals {
-  hana_fence_nodes = var.fence_hana && var.enable_ha ? { primary = 0, secondary = 1 } : {}
+  hana_fence_nodes = local.hana_protected && var.enable_ha ? { primary = 0, secondary = 1 } : {}
   fence_scope      = azurerm_resource_group.main.id
 }
 resource "azurerm_role_definition" "hana_fence" {
-  count              = var.fence_hana ? 1 : 0
+  count              = local.hana_protected ? 1 : 0
   name               = "SAP HANA peer fencing ${substr(sha256(local.fence_scope), 0, 12)}"
   scope              = local.fence_scope
   role_definition_id = uuidv5("url", "${lower(local.fence_scope)}/hana-peer-fencing")
@@ -37,7 +37,7 @@ resource "azurerm_role_assignment" "hana_fence_peer" {
   principal_type     = "ServicePrincipal"
 }
 resource "azurerm_role_definition" "hana_discovery" {
-  count              = var.fence_hana ? 1 : 0
+  count              = local.hana_protected ? 1 : 0
   name               = "SAP HANA fence discovery ${substr(sha256(local.fence_scope), 0, 12)}"
   scope              = local.fence_scope
   role_definition_id = uuidv5("url", "${lower(local.fence_scope)}/hana-fence-discovery")
@@ -56,7 +56,7 @@ resource "azurerm_role_assignment" "hana_fence_discovery" {
 
 output "hana_cluster" {
   description = "Read-only input to hana-scale-up/render_cluster.py."
-  value = var.fence_hana && var.enable_ha ? {
+  value = local.hana_protected && var.enable_ha ? {
     sid            = var.sap_sid, instance = "00", subscription = split("/", local.fence_scope)[2],
     resource_group = azurerm_resource_group.main.name, probe_port = local.hana_probe_port,
     virtual_ip     = azurerm_lb.hana[0].frontend_ip_configuration[0].private_ip_address,

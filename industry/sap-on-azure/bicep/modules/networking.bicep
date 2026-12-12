@@ -16,6 +16,8 @@ param enableBastion bool
 param tags object
 param landscapeNetworking bool = false
 param fenceHana bool = false
+import { sapApplicationSettings } from './sap-application-type.bicep'
+param sapApplication sapApplicationSettings?
 param replicationPeerPrefix string?
 param ascsInstance int = 0
 
@@ -129,8 +131,24 @@ resource nsgApp 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
       })
       ...(landscapeNetworking ? [
         inbound('landscape-sap-from-app', 110, subnetAppPrefix, subnetAppPrefix, ['3200-3299', '3600-3699', '4300-4399', '8000-8099'], 'Tcp')
-        inbound('landscape-ascs-probe', 130, 'AzureLoadBalancer', subnetAppPrefix, [string(62100 + ascsInstance)], 'Tcp')
+        inbound('landscape-ascs-probe', 130, 'AzureLoadBalancer', subnetAppPrefix, sapApplication == null ? [string(62100 + ascsInstance)] : [string(62100 + ascsInstance),string(62100 + ((ascsInstance+1)%98)),'443'], 'Tcp')
         inbound('landscape-ascs-cluster', 140, subnetAppPrefix, subnetAppPrefix, ['5405'], 'Udp')
+      ] : [])
+      ...(sapApplication != null ? [
+        {
+          name: 'private-web-dispatchers'
+          properties: {
+            priority: 180
+            direction: 'Inbound'
+            access: 'Allow'
+            protocol: 'Tcp'
+            sourcePortRange: '*'
+            destinationPortRange: '443'
+            sourceAddressPrefixes: sapApplication!.client_prefixes
+            destinationAddressPrefixes: sapApplication!.dispatcher_ips
+          }
+        }
+        inbound('sap-enqueue-replication',190,subnetAppPrefix,subnetAppPrefix,['39${padLeft(string(ascsInstance),2,'0')}','39${padLeft(string((ascsInstance+1)%98),2,'0')}'],'Tcp')
       ] : [])
       {
         name: 'allow-ssh-from-mgmt'
@@ -231,7 +249,7 @@ resource nsgMgmt 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
 }
 
 output vnetId string = vnet.id
-output subnetAppId string = vnet.properties.subnets[0].id
+output subnetAppId string = sapApplication == null ? vnet.properties.subnets[0].id : resourceId('Microsoft.Network/virtualNetworks/subnets', vnet.name, 'snet-app')
 output subnetDbId string = vnet.properties.subnets[1].id
 output subnetMgmtId string = vnet.properties.subnets[2].id
 output subnetAnfId string = vnet.properties.subnets[3].id

@@ -26,6 +26,8 @@ For public Fiori HTTPS and source-restricted SAProuter and Cloud Connector traff
 
 For a scale-up HANA system with peer-scoped Azure fencing and SUSE Pacemaker configuration, see [fenced scale-up HANA](hana-scale-up/README.md).
 
+For private S/4HANA ingress and a second fenced pair for ENSA2 central services, see [SAP application high availability](application-ha/README.md).
+
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Virtual Network (10.1.0.0/16)         │

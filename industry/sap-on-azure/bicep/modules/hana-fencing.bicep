@@ -1,5 +1,7 @@
 param names string[]
 param principals string[]
+param appNames string[] = []
+param appPrincipals string[] = []
 
 resource discovery 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
   name: guid(resourceGroup().id, 'hana-fence-discovery')
@@ -52,4 +54,15 @@ resource grants 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for (tar
     principalId: principals[1-i]
     principalType: 'ServicePrincipal'
   }
+}]
+
+resource appPeer 'Microsoft.Compute/virtualMachines@2023-07-01' existing = [for target in appNames: { name: target }]
+resource appPower 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for (target,i) in appNames: {
+  scope: appPeer[i]
+  name: guid(appPeer[i].id,appPrincipals[1-i],role.id)
+  properties: { roleDefinitionId: role.id, principalId: appPrincipals[1-i], principalType: 'ServicePrincipal' }
+}]
+resource appRead 'Microsoft.Authorization/roleAssignments@2022-04-01' = [for (target,i) in appNames: {
+  name: guid(resourceGroup().id,appPrincipals[i],discovery.id)
+  properties: { roleDefinitionId: discovery.id, principalId: appPrincipals[i], principalType: 'ServicePrincipal' }
 }]

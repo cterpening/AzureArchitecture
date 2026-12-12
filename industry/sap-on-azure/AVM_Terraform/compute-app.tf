@@ -28,7 +28,8 @@ resource "azurerm_network_interface" "app" {
   ip_configuration {
     name                          = "ipconfig"
     subnet_id                     = azurerm_subnet.app.id
-    private_ip_address_allocation = "Dynamic"
+    private_ip_address_allocation = local.application_ha ? "Static" : "Dynamic"
+    private_ip_address            = local.application_ha ? try(var.sap_application.dispatcher_ips[tonumber(each.key)], null) : null
   }
 }
 
@@ -40,7 +41,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   for_each = toset([for i in range(var.app_server_count) : tostring(i)])
 
   name                         = "vm-app-${local.sap_sid_lower}-${each.key}-${var.environment}"
-  computer_name                = var.landscape_networking ? "app-${local.sap_sid_lower}-${each.key}${var.site_code}" : null
+  computer_name                = var.landscape_networking || local.application_ha ? "app-${local.sap_sid_lower}-${each.key}${var.site_code}" : null
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.app_vm_size

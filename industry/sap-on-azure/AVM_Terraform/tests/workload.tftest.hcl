@@ -1,3 +1,36 @@
+run "private_s4hana_application" {
+  command = plan
+  variables {
+    sap_sid = "PRD"
+    sap_application = {
+      product = "s4hana",
+      client_prefixes = [
+        "172.16.32.0/24"
+      ],
+      dispatcher_ips = [
+        "10.1.0.32",
+        "10.1.0.33"
+      ],
+      web_vip       = "10.1.0.40",
+      ers_vip       = "10.1.0.41",
+      shared_export = "10.1.3.4:/sapmnt-prd"
+    }
+  }
+  assert {
+    condition = (
+      length(azurerm_role_assignment.hana_fence_peer) == 2 && length(azurerm_role_assignment.central_services_fence) == 2 &&
+
+      one(azurerm_lb_probe.ers).port == 62101 && one(azurerm_lb_rule.ers).frontend_ip_configuration_name == "ers-frontend" &&
+      one(azurerm_lb_rule.dispatchers).frontend_ip_configuration_name == "web-frontend" &&
+      one(azurerm_lb_rule.dispatchers).frontend_port == 443 && one(azurerm_lb_probe.dispatchers).request_path == "/sap/public/ping" &&
+      length(azurerm_network_interface_backend_address_pool_association.dispatcher) == 2 &&
+      alltrue([for k, nic in azurerm_network_interface.app : nic.ip_configuration[0].private_ip_address == var.sap_application.dispatcher_ips[tonumber(k)]]) &&
+      length([for r in azurerm_network_security_group.app.security_rule : r if r.name == "private-web-dispatchers" && toset(r.destination_address_prefixes) == toset(var.sap_application.dispatcher_ips)]) == 1
+    )
+    error_message = "The S/4HANA tier needs separate ASCS/ERS probes and floating VIPs, peer fencing, a private HTTPS frontend and static Web Dispatcher targets."
+  }
+}
+
 run "hana_fencing_with_probe" {
   command = plan
   variables { fence_hana = true }

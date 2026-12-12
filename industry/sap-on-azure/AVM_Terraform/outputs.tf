@@ -40,7 +40,7 @@ output "ascs_vm_private_ips" {
 
 output "ilb_ascs_private_ip" {
   description = "Private IP of the ASCS internal load balancer (HA only)"
-  value       = var.enable_ha ? data.azapi_resource.ascs_frontend[0].output.properties.frontendIPConfigurations[0].properties.privateIPAddress : null
+  value       = var.enable_ha ? one([for f in data.azapi_resource.ascs_frontend[0].output.properties.frontendIPConfigurations : f.properties.privateIPAddress if f.name == "ascs-frontend"]) : null
 }
 
 output "app_vm_ids" {
