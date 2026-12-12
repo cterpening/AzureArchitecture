@@ -10,6 +10,8 @@ The [Windows 365 Enterprise network connection](windows-365/README.md) deploys a
 
 The [regional recovery scenario](bcdr/README.md) exercises active-passive host pools and FSLogix Cloud Cache profile recovery.
 
+The [Azure Local RemoteApp scenario](azure-local/README.md) registers an on-premises Windows guest and verifies the pilot user’s application and FSLogix profile.
+
 ## Overview
 
 This pattern deploys an enterprise **Azure Virtual Desktop (AVD)** environment — a Host Pool of Windows 11 multi-session session hosts, an Application Group, and a Workspace, with FSLogix profile storage on Azure Files, Key Vault for secrets, and full diagnostic logging.
