@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 161,
+      "catalog_mapped": 167,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 45
+      "planned": 39
     },
     "catalog_status": {
       "custom": 152,
@@ -318,7 +318,9 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-basic-foundry-chat"
+      ],
       "scope_mismatch_ids": [
         "ai-ml-aks-azure-ai-foundry",
         "ai-ml-azure-ai-foundry-agent-baseline"
@@ -327,17 +329,35 @@
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-landing-zone",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "ai-ml/basic-foundry-chat",
           "ai-ml/azure-ai-foundry-agent-baseline",
           "ai-ml/aks-azure-ai-foundry"
         ],
-        "assessment": "The first provisions a workspace and models. The second uses AKS. Neither establishes the Foundry Agent Service and App Service chat workload across the landing-zone boundary.",
-        "next_step": "Connect the hosted chat app to an agent using its workload identity. Verify that an authorized call succeeds and an unassigned caller cannot invoke the agent."
+        "assessment": "Publishes a pinned Foundry agent for a private App Service in a vended spoke. The site identity can invoke one Agent Application. Live central DNS, network routing, hosted inference and managed identity issuance need a connected landing zone.",
+        "verified_implementation": {
+          "catalog_id": "ai-ml-basic-foundry-chat",
+          "terraform": [
+            "ai-ml/basic-foundry-chat/landing-zone/terraform/main.tf"
+          ],
+          "bicep": [
+            "ai-ml/basic-foundry-chat/landing-zone/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "1efcbee8e16f1c297aacf3c1bf68e2dfb43a7c48",
+          "terraform_test": "ai-ml/basic-foundry-chat/landing-zone/terraform/tests/landing-zone.tftest.hcl",
+          "bicep_test": "ai-ml/basic-foundry-chat/landing-zone/bicep/tests/validate.py",
+          "local_checks": "Six Terraform mock plans and six Bicep profiles evaluated publication, private endpoints and application-scoped RBAC. A running Linux site used the Azure Identity SDK and signed local token and TLS services. The assigned application returned 200. Anonymous, unassigned, sibling application and wrong-audience calls returned 401 or 403.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/basic-microsoft-foundry-chat",
@@ -1181,26 +1201,45 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-ml-azure-ai-foundry-agent-baseline"
+      ],
       "id": "aac-0936d286-68c9-358d-7818-7efe79e44cb1",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/multiple-agent-workflow-automation",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "ai-ml/azure-ai-foundry-agent-baseline"
         ],
-        "assessment": "The workspace and model deployments do not orchestrate multiple cooperating agents and their workflow.",
+        "assessment": "Deploys internal request and stockroom services with separate identities and Cosmos containers. Two Agent Framework agents hand off a persisted catalog plan to a separate human approver. The pilot requires tenant role assignments and a model deployment that supports structured output.",
         "upstream_example": {
           "url": "https://github.com/microsoft/Multi-Agent-Custom-Automation-Engine-Solution-Accelerator/blob/d5d6cc834b5e7de7dc175a53c93d627c6875c04d/infra/avm/main.bicep",
           "scope": "Bicep deployment for the multi-agent automation accelerator.",
           "reviewed_on": "2026-12-09"
         },
-        "next_step": "Run a representative task through two specialist agents with a persisted handoff. Verify that a retry and a denied approval cannot repeat an external action."
+        "verified_implementation": {
+          "catalog_id": "ai-ml-azure-ai-foundry-agent-baseline",
+          "terraform": [
+            "ai-ml/azure-ai-foundry-agent-baseline/stock-requests/terraform/main.tf"
+          ],
+          "bicep": [
+            "ai-ml/azure-ai-foundry-agent-baseline/stock-requests/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "44095b03462d67d5769a0f82674fc809ab8ce42a",
+          "terraform_test": "ai-ml/azure-ai-foundry-agent-baseline/stock-requests/terraform/tests/stock.tftest.hcl",
+          "bicep_test": "ai-ml/azure-ai-foundry-agent-baseline/stock-requests/tests/verify_infra.py",
+          "local_checks": "Five native Terraform plans and five Bicep profiles checked access scopes, routing and invalid inputs. Both API applications and agents ran against a disposable Cosmos emulator and a fixture model transport. A reviewer outage and lost acknowledgement still produced one order. Separate signed-token tests rejected the wrong tenant, audience, issuer and expiry. Hosted inference and live managed identities remain unverified.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/next-order-forecasting",
@@ -4278,21 +4317,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "hybrid-azure-stack-hci"
+      ],
       "id": "aac-98d7d9fa-e29d-7d46-f49a-740ee546a8d1",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/aks-hybrid-azure-local",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/azure-stack-hci"
         ],
-        "assessment": "The Azure Local foundation does not deploy hybrid AKS and the associated workload cluster.",
-        "next_step": "Validate the Azure Local prerequisites and create the AKS cluster manifest. Use an authorized Azure Local instance to check workload scheduling and storage."
+        "assessment": "Deploys a workload cluster on a prepared Azure Local site and reconciles a stateful application through Flux. Physical scheduling, Azure Local CSI and Arc connectivity require the target site.",
+        "verified_implementation": {
+          "catalog_id": "hybrid-azure-stack-hci",
+          "terraform": [
+            "hybrid/azure-stack-hci/terraform/aks-local.tf"
+          ],
+          "bicep": [
+            "hybrid/azure-stack-hci/bicep/aks-local.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "63f14c6421d2eebf60a892e358c4719a8ab173f3",
+          "terraform_test": "hybrid/azure-stack-hci/terraform/tests/aks-local.tftest.hcl",
+          "bicep_test": "hybrid/azure-stack-hci/aks-local/tests/verify_profile.py",
+          "local_checks": "Five native Terraform plans, four Bicep profiles and a local Flux drill against an SSH Git repository verified digest-pinned releases, rollback and persistent data across pod replacement.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/hybrid/azure-files-on-premises-authentication",
@@ -7737,21 +7795,40 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "arc-data-services"
+      ],
       "id": "aac-f73dea68-93e6-9a2b-bd9a-332f618f6174",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/arc-sql-managed-instance-disaster-recovery",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "hybrid/arc-data-services"
         ],
-        "assessment": "The data controller foundation does not implement the paired Arc-enabled SQL managed instances and failover group.",
-        "next_step": "Configure the two Arc SQL managed instances and a failover group. Verify committed test data and client reconnection after a planned failover."
+        "assessment": "Prepares independent Arc data-controller sites and a planned failover procedure for their paired SQL managed instances. Arc distributed availability group replication and role changes require licensed instances and two connected sites.",
+        "verified_implementation": {
+          "catalog_id": "arc-data-services",
+          "terraform": [
+            "hybrid/arc-data-services/terraform/controller-site.tf"
+          ],
+          "bicep": [
+            "hybrid/arc-data-services/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "a001c8092578762bb19cc335f6067d6fda7792af",
+          "terraform_test": "hybrid/arc-data-services/terraform/tests/controller.tftest.hcl",
+          "bicep_test": "hybrid/arc-data-services/bicep/tests/validate.py",
+          "local_checks": "Seven native Terraform plans, compiled Bicep profiles and six Arc workflow tests passed. Two local SQL engines exercised backup and tail-log recovery behind a stable client address, checked the committed receipt after source shutdown and accepted an idempotent write on the recovered database.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-arc-sql-server",
@@ -8572,21 +8649,46 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "virtual-wan"
+      ],
       "id": "aac-23553ec0-8e2f-f05f-8bfd-76e9acc8f3db",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/massive-scale-azure-architecture",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "networking/virtual-wan",
           "networking/hub-spoke-topology"
         ],
-        "assessment": "A small hub-and-spoke baseline does not implement the routing and scale-unit assumptions of the massive-scale architecture.",
-        "next_step": "Model multiple Virtual WAN scale units, route propagation and address allocation. Compare the route model with provider limits before sizing a real estate."
+        "assessment": "Deploys a four-hub Virtual WAN connectivity topology and workload spokes in separate subscriptions with regional inspection and dual carrier paths. Real ExpressRoute circuits, Azure HA Ports, zonal failure and capacity at production scale require connected infrastructure.",
+        "verified_implementation": {
+          "catalog_id": "virtual-wan",
+          "terraform": [
+            "networking/virtual-wan/massive-scale/terraform/main.tf",
+            "networking/virtual-wan/massive-scale/terraform/inspection.tf",
+            "networking/virtual-wan/massive-scale/workload-spokes/terraform/main.tf"
+          ],
+          "bicep": [
+            "networking/virtual-wan/massive-scale/bicep/main.bicep",
+            "networking/virtual-wan/massive-scale/bicep/hub.bicep",
+            "networking/virtual-wan/massive-scale/bicep/inspection.bicep",
+            "networking/virtual-wan/massive-scale/workload-spokes/bicep/main.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "b7c79e209228a970d457c749f5979923f7af8bbc",
+          "terraform_test": "networking/virtual-wan/massive-scale/terraform/tests/topology.tftest.hcl",
+          "bicep_test": "networking/virtual-wan/massive-scale/tests/check_deployment.py",
+          "local_checks": "Eight native Terraform plans and Bicep deployment profiles checked four hubs, eight circuits, eight or twelve spokes, expansion limits and invalid inputs. Eight local Linux guests exercised TLS, inspection counters, same-hub and cross-hub packet paths, return traffic, a denied port, SNAT and real FRRouting BGP withdrawal, failover and restoration.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/performance-security-optimized-vwan",
@@ -11273,19 +11375,41 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "governance-enterprise-scale-landing-zone"
+      ],
       "id": "aac-b1a4ae0a-9296-ba9b-8e5e-f695bbb6aeac",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/migrate-cloud-workloads-across-security-tenants",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No implementation migrates the workload's identity and access boundary between Microsoft Entra tenants.",
-        "next_step": "Inventory identity-bound dependencies for one disposable workload. Map owners and roles in the destination tenant and verify authorization and rollback with a canary."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "governance/enterprise-scale-landing-zone"
+        ],
+        "assessment": "Deploys a per-tenant workload and scoped reader identities for a staged resource migration. The live directory transfer, managed identity replacement and tenant acceptance require authorized Azure owners.",
+        "verified_implementation": {
+          "catalog_id": "governance-enterprise-scale-landing-zone",
+          "terraform": [
+            "governance/enterprise-scale-landing-zone/examples/tenant-migration/terraform/main.tf"
+          ],
+          "bicep": [
+            "governance/enterprise-scale-landing-zone/examples/tenant-migration/bicep/main.bicep",
+            "governance/enterprise-scale-landing-zone/examples/tenant-migration/bicep/reader.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "7ba8108ed6792473790b4a40a7563fb6e1100b01",
+          "terraform_test": "governance/enterprise-scale-landing-zone/examples/tenant-migration/terraform/tests/site.tftest.hcl",
+          "bicep_test": "governance/enterprise-scale-landing-zone/examples/tenant-migration/tests/bicep_sites.py",
+          "local_checks": "Three Terraform profiles and two Bicep snapshots passed. Two HTTP applications used signed fixture identities and three independently authenticated Azurite accounts. The drill exercised the sidecar, conflicting contents, cutover and rollback, including rejection of old or wrong-directory credentials.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",

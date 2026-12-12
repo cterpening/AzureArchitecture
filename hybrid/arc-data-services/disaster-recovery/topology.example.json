@@ -1,0 +1,37 @@
+{
+  "group": "arc-dr-pilot",
+  "syncMode": "async",
+  "primaryLicense": "LicenseIncluded",
+  "clientEndpoint": "tcp:arc-dr-pilot.example.test,1433",
+  "resources": {
+    "cores": 4,
+    "memory": "16Gi",
+    "collation": "SQL_Latin1_General_CP1_CI_AS",
+    "data": "64Gi",
+    "datalogs": "32Gi",
+    "logs": "16Gi",
+    "backups": "64Gi"
+  },
+  "primary": {
+    "subscription": "11111111-1111-1111-1111-111111111111",
+    "resourceGroup": "arc-east",
+    "customLocation": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/arc-east/providers/Microsoft.ExtendedLocation/customLocations/loc-east",
+    "controller": "arc-dc-east",
+    "instance": "mi-east",
+    "server": "mi-east-0",
+    "sqlEndpoint": "tcp:mi-east.example.test,1433",
+    "storageClass": "premium-data",
+    "backupClass": "premium-rwx"
+  },
+  "secondary": {
+    "subscription": "11111111-1111-1111-1111-111111111111",
+    "resourceGroup": "arc-west",
+    "customLocation": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/arc-west/providers/Microsoft.ExtendedLocation/customLocations/loc-west",
+    "controller": "arc-dc-west",
+    "instance": "mi-west",
+    "server": "mi-west-0",
+    "sqlEndpoint": "tcp:mi-west.example.test,1433",
+    "storageClass": "premium-data",
+    "backupClass": "premium-rwx"
+  }
+}

@@ -1,0 +1,22 @@
+add table inet vwan_inspection
+flush table inet vwan_inspection
+add table ip vwan_egress
+flush table ip vwan_egress
+table inet vwan_inspection {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state invalid drop
+    ct state established,related counter accept
+    ip saddr __WORKLOAD__ ip daddr 172.16.0.0/16 tcp dport 443 counter accept
+    ip saddr 172.16.0.0/16 ip daddr __WORKLOAD__ tcp dport 443 counter accept
+    ip saddr __WORKLOAD__ ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } counter drop
+    ip saddr __WORKLOAD__ tcp dport 443 counter accept
+    counter drop
+  }
+}
+table ip vwan_egress {
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    ip saddr __WORKLOAD__ ip daddr != { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } tcp dport 443 masquerade
+  }
+}

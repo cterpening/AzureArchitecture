@@ -136,3 +136,11 @@ resource arcDataController 'Microsoft.AzureArcData/dataControllers@2026-01-01' =
     } : {})
   }
 }
+
+@description('Direct-mode site coordinates consumed by the managed instance disaster recovery workflow.')
+output recoverySite object = {
+  subscription: subscription().subscriptionId
+  resourceGroup: resourceGroup().name
+  customLocation: customLocation.id
+  controller: arcDataController.name
+}

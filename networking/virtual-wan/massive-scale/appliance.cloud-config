@@ -1,0 +1,27 @@
+#cloud-config
+packages: [nftables, python3]
+write_files:
+  - path: /etc/vwan-inspection.nft
+    encoding: b64
+    content: __POLICY_BASE64__
+  - path: /etc/systemd/system/vwan-inspection.service
+    content: |
+      [Unit]
+      Description=Virtual WAN inspection and readiness
+      After=network-online.target
+      Wants=network-online.target
+      [Service]
+      Type=simple
+      ExecStartPre=/usr/sbin/nft -c -f /etc/vwan-inspection.nft
+      ExecStartPre=/usr/sbin/nft -f /etc/vwan-inspection.nft
+      ExecStartPre=/usr/sbin/sysctl -w net.ipv4.ip_forward=1
+      ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0 --directory /var/empty/vwan
+      ExecStopPost=/usr/sbin/sysctl -w net.ipv4.ip_forward=0
+      Restart=on-failure
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - [mkdir, -p, /var/empty/vwan]
+  - [touch, /var/empty/vwan/ready]
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, vwan-inspection.service]

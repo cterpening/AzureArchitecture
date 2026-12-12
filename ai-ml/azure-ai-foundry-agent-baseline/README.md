@@ -162,3 +162,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/a
 ## Terraform provider upgrade
 
 This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` through `enabled_metric`. Key Vault explicitly uses Azure RBAC for data access. Check the parent storage account ARM ID for each container in the plan. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
+## Office supply approval workflow
+
+Two agents prepare and review a request before a separate approver releases it to a private stockroom. [Deploy and exercise the workflow](stock-requests/README.md)

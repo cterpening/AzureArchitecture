@@ -1,0 +1,31 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: registryServiceConnection
+    type: string
+  - name: registryHost
+    type: string
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: Docker@2
+    inputs:
+      command: login
+      containerRegistry: ${{ parameters.registryServiceConnection }}
+  - bash: |
+      set -euo pipefail
+      image="$REGISTRY/edge-receipts"
+      docker buildx build --push --metadata-file "$AGENT_TEMPDIRECTORY/image.json" \
+        --build-arg RELEASE="$BUILD_SOURCEVERSION" --tag "$image:$BUILD_SOURCEVERSION" .
+      digest="$(jq -er '."containerimage.digest"' "$AGENT_TEMPDIRECTORY/image.json")"
+      python3 release.py "$BUILD_ARTIFACTSTAGINGDIRECTORY/release" "$image@$digest"
+      kubectl kustomize "$BUILD_ARTIFACTSTAGINGDIRECTORY/release" > "$AGENT_TEMPDIRECTORY/review.yaml"
+    workingDirectory: hybrid/azure-stack-hci/aks-local
+    env:
+      REGISTRY: ${{ parameters.registryHost }}
+    displayName: Build image and render its digest into release manifests
+  - publish: $(Build.ArtifactStagingDirectory)/release
+    artifact: edge-receipts

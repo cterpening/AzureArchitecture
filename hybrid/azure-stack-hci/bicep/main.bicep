@@ -78,3 +78,12 @@ resource keyVault 'Microsoft.KeyVault/vaults@2023-02-01' = {
 output hciClusterId string = hciCluster.id
 output keyVaultUri string = keyVault.properties.vaultUri
 output logAnalyticsWorkspaceId string = logAnalytics.id
+import { AksLocalSettings } from './aks-local.bicep'
+
+@description('Optional AKS Arc workload cluster on a prepared Azure Local custom location.')
+param aksLocal AksLocalSettings?
+
+module edgeCluster './aks-local.bicep' = if (aksLocal != null) {
+  name: 'azure-local-workload-cluster'
+  params: { settings: aksLocal!, location: location, tags: commonTags }
+}

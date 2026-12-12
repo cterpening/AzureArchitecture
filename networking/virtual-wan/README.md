@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 For separate operational and IT department routes, self-hosted inspection and direct branch-to-IT traffic, see [Department-specific Virtual WAN routing](department-routing/README.md).
 
+For four hubs across two regions, dedicated primary/backup ExpressRoute connections and local inspection tiers, see [Multiple Virtual WAN hubs per region](massive-scale/).
+
 ## Summary
 This pattern deploys an Azure Virtual WAN with a Standard-tier hub, VPN Gateway, optional ExpressRoute Gateway, and two spoke virtual networks connected to the hub. It implements the Microsoft Azure Architecture Center hub-spoke-vWAN reference architecture, providing fully managed transit routing between spokes and into on-premises networks.
 

@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders.
 
+The [AKS workload cluster and GitOps release](aks-local/README.md) adds an Arc-managed Kubernetes cluster on a prepared Azure Local site and a stateful application that Flux deploys from Git.
+
 ## Summary
 
 Implements the [Azure Stack HCI](https://learn.microsoft.com/en-us/azure-stack/hci/overview) hybrid infrastructure pattern — a hyperconverged infrastructure (HCI) solution that runs on-premises while being managed and billed through Azure. The IaC provisions the Azure-side cluster object and supporting resources (Key Vault, Log Analytics).

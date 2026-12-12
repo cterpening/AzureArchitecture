@@ -60,6 +60,10 @@ The local Terraform plans and Bicep snapshots use a synthetic custom location, a
 
 See [architecture and operations](ARCHITECTURE.md) for cost, upgrades and teardown.
 
+## SQL Managed Instance disaster recovery
+
+Deploy a controller at each of two sites and use the [managed instance recovery workflow](disaster-recovery/README.md) to create two Business Critical instances, configure their distributed availability group and test a planned failover. Both native templates return site coordinates for the workflow.
+
 ## AVM compatibility
 
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AzureArcData/dataControllers.
