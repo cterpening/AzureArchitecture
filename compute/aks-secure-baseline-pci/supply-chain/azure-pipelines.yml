@@ -1,0 +1,91 @@
+trigger:
+  branches: {include: [main]}
+  paths: {include: [compute/aks-secure-baseline-pci/supply-chain/*]}
+pr:
+  branches: {include: [main]}
+parameters:
+  - {name: buildConnection, type: string, default: quarantine-build}
+  - {name: promotionConnection, type: string, default: independent-promoter}
+  - {name: buildPool, type: string, default: quarantine-build-agents}
+  - {name: promotionPool, type: string, default: private-promotion-agents}
+variables:
+  - group: aks-supply-chain
+  - name: sourceDir
+    value: $(Build.SourcesDirectory)/compute/aks-secure-baseline-pci/supply-chain
+stages:
+  - stage: Validate
+    pool: {vmImage: ubuntu-latest}
+    jobs:
+      - job: ValidateSource
+        steps:
+          - checkout: self
+          - bash: docker build --check "$(sourceDir)/app"
+            displayName: Validate the candidate Dockerfile
+  - stage: Build
+    dependsOn: Validate
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    pool: {name: '${{ parameters.buildPool }}'}
+    jobs:
+      - job: Submit
+        steps:
+          - checkout: self
+          - bash: |
+              set -euo pipefail
+              docker build --platform linux/amd64 --provenance=false -t "candidate:$BUILD_BUILDID" "$SOURCE_DIR/app"
+            displayName: Build the candidate
+            env: {SOURCE_DIR: '$(sourceDir)'}
+          - task: AzureCLI@2
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              azureSubscription: ${{ parameters.buildConnection }}
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                export DOCKER_CONFIG
+                DOCKER_CONFIG=$(mktemp -d)
+                trap 'rm -f "$DOCKER_CONFIG/config.json"; rmdir "$DOCKER_CONFIG"' EXIT
+                az acr login -n "$QUARANTINE_NAME"
+                repo="$QUARANTINE_HOST/catalog"
+                docker tag "candidate:$BUILD_BUILDID" "$repo:$BUILD_BUILDID"
+                docker push "$repo:$BUILD_BUILDID"
+                candidates=$(docker inspect "$repo:$BUILD_BUILDID" --format '{{json .RepoDigests}}')
+                digest=$(jq -er --arg repo "$repo@" '[.[] | select(startswith($repo)) | sub("^[^@]+@"; "")] | unique | if length == 1 then .[0] else error("ambiguous push digest") end' <<< "$candidates")
+                [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+                mkdir -p "$BUILD_ARTIFACTSTAGINGDIRECTORY/candidate"
+                printf '%s\n' "$digest" > "$BUILD_ARTIFACTSTAGINGDIRECTORY/candidate/digest"
+            env: {QUARANTINE_NAME: '$(quarantineName)', QUARANTINE_HOST: '$(quarantineHost)'}
+          - publish: $(Build.ArtifactStagingDirectory)/candidate
+            artifact: candidate
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+  - stage: Promote
+    pool: {name: '${{ parameters.promotionPool }}'}
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - deployment: ScanAndApprove
+        environment: aks-image-promotion
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - download: current
+                  artifact: candidate
+                - task: AzureCLI@2
+                  inputs:
+                    azureSubscription: ${{ parameters.promotionConnection }}
+                    scriptType: bash
+                    scriptLocation: scriptPath
+                    scriptPath: $(sourceDir)/promote.sh
+                  env:
+                    SOURCE_DIR: $(sourceDir)
+                    QUARANTINE_NAME: $(quarantineName)
+                    QUARANTINE_HOST: $(quarantineHost)
+                    APPROVED_NAME: $(approvedName)
+                    APPROVED_HOST: $(approvedHost)
+                    CLUSTER_GROUP: $(clusterGroup)
+                    CLUSTER_NAME: $(clusterName)
+                - publish: $(Build.ArtifactStagingDirectory)/scan
+                  artifact: scanner-report
+                  condition: succeededOrFailed()
