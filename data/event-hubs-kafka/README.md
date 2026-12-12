@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+The [Qlik Replicate pilot](mainframe-cdc/qlik/) checks a Db2 full load, change messages and recovery through the Kafka endpoint.
+
 ## Summary
 
 Azure Event Hubs with Kafka endpoint enabled, providing a Kafka-compatible streaming platform without running Kafka clusters. Includes capture to Azure Storage (Avro), schema registry, consumer groups, and Log Analytics diagnostics.
