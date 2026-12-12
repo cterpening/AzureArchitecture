@@ -1,0 +1,47 @@
+{
+  "modern": {
+    "name": "Modern Outlook MFA",
+    "clients": [
+      "mobileAppsAndDesktopClients"
+    ],
+    "platforms": [],
+    "controls": [
+      "mfa"
+    ]
+  },
+  "mobile": {
+    "name": "Managed mobile Outlook",
+    "clients": [
+      "mobileAppsAndDesktopClients"
+    ],
+    "platforms": [
+      "iOS",
+      "android"
+    ],
+    "controls": [
+      "mfa",
+      "compliantDevice"
+    ]
+  },
+  "web": {
+    "name": "Outlook web MFA",
+    "clients": [
+      "browser"
+    ],
+    "platforms": [],
+    "controls": [
+      "mfa"
+    ]
+  },
+  "legacy": {
+    "name": "Block legacy mail",
+    "clients": [
+      "exchangeActiveSync",
+      "other"
+    ],
+    "platforms": [],
+    "controls": [
+      "block"
+    ]
+  }
+}
