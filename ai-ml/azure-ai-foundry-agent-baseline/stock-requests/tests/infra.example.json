@@ -1,0 +1,19 @@
+{
+  "name": "supply",
+  "environmentName": "private-env",
+  "location": "eastus2",
+  "workspaceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-avm-test/providers/Microsoft.OperationalInsights/workspaces/ops",
+  "registryName": "pilotregistry",
+  "registryHost": "pilotregistry.azurecr.io",
+  "modelAccountName": "pilot-openai",
+  "modelSubdomain": "pilot-openai",
+  "modelDeployment": "structured",
+  "cosmosAccountName": "stock-documents",
+  "tenantId": "00000000-0000-0000-0000-000000000003",
+  "workflowAudience": "00000000-0000-0000-0000-000000000004",
+  "stockroomAudience": "00000000-0000-0000-0000-000000000005",
+  "image": "pilotregistry.azurecr.io/stock@sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "owner": "pilot-operations",
+  "costCenter": "CC-100",
+  "environment": "dev"
+}
