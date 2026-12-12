@@ -2,7 +2,7 @@
 
 On 2026-12-09, Microsoft Browse returned 182 English cards across 7 pages. The Architecture Center table of contents contained 529 links, including repetitions. Together the indexes resolved to 505 distinct English Architecture Center pages. The audit lists the 6 external TOC destinations separately.
 
-The scope review identified **206 architecture or implementation scenarios**. Of these, **180** have an associated catalog starter and **26** need a confirmed implementation mapping. Planned entries have no verified implementation for that language. Source-matched starters are shown by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with supporting code. Test and deployment evidence belongs to each starter.
+The scope review identified **206 architecture or implementation scenarios**. Of these, **180** have an associated catalog starter and **26** need a confirmed implementation mapping. Each planned entry records the work required to confirm its scenario. Source-matched starters are shown by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with supporting code. Test links use current paths. At revisions preceding the Terraform directory migration, each starter kept its Terraform tests in its root `tests/` directory.
 
 The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, both source indexes, guidance-only records, the catalog source resolution for every starter ID, and uncatalogued folders. [Reconciliation method and commands](site-coverage.md#private-architecture-center-inventory)
 

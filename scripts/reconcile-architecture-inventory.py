@@ -367,9 +367,9 @@ def coverage_table(data):
         f"The scope review identified **{len(articles)} architecture or implementation scenarios**. "
         f"Of these, **{counts['article_status'].get('catalog_mapped', 0)}** have an associated catalog starter and "
         f"**{counts['article_status'].get('planned', 0)}** need a confirmed implementation mapping. "
-        "Planned entries have no verified implementation for that language. Source-matched starters are shown "
+        "Each planned entry records the work required to confirm its scenario. Source-matched starters are shown "
         "by entry file, excluding documented scaffolds. Independently reviewed infrastructure subsets are credited only for languages with "
-        "supporting code. Test and deployment evidence belongs to each starter.", "",
+        "supporting code. Test links use current paths. At revisions preceding the Terraform directory migration, each starter kept its Terraform tests in its root `tests/` directory.", "",
         "The [private inventory](architecture-center-inventory.json) includes every article, its stable ID, "
         "both source indexes, guidance-only records, the catalog source resolution for every starter ID, "
         "and uncatalogued folders. [Reconciliation method and commands](site-coverage.md#private-architecture-center-inventory)", "",
