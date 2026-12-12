@@ -3,6 +3,19 @@ targetScope = 'resourceGroup'
 // ---------------------------------------------------------------------------
 // Parameters
 // ---------------------------------------------------------------------------
+type RegionalRecovery = {
+  dnsLabel: string
+  primaryHost: string
+  secondaryHost: string
+  @minLength(1)
+  dataItems: string[]
+  @minLength(1)
+  businessItems: string[]
+  @minLength(1)
+  webItems: string[]
+}
+param multitierRecovery RegionalRecovery?
+
 @description('Primary Azure region')
 param locationPrimary string = 'eastus2'
 
@@ -172,3 +185,24 @@ resource vaultDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-prev
 output recoveryVaultId string = recoveryVault.id
 output replicationPolicyId string = replicationPolicy.id
 output logAnalyticsId string = logAnalytics.id
+
+module multitier 'multitier.bicep' = if (multitierRecovery != null) {
+  name: 'ordered-app-recovery'
+  params: {
+    environment: environment
+    locationPrimary: locationPrimary
+    locationSecondary: locationSecondary
+    vaultName: recoveryVault.name
+    primaryFabric: fabricPrimary.name
+    secondaryFabric: fabricSecondary.name
+    primaryContainer: containerPrimary.name
+    tags: tags
+    dnsLabel: multitierRecovery!.dnsLabel
+    primaryHost: multitierRecovery!.primaryHost
+    secondaryHost: multitierRecovery!.secondaryHost
+    dataItems: multitierRecovery!.dataItems
+    businessItems: multitierRecovery!.businessItems
+    webItems: multitierRecovery!.webItems
+  }
+  dependsOn: [containerMapping]
+}
