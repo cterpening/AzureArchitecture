@@ -5,9 +5,11 @@ const port = Number(process.env.PORT || 8080)
 if (!["web", "api"].includes(role)) throw new Error("APP_ROLE must be web or api")
 const apiResource = process.env.API_RESOURCE
 const cosmosResource = "https://cosmos.azure.com"
-let cachedToken
+const cache = role === "web" && process.env.REDIS_HOST ? require("./cache.cjs") : null
+const tokens = new Map()
 
 async function token(resource) {
+  const cachedToken = tokens.get(resource)
   if (cachedToken && Date.now() < cachedToken.expires - 120000) return cachedToken.value
   const endpoint = new URL(process.env.IDENTITY_ENDPOINT)
   endpoint.searchParams.set("api-version", "2019-08-01")
@@ -17,18 +19,32 @@ async function token(resource) {
   if (!response.ok) throw new Error("Identity unavailable")
   const result = await response.json()
   if (!result.access_token) throw new Error("Identity returned no access token")
-  cachedToken = {value: result.access_token, expires: 1000 * Number(result.expires_on)}
-  return cachedToken.value
+  tokens.set(resource, {value: result.access_token, expires: 1000 * Number(result.expires_on)})
+  return result.access_token
 }
 
 async function readCatalog() {
   if (role === "web") {
+    let cacheToken
+    if (cache) {
+      try {
+        cacheToken = await token("https://redis.azure.com/")
+        const hit = await cache.read(cacheToken)
+        if (hit) return hit
+      } catch {
+        cacheToken = undefined
+      }
+    }
     const auth = await token(apiResource)
     const response = await fetch(new URL("/catalog", process.env.API_URL), {
       headers: {Authorization: "Bearer " + auth}, redirect: "error", signal: AbortSignal.timeout(8500)
     })
     if (!response.ok) throw new Error("Private API unavailable")
-    return response.json()
+    const catalog = await response.json()
+    if (cacheToken) {
+      try { await cache.write(cacheToken, catalog) } catch { /* Retain the successful origin response. */ }
+    }
+    return catalog
   }
   const endpoint = new URL("/dbs/catalog/colls/items/docs/featured", process.env.COSMOS_URL)
   const auth = await token(cosmosResource)

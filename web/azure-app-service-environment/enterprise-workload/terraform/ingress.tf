@@ -15,6 +15,7 @@ resource "azurerm_web_application_firewall_policy" "regional" {
   tags = local.tags
 }
 resource "azurerm_application_gateway" "regional" {
+  zones               = local.zones
   name                = "gw-${var.name}"
   resource_group_name = azurerm_resource_group.main.name
   location            = var.location

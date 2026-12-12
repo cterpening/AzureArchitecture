@@ -6,6 +6,7 @@ const https = require("node:https")
 const {ROLE, PORT = "8443", UPSTREAM, SIGNING_KEY} = process.env
 const id = {web: "web-user-identity", api: "api-user-identity"}
 const aud = {web: "api://web-registration", api: "api://api-registration", data: "https://cosmos.azure.com"}
+let nextWorker = 0
 const body = text => Buffer.from(text).toString("base64url")
 function sign(subject, audience) {
   const payload = body(JSON.stringify({sub: subject, aud: audience, exp: Math.floor(Date.now() / 1000) + 300}))
@@ -46,11 +47,12 @@ async function handler(req, res) {
   try {
     if (ROLE === "identity") {
       const role = url.pathname.slice(1)
-      const target = role === "web" ? aud.api : aud.data
+      const cache = role === "web" && process.env.REDIS_TOKEN && url.searchParams.get("resource") === "https://redis.azure.com/"
+      const target = cache ? "https://redis.azure.com/" : (role === "web" ? aud.api : aud.data)
       if (!id[role] || req.headers["x-identity-header"] !== process.env[role.toUpperCase() + "_HEADER"] ||
           url.searchParams.get("client_id") !== id[role] || url.searchParams.get("resource") !== target ||
           url.searchParams.get("api-version") !== "2019-08-01") return send(403, "{}")
-      return send(200, JSON.stringify({access_token: sign(id[role], target), expires_on: Math.floor(Date.now() / 1000) + 300}))
+      return send(200, JSON.stringify({access_token: cache ? process.env.REDIS_TOKEN : sign(id[role], target), expires_on: Math.floor(Date.now() / 1000) + 300}))
     }
     if (ROLE === "data") {
       const auth = decodeURIComponent(req.headers.authorization || "")
@@ -67,6 +69,21 @@ async function handler(req, res) {
       const health = ROLE === "web" && url.pathname === "/health"
       const token = (req.headers.authorization || "").replace(/^Bearer /, "")
       if (!health && !check(token, ROLE === "web" ? "member" : id.web, aud[ROLE])) return send(401, "{}")
+      if (ROLE === "web" && process.env.WEB_WORKERS) {
+        const workers = process.env.WEB_WORKERS.split(",")
+        const first = nextWorker++ % workers.length
+        for (let i = 0; i < workers.length; i++) {
+          const worker = workers[(first + i) % workers.length]
+          try {
+            const result = await fetch(worker + url.pathname, {signal: AbortSignal.timeout(10000)})
+            if (result.status < 500) {
+              console.log("Served by " + new URL(worker).hostname)
+              return copy(result)
+            }
+          } catch { /* Try the other local worker. */ }
+        }
+        return send(503, "{}")
+      }
       return copy(await fetch(UPSTREAM + url.pathname, {signal: AbortSignal.timeout(10000)}))
     }
     if (ROLE === "edge") {

@@ -49,4 +49,13 @@ resource routeServer 'Microsoft.Network/virtualHubs@2023-04-01' = {
   }
 }
 
+resource interface 'Microsoft.Network/virtualHubs/ipConfigurations@2023-04-01' = {
+  parent: routeServer
+  name: 'route-server-ipconfig'
+  properties: {
+    publicIPAddress: { id: pip.id }
+    subnet: { id: '${vnet.id}/subnets/RouteServerSubnet' }
+  }
+}
+
 output routeServerId string = routeServer.id

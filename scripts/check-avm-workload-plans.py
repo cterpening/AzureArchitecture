@@ -78,18 +78,22 @@ def check_workload(plan, scenario):
 
 
 def main(stream):
+    required = {"default_workload", "monitoring_disabled"}
     plans = {}
     summary = None
     for line in stream:
         message = json.loads(line.lstrip("\ufeff"))
         if message["type"] == "test_plan":
             scenario = message["@testrun"]
+            # Extra runs have their own Terraform assertions and can exercise different monitoring policies.
+            if scenario not in required:
+                continue
             if scenario in plans:
                 raise ValueError(f"{scenario}: duplicate plan")
             plans[scenario] = check_workload(message["test_plan"], scenario)
         elif message["type"] == "test_summary":
             summary = message["test_summary"]
-    if set(plans) != {"default_workload", "monitoring_disabled"} or not summary or summary["failed"] or summary["errored"] or summary["passed"] != 2:
+    if set(plans) != required or not summary or summary["failed"] or summary["errored"] or summary["passed"] < len(required):
         raise ValueError("Both native plan runs must pass and emit their verbose plans")
     for scenario, count in plans.items():
         print(f"{scenario}: checked {count} workload resource(s)")

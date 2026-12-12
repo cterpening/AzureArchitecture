@@ -15,6 +15,14 @@ Send a request with your caller's web-audience access token in the Authorization
 
 The scenario implements one synchronous catalog workload. The source architecture also illustrates a Service Bus worker, SQL, Redis, a deployment runner and other application-specific dependencies. Deployment identities, real Entra tokens, public certificates, private DNS, WAF inspection and App Service Environment provisioning require a live subscription.
 
+## Single-region high availability
+
+Set `high_availability_enabled=true` (Terraform) or `highAvailability=true` (Bicep) in a region that supports three availability zones for the selected services. Plan the setting for the initial deployment. Review the Terraform replacement plan before changing zones on an existing gateway or public IP. The ASE, its three-worker Isolated V2 plan and the Cosmos location become zone redundant. Application Gateway, Azure Firewall and their Standard public IPs span zones 1, 2 and 3. The region must also have capacity for the chosen Isolated V2 and Balanced_B3 SKUs. Azure chooses the physical App Service worker placement. [High-availability ASE architecture](https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment)
+
+A dedicated HA Azure Managed Redis cache accepts private TLS on port 10000. Public access and access-key authentication are disabled. The web identity obtains an Entra token for Redis and uses its object ID as the Redis username. Its data access assignment covers this deployment's dedicated cache. The API identity keeps its existing Cosmos read permission. The web app caches a successful featured item for 30 seconds. A missing or inaccessible cache entry falls back to the private API. A cached item can serve a short origin interruption until its TTL expires. An unavailable cache and origin produce an unhealthy probe and an unavailable gateway. [Redis Entra authentication](https://learn.microsoft.com/en-us/azure/redis/entra-for-authentication) · [Redis private connectivity](https://learn.microsoft.com/en-us/azure/redis/private-link)
+
+Run `python tests/exercise_zonal.py` to exercise two independent web workers, a real Redis primary and replica, three Sentinel voters and a stable TLS endpoint. The test suspends the primary and stops one worker, checks Sentinel's automatic promotion, then verifies a read from the promoted cache while the API is unavailable. It checks cache refill, fallback when the cache is down, and recovery after both data paths are interrupted. Azure zone placement, managed Redis replication, Entra authentication, public certificates and actual failover timing must be checked on Azure. A regional outage is outside this single-region design.
+
 ## Local evidence
 
 Run the following from this directory with Bicep, Terraform, Python, Docker Compose and OpenSSL installed. Initialize the Terraform root before running its plans.

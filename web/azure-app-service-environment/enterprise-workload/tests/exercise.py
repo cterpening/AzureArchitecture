@@ -44,7 +44,7 @@ class Stack:
         (work / "emulator.key").write_text(base64.b64encode(secrets.token_bytes(32)).decode(), encoding="ascii")
         subprocess.run([openssl, "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-keyout", str(work / "tls.key"),
                         "-out", str(work / "tls.crt"), "-subj", "/CN=catalog.example.test", "-addext",
-                        "subjectAltName=DNS:catalog.example.test,DNS:web-gate,DNS:api-gate,DNS:data,DNS:edge"],
+                        "subjectAltName=DNS:catalog.example.test,DNS:web-gate,DNS:api-gate,DNS:data,DNS:edge,DNS:redis"],
                        check=True, capture_output=True)
 
     def compose(self, *args, check=True):

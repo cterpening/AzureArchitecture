@@ -6,6 +6,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 > **Category**: AI & Machine Learning
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
+For text inside detected objects, use the [AI Builder, Document Intelligence and Azure Function workflow](sharepoint-ocr/OBJECTS.md). A [whole-page OCR configuration](sharepoint-ocr/README.md) is also available.
+
 ## Overview
 
 Deploys **Azure AI Document Intelligence** (formerly Form Recognizer) — a cloud-based AI service that extracts text, key-value pairs, tables, and structured data from documents (invoices, contracts, receipts, forms). This pattern provisions the Document Intelligence service, a Storage Account for source documents and results, a Key Vault, and a User-Assigned Managed Identity for secretless access.

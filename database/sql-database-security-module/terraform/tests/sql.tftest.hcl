@@ -17,8 +17,21 @@ variables {
   sql_aad_admin_object_id = "00000000-0000-0000-0000-000000000002"
 }
 
+run "pricing_requires_private_connectivity" {
+  command = plan
+  variables {
+    refactor_oidc_issuer    = "https://eastus.oic.prod-aks.azure.com/tenant/cluster/"
+    enable_private_endpoint = false
+  }
+  expect_failures = [azurerm_user_assigned_identity.pricing[0]]
+}
+
 run "private_defaults" {
   command = plan
+  assert {
+    condition     = length(azurerm_user_assigned_identity.pricing) == 0 && output.refactor_contract == null
+    error_message = "The pricing workload requires explicit opt-in."
+  }
   assert {
     condition     = length(azurerm_cosmosdb_sql_database.commerce) == 0 && length(azurerm_api_management_api.commerce) == 0
     error_message = "Existing SQL deployments must retain their resource set."
@@ -40,6 +53,7 @@ run "private_defaults" {
 run "production_private_connectivity_and_audit" {
   command = plan
   variables {
+    refactor_oidc_issuer       = "https://eastus.oic.prod-aks.azure.com/tenant/cluster/"
     environment                = "prod"
     database_sku               = "P1"
     enable_zone_redundancy     = true
@@ -47,6 +61,10 @@ run "production_private_connectivity_and_audit" {
     vnet_id                    = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Network/virtualNetworks/vnet"
     log_analytics_workspace_id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.OperationalInsights/workspaces/test"
     audit_storage              = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/sqlaudit", blob_endpoint = "https://sqlaudit.blob.core.windows.net" }
+  }
+  assert {
+    condition     = azurerm_federated_identity_credential.pricing[0].subject == "system:serviceaccount:refactor:pricing" && azurerm_federated_identity_credential.pricing[0].issuer == var.refactor_oidc_issuer
+    error_message = "Restrict federation to the pricing service account and configured issuer."
   }
   assert {
     condition = (

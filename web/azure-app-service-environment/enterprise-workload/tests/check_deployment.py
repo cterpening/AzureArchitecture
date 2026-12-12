@@ -31,13 +31,13 @@ def kind(graph, short):
     return [r for r in graph if r["type"].split("/")[-1].lower() == short.lower()]
 
 
-def verify(graph):
+def verify(graph, zonal=False):
     ase, = kind(graph, "hostingEnvironments")
     db, = kind(graph, "databaseAccounts")
     items, = kind(graph, "containers")
     role, = kind(graph, "sqlRoleAssignments")
-    pe, = kind(graph, "privateEndpoints")
-    group, = kind(graph, "privateDnsZoneGroups")
+    pe, = [r for r in kind(graph, "privateEndpoints") if r["name"] == "pe-enterprisesample"]
+    group, = [r for r in kind(graph, "privateDnsZoneGroups") if r["id"].startswith(pe["id"] + "/")]
     plan, = kind(graph, "serverfarms")
     gw, = kind(graph, "applicationGateways")
     waf, = kind(graph, "ApplicationGatewayWebApplicationFirewallPolicies")
@@ -94,7 +94,29 @@ def verify(graph):
     connection, = pe["properties"]["privateLinkServiceConnections"]
     assert connection["properties"] == {"privateLinkServiceId": db["id"], "groupIds": ["Sql"]}
     assert group["properties"]["privateDnsZoneConfigs"][0]["properties"]["privateDnsZoneId"].endswith("/privatelink.documents.azure.com")
-    assert len(kind(graph, "diagnosticSettings")) == 4
+    assert len(kind(graph, "diagnosticSettings")) == (5 if zonal else 4)
+    assert ase["properties"]["zoneRedundant"] == plan["properties"]["zoneRedundant"] == db["properties"]["locations"][0]["isZoneRedundant"] == zonal
+    assert plan["sku"]["capacity"] == (3 if zonal else 2)
+    for target in [gw, fw, *kind(graph, "publicIPAddresses")]:
+        assert (target.get("zones") or []) == (["1", "2", "3"] if zonal else [])
+    caches = kind(graph, "redisEnterprise")
+    web_config = {s["name"]: s["value"] for s in sites["web"]["properties"]["siteConfig"]["appSettings"]}
+    if zonal:
+        cache, = caches
+        cache_db, = [r for r in kind(graph, "databases") if r["id"].startswith(cache["id"] + "/")]
+        db_settings = cache_db["properties"]
+        assert cache["properties"]["highAvailability"] == "Enabled" and cache["properties"]["publicNetworkAccess"] == "Disabled"
+        assert db_settings["clientProtocol"] == "Encrypted" and db_settings["accessKeysAuthentication"] == "Disabled" and db_settings["port"] == 10000
+        account, = kind(graph, "accessPolicyAssignments")
+        assert account["id"].startswith(cache_db["id"] + "/") and identities["web"] in account["properties"]["user"]["objectId"]
+        cache_pe, = [r for r in kind(graph, "privateEndpoints") if r != pe]
+        assert cache_pe["properties"]["privateLinkServiceConnections"][0]["properties"] == {"privateLinkServiceId": cache["id"], "groupIds": ["redisEnterprise"]}
+        reg, = [r for r in kind(graph, "privateDnsZoneGroups") if r["id"].startswith(cache_pe["id"])]
+        assert reg["properties"]["privateDnsZoneConfigs"][0]["properties"]["privateDnsZoneId"].endswith("/privatelink.redis.azure.net")
+        assert cache["id"] in web_config["REDIS_HOST"] and identities["web"] in web_config["IDENTITY_PRINCIPAL_ID"]
+        assert base64.b64decode(web_config["CACHE_SOURCE_B64"]) == (ROOT / "cache.cjs").read_bytes()
+    else:
+        assert not caches and "REDIS_HOST" not in web_config and "CACHE_SOURCE_B64" not in web_config
 
 
 def main():
@@ -105,9 +127,10 @@ def main():
         work = Path(temp)
         subprocess.run([args.bicep, "build", str(ROOT / "bicep/main.bicep"), "--outfile", str(work / "main.json")], check=True)
         verify(snapshot(args.bicep, work, BASE))
+        verify(snapshot(args.bicep, work, BASE | {"highAvailability": True}), zonal=True)
         snapshot(args.bicep, work, BASE | {"appRegistrations": {"web": REGISTRATIONS["web"], "api": REGISTRATIONS["web"]}}, "distinct web and API")
         snapshot(args.bicep, work, BASE | {"certificateSecretUri": BASE["certificateSecretUri"] + "/version"}, "versionless Key Vault")
-        print("Verified private ASE ingress, identity restrictions on both apps, container-scoped data access, protected egress, and two rejected inputs.")
+        print("Verified the standard and zonal ASE deployments, capacity, private HA Redis, application and data permissions, and two rejected inputs.")
 
 
 if __name__ == "__main__":

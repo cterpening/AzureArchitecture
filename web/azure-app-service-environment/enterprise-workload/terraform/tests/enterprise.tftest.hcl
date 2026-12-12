@@ -80,6 +80,28 @@ run "reject_shared_registration" {
   variables { app_registrations = { web = "00000000-0000-0000-0000-000000000011", api = "00000000-0000-0000-0000-000000000011" } }
   expect_failures = [var.app_registrations]
 }
+run "single_region_zone_redundancy" {
+  command = plan
+  variables { high_availability_enabled = true }
+  assert {
+    condition = (
+      azurerm_app_service_environment_v3.main.zone_redundant && azurerm_service_plan.main.zone_balancing_enabled &&
+      azurerm_service_plan.main.worker_count == 3 && one(azurerm_cosmosdb_account.data.geo_location).zone_redundant &&
+      toset(azurerm_application_gateway.regional.zones) == toset(["1", "2", "3"]) &&
+      toset(azurerm_firewall.egress.zones) == toset(["1", "2", "3"]) &&
+      alltrue([for ip in azurerm_public_ip.main : toset(ip.zones) == toset(["1", "2", "3"])]) &&
+      one(azurerm_managed_redis.catalog).high_availability_enabled && one(azurerm_managed_redis.catalog).public_network_access == "Disabled" &&
+      !one(one(azurerm_managed_redis.catalog).default_database).access_keys_authentication_enabled &&
+      one(one(azurerm_managed_redis.catalog).default_database).client_protocol == "Encrypted" &&
+      one(azurerm_managed_redis_access_policy_assignment.web).object_id == azurerm_user_assigned_identity.app["web"].principal_id &&
+      one(azurerm_private_dns_zone.redis).name == "privatelink.redis.azure.net" &&
+      toset(one(one(azurerm_private_endpoint.redis).private_service_connection).subresource_names) == toset(["redisEnterprise"]) &&
+      contains(keys(azurerm_linux_web_app.app["web"].app_settings), "REDIS_HOST") &&
+      !contains(keys(azurerm_linux_web_app.app["api"].app_settings), "REDIS_HOST")
+    )
+    error_message = "The zonal workload requires three-zone infrastructure, three ASE workers, private HA Redis with web-only Entra access, and zone-redundant origin data."
+  }
+}
 run "reject_versioned_listener_secret" {
   command = plan
   variables { certificate_secret_uri = "https://fixture.vault.azure.net/secrets/tls/version" }

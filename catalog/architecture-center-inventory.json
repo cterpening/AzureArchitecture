@@ -28,10 +28,10 @@
       "guidance": 18
     },
     "article_status": {
-      "catalog_mapped": 136,
+      "catalog_mapped": 142,
       "guidance_mapped": 7,
       "not_applicable": 292,
-      "planned": 70
+      "planned": 64
     },
     "catalog_status": {
       "custom": 152,
@@ -2994,21 +2994,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "ai-document-intelligence"
+      ],
       "id": "aac-53acea48-2ac3-0a1b-0c08-92671c1274b2",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/extract-object-text",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "ai-ml/ai-document-intelligence"
         ],
-        "assessment": "The Document Intelligence resource does not deploy the AI Builder and Power Automate image text extraction flow.",
-        "next_step": "Package a Power Automate flow invoking AI Builder OCR. Replay a legible image and an unreadable image and verify the output and review route."
+        "assessment": "SharePoint files feed a trained AI Builder object detector and Document Intelligence OCR. An HTTP Function matches word polygons to labeled regions before updating searchable metadata. Tenant model publication, connector authorization, managed identity access and search indexing require a live environment.",
+        "verified_implementation": {
+          "catalog_id": "ai-document-intelligence",
+          "terraform": [
+            "ai-ml/ai-document-intelligence/terraform/object-ocr.tf",
+            "ai-ml/ai-document-intelligence/sharepoint-ocr/objects.py"
+          ],
+          "bicep": [
+            "ai-ml/ai-document-intelligence/bicep/object-ocr.bicep",
+            "ai-ml/ai-document-intelligence/sharepoint-ocr/matcher/geometry.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "81a2e40cedbbc9db5fca979ff01e9c7b6eb6f979",
+          "terraform_test": "ai-ml/ai-document-intelligence/terraform/tests/custom-model.tftest.hcl",
+          "bicep_test": "ai-ml/ai-document-intelligence/sharepoint-ocr/tests/test_infrastructure.py",
+          "local_checks": "Two labeled objects retained matching text and excluded an outside word. Multiple pages, rotated geometry, coordinate units and duplicate delivery were exercised. Both packaged flows round-tripped. Seven native Terraform plans and two enabled Bicep snapshots checked the infrastructure.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/aks-agic/aks-agc",
@@ -4584,19 +4605,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "database-sql-database-security-module"
+      ],
       "id": "aac-6cf87174-bde3-8399-28a1-124fbb2bb14b",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/general-mainframe-refactor",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No mainframe application refactoring and workload migration implementation was located.",
-        "next_step": "Choose one representative transaction and record expected outputs. Refactor the application path and compare replayed transactions against the source before any cutover."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "database/sql-database-security-module"
+        ],
+        "assessment": "A fixed-record COBOL pricing function is refactored to Java, with TDS receipts, a protected Azure SQL target and a Kubernetes cutover manifest. Production records, a z/OS compiler and Azure SQL identity and AKS rollout require the target environment.",
+        "verified_implementation": {
+          "catalog_id": "database-sql-database-security-module",
+          "terraform": [
+            "database/sql-database-security-module/terraform/mainframe-refactor.tf",
+            "database/sql-database-security-module/mainframe-refactor/reference/pricing.cob"
+          ],
+          "bicep": [
+            "database/sql-database-security-module/bicep/main.bicep",
+            "database/sql-database-security-module/mainframe-refactor/reconcile.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "90ba629a18c9d0b4bff5e0d91cbf97823f199af8",
+          "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+          "bicep_test": "database/sql-database-security-module/mainframe-refactor/tests/check_profile.py",
+          "local_checks": "GnuCOBOL and Java agreed on eight receipts totalling 9,260,033 cents. Replay preserved every receipt, five invalid batches produced no partial writes, and a deliberately changed result failed reconciliation. Terraform plans, evaluated Bicep profiles and manifest checks passed.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/ibm-zos-online-transaction-processing-azure",
@@ -4879,21 +4923,43 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "aks-workload-identity"
+      ],
       "id": "aac-6cffd877-9931-84a4-349a-bef62ee795c6",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/process-batch-transactions",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "compute/aks-workload-identity",
           "compute/batch-processing-azure-batch"
         ],
-        "assessment": "The starter uses Azure Batch pools. The article processes transactional batches with AKS and Service Bus.",
-        "next_step": "Use a bounded Service Bus batch and a Kubernetes worker. Stop the worker mid-batch and verify completed transactions are preserved exactly once in the business store."
+        "assessment": "Parallel AKS jobs process JMS transfer messages with a transactional database receipt before broker settlement. The deployment binds workload identity, the queue and database permissions. Managed Premium Service Bus JMS, Azure SQL and production throughput need the target environment.",
+        "verified_implementation": {
+          "catalog_id": "aks-workload-identity",
+          "terraform": [
+            "compute/aks-workload-identity/terraform/transaction-batch.tf",
+            "compute/aks-workload-identity/transaction-batch/render.py"
+          ],
+          "bicep": [
+            "compute/aks-workload-identity/bicep/transaction-batch.bicep",
+            "compute/aks-workload-identity/transaction-batch/render.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "f0885696eea335ed0e219776ae05f7db3ae7cab5",
+          "terraform_test": "compute/aks-workload-identity/terraform/tests/transaction-batch.tftest.hcl",
+          "bicep_test": "compute/aks-workload-identity/transaction-batch/tests/check_profile.py",
+          "local_checks": "A Kubernetes pod was deleted after committing the first transfer and before JMS settlement. Three replacement workers handled broker redelivery and duplicate input without a second debit. An AMQP broker, Microsoft JMS library and JDBC/TDS store reconciled 64 receipts, 2,208 cents transferred and final balances of 17,792 and 3,208 cents.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/reengineer-mainframe-batch-apps-azure",
@@ -8437,21 +8503,43 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-route-server"
+      ],
       "id": "aac-9bab6a90-43a3-3d83-d680-26683a3d833d",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/network-virtual-appliance-high-availability",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
+          "networking/azure-route-server",
           "networking/firewall-premium"
         ],
-        "assessment": "A managed Azure Firewall is a different design from a highly available pair of third-party network virtual appliances.",
-        "next_step": "Model a redundant NVA pair with health probes and symmetric return paths. Validate deterministic routing in fixtures, then test an actual licensed appliance failover."
+        "assessment": "Two separately zoned, forwarding-enabled NVAs peer with Azure Route Server. Each advertises an explicit set of prefixes over an encrypted tunnel, with AS-path prepending on the standby. Actual Azure convergence, appliance support and preservation of established stateful sessions need the target network.",
+        "verified_implementation": {
+          "catalog_id": "azure-route-server",
+          "terraform": [
+            "networking/azure-route-server/routed-appliances/terraform/main.tf",
+            "networking/azure-route-server/routed-appliances/guest/routing.py"
+          ],
+          "bicep": [
+            "networking/azure-route-server/routed-appliances/bicep/main.bicep",
+            "networking/azure-route-server/routed-appliances/bicep/peers.bicep"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "380fc0d055b104fbb0e4bd976f4ac8f596539d6e",
+          "terraform_test": "networking/azure-route-server/routed-appliances/terraform/tests/edge.tftest.hcl",
+          "bicep_test": "networking/azure-route-server/routed-appliances/tests/check_graph.py",
+          "local_checks": "Four Terraform plans and Bicep snapshots checked peer addresses, zones, credentials and forwarding. Real FRRouting and WireGuard forwarded spoke and branch traffic in both directions, filtered an extra prefix and selected the standby after primary loss. Bidirectional reachability returned in about three seconds locally with accelerated lab timers.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-hub-spoke-network",
@@ -8621,19 +8709,42 @@
       "sources": [
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-route-server"
+      ],
       "id": "aac-7fe8f655-c305-688c-2536-da4aadc2eab1",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/networking/guide/sd-wan-integration-hub-spoke-network-topologies",
-        "outcome": "no_matching_starter_found",
-        "candidate_paths": [],
-        "assessment": "No SD-WAN edge appliance and route integration for the hub-and-spoke topology was located.",
-        "next_step": "Select a supported SD-WAN edge and topology. Exercise route advertisement, withdrawal and failover between a test branch and spoke."
+        "outcome": "verified_infrastructure_subset",
+        "candidate_paths": [
+          "networking/azure-route-server"
+        ],
+        "assessment": "Two regional hubs use reserved underlay addresses, authenticated UDP overlay tunnels and BGP to exchange approved branch and spoke prefixes. Each region has its own edge ASN and Route Server. Azure route propagation, underlay capacity, commercial appliance support and managed connectivity require a live environment.",
+        "verified_implementation": {
+          "catalog_id": "azure-route-server",
+          "terraform": [
+            "networking/azure-route-server/routed-appliances/terraform/main.tf",
+            "networking/azure-route-server/routed-appliances/mesh.py"
+          ],
+          "bicep": [
+            "networking/azure-route-server/routed-appliances/bicep/main.bicep",
+            "networking/azure-route-server/routed-appliances/guest/tunnel.py"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "380fc0d055b104fbb0e4bd976f4ac8f596539d6e",
+          "terraform_test": "networking/azure-route-server/routed-appliances/terraform/tests/edge.tftest.hcl",
+          "bicep_test": "networking/azure-route-server/routed-appliances/tests/check_graph.py",
+          "local_checks": "Both generated regional templates were evaluated and all mesh peers matched their reciprocal advertised prefixes. Six local routers carried real site-to-site and spoke traffic over encrypted links. Disconnecting the inter-hub tunnel withdrew remote routes while retaining both local branch paths. Reconnection restored cross-region traffic.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/networking/networking-get-started",
@@ -11132,21 +11243,42 @@
         "browse",
         "toc"
       ],
-      "catalog_ids": [],
+      "catalog_ids": [
+        "azure-app-service-environment"
+      ],
       "id": "aac-dd8ae5cf-3461-6229-e832-bde110ad8b17",
       "kind": "architecture",
       "scenario_review": {
         "article_url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-high-availability-deployment",
-        "outcome": "related_only",
+        "outcome": "verified_infrastructure_subset",
         "candidate_paths": [
           "web/azure-app-service-environment"
         ],
-        "assessment": "The environment starter does not establish the complete zonal enterprise application, dependencies and ingress in the availability design.",
-        "next_step": "Deploy the enterprise application and dependent services across supported availability zones. Exercise health-based routing and dependency failover."
+        "assessment": "A zone-aware App Service Environment uses a replicated cache and resilient data tier. The application serves a cached record through API loss and falls back to its catalog when the cache is unavailable. Azure zone placement, Entra Redis authentication and managed failover timing need a subscription.",
+        "verified_implementation": {
+          "catalog_id": "azure-app-service-environment",
+          "terraform": [
+            "web/azure-app-service-environment/enterprise-workload/terraform/main.tf",
+            "web/azure-app-service-environment/enterprise-workload/terraform/cache.tf"
+          ],
+          "bicep": [
+            "web/azure-app-service-environment/enterprise-workload/bicep/main.bicep",
+            "web/azure-app-service-environment/enterprise-workload/cache.cjs"
+          ]
+        },
+        "verification": {
+          "date": "2026-12-11",
+          "evidence_commit": "81543663c29be01d263255d6de8c09da2e31545c",
+          "terraform_test": "web/azure-app-service-environment/enterprise-workload/terraform/tests/enterprise.tftest.hcl",
+          "bicep_test": "web/azure-app-service-environment/enterprise-workload/tests/check_deployment.py",
+          "local_checks": "Five plans and Bicep evaluations checked standard and zonal configurations. A 16-container TLS drill removed a web worker, suspended the Redis primary and observed automatic replica promotion. The record remained readable with its API stopped, the cache repopulated from Cosmos, and the old primary returned as a replica.",
+          "sandbox_deployment": "not_verified"
+        }
       },
-      "implementation": "planned",
-      "terraform": "planned",
-      "bicep": "planned"
+      "implementation": "catalog_mapped",
+      "terraform": "entry_present",
+      "bicep": "entry_present",
+      "source_catalog_ids": []
     },
     {
       "url": "https://learn.microsoft.com/en-us/azure/architecture/web-apps/app-service-environment/architectures/app-service-environment-standard-deployment",

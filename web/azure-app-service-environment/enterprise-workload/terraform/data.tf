@@ -10,6 +10,7 @@ resource "azurerm_cosmosdb_account" "data" {
   minimal_tls_version                = "Tls12"
   consistency_policy { consistency_level = "Session" }
   geo_location {
+    zone_redundant    = var.high_availability_enabled
     location          = var.location
     failover_priority = 0
   }

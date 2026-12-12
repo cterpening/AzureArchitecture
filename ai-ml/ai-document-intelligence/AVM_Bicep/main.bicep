@@ -187,6 +187,19 @@ resource docIntelDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview'
   ]
 }
 
+type objectOcrSettings = {
+  documentReaderId: string
+}
+@description('Deploy the matching Function and grant Read access to the Power Automate reader identity.')
+param objectOcr objectOcrSettings?
+
+module matcher '../bicep/object-ocr.bicep' = if (objectOcr != null) {
+  name: 'object-text-matcher'
+  params: { accountName: docIntel.name, sourceStorageName: storage.name, readerId: objectOcr!.documentReaderId, location: location, tags: commonTags }
+  dependsOn: [docIntelAvm]
+}
+output objectMatchUrl string = objectOcr != null ? matcher!.outputs.url : ''
+
 output resourceGroupName string = resourceGroup().name
 output documentIntelligenceEndpoint string = docIntel.properties.endpoint
 output documentIntelligenceId string = docIntel.id

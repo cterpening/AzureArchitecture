@@ -3,6 +3,8 @@
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
 ## Overview
+
+The [transaction batch scenario](transaction-batch/) uses a dedicated federated identity to consume Service Bus Premium transfers and commit them to Azure SQL Managed Instance. Its Kubernetes drill interrupts a pod between SQL commit and queue settlement to exercise redelivery.
 AKS Workload Identity eliminates the need for long-lived secrets in Kubernetes workloads by federating Kubernetes service account tokens with Azure Managed Identities. This pattern deploys an AKS cluster with OIDC issuer, workload identity, federated credentials, and Key Vault access.
 
 ## Architecture

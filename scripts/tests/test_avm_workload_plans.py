@@ -42,6 +42,27 @@ class WorkloadPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "configuration differs"):
             checker["check_workload"]({"resource_changes": [resource]}, "default_workload")
 
+    def test_optional_profiles_can_run_alongside_the_required_pair(self):
+        change = {
+            "mode": "managed", "address": "module.namespace.azurerm_eventhub_namespace.primary",
+            "type": "azurerm_eventhub_namespace", "change": {"after": {
+                "sku": "Standard", "capacity": 1, "local_authentication_enabled": True,
+                "public_network_access_enabled": True,
+            }},
+        }
+        messages = [
+            {"type": "test_plan", "@testrun": name, "test_plan": {"resource_changes": [change]}}
+            for name in ("default_workload", "monitoring_disabled")
+        ]
+        messages.append({"type": "test_plan", "@testrun": "optional_feature", "test_plan": {"resource_changes": []}})
+        summary = {"type": "test_summary", "test_summary": {"passed": 3, "failed": 0, "errored": 0}}
+        def stream():
+            return io.StringIO("\n".join(json.dumps(msg) for msg in [*messages, summary]))
+        checker["main"](stream())
+        summary["test_summary"]["failed"] = 1
+        with self.assertRaisesRegex(ValueError, "Both native plan runs"):
+            checker["main"](stream())
+
     def test_success_summary_requires_both_verbose_plans(self):
         stream = io.StringIO(json.dumps({
             "type": "test_summary", "test_summary": {"passed": 2, "failed": 0, "errored": 0},
