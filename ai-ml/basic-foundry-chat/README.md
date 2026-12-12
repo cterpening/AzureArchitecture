@@ -14,6 +14,8 @@ A single-tenant App Service UI invokes a containerized Foundry agent through the
 
 ## Preview the foundation
 
+For the private workload-spoke deployment, use the [Foundry chat landing-zone companion](landing-zone/README.md). It publishes a versioned agent and scopes the App Service identity's invocation grant to that Agent Application.
+
 Choose a globally unique 6–17 character lowercase alphanumeric prefix beginning with a letter. This starter targets Azure public cloud. Check hosted-agent availability, regional model capacity, provider registration and tenant permissions before deploying. The local sample uses East US 2, regional Standard, GPT-5.1 version `2025-11-13` and capacity 10. Microsoft’s article also describes a Global Standard option. Set the model name, version, deployment SKU and capacity together if your approved offer differs. [Regional model review](../MODEL_INVENTORY.md) · [Hosted agent permissions](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agent-permissions)
 
 Use one infrastructure format for each environment. Run commands from this directory. Terraform creates the group. Bicep targets an existing group. Use the same prefix and region throughout. [Terraform](terraform/main.tf) · [Terraform inputs](terraform/terraform.tfvars.example) · [Bicep](bicep/main.bicep) · [Bicep inputs](bicep/main.bicepparam)
