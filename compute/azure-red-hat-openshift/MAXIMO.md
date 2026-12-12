@@ -37,3 +37,18 @@ The check verifies the current observed rollout, both claim bindings, requested 
 Record the chosen IBM catalog and CLI versions, MAS instance and workspace IDs, application selections, license owner, DNS/SSO owner, storage classes, database endpoint and recovery owner. On the prepared cluster, follow IBM's installation workflow with the required admin mode and prerequisites. On completion, verify suite readiness, workspace/application activation, SSO sign-in, a representative application transaction and restore. Keep the deployment receipt with the environment record. [IBM installation workflow](https://ibm-mas.github.io/cli/guides/install/)
 
 For local regression tests run `terraform -chdir=terraform test`, `python bicep/tests/validate.py --bicep bicep` and `python -m unittest discover -s tests -p test_maximo_preflight.py`. The preflight suite uses synthetic API objects. Production support eligibility, licensed installation and live storage I/O require customer evidence.
+
+## Verify an independently restored Maximo Manage workspace
+
+Use a licensed, nonproduction Manage workspace and designated test site. Confirm the release-specific `MXAPIASSET` object structure accepts your account's create and read operations, and record the suite, workspace, Manage, OpenShift and database versions. Create separate, scoped API keys for the source and restored workspaces. The source operator needs create and read access to assets on this site. The recovery operator needs read access only. Inject the relevant key into `MAXIMO_API_KEY` through the local credential store. [IBM Manage REST API and instance-specific OpenAPI](https://developer.ibm.com/apis/catalog/maximo--maximo-manage-rest-api/) · [Manage API keys](https://www.ibm.com/docs/en/masv-and-l/maximo-manage/cd?topic=apis-api-keys)
+
+```bash
+python maximo/manage_receipt.py --origin "$SOURCE_MANAGE_ORIGIN" capture \
+  --site "$TEST_SITE" --asset "$UNUSED_TEST_ASSET" --marker "$CHANGE_ID" --output source-receipt.json
+# After the coordinated backup has been restored to the separate target, use its read-only key.
+python maximo/manage_receipt.py --origin "$RESTORED_MANAGE_ORIGIN" verify source-receipt.json
+```
+
+The first command creates a designated test asset, reads it back through OSLC and records the UID, site, asset number, description, status and SHA-256. Repeating the same request is idempotent. A different marker on the same asset number aborts without updating it. Perform the application-consistent MAS, database and persistent-storage backup and restore for the installed release. The second command requires a distinct destination origin and verifies the original UID and fields. Use a separate test user to sign in through the actual identity provider and open the same site and asset in the restored Manage UI. Record the SSO event, workspace, backup identifiers, cross-worker storage I/O, restore time and the OSLC receipt. This workflow retains the test record for the customer's normal cleanup. [IBM MAS backup and restore](https://www.ibm.com/docs/en/masv-and-l/cd?topic=suite-backing-up-restoring-mas-cli-utility)
+
+Run `python tests/test_manage_receipt.py` for the local proof. Two HTTP fixtures use independent SQLite databases. The destination initially lacks the asset, then matches it after a database backup and restore. A conflicting source marker, an unauthorized reader and a changed restored status are rejected. Licensed MAS installation, SSO, database and volume recovery still require a customer environment.
