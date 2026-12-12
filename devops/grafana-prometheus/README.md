@@ -55,7 +55,7 @@ Azure Managed Grafana (Standard SKU) integrated with Azure Monitor managed Prome
 
 ### Terraform
 
-Native Terraform requests Grafana 12 and pins AzureRM 4.76.0, which accepts both Standard and existing Essential workspaces. Use Standard for new workspaces. Microsoft has scheduled Essential tier retirement for March 31, 2027. Bicep and the AVM Terraform variant specify Grafana 10. [AzureRM 4.76.0 Grafana schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.76.0/website/docs/r/dashboard_grafana.html.markdown) · [Essential tier migration](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate-essential-service-tier)
+Native Terraform requests Grafana 12 and pins AzureRM 4.76.0, which accepts both Standard and existing Essential workspaces. Use Standard for new workspaces. Microsoft has scheduled Essential tier retirement for March 31, 2027. Bicep and AVM Terraform also request Grafana 12. For AVM Terraform, set `ARM_SUBSCRIPTION_ID` and review the 3.x-to-4.76.0 provider upgrade in a state-backed plan. Confirm that the target workspace is on the intended major before applying to an existing installation. [AzureRM 4.76.0 Grafana schema](https://github.com/hashicorp/terraform-provider-azurerm/blob/v4.76.0/website/docs/r/dashboard_grafana.html.markdown) · [Essential tier migration](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate-essential-service-tier)
 
 Before upgrading an existing workspace, confirm its current major and tier, export its dashboards and check panel rendering, PromQL queries and alert rules in a Grafana 12 test workspace with the same plugins. Review the state-backed plan for workspace replacement or a downgrade. Set `ARM_SUBSCRIPTION_ID` to the deployment subscription for AzureRM. [Dashboard export and import](https://learn.microsoft.com/en-us/azure/managed-grafana/how-to-migrate)
 
@@ -80,19 +80,16 @@ az deployment group create \
 After deployment, Grafana automatically discovers the linked Azure Monitor workspace. To scrape metrics from AKS with managed Prometheus:
 
 ```bash
-# Enable Azure Monitor managed Prometheus on AKS
+# Enable managed Prometheus on AKS and link the selected Grafana workspace
 az aks update \
   --name <aks-cluster> \
   --resource-group <aks-rg> \
   --enable-azure-monitor-metrics \
-  --azure-monitor-workspace-resource-id $(terraform -chdir=terraform output -raw prometheus_workspace_id)
-
-# Link Grafana to the AKS cluster
-az aks update \
-  --name <aks-cluster> \
-  --resource-group <aks-rg> \
+  --azure-monitor-workspace-resource-id $(terraform -chdir=terraform output -raw prometheus_workspace_id) \
   --grafana-resource-id $(terraform -chdir=terraform output -raw grafana_id)
 ```
+
+Run `python bicep/tests/validate.py --bicep <bicep-cli>` from this starter to check the Standard and Essential templates and their output binding. Terraform's `prometheus_query_endpoint` and Bicep's `prometheusQueryEndpoint` return the PromQL HTTPS endpoint. For the data collection endpoint's ARM resource ID, read `properties.defaultIngestionSettings.dataCollectionEndpointResourceId` from the Azure Monitor workspace. [Azure Monitor workspace schema](https://learn.microsoft.com/en-us/rest/api/monitor/azure-monitor-workspaces/create?view=rest-monitor-2023-04-03)
 
 ## Customization
 

@@ -4,7 +4,7 @@
       "body.properties.apiKey": "Disabled",
       "body.properties.deterministicOutboundIP": "Disabled",
       "body.properties.publicNetworkAccess": "Enabled",
-      "body.properties.grafanaMajorVersion": "10",
+      "body.properties.grafanaMajorVersion": "12",
       "body.sku.name": "Standard"
     }
   },
@@ -13,13 +13,14 @@
       "body.properties.apiKey": "Disabled",
       "body.properties.deterministicOutboundIP": "Disabled",
       "body.properties.publicNetworkAccess": "Enabled",
-      "body.properties.grafanaMajorVersion": "10",
+      "body.properties.grafanaMajorVersion": "12",
       "body.sku.name": "Standard"
     }
   },
   "legacy_essential_sku": {
     "azurerm_dashboard_grafana.legacy[0]": {
-      "sku": "Essential"
+      "sku": "Essential",
+      "grafana_major_version": "12"
     }
   }
 }

@@ -63,7 +63,7 @@ resource grafana 'Microsoft.Dashboard/grafana@2023-09-01' = {
     type: 'SystemAssigned'
   }
   properties: {
-    grafanaMajorVersion: '10'
+    grafanaMajorVersion: '12'
     zoneRedundancy: 'Disabled'
     apiKey: 'Disabled'
     deterministicOutboundIP: 'Disabled'
@@ -91,5 +91,5 @@ resource grafanaMonitoringReader 'Microsoft.Authorization/roleAssignments@2022-0
 
 output grafanaEndpoint string = grafana.properties.endpoint
 output grafanaId string = grafana.id
-output prometheusQueryEndpoint string = prometheusWorkspace.properties.defaultIngestionSettings.dataCollectionEndpointResourceId
+output prometheusQueryEndpoint string = prometheusWorkspace.properties.metrics.prometheusQueryEndpoint
 output workspaceId string = logAnalyticsWorkspace.id

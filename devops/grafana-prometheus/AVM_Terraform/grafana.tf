@@ -30,7 +30,7 @@ module "grafana" {
   name                              = local.grafana_name
   location                          = azurerm_resource_group.main.location
   sku                               = "Standard"
-  grafana_major_version             = "10"
+  grafana_major_version             = "12"
   zone_redundancy_enabled           = false
   api_key_enabled                   = false
   deterministic_outbound_ip_enabled = false
@@ -57,7 +57,7 @@ resource "azurerm_dashboard_grafana" "legacy" {
   location                          = azurerm_resource_group.main.location
   resource_group_name               = azurerm_resource_group.main.name
   sku                               = var.grafana_sku
-  grafana_major_version             = 10
+  grafana_major_version             = "12"
   zone_redundancy_enabled           = false
   api_key_enabled                   = false
   deterministic_outbound_ip_enabled = false
