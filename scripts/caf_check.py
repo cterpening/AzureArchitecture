@@ -110,6 +110,36 @@ AVM_IDENTITIES = {
 }
 LOGS = "https://learn.microsoft.com/azure/azure-monitor/reference/logs-index"
 METRICS = "https://learn.microsoft.com/azure/azure-monitor/reference/metrics-index"
+RADIUS_BINDINGS = {
+    Path("hybrid/arc-enabled-kubernetes/adaptive-apps/recipes") / target
+    for target in ("connected", "edge")
+}
+
+
+def output_only_binding(directory):
+    """Radius bindings only return connection values for an existing service."""
+    if any(directory.glob("*.tf.json")):
+        return False
+    for source in directory.glob("*.tf"):
+        content = source.read_text(encoding="utf-8-sig")
+        content = SOURCE_TOKENS.sub(lambda token: '""' if token[0].startswith('"') else " ", content)
+        # Consume each outer block and its balanced body. A provider, child
+        # module, data lookup, or managed resource brings this root into scope.
+        cursor = 0
+        while content[cursor:].strip():
+            header = re.match(r'\s*(?:variable|output)\s+""\s*\{', content[cursor:])
+            if not header:
+                return False
+            cursor += header.end()
+            depth = 1
+            for brace in re.finditer(r"[{}]", content[cursor:]):
+                depth += 1 if brace[0] == "{" else -1
+                if depth == 0:
+                    cursor += brace.end()
+                    break
+            else:
+                return False
+    return True
 
 
 def starter_roots(root):
@@ -124,6 +154,11 @@ def starter_roots(root):
         if len(relative.parts) >= 2 and "main.tf" in files:
             roots.add(relative)
     return roots
+
+
+def caf_roots(root):
+    return {path for path in starter_roots(root)
+            if path not in RADIUS_BINDINGS or not output_only_binding(root / path)}
 
 
 def has_azapi_diagnostics(content):
@@ -205,7 +240,7 @@ def starter_checks(directory, exception, identity_exception=None):
 def scan(root, report, fail_on_gap):
     exceptions = json.loads(EXCEPTIONS.read_text(encoding="utf-8"))
     results = {}
-    for path in sorted(starter_roots(root)):
+    for path in sorted(caf_roots(root)):
         starter = (path.parent if path.name == "terraform" else path).as_posix()
         results[starter] = starter_checks(root / path, exceptions.get(starter), IDENTITY_EXCEPTIONS.get(starter))
     total = len(results)

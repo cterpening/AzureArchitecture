@@ -44,12 +44,12 @@ def required_providers(root, candidates):
     for name in used - providers.keys():
         source = "hashicorp/" + name
         providers[name] = {"source": source, "version": "= " + candidates[source] if source in candidates else ">= 0"}
-    if not providers:
-        raise ValueError(f"No explicit provider declarations in {root}")
     return providers
 
 
 def override(providers):
+    if not providers:
+        return ""
     lines = ["terraform {", "  required_providers {"]
     for name, attrs in sorted(providers.items()):
         if attrs.keys() != {"source", "version"}:
@@ -78,7 +78,8 @@ def check(cli, root, files, seed, declaration, temp, plugin_dir):
         checkout = Path(directory)
         result["input_sha256"] = audit.input_sha256(root, files, checkout)
         work = checkout / root
-        (work / "zz_candidate_override.tf").write_text(declaration, encoding="utf-8")
+        if declaration:
+            (work / "zz_candidate_override.tf").write_text(declaration, encoding="utf-8")
         if seed is None:
             # Initialize real module calls inside their private checkout. The
             # shared seeds contain only provider declarations, never child modules.
@@ -94,7 +95,8 @@ def check(cli, root, files, seed, declaration, temp, plugin_dir):
             lock = seed / ".terraform.lock.hcl"
             shutil.copy(lock, work)
             data = seed / ".terraform"
-        result["providers"] = dict(re.findall(r'provider "registry\.terraform\.io/([^"]+)" \{\s*version\s*=\s*"([^"]+)"', lock.read_text()))
+        locked = lock.read_text() if lock.is_file() else ""
+        result["providers"] = dict(re.findall(r'provider "registry\.terraform\.io/([^"]+)" \{\s*version\s*=\s*"([^"]+)"', locked))
         validation = run(cli, ["validate", "-json"], work, data)
         document = json.loads(validation.stdout)
         result["validate"] = "passed" if validation.returncode == 0 else "failed"
@@ -172,7 +174,8 @@ def main():
                 declaration = override(providers)
                 has_modules = any(re.search(r'\bmodule\s+"', source.read_text(encoding="utf-8-sig"))
                                   for source in (audit.REPO / root).glob("*.tf"))
-                if not has_modules and declaration not in seeds:
+                use_seed = bool(declaration) and not has_modules
+                if use_seed and declaration not in seeds:
                     seed = temp / f"seed-{len(seeds)}"
                     seed.mkdir()
                     (seed / "main.tf").write_text(declaration, encoding="utf-8")
@@ -180,7 +183,7 @@ def main():
                     if initialized.returncode:
                         raise RuntimeError(initialized.stderr)
                     seeds[declaration] = seed
-                seed = None if has_modules else seeds[declaration]
+                seed = seeds[declaration] if use_seed else None
                 job = pool.submit(check, cli, root, roots[root], seed, declaration, temp, args.plugin_dir)
                 jobs[job] = root
             for n, job in enumerate(as_completed(jobs), 1):

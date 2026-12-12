@@ -1,0 +1,22 @@
+{
+  "terraform": {
+    "azurerm_storage_account": {
+      "public_network_access": "Disabled",
+      "allow_nested_items_to_be_public": false,
+      "shared_access_key_enabled": false,
+      "https_traffic_only_enabled": true,
+      "min_tls_version": "TLS1_2"
+    },
+    "azurerm_monitor_diagnostic_setting": {}
+  },
+  "arm": {
+    "microsoft.storage/storageaccounts": {
+      "properties.publicNetworkAccess": "Disabled",
+      "properties.allowBlobPublicAccess": false,
+      "properties.allowSharedKeyAccess": false,
+      "properties.supportsHttpsTrafficOnly": true,
+      "properties.minimumTlsVersion": "TLS1_2"
+    },
+    "microsoft.insights/diagnosticsettings": {}
+  }
+}

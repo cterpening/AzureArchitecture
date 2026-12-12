@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Overview
 
+The optional [adaptive dispatch app](adaptive-apps/) uses the same Radius workload with connected and edge journal recipes and can deliver its manifests through the Arc Flux extension.
+
 Onboards an existing Kubernetes cluster (on-premises, edge, or other cloud) to **Azure Arc** and installs the **Flux GitOps extension** for declarative configuration management. Diagnostic settings stream audit and guard logs to Log Analytics.
 
 ## Resources Deployed

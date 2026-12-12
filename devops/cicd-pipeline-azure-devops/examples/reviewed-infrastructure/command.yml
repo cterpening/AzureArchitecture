@@ -1,0 +1,26 @@
+parameters:
+  - {name: action, type: string}
+  - {name: target, type: string}
+  - {name: engine, type: string}
+  - {name: connection, type: string}
+steps:
+  - task: AzureCLI@2
+    displayName: ${{ parameters.action }} reviewed ${{ parameters.engine }} change
+    inputs:
+      azureSubscription: ${{ parameters.connection }}
+      scriptType: bash
+      scriptLocation: scriptPath
+      scriptPath: $(Build.SourcesDirectory)/devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/stage.sh
+      addSpnToEnvironment: true
+    env:
+      ACTION: ${{ parameters.action }}
+      ENGINE: ${{ parameters.engine }}
+      TARGET_ENV: ${{ parameters.target }}
+      TARGET_SUBSCRIPTION: $(subscriptionId)
+      TARGET_GROUP: $(resourceGroup)
+      TARGET_LOCATION: $(location)
+      TARGET_STORAGE: $(storageName)
+      TARGET_WORKSPACE: $(workspaceId)
+      STATE_ACCOUNT: $(stateAccount)
+      STATE_CONTAINER: $(stateContainer)
+      SIGNING_KEY_ID: $(reviewKeyVersionUri)

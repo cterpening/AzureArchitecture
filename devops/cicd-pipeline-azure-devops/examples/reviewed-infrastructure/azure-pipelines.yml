@@ -1,0 +1,23 @@
+trigger:
+  branches: {include: [main]}
+  paths: {include: [devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/*]}
+pr: none
+parameters:
+  - {name: engine, type: string, default: terraform, values: [terraform, arm]}
+stages:
+  - template: environment.yml
+    parameters:
+      target: staging
+      engine: ${{ parameters.engine }}
+      dependsOn: []
+      planConnection: reviewed-staging-plan
+      signConnection: reviewed-staging-sign
+      applyConnection: reviewed-staging-apply
+  - template: environment.yml
+    parameters:
+      target: production
+      engine: ${{ parameters.engine }}
+      dependsOn: [Apply_staging]
+      planConnection: reviewed-production-plan
+      signConnection: reviewed-production-sign
+      applyConnection: reviewed-production-apply

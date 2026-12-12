@@ -23,6 +23,30 @@ def busy_directory():
 
 
 class TerraformAuditCleanupTests(unittest.TestCase):
+    def test_provider_free_module_initializes_and_runs_without_a_dependency_lock(self):
+        terraform = os.environ.get("TERRAFORM") or shutil.which("terraform")
+        if not terraform:
+            self.skipTest("A Terraform executable is required for the provider-free integration test.")
+        check = AUDIT["check"]
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory, "repo")
+            scratch = Path(directory, "audit")
+            root = Path("binding")
+            (repo / root).mkdir(parents=True)
+            scratch.mkdir()
+            config, suite = root / "main.tf", root / "binding.tftest.hcl"
+            (repo / config).write_text('output "endpoint" { value = "site-journal" }\n')
+            (repo / suite).write_text(
+                'run "binding" {\n  command = plan\n  assert {\n'
+                '    condition     = output.endpoint == "site-journal"\n'
+                '    error_message = "Incorrect endpoint."\n  }\n}\n'
+            )
+            with patch.dict(check.__globals__, REPO=repo):
+                result = check(root, [config, suite], scratch, terraform, None)
+            self.assertEqual([result[k] for k in ("fmt", "init", "validate", "mock")], ["passed"] * 4)
+            self.assertEqual(result["providers"], {})
+            self.assertEqual(result["mock_runs"]["passed"], 1)
+
     def test_transient_lock_retries_only_the_owned_directory(self):
         real_remove = shutil.rmtree
         with tempfile.TemporaryDirectory() as parent:

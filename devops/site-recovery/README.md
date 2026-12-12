@@ -26,6 +26,10 @@ Primary Region (eastus2)          Secondary Region (westus2)
                                   └──────────────────────────────────┘
 ```
 
+## Regional application recovery
+
+A three-tier recovery plan boots the database first and checks an acknowledged order before opening the business and web tiers. The local cutover and failback exercise uses independently recoverable database replicas. [Configure and test the regional plan](multitier/README.md)
+
 ## Components
 
 | Resource | Purpose |

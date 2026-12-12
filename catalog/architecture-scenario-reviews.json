@@ -1207,12 +1207,30 @@
     },
     "aac-9cd2bfd0-c8dd-03e7-5379-a6cbcfc3f0e1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/azure-virtual-desktop/azure-virtual-desktop-multi-region-bcdr",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/azure-virtual-desktop"
       ],
-      "assessment": "The starter deploys a regional host pool. The article requires regional disaster recovery for host pools, user profiles and application access.",
-      "next_step": "Model host pools, application groups and profile storage in two regions. Verify reconnection and profile consistency under a controlled regional failover."
+      "assessment": "Paired AVD host pools, desktop entitlements, and private Azure Files shares support active-passive recovery with FSLogix Cloud Cache. Warm session hosts, Entra Kerberos, actual AVD brokering and Windows profile attachment require a tenant and entitled accounts.",
+      "verified_implementation": {
+        "catalog_id": "compute-azure-virtual-desktop",
+        "terraform": [
+          "compute/azure-virtual-desktop/bcdr/main.tf",
+          "compute/azure-virtual-desktop/bcdr/operations.tf"
+        ],
+        "bicep": [
+          "compute/azure-virtual-desktop/bcdr/main.bicep",
+          "compute/azure-virtual-desktop/bcdr/regional.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "6ae69b0310bf7b97524ca845558dc9acd518d8f0",
+        "terraform_test": "compute/azure-virtual-desktop/bcdr/tests/infra.tftest.hcl",
+        "bicep_test": "compute/azure-virtual-desktop/bcdr/tests/test_infra.py",
+        "local_checks": "A local drill exercised entitlement switching with a broker fixture and two live Samba shares. PowerShell verified the profile markers after failover and failback. Terraform plans and compiled Bicep checked the paired regional resources and private storage.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-24723e7c-725f-b1d0-559b-2c23cfc98c31": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/certificate-lifecycle",
@@ -1716,12 +1734,31 @@
     },
     "aac-2442849c-9e87-56b2-dffd-5c8089e8132c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/multi-tier-app-disaster-recovery",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
+        "devops/site-recovery",
         "reliability/availability-zones"
       ],
-      "assessment": "Zone-distributed VM infrastructure does not supply regional recovery for a multitier application and its data.",
-      "next_step": "Sequence database recovery before application failover. Run a synthetic transaction after cutover and verify the recovery watermark and rollback procedure."
+      "assessment": "Azure Site Recovery boots the database before the business and web tiers. An operator verifies the acknowledged order and target writability before releasing the rest of the plan. Traffic Manager monitors both regional frontends. Azure VM replication, SQL Server guest recovery, load balancer attachment and actual DNS failover require a deployment.",
+      "verified_implementation": {
+        "catalog_id": "azure-site-recovery",
+        "terraform": [
+          "devops/site-recovery/terraform/multitier-recovery.tf",
+          "devops/site-recovery/multitier/verify_watermark.py"
+        ],
+        "bicep": [
+          "devops/site-recovery/bicep/multitier.bicep",
+          "devops/site-recovery/multitier/business.py"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "299266d7aafb21a8c1339fc10f2ca7b515fba165",
+        "terraform_test": "devops/site-recovery/terraform/tests/multitier.tftest.hcl",
+        "bicep_test": "devops/site-recovery/multitier/tests/check_plan.py",
+        "local_checks": "Native and AVM Bicep snapshots checked three ordered groups, bidirectional approval and HTTPS priorities. A TDS-compatible database used physical streaming replication; stale or read-only targets refused traffic. Cutover preserved the pre-failure order, the new primary accepted a transaction and reverse replication and failback preserved all three receipts totalling 6,200 cents.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-5da2efc2-8882-6279-cc57-b6cff9b750b6": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/infrastructure/wordpress-app-service",
@@ -2294,21 +2331,55 @@
     },
     "aac-a7cf67b7-8d94-d7a2-97ef-1387e252109c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/compute/high-performance-computing",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "hpc/cyclecloud-slurm"
       ],
-      "assessment": "A Slurm host or cluster is one HPC deployment option. The broad article includes additional workload, scheduler, networking and storage choices.",
-      "next_step": "Choose a representative scheduler and storage profile for one workload, run a small parallel job and compare its outputs with a serial reference."
+      "assessment": "A two-node Slurm allocation runs a heat-conduction parameter sweep on shared storage. Native and AVM infrastructure can provision a private NFSv4.1 Azure NetApp Files volume with separate export rules for the bootstrap host and workers. CycleCloud provisioning, Azure mounts and measured regional throughput require an Azure cluster.",
+      "verified_implementation": {
+        "catalog_id": "cyclecloud-slurm",
+        "terraform": [
+          "hpc/cyclecloud-slurm/terraform/heat-volume.tf"
+        ],
+        "bicep": [
+          "hpc/cyclecloud-slurm/bicep/heat-volume.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "39f575513f49ccc479863e68db25fe9ece5fc1df",
+        "terraform_test": "hpc/cyclecloud-slurm/terraform/tests/heat-volume.tftest.hcl",
+        "bicep_test": "hpc/cyclecloud-slurm/parallel-heat/tests/check_storage.py",
+        "local_checks": "Two distinct local Slurm workers ran 12 cases and reproduced all 396 serial reference temperatures. The verifier rejected an altered result. Terraform plans and compiled Bicep graphs checked the volume, its outputs, and root squashing on the worker network.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-e5c6120b-eed2-660a-9cef-6598957e24c8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/devsecops/devsecops-on-aks",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/aks-secure-baseline-pci"
       ],
-      "assessment": "The hardened cluster does not provide the article's integrated DevSecOps build, image checks, policy and deployment workflow.",
-      "next_step": "Build and scan a fixture image, evaluate its admission policy and publish the approved digest. Verify a policy failure prevents promotion."
+      "assessment": "An Azure Pipelines supply chain scans images in a quarantine registry and promotes approved immutable digests to AKS. Tenant federation, private registry networking, managed kubelet pulls and hosted security telemetry need live verification.",
+      "verified_implementation": {
+        "catalog_id": "compute-aks-secure-baseline-pci",
+        "terraform": [
+          "compute/aks-secure-baseline-pci/supply-chain/terraform/main.tf",
+          "compute/aks-secure-baseline-pci/supply-chain/admission.yaml"
+        ],
+        "bicep": [
+          "compute/aks-secure-baseline-pci/supply-chain/bicep/main.bicep",
+          "compute/aks-secure-baseline-pci/supply-chain/azure-pipelines.yml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3f9047b7b48558e12e20987036bb95a0be5a9d2d",
+        "terraform_test": "compute/aks-secure-baseline-pci/supply-chain/terraform/tests/trust.tftest.hcl",
+        "bicep_test": "compute/aks-secure-baseline-pci/supply-chain/tests/check_access.py",
+        "local_checks": "Trivy, ORAS, two local registries and a Kubernetes cluster exercised admission of a scanned digest. An image with a synthetic high finding stayed in quarantine. Tagged, unapproved and incorrect container references were denied. The restricted promotion principal could update only the allowlist. Native and candidate Terraform plans and Bicep scopes passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-430deafe-37bc-8e9f-8f77-09f2c629dc6b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/fabric/fabric-secure-federated-access",
@@ -3389,14 +3460,36 @@
     },
     "aac-2f84067d-d7d4-e715-e128-c707016a0b8b": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/adaptive-apps",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No application supporting the article's connected, disconnected, hybrid and sovereign execution paths was located.",
-      "next_step": "Run the same application artifact against connected and disconnected targets. Exercise queued writes, restart and conflict handling when connectivity returns.",
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "hybrid/arc-enabled-kubernetes"
+      ],
+      "assessment": "An Arc Flux delivery profile deploys one Radius dispatch application with site-specific Terraform recipes. A connected Redis journal and an intermittently connected Valkey journal support local writes, ordered replay and conflict review. Managed Arc reconciliation and a target-site Radius deployment require operator access.",
       "upstream_example": {
         "url": "https://github.com/microsoft/adaptive-apps/blob/f92778f208002357817339a4b2fd40691a1e0a44/cli/ada/src/commands/catalog.rs",
         "scope": "Rust implementation of the adaptive-apps CLI catalog commands.",
         "reviewed_on": "2026-12-09"
+      },
+      "verified_implementation": {
+        "catalog_id": "hybrid-arc-enabled-kubernetes",
+        "terraform": [
+          "hybrid/arc-enabled-kubernetes/terraform/adaptive-apps.tf",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/connected/main.tf",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/recipes/edge/main.tf"
+        ],
+        "bicep": [
+          "hybrid/arc-enabled-kubernetes/bicep/adaptive-apps.bicep",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/app.bicep",
+          "hybrid/arc-enabled-kubernetes/adaptive-apps/environment.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "7cc76b43dccc2e70073c3d630e44941b134fe3da",
+        "terraform_test": "hybrid/arc-enabled-kubernetes/terraform/tests/adaptive.tftest.hcl",
+        "bicep_test": "hybrid/arc-enabled-kubernetes/adaptive-apps/tests/check_profile.py",
+        "local_checks": "Separate local Kubernetes namespaces used Redis and Valkey. Three writes survived the disconnection, two events were forwarded and the conflicting event remained available for review. Both recipe plans, Radius compilation, release manifests and the native and AVM delivery profiles were checked.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-ef4aa2da-d397-8e1d-f4f4-e7c9f2d95bc4": {
@@ -3531,12 +3624,30 @@
     },
     "aac-ec08d2e9-d218-915a-1883-38a983433225": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/devsecops-infrastructure-as-code",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "devops/cicd-pipeline-azure-devops"
       ],
-      "assessment": "The application CI/CD starter does not implement the safe IaC promotion and security validation process across environments.",
-      "next_step": "Create a reviewed IaC plan artifact, enforce policy checks and promote the approved revision through environments. Verify that a changed or rejected plan cannot be applied."
+      "assessment": "Azure Pipelines promotes signed Terraform plans and reviewed Bicep changes into the intended staging and production environments. Managed Key Vault signing, cloud approvals, ARM what-if and deployment, and remote state require a pilot subscription.",
+      "verified_implementation": {
+        "catalog_id": "devops-cicd-pipeline-azure-devops",
+        "terraform": [
+          "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/terraform/main.tf",
+          "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/review.py"
+        ],
+        "bicep": [
+          "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/bicep/main.bicep",
+          "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/azure-pipelines.yml"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "40fcadef7154542d68dc235e52f3ef05b95b1ee5",
+        "terraform_test": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/terraform/tests/plan.tftest.hcl",
+        "bicep_test": "devops/cicd-pipeline-azure-devops/examples/reviewed-infrastructure/tests/verify_review.py",
+        "local_checks": "Signed Terraform plans applied to two independent local states. The release rejected policy violations, modified artifacts, stale plans and incorrect environment, revision or run identifiers. The Bicep path verified signature and payload binding and rejected a changed what-if fixture. Native and candidate plans and compiled Bicep passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-bcb38d19-d412-9878-c8c6-06404c3f722f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
@@ -3721,12 +3832,30 @@
     },
     "aac-4e4ef771-18cb-0e06-5574-d4c4a3cb9fb1": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-desktop/windows-365-azure-network-connection",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "compute/azure-virtual-desktop"
       ],
-      "assessment": "An Azure Virtual Desktop host pool does not provision Windows 365 Cloud PCs, Azure network connections or provisioning policies.",
-      "next_step": "Define a Windows 365 network connection and provisioning policy. With the required license, verify health checks, Cloud PC provisioning and network reachability."
+      "assessment": "A Windows 365 Azure network connection links a dedicated subnet to a pilot provisioning policy and assigned group. Live tenant health checks, Windows 365 licensing, a provisioned Cloud PC, Windows App sign-in and private routing require a pilot tenant.",
+      "verified_implementation": {
+        "catalog_id": "compute-azure-virtual-desktop",
+        "terraform": [
+          "compute/azure-virtual-desktop/windows-365/network.tf",
+          "compute/azure-virtual-desktop/windows-365/cloud_pc.py"
+        ],
+        "bicep": [
+          "compute/azure-virtual-desktop/windows-365/network.bicep",
+          "compute/azure-virtual-desktop/windows-365/reader.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "5b5433719108d4075eeed795a061f93633b0b7f6",
+        "terraform_test": "compute/azure-virtual-desktop/windows-365/tests/network.tftest.hcl",
+        "bicep_test": "compute/azure-virtual-desktop/windows-365/tests/test_network.py",
+        "local_checks": "Five HTTPS lifecycle and host-probe fixtures exercised the Microsoft Graph v1.0 requests, error paths, replay and concurrency. Two evaluated Bicep profiles and two Terraform plans verified the network resources and access scopes.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-7b872f2a-2a2b-318d-f4af-ecc1e55f8c54": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/virtual-machines/baseline",

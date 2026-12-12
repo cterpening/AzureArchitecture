@@ -2,6 +2,8 @@
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
 
+For an independently scanned image release from a private quarantine registry to AKS, see [DevSecOps image scanning and admission](supply-chain/README.md).
+
 ## Overview
 
 Deploys a hardened, **private** Azure Kubernetes Service cluster following the [AKS secure baseline](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) pattern with additional PCI-DSS controls: private cluster API, egress-locked via Azure Firewall, no public container registry, Restricted data classification, and 90-day audit log retention.

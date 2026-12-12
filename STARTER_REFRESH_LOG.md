@@ -416,3 +416,9 @@ Coverage reached 142 of 206 scenarios. All 299 native roots validated and 298 su
 Db2 changes reached a SQL target in bounded windows. An Envoy gateway reached a private cluster, and the Helm release pipeline rolled back unhealthy releases. Independent object-locked stores recovered four PostgreSQL records while the source and primary backup were offline. Microsoft365DSC compiled staged Teams policies, and a Chromium client completed the API Management authorization flow. Tenant deployment, hosted reconciliation and licensed service checks remain with the matching implementation records. [Scenario verification](catalog/architecture-scenario-reviews.json)
 
 Coverage reached 148 of 206 scenarios. All 301 native roots validated and 300 suites passed 821 cases. The candidate providers validated 297 roots and passed 295 suites with 809 cases. All ten affected AVM jobs, 515 CAF entries, the inventory fixtures and site export passed.
+
+## 2026-12-11 — Container admission, regional recovery and disconnected applications
+
+The AKS release profile checked signed-off image digests and a Windows 365 pilot checked its network and Graph configuration. Staging and production consumed separate signed infrastructure plans. A three-tier regional cutover and failback preserved all three order receipts. Two Slurm workers matched 396 reference temperatures. A desktop profile recovered across two Samba shares and disconnected dispatch preserved its conflicting record for review. Managed service, tenant and cluster checks are recorded per scenario. [Scenario verification](catalog/architecture-scenario-reviews.json)
+
+Coverage reached 155 of 206 scenarios. All 307 native Terraform roots validated and 306 suites passed 833 cases. The complete candidate-provider comparison validated 303 roots and passed 301 suites with 821 cases. All eleven affected AVM jobs, 517 CAF entries, 19 CAF regressions, 15 inventory fixtures and the site export passed.

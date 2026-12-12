@@ -61,6 +61,24 @@ class CafTests(unittest.TestCase):
     def test_empty_scan_fails(self):
         self.assertFalse(caf.scan(self.root, self.root / "scan.md", True))
 
+    def test_radius_recipes_only_skip_caf_when_they_are_pure_bindings(self):
+        for name in caf.RADIUS_BINDINGS:
+            source = (caf.ROOT / name / "main.tf").read_text(encoding="utf-8")
+            self.put(name / "main.tf", source)
+            self.assertNotIn(name, caf.caf_roots(self.root))
+            self.assertIn(name, caf.starter_roots(self.root))
+            for block in ('resource "azurerm_key_vault" "new" {}', 'module "child" {}',
+                          'data "example" "lookup" {}', 'provider "example" {}'):
+                with self.subTest(name=name, block=block):
+                    self.put(name / "more.tf", block)
+                    self.assertIn(name, caf.caf_roots(self.root))
+            (self.root / name / "more.tf").unlink()
+            self.put(name / "more.tf.json", '{"module": {}}')
+            self.assertIn(name, caf.caf_roots(self.root))
+        unknown = Path("other/recipes/example")
+        self.put(unknown / "main.tf", source)
+        self.assertIn(unknown, caf.caf_roots(self.root))
+
     def test_identity_exception_is_limited_to_reviewed_network_resources(self):
         name = "networking/network-security-module"
         resources = "\n".join(f'resource "{kind}" "example" {{}}'

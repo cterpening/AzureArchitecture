@@ -6,6 +6,10 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 > **Category**: Compute
 > **CAF Aligned**: ✅ | **Terraform**: ✅ | **Bicep**: ✅
 
+The [Windows 365 Enterprise network connection](windows-365/README.md) deploys a dedicated Cloud PC subnet and an Entra-joined provisioning policy.
+
+The [regional recovery scenario](bcdr/README.md) exercises active-passive host pools and FSLogix Cloud Cache profile recovery.
+
 ## Overview
 
 This pattern deploys an enterprise **Azure Virtual Desktop (AVD)** environment — a Host Pool of Windows 11 multi-session session hosts, an Application Group, and a Workspace, with FSLogix profile storage on Azure Files, Key Vault for secrets, and full diagnostic logging.
