@@ -1,5 +1,7 @@
 # SQL Database security module
 
+The [Rocket RDRS pilot](mainframe-cdc/rdrs/) checks Db2 replication, apply ordering and restart evidence on Azure SQL.
+
 The [z/OS online transfer pilot](zos-oltp/) replays a sanitized terminal trace on private Azure SQL and reconciles commit, backout and balances.
 
 Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified Modules variants are available for [Terraform](AVM_Terraform/) and [Bicep](AVM_Bicep/).
