@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 The [Qlik Replicate pilot](mainframe-cdc/qlik/) checks a Db2 full load, change messages and recovery through the Kafka endpoint.
 
+The [Precisely Connect pilot](mainframe-cdc/precisely/) compares Db2 transaction contents and balances with a durable receiver, and checks the publisher's restart bookmark.
+
 ## Summary
 
 Azure Event Hubs with Kafka endpoint enabled, providing a Kafka-compatible streaming platform without running Kafka clusters. Includes capture to Azure Storage (Avro), schema registry, consumer groups, and Log Analytics diagnostics.

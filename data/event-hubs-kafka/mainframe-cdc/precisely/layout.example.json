@@ -1,0 +1,6 @@
+{
+  "aliasPointer": "/payload/alias",
+  "operationPointer": "/payload/operation",
+  "insertValue": "I",
+  "afterPointer": "/payload/after_image"
+}

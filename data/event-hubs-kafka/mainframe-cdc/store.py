@@ -4,6 +4,11 @@ import json
 import sqlite3
 
 
+def semantic_digest(sequence, operations):
+    data = json.dumps([sequence, operations], sort_keys=True, separators=(",", ":")).encode()
+    return sha256(data).hexdigest()
+
+
 class State:
     def __init__(self, file, binding, first_offset=0):
         if first_offset < 0:
@@ -40,7 +45,7 @@ class State:
             if offset != self.next:
                 raise ValueError("Unexpected Kafka offset; check retention, topic and start position.")
             event, sequence, ops = parse(json.loads(raw))
-            canonical = sha256(json.dumps([sequence,ops],sort_keys=True,separators=(",",":")).encode()).hexdigest()
+            canonical = semantic_digest(sequence, ops)
             earlier = self.db.execute("SELECT digest FROM receipt WHERE event=?",(event,)).fetchone()
             if earlier and earlier[0] != canonical:
                 raise ValueError("Conflicting contents for an existing source event.")
