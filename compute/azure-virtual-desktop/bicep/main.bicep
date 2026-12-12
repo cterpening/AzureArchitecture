@@ -52,6 +52,37 @@ param sessionHostCount int = 2
 @description('Session host VM size')
 param sessionHostSize string = 'Standard_D4s_v4'
 
+@description('Optional pinned ArcGIS Pro image and Entra group assigned to the GIS desktop.')
+param arcgisPro { gallery_image_version_id: string, desktop_group_object_id: string, vm_size: string? }?
+var imageSegments = split(toLower(arcgisPro.?gallery_image_version_id ?? ''), '/')
+var versionParts = split(last(imageSegments), '.')
+var numericVersion = length(versionParts) == 3 && reduce(versionParts, true, (valid, part) =>
+  valid && !empty(part) && reduce(range(0, length(part)), true, (digits, i) => digits && contains('0123456789', substring(part, i, 1))))
+var galleryTypeSegments = [
+  ''
+  'subscriptions'
+  '*'
+  'resourcegroups'
+  '*'
+  'providers'
+  'microsoft.compute'
+  'galleries'
+  '*'
+  'images'
+  '*'
+  'versions'
+  '*'
+]
+var galleryPathMatches = reduce(range(0, length(galleryTypeSegments)), true, (matches, i) =>
+  matches && (galleryTypeSegments[i] == '*' ? !empty(imageSegments[?i]) : galleryTypeSegments[i] == imageSegments[?i]))
+var validGalleryVersion = length(imageSegments) == length(galleryTypeSegments) && galleryPathMatches && numericVersion
+
+resource gisUsers 'Microsoft.Authorization/roleAssignments@2022-04-01' = if (arcgisPro != null) {
+  scope: appGroup
+  name: guid(appGroup.id, arcgisPro!.desktop_group_object_id, '1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63')
+  properties: { roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '1d18fff3-a72a-46b5-b4a9-0b38a3cd7e63'), principalId: arcgisPro!.desktop_group_object_id, principalType: 'Group' }
+}
+
 @description('Local admin username')
 param adminUsername string = 'avdadmin'
 
@@ -273,15 +304,16 @@ resource sessionHosts 'Microsoft.Compute/virtualMachines@2023-09-01' = [for i in
   }
   properties: {
     hardwareProfile: {
-      vmSize: sessionHostSize
+      vmSize: arcgisPro == null ? sessionHostSize : (arcgisPro.?vm_size ?? 'Standard_NV12ads_A10_v5')
     }
+    ...(arcgisPro != null ? { licenseType: 'Windows_Client' } : {})
     osProfile: {
       computerName: 'avd${padLeft(i + 1, 2, '0')}'
       adminUsername: adminUsername
       adminPassword: adminPassword
     }
     storageProfile: {
-      imageReference: {
+      imageReference: arcgisPro != null ? { id: validGalleryVersion ? arcgisPro!.gallery_image_version_id : fail('Pin the Azure Compute Gallery image version containing ArcGIS Pro.') } : {
         publisher: 'MicrosoftWindowsDesktop'
         offer: 'windows-11'
         sku: 'win11-25h2-avd'

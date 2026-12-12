@@ -73,7 +73,8 @@ resource "azurerm_windows_virtual_machine" "session_hosts" {
   name                = "vm-avd-${format("%02d", count.index + 1)}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  size                = var.session_host_size
+  size                = var.arcgis_pro == null ? var.session_host_size : var.arcgis_pro.vm_size
+  license_type        = var.arcgis_pro == null ? null : "Windows_Client"
   admin_username      = var.admin_username
   admin_password      = var.admin_password
   tags                = local.common_tags
@@ -91,11 +92,15 @@ resource "azurerm_windows_virtual_machine" "session_hosts" {
     storage_account_type = "Premium_LRS"
   }
 
-  source_image_reference {
-    publisher = "MicrosoftWindowsDesktop"
-    offer     = "windows-11"
-    sku       = "win11-25h2-avd"
-    version   = "latest"
+  source_image_id = var.arcgis_pro == null ? null : var.arcgis_pro.gallery_image_version_id
+  dynamic "source_image_reference" {
+    for_each = var.arcgis_pro == null ? [true] : []
+    content {
+      publisher = "MicrosoftWindowsDesktop"
+      offer     = "windows-11"
+      sku       = "win11-25h2-avd"
+      version   = "latest"
+    }
   }
 }
 

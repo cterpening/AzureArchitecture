@@ -46,8 +46,12 @@ variable "workload" {
 variable "admin_password" {
   description = "Administrator password for this workload."
   type        = string
-  nullable    = false
+  default     = null
   sensitive   = true
+  validation {
+    condition     = var.admin_password != null || var.operator_access != null
+    error_message = "Supply an administrator password or select operator_access."
+  }
 }
 
 variable "enable_avm_telemetry" {

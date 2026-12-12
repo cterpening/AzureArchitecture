@@ -19,6 +19,14 @@ param dataClassification string = 'Confidential'
 @secure()
 param adminPassword string
 
+type operatorProfile = {
+  groupId: string
+  workspaceId: string
+  bootstrapPublicKey: string
+}
+
+param operatorAccess operatorProfile?
+
 @description('Opt in to Azure Verified Modules usage telemetry.')
 param enableAvmTelemetry bool = false
 
@@ -73,14 +81,14 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-04-01' = {
         '10.0.0.0/16'
       ]
     }
-    subnets: [
+    subnets: concat([
       {
         name: 'snet-confidential'
         properties: {
           addressPrefix: '10.0.1.0/24'
         }
       }
-    ]
+    ], operatorAccess == null ? [] : [{name: 'AzureBastionSubnet', properties: {addressPrefix: '10.0.2.0/26'}}])
   }
 }
 
@@ -112,7 +120,8 @@ module sgxVmAvm 'br/public:avm/res/compute/virtual-machine:0.23.0' = {
     computerName: vmName
     adminUsername: 'azureadmin'
     adminPassword: adminPassword
-    disablePasswordAuthentication: false
+    disablePasswordAuthentication: operatorAccess != null
+    publicKeys: operatorAccess == null ? [] : [{path: '/home/azureadmin/.ssh/authorized_keys', keyData: empty(adminPassword) ? operatorAccess!.bootstrapPublicKey : fail('Supply an empty adminPassword when selecting operatorAccess.')}]
     nicConfigurations: [
       {
         ipConfigurations: [
@@ -122,6 +131,7 @@ module sgxVmAvm 'br/public:avm/res/compute/virtual-machine:0.23.0' = {
             privateIPAllocationMethod: 'Dynamic'
           }
         ]
+        ...(operatorAccess == null ? {} : {networkSecurityGroupResourceId: guestNsg!.id})
         enableAcceleratedNetworking: false
         name: nicName
         deleteOption: 'Detach'
@@ -136,4 +146,53 @@ module sgxVmAvm 'br/public:avm/res/compute/virtual-machine:0.23.0' = {
     }
     enableTelemetry: enableAvmTelemetry
   }
+}
+
+resource guestNsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = if (operatorAccess != null) {
+  name: 'nsg-operator-${environment}'
+  location: location
+  tags: tags
+  properties: {
+    securityRules: [
+      {
+        name: 'AllowBastionSSH'
+        properties: {
+          priority: 100
+          access: 'Allow'
+          direction: 'Inbound'
+          protocol: 'Tcp'
+          sourceAddressPrefix: '10.0.2.0/26'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '22'
+        }
+      }
+      {
+        name: 'DenyOtherInbound'
+        properties: {
+          priority: 110
+          access: 'Deny'
+          direction: 'Inbound'
+          protocol: '*'
+          sourceAddressPrefix: '*'
+          sourcePortRange: '*'
+          destinationAddressPrefix: '*'
+          destinationPortRange: '*'
+        }
+      }
+    ]
+  }
+}
+module operator '../operator-path/access.bicep' = if (operatorAccess != null) {
+  name: 'operator-guest-audit'
+  params: {
+    vmName: vmName
+    nicName: nicName
+    bastionSubnetId: '${vnet.id}/subnets/AzureBastionSubnet'
+    operatorId: operatorAccess!.groupId
+    workspaceId: operatorAccess!.workspaceId
+    location: location
+    tags: tags
+  }
+  dependsOn: [sgxVmAvm]
 }

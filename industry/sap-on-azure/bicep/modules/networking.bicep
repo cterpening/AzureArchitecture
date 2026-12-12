@@ -11,6 +11,23 @@ param subnetAnfPrefix string
 param subnetBastionPrefix string
 param enableBastion bool
 param tags object
+param landscapeNetworking bool = false
+param replicationPeerPrefix string?
+param ascsInstance int = 0
+
+func inbound(name string, priority int, source string, target string, ports string[], protocol string) object => {
+  name: name
+  properties: {
+    priority: priority
+    direction: 'Inbound'
+    access: 'Allow'
+    protocol: protocol
+    sourcePortRange: '*'
+    destinationPortRanges: ports
+    sourceAddressPrefix: source
+    destinationAddressPrefix: target
+  }
+}
 
 var vnetName = 'vnet-${projectName}-${environment}-${suffix}'
 
@@ -75,6 +92,11 @@ resource nsgApp 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
   tags: tags
   properties: {
     securityRules: [
+      ...(landscapeNetworking ? [
+        inbound('landscape-sap-from-app', 110, subnetAppPrefix, subnetAppPrefix, ['3200-3299', '3600-3699', '4300-4399', '8000-8099'], 'Tcp')
+        inbound('landscape-ascs-probe', 130, 'AzureLoadBalancer', subnetAppPrefix, [string(62100 + ascsInstance)], 'Tcp')
+        inbound('landscape-ascs-cluster', 140, subnetAppPrefix, subnetAppPrefix, ['5405'], 'Udp')
+      ] : [])
       {
         name: 'allow-ssh-from-mgmt'
         properties: {
@@ -111,6 +133,15 @@ resource nsgDb 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
   tags: tags
   properties: {
     securityRules: [
+      ...(landscapeNetworking ? [
+        inbound('landscape-hana-from-app', 110, subnetAppPrefix, subnetDbPrefix, ['30013-30015', '30040-30044', '1128', '1129'], 'Tcp')
+        inbound('landscape-hana-replication', 120, subnetDbPrefix, subnetDbPrefix, ['40000-40099'], 'Tcp')
+        inbound('landscape-hana-probe', 130, 'AzureLoadBalancer', subnetDbPrefix, ['62503'], 'Tcp')
+        inbound('landscape-hana-cluster', 140, subnetDbPrefix, subnetDbPrefix, ['5405'], 'Udp')
+      ] : [])
+      ...(landscapeNetworking && replicationPeerPrefix != null ? [
+        inbound('landscape-hana-dr', 150, replicationPeerPrefix!, subnetDbPrefix, ['40000-40099'], 'Tcp')
+      ] : [])
       {
         name: 'allow-ssh-from-mgmt'
         properties: {

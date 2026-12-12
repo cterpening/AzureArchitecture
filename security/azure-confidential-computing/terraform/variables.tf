@@ -44,8 +44,8 @@ variable "workload" {
 }
 
 variable "admin_password" {
-  description = "Administrator password for this workload."
+  description = "Administrator password for the default profile. The operator pilot uses its bootstrap SSH key."
   type        = string
-  nullable    = false
+  default     = null
   sensitive   = true
 }

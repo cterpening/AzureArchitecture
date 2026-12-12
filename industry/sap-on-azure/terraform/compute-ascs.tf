@@ -111,6 +111,7 @@ resource "azurerm_linux_virtual_machine" "ascs" {
   count = var.enable_ha ? 2 : 1
 
   name                         = "vm-ascs-${local.sap_sid_lower}-${count.index}-${var.environment}"
+  computer_name                = var.landscape_networking ? "ascs-${local.sap_sid_lower}-${count.index}${var.site_code}" : null
   location                     = azurerm_resource_group.main.location
   resource_group_name          = azurerm_resource_group.main.name
   size                         = var.ascs_vm_size

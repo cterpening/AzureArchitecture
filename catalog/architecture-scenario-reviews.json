@@ -1181,8 +1181,16 @@
       "candidate_paths": [
         "compute/azure-red-hat-openshift"
       ],
-      "assessment": "The ARO foundation has disjoint cluster and VNet networks, adjustable worker sizing and a tested preflight for OpenShift rollout and RWO/RWX storage claims. Installing the licensed MAS operators, chosen applications, database, SSO and recovery configuration remains open. See compute/azure-red-hat-openshift/MAXIMO.md.",
-      "next_step": "Use the checked-in readiness preflight with the chosen MAS release. A licensed tenant is needed to install the selected application and verify SSO, storage and recovery."
+      "assessment": "The ARO deployment and readiness checks cover the cluster, RWO/RWX storage and workload rollout. The Manage pilot creates a designated asset and verifies its UID, status and digest through a second restored endpoint with separate read-only credentials.",
+      "next_step": "Install the chosen licensed MAS application, exercise browser SSO and recover its database and volumes. Verify the authorized pilot asset through the restored Manage endpoint and retain the deployment and storage evidence.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "e670f5edf96bb04d79a0f301db2f9aa7c712a37b",
+        "terraform_test": "compute/azure-red-hat-openshift/terraform/tests/cluster.tftest.hcl",
+        "bicep_test": "compute/azure-red-hat-openshift/bicep/tests/validate.py",
+        "local_checks": "Separate local HTTP/SQLite endpoints exercised an independent backup and restore, a missing or stale asset, a conflicting marker and a denied reader. The Manage receipt comparison runs against the real OSLC endpoints when licensed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-ac160993-f333-03d1-ee24-394adedbb830": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/apps/fully-managed-secure-apps",
@@ -1362,14 +1370,24 @@
     },
     "aac-0323e95c-e1cd-78f4-d622-6790d2ecd257": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/data/esri-arcgis-azure-virtual-desktop",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Esri ArcGIS desktop environment and its Azure Virtual Desktop integration was located.",
-      "next_step": "Define an ArcGIS Pro session-host image and validate one licensed user can open, edit and save a test layer through the intended ArcGIS Enterprise backend.",
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-virtual-desktop"
+      ],
+      "assessment": "A gallery image version and GPU sizing are pinned for ArcGIS Pro on Azure Virtual Desktop. Desktop access is scoped to an Entra group. An edit witness reconciles a pilot feature against the correct federated service after an independent refresh.",
+      "next_step": "Use a licensed ArcGIS Pro user on a brokered Windows desktop, confirm GPU rendering, save the edit to the federated geodatabase and verify a fresh independent read.",
       "upstream_example": {
         "url": "https://github.com/Azure/missionlz/blob/31545b31b8ba08c6acc35e2114f68864917c5e38/src/add-ons/arcgis-pro/modules/azure-virtual-desktop.bicep",
         "scope": "Azure Virtual Desktop module in the ArcGIS Pro add-on.",
         "reviewed_on": "2026-12-09"
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "914853cda332c4cfc4b262ff62beb4fa9450570c",
+        "terraform_test": "compute/azure-virtual-desktop/terraform/tests/monitoring-contract.tftest.hcl",
+        "bicep_test": "compute/azure-virtual-desktop/arcgis/tests/test_infrastructure.py",
+        "local_checks": "Four plans in each Terraform variant, six focused Bicep profiles and default/custom AVM parity covered the desktop topology. Four persistent SQLite-backed edit tests covered the expected change, wrong service, stale data and altered geometry.",
+        "sandbox_deployment": "not_verified"
       }
     },
     "aac-3cc9fba0-414b-043b-55ad-7c8785777c01": {
@@ -2094,31 +2112,71 @@
     },
     "aac-636e321c-03c5-1916-e90b-fe3715fae4fb": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-data-platform",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No implementation replicating mainframe data to the Azure analytics platform was located.",
-      "next_step": "Select one representative dataset and copybook for a licensed LIBER*IRIS trial. Verify encoding, numeric fields, record counts and resumable transfer."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/storage-lifecycle-mgmt"
+      ],
+      "assessment": "An archive companion provides a COBOL layout and extraction job, resumable block upload and an independent Azure SQL comparison for a LIBER IRIS pilot. The local checks use generated COBOL data and real Azure Storage emulator writes.",
+      "next_step": "Generate an authorized extract with licensed LIBER IRIS on z/OS, execute the vendor load and compare a real Azure SQL export with independent source counts and signed totals.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c34fec1e369a5dca55079ccebce96e3ac36d9611",
+        "terraform_test": "storage/storage-lifecycle-mgmt/terraform/tests/mainframe.tftest.hcl",
+        "bicep_test": "storage/storage-lifecycle-mgmt/bicep/tests/validate.py",
+        "local_checks": "The COBOL generator passed syntax checks. An actual Azurite transfer reused two existing blocks and sent one. Three rows reconciled to 925 net minor units, including a negative record. Altered numeric sign and Unicode data were rejected.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-1406b380-cc5b-7aab-e655-5a1d8f39cdc2": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-data-replication-azure-rdrs",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No mainframe replication path using the article's RDRS integration was located.",
-      "next_step": "Define an RDRS source and Azure target for a test table. Check initial copy, ordered changes and restart from the saved replication position."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/sql-database-security-module"
+      ],
+      "assessment": "Db2 source DDL, an ordered workload and a target-side SQL audit capture transaction boundaries. The witness compares committed source units and Rocket restart positions against an independent target snapshot.",
+      "next_step": "In the licensed Rocket Control Board configure the source capture and target apply pair. Run an initial copy, interrupt and resume at the vendor position, then compare the target commit sequence and control totals.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "e489fee292d54db7fa500c07b993b0f8859c1ef7",
+        "terraform_test": "database/sql-database-security-module/terraform/tests/sql.tftest.hcl",
+        "bicep_test": "database/sql-database-security-module/bicep/tests/validate.py",
+        "local_checks": "A real SQL Server observed four committed units and no audit entry for the rollback. The comparison rejected a split unit and the wrong restart position. The licensed source and Rocket processes remain to be exercised.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-056c56a2-548b-4d39-c1f3-9b80c9877ba7": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-midrange-data-replication-azure-qlik",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Qlik replication configuration for a mainframe or midrange source was located.",
-      "next_step": "Configure one licensed Qlik Replicate task. Verify full load and change capture, including a source update and recovery after interrupting the target."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/event-hubs-kafka"
+      ],
+      "assessment": "A Qlik Enterprise Manager adapter imports and controls a pilot task. Its Kafka target and durable consumer can reconcile initial load, ordered changes and restart position. Native Qlik, Db2 and Fabric need the target environment.",
+      "next_step": "Run an enterprise-issued Qlik Replicate task against permitted Db2 data. Verify the actual full-load completion, interruption, saved position, resume and materialized Fabric target against independent controls.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "3fc29296427ccb61bf83ba9c5db7b4ff1912f38b",
+        "terraform_test": "data/event-hubs-kafka/mainframe-cdc/terraform/tests/hub.tftest.hcl",
+        "bicep_test": "data/event-hubs-kafka/mainframe-cdc/tests/hub.py",
+        "local_checks": "Real Apache Kafka and the production consumer exercised a full load, outage, update, insert, delete, durable restart, duplicates and conflicts. HTTP fixtures checked the Enterprise Manager session/import/stop/resume contracts. Terraform and Bicep verified the scoped Event Hubs target. The import guard also rejected missing-server, permission and ambiguous lookup responses.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-4fac5538-80c5-d8ff-adde-ca8f58ae83c3": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/mainframe-replication-precisely-connect",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Precisely Connect mainframe replication configuration was located.",
-      "next_step": "Set up a Precisely Connect test capture and apply path. Compare a transaction sequence at both ends and verify restart preserves the capture position."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "data/event-hubs-kafka"
+      ],
+      "assessment": "A Precisely replication configuration and bookmark witness support Db2 capture into a Kafka-compatible Event Hubs target. The consumer reconciles complete transactions with independent source balances.",
+      "next_step": "Run the licensed z/OS capture and Precisely apply process pair. Collect the real SQDMON positions and startup bookmarks, interrupt and resume processing, and compare transactions and balances on the Azure target.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "29a0fda2a97b0d57231c6438e04b0bd638d1a1f0",
+        "terraform_test": "data/event-hubs-kafka/mainframe-cdc/terraform/tests/hub.tftest.hcl",
+        "bicep_test": "data/event-hubs-kafka/mainframe-cdc/tests/hub.py",
+        "local_checks": "A real Kafka broker carried four committed transactions and excluded the rollback. Tests checked two-leg atomicity, replay, an interrupted consumer and independent balances. Two Terraform plans and two Bicep profiles exercised the shared hub configuration.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-147e8985-1830-a3ab-0e74-34eb3eccaa20": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/migrate-aix-workloads-to-azure-with-skytap",
@@ -2261,17 +2319,37 @@
     },
     "aac-93776990-59ed-d2e5-bfab-b6977f6ab87c": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/rehost-ims-raincode-imsql",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No IMS rehosting implementation with Raincode and IMSql was located.",
-      "next_step": "Select an IMS database description, program and representative transactions for a licensed IMSql trial. Compare segment traversal, updates and return codes."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "database/sql-managed-instance"
+      ],
+      "assessment": "A compiled COBOL program exercises IMS-style parent/child segment access, status codes and updates. An entitlement runner invokes the Raincode IMSql generators and executes the same workload on the signed-off target; the checked-in local adapter supplies a fixture database.",
+      "next_step": "Run the permitted native IMS job and licensed Raincode IMSql target. Compare both spools, segment order, raw data and status codes against the same independently captured source.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "c92845d950b9e6591cd5f681afd91fe5b88ad514",
+        "terraform_test": "database/sql-managed-instance/ims-rehost/terraform/tests/database.tftest.hcl",
+        "bicep_test": "database/sql-managed-instance/ims-rehost/tests/database.py",
+        "local_checks": "A real compiled COBOL probe made 17 DL/I calls through a local SQLite fixture. The checks covered EBCDIC and packed numeric data, parent boundaries, a signed replacement and GE status. Two Terraform plans and a Bicep database check passed.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-63a9bea9-9e45-27cb-b7af-ec3e5c429eb0": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-baseline",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Siemens Teamcenter deployment was located.",
-      "next_step": "Choose a supported Teamcenter release and database. Validate a client sign-in and a product revision through the web, enterprise and resource tiers in a licensed environment."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The baseline provisions privately routed Teamcenter listener boundaries and compares stable identifiers and revision metadata from two independently reopened PLM XML product exports. A file-cache witness is separately documented.",
+      "next_step": "Use a certified Siemens Teamcenter release and supported database. Sign in through the real web and enterprise tiers, revise a designated product and verify its independently reopened revision, persistence and audit on the licensed system.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "acd5e35290b448fdcf6730ec86ca6824f08246eb",
+        "terraform_test": "storage/azure-netapp-files/teamcenter/baseline/tests/tiers.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/teamcenter/baseline/tests/test_infrastructure.py",
+        "local_checks": "Two Terraform plans and Bicep evaluation covered three permitted and twelve denied source-to-listener paths. Two local revision tests compared reopened persisted objects and rejected mismatches. Real application identity and revision storage still need the licensed site.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-29a0e1ee-1e2a-9e03-db3f-904ce0b382de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/manufacturing/teamcenter-plm-netapp-files",
@@ -2765,19 +2843,47 @@
     },
     "aac-dd5f8e89-63df-c186-7477-29d9fcc64904": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sap/sap-whole-landscape",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "industry/sap-on-azure"
       ],
-      "assessment": "The starter does not deploy the article's complete SAP landscape and shared services.",
-      "next_step": "Model development, test, production and shared services. Check isolation and which dependencies remain reachable during a production recovery exercise."
+      "assessment": "A three-subscription topology places sandbox, non-production, production and shared services across six scoped sites. Direct replication paths connect peer regions. Azure NetApp Files supplies a SAP share with regional replication. SAP installation, Azure replication state and measured business recovery require entitled systems.",
+      "verified_implementation": {
+        "catalog_id": "industry-sap-on-azure",
+        "terraform": [
+          "industry/sap-on-azure/landscape/terraform/main.tf"
+        ],
+        "bicep": [
+          "industry/sap-on-azure/bicep/main.bicep",
+          "industry/sap-on-azure/landscape/bicep/main.bicep",
+          "industry/sap-on-azure/landscape/bicep/sapmnt.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "b5ade34f2f1635dc4dd15d0fc993f54c2ddbcd85",
+        "terraform_test": "industry/sap-on-azure/landscape/terraform/tests/landscape.tftest.hcl",
+        "bicep_test": "industry/sap-on-azure/landscape/tests/check_landscape.py",
+        "local_checks": "Six fabric Terraform plans and six site and six fabric Bicep snapshots verified 12 regional and two replication peerings. Real NFSv4 servers and private networks exercised source write/read, sandbox access denial and byte-exact recovery after source shutdown. The local transfer reproduced data movement with a controlled copy.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-1263da59-b247-1de4-1357-0a549c67d41e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/sas/sas-overview",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No SAS analytics installation and its compute or storage layout was located.",
-      "next_step": "Choose SAS Grid or Viya, the licensed release and a representative SAS job. Verify supported compute/storage placement and measure data throughput under that job."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "storage/azure-netapp-files"
+      ],
+      "assessment": "The SAS Grid profile provisions a 2 TiB Azure NetApp Files Ultra NFSv3 volume with restricted, root-squashed access for shared SASDATA. A SAS job measures both the shared data read and local SASWORK sort phases.",
+      "next_step": "Use the licensed SAS 9.4M8 and Platform Suite 13.1 installation on an LSF worker. Mount the intended ANF export, run the checked-in sort and record the measured read/write rates and control totals.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "9081805065159aa2fe32d2526b88e7616859420e",
+        "terraform_test": "storage/azure-netapp-files/terraform/tests/sas-grid.tftest.hcl",
+        "bicep_test": "storage/azure-netapp-files/sas-grid/tests/test_infrastructure.py",
+        "local_checks": "A native plan and both Bicep variants checked the storage profile. Two local workload tests reconciled 250,000 SQL rows across 32 regions totaling 124,408,125 minor units. SAS throughput and scheduler behavior remain tenant checks.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-20b348b1-4c2f-bd67-4467-5e0e57975431": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/guide/testing/load-testing/load-testing-with-custom-plugins",
@@ -3471,17 +3577,37 @@
     },
     "aac-ee474b78-4f66-bf85-33cc-59addf5e0c3d": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/app-modernization/raincode-reference-architecture",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No Raincode runtime deployment or mainframe application modernization implementation was located.",
-      "next_step": "Select an entitled Raincode compiler/runtime and a small COBOL fixture. Build and execute it on the target, then compare outputs and return codes with the source."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "compute/azure-container-apps-jobs"
+      ],
+      "assessment": "A manual Azure Container Apps job hosts a licensed Raincode compiler/runner adapter. It compares COBOL source, input records, output and exit codes with independent source-system evidence. GNU COBOL supplies the local comparison workload.",
+      "next_step": "Provide the permitted source and capture its expected outputs independently. Build and run it using the entitled Raincode compiler/runtime on the pilot Azure job and reconcile outputs and operating-system return codes.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "ce38cc11ce255ddc40ce088f4303a271e257d21b",
+        "terraform_test": "compute/azure-container-apps-jobs/raincode-compiler/terraform/tests/job.tftest.hcl",
+        "bicep_test": "compute/azure-container-apps-jobs/raincode-compiler/tests/job.py",
+        "local_checks": "The GNU COBOL control ran the three-input workload twice with expected exit codes 0, 0 and 8. Two Terraform plans and a Bicep job check covered manual execution and scoped access.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-a6b08461-26fb-d148-a749-9b61217af0f8": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/aws/aws-azure-ad-security",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No federation and access control topology between AWS and Azure directory services was located.",
-      "next_step": "Configure federation to a sandbox AWS account. Verify the assigned Entra user receives the expected AWS role and an unassigned user is denied."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "security/pim-conditional-access"
+      ],
+      "assessment": "An AWS CloudFormation template establishes a single-provider SAML trust and one pilot role. Terraform and Microsoft Graph Bicep bind a designated Entra user to that matching role. A read-only witness checks fresh sign-in records, the returned STS session and an independent caller identity.",
+      "next_step": "Use the dedicated Entra gallery application and sandbox AWS account to observe a real successful session, an excluded-user 50105 denial and the AWS-issued caller identity. Preserve the receipt with its two event IDs.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "701ccb91ce620988ddb8bdea72e789ff00ff9ff9",
+        "terraform_test": "security/pim-conditional-access/terraform/tests/groups.tftest.hcl",
+        "bicep_test": "security/pim-conditional-access/aws-federation/tests/check_deployment.py",
+        "local_checks": "Five parent Terraform plans and a compiled Graph v1.0 assignment verified the pilot grant. The IAM trust and metadata validator rejected a different issuer, wrong login endpoint and expired signing certificate. Four SDK fixture tests checked STS calls and rejected mismatched sign-ins, users and role sessions.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-c9d96e8f-7a82-4faa-639a-b1f6f0e0371f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks-gpu/gpu-aks",
@@ -4021,10 +4147,20 @@
     },
     "aac-bcb38d19-d412-9878-c8c6-06404c3f722f": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/highly-available-sharepoint-farm",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No SharePoint farm application or associated farm availability deployment was located.",
-      "next_step": "Select a supported SharePoint Server release, farm roles and SQL availability configuration. Verify a document round trip during a planned application-node or database failover."
+      "outcome": "related_only",
+      "candidate_paths": [
+        "reliability/availability-zones"
+      ],
+      "assessment": "Four private Windows hosts form two SharePoint MinRole pairs across two zones. HTTPS reaches just the web pair. A PowerShell document witness checks source and recovered bytes and verifies the independent SQL primary transition.",
+      "next_step": "Install the licensed SharePoint Subscription Edition farm and SQL Server availability group. Rehearse the node and SQL primary failovers, read the document through the farm endpoint and record observed recovery time.",
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "53c6661e300aa1b5e6c42cd9b14dcb2f296eb9ca",
+        "terraform_test": "reliability/availability-zones/sharepoint/tests/placement.tftest.hcl",
+        "bicep_test": "reliability/availability-zones/sharepoint/tests/test_infrastructure.py",
+        "local_checks": "Two Terraform plans and two ARM snapshots checked placement. The PowerShell witness performed an actual HTTP round trip across a restarted fixture with SQLite persistence. It rejected an unchanged primary and corrupted content. The local fixture does not provide SharePoint service health.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-3bc2d027-a2ca-cacf-0a0e-baacb39971ba": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/ingest-etl-stream-with-adb",
@@ -4206,12 +4342,30 @@
     },
     "aac-540f7a8b-c5b6-4620-d274-2e0dc166c9de": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/multilayered-protection-azure-vm",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "security/azure-confidential-computing"
       ],
-      "assessment": "A confidential VM protects data in use. It does not implement the reference architecture's layered identity, network and operational access controls.",
-      "next_step": "Combine identity, restricted management ingress and guest monitoring on the VM. Verify the approved operator path and evidence for a denied access attempt."
+      "assessment": "An opt-in private Linux guest accepts SSH only from its Azure Bastion subnet. A scoped Entra group receives VM User Login. Entra SSH and Azure Monitor extensions, guest syslog and Bastion diagnostics connect the session path to a workspace. Managed access and log delivery need the tenant pilot.",
+      "verified_implementation": {
+        "catalog_id": "azure-confidential-computing--security-azure-confidential-computing",
+        "terraform": [
+          "security/azure-confidential-computing/terraform/operator-pilot.tf",
+          "security/azure-confidential-computing/terraform/azure-confidential-computing.tf"
+        ],
+        "bicep": [
+          "security/azure-confidential-computing/bicep/main.bicep",
+          "security/azure-confidential-computing/operator-path/access.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "a6f50d6609fcada4c5d58abcef542e6cb93986aa",
+        "terraform_test": "security/azure-confidential-computing/terraform/tests/operator.tftest.hcl",
+        "bicep_test": "security/azure-confidential-computing/operator-path/tests/verify_infra.py",
+        "local_checks": "Seven native Terraform plans and two Bicep deployment profiles exercised default and operator configurations. A real OpenSSH gateway on two isolated networks allowed an assigned certificate to open a guest session, refused a different signed principal and prevented direct ingress. The guest log contained both certificate IDs and the gateway address.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-fde89e6f-2684-269c-fa80-8d87a072504e": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/sap-workload-automation-suse",

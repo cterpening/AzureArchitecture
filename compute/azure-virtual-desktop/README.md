@@ -171,3 +171,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py compute
 ## Terraform provider upgrade
 
 This starter pins AzureRM 5.16.0. Key Vault explicitly uses Azure RBAC for data access. Check the parent storage account ARM ID for each share in the plan. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
+## ArcGIS Pro desktops
+
+Deploy a versioned ArcGIS Pro GPU image, assign desktop users and verify a feature edit through a federated ArcGIS Enterprise service. [ArcGIS Pro profile and acceptance](arcgis/README.md)

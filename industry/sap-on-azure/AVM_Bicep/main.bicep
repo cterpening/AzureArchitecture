@@ -87,6 +87,13 @@ param subnetBastionPrefix string = '10.1.4.0/27'
 @description('Deploy Azure Bastion for secure VM management')
 param enableBastion bool = false
 
+@description('Enable the landscape cluster and probe paths.')
+param landscapeNetworking bool = false
+@maxLength(2)
+param siteCode string = ''
+@description('Paired instance 00 HANA database subnet for cross-region replication.')
+param replicationPeerPrefix string?
+
 @description('Deploy Azure NetApp Files for shared SAP volumes')
 param enableAnf bool = false
 
@@ -160,6 +167,9 @@ module networking '../bicep/modules/networking.bicep' = {
     subnetAnfPrefix: subnetAnfPrefix
     subnetBastionPrefix: subnetBastionPrefix
     enableBastion: enableBastion
+    landscapeNetworking: landscapeNetworking
+    replicationPeerPrefix: replicationPeerPrefix
+    ascsInstance: sapAscsInstanceNum
     tags: commonTags
   }
 }
@@ -182,6 +192,7 @@ module compute 'modules/compute.bicep' = {
     adminUsername: adminUsername
     adminSshPublicKey: adminSshPublicKey
     enableHa: enableHa
+    siteCode: landscapeNetworking ? siteCode : ''
     ascsVmSize: ascsVmSize
     ascsOsDiskSizeGb: ascsOsDiskSizeGb
     appServerCount: appServerCount

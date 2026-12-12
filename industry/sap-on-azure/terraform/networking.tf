@@ -100,6 +100,36 @@ resource "azurerm_network_security_group" "app" {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
+
+  dynamic "security_rule" {
+    for_each = var.landscape_networking ? [1] : []
+    content {
+      name                       = "landscape-ascs-probe"
+      priority                   = 130
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_ranges    = [tostring(local.ascs_probe_port)]
+      source_address_prefix      = "AzureLoadBalancer"
+      destination_address_prefix = var.subnet_app_prefix
+    }
+  }
+
+  dynamic "security_rule" {
+    for_each = var.landscape_networking ? [1] : []
+    content {
+      name                       = "landscape-ascs-cluster"
+      priority                   = 140
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Udp"
+      source_port_range          = "*"
+      destination_port_ranges    = ["5405"]
+      source_address_prefix      = var.subnet_app_prefix
+      destination_address_prefix = var.subnet_app_prefix
+    }
+  }
 }
 
 resource "azurerm_network_security_group" "db" {
@@ -154,6 +184,51 @@ resource "azurerm_network_security_group" "db" {
     destination_port_range     = "*"
     source_address_prefix      = "*"
     destination_address_prefix = "*"
+  }
+
+  dynamic "security_rule" {
+    for_each = var.landscape_networking ? [1] : []
+    content {
+      name                       = "landscape-hana-probe"
+      priority                   = 130
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_ranges    = [tostring(local.hana_probe_port)]
+      source_address_prefix      = "AzureLoadBalancer"
+      destination_address_prefix = var.subnet_db_prefix
+    }
+  }
+
+  dynamic "security_rule" {
+    for_each = var.landscape_networking ? [1] : []
+    content {
+      name                       = "landscape-hana-cluster"
+      priority                   = 140
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Udp"
+      source_port_range          = "*"
+      destination_port_ranges    = ["5405"]
+      source_address_prefix      = var.subnet_db_prefix
+      destination_address_prefix = var.subnet_db_prefix
+    }
+  }
+
+  dynamic "security_rule" {
+    for_each = var.landscape_networking && var.replication_peer_prefix != null ? [1] : []
+    content {
+      name                       = "landscape-hana-dr"
+      priority                   = 150
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_ranges    = ["40000-40099"]
+      source_address_prefix      = var.replication_peer_prefix
+      destination_address_prefix = var.subnet_db_prefix
+    }
   }
 }
 

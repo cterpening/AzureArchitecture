@@ -80,3 +80,19 @@ run "reject_shared_reviewer_and_publisher" {
   }
   expect_failures = [var.research_export]
 }
+
+run "operator_profile" {
+  command = plan
+  variables {
+    admin_password = null
+    operator_access = {
+      group_id             = "00000000-0000-0000-0000-000000000002"
+      workspace_id         = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-ops/providers/Microsoft.OperationalInsights/workspaces/pilot"
+      bootstrap_public_key = trimspace(file("../../../scripts/fixtures/terraform-test.pub"))
+    }
+  }
+  assert {
+    condition     = length(azurerm_resource_group_template_deployment.operator) == 1 && length([for r in azurerm_network_security_group.operator[0].security_rule : r if r.access == "Allow" && r.source_address_prefix == "10.0.2.0/26" && r.destination_port_range == "22"]) == 1
+    error_message = "Provision the secure management path and restrict SSH to its Bastion subnet."
+  }
+}

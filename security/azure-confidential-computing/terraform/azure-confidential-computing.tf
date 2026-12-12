@@ -42,9 +42,24 @@ resource "azurerm_linux_virtual_machine" "sgx" {
   location                        = azurerm_resource_group.main.location
   size                            = "Standard_DC2s_v3"
   admin_username                  = "azureadmin"
-  disable_password_authentication = false
-  admin_password                  = var.admin_password
+  disable_password_authentication = var.operator_access != null
+  admin_password                  = var.operator_access == null ? var.admin_password : null
   tags                            = local.tags
+
+  lifecycle {
+    precondition {
+      condition     = var.operator_access != null || var.admin_password != null
+      error_message = "Supply an administrator password for the default profile or select operator_access."
+    }
+  }
+
+  dynamic "admin_ssh_key" {
+    for_each = var.operator_access == null ? [] : [var.operator_access.bootstrap_public_key]
+    content {
+      username   = "azureadmin"
+      public_key = admin_ssh_key.value
+    }
+  }
 
   network_interface_ids = [
     azurerm_network_interface.main.id,

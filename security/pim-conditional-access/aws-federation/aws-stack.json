@@ -1,0 +1,64 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Pilot Entra SAML trust and session identity witness",
+  "Parameters": {
+    "TenantMetadata": {
+      "Type": "String",
+      "MinLength": 100,
+      "Description": "Trusted federation metadata XML from the dedicated Entra enterprise application."
+    }
+  },
+  "Resources": {
+    "Provider": {
+      "Type": "AWS::IAM::SAMLProvider",
+      "Properties": {
+        "Name": "EntraPilot",
+        "SamlMetadataDocument": {
+          "Ref": "TenantMetadata"
+        }
+      }
+    },
+    "PilotRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "RoleName": "EntraFederationWitness",
+        "Description": "Federated pilot session for identity verification",
+        "MaxSessionDuration": 3600,
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "sts:AssumeRoleWithSAML",
+              "Principal": {
+                "Federated": {
+                  "Ref": "Provider"
+                }
+              },
+              "Condition": {
+                "StringEquals": {
+                  "SAML:aud": "https://signin.aws.amazon.com/saml"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "RoleArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "PilotRole",
+          "Arn"
+        ]
+      }
+    },
+    "ProviderArn": {
+      "Value": {
+        "Ref": "Provider"
+      }
+    }
+  }
+}
