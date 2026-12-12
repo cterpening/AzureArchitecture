@@ -9,7 +9,9 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_SOURCE = ROOT.parents[1] / "batch-processing-azure-batch/mainframe-batch/ledger.cob"
+DEFAULT_SOURCE = ROOT / "ledger.cob"
+if not DEFAULT_SOURCE.is_file():
+    DEFAULT_SOURCE = ROOT.parent.parent / "batch-processing-azure-batch/mainframe-batch/ledger.cob"
 CASES = {
     "balanced": b"ACCT0001C000000725\nACCT0002D000000250\nACCT0003C000000100\n",
     "empty": b"",
