@@ -1,5 +1,7 @@
 # Binary mainframe archives and file replication
 
+The [mLogica LIBER*IRIS pilot](liber-iris/) adds block-level transfer recovery and independently checks converted SQL rows against a z/OS copybook.
+
 Use a transfer host with approved SFTP access to the source and an Entra identity with access to the archive account. The archive and restore commands preserve the original bytes. The optional conversion publishes UTF-8 NDJSON for Azure consumers while keeping the original available for a mainframe restore. The workflow supports fixed-length (FB) records with no block or record descriptor words. [Microsoft binary archive architecture](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/mainframe/move-archive-data-mainframes) · [Microsoft file replication and conversion architecture](https://learn.microsoft.com/en-us/azure/architecture/solution-ideas/articles/mainframe-azure-file-replication)
 
 ## Set up storage and identity
