@@ -18,6 +18,8 @@ A production-ready SAP on Azure reference architecture deploying SAP ASCS/ERS (C
 
 For a six-site, three-subscription deployment with private shared files and regional recovery, see the [SAP whole landscape](landscape/README.md).
 
+For public Fiori HTTPS and source-restricted SAProuter and Cloud Connector traffic, see [SAP internet connectivity](internet-connectivity/README.md).
+
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Virtual Network (10.1.0.0/16)         │

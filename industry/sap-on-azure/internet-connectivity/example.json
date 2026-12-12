@@ -1,0 +1,44 @@
+{
+  "name": "sapprd",
+  "region": "eastus2",
+  "hub_vnet_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/sap-connectivity/providers/Microsoft.Network/virtualNetworks/hub",
+  "workload_resource_group_id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-prd",
+  "firewall_policy_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/sap-connectivity/providers/Microsoft.Network/firewallPolicies/hub-policy",
+  "firewall_public_ip": "192.0.2.10",
+  "firewall_private_ip": "10.1.1.4",
+  "waf_subnet": "app-gateway",
+  "waf_cidr": "10.1.2.0/24",
+  "secret_uri": "https://sapedge.vault.azure.net/secrets/fiori-tls/",
+  "secret_resource_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/sap-connectivity/providers/Microsoft.KeyVault/vaults/sapedge/secrets/fiori-tls",
+  "hostname": "fiori.example.com",
+  "production_subnet_id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-prd/providers/Microsoft.Network/virtualNetworks/production/subnets/snet-app",
+  "production_cidr": "10.64.64.0/24",
+  "perimeter_network": "vnet-sap-perimeter",
+  "perimeter_cidr": "10.66.0.0/24",
+  "router_ip": "10.66.0.10",
+  "connector_ip": "10.66.0.11",
+  "dispatcher_ips": [
+    "10.64.64.32",
+    "10.64.64.33"
+  ],
+  "sap_app_ips": [
+    "10.64.64.16",
+    "10.64.64.17"
+  ],
+  "vendor_networks": [
+    "198.51.100.8/32"
+  ],
+  "btp_hosts": [
+    "connectivitynotification.cf.eu10.hana.ondemand.com",
+    "connectivitytunnel.cf.eu10.hana.ondemand.com"
+  ],
+  "rule_group_priority": 310,
+  "hub_workspace_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/sap-connectivity/providers/Microsoft.OperationalInsights/workspaces/hub-logs",
+  "workload_workspace_id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-prd/providers/Microsoft.OperationalInsights/workspaces/log-prd",
+  "gallery_image_ids": {
+    "dispatcher": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/images/providers/Microsoft.Compute/galleries/sap/images/dispatcher/versions/1.0.0",
+    "router": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/images/providers/Microsoft.Compute/galleries/sap/images/router/versions/1.0.0",
+    "connector": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/images/providers/Microsoft.Compute/galleries/sap/images/connector/versions/1.0.0"
+  },
+  "vm_size": "Standard_D4s_v5"
+}

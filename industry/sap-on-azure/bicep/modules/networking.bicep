@@ -1,3 +1,6 @@
+import { internetEdgeConfig } from './internet-edge-type.bicep'
+param internetEdge internetEdgeConfig?
+
 param location string
 param projectName string
 param environment string
@@ -31,6 +34,23 @@ func inbound(name string, priority int, source string, target string, ports stri
 
 var vnetName = 'vnet-${projectName}-${environment}-${suffix}'
 
+resource returnRoute 'Microsoft.Network/routeTables@2024-05-01' = if (internetEdge != null) {
+  name: 'rt-sap-perimeter-${sapSidLower}-${environment}'
+  location: location
+  tags: tags
+  properties: {
+    routes: [{
+      name: 'perimeter-via-firewall'
+      properties: { addressPrefix: internetEdge!.perimeter_cidr, nextHopType: 'VirtualAppliance', nextHopIpAddress: internetEdge!.firewall_ip }
+    }]
+  }
+}
+var edgeRules = internetEdge == null ? [] : [
+  { name: 'web-dispatcher-tls', priority: 200, source: internetEdge!.gateway_subnet, targets: internetEdge!.dispatcher_ips, port: '443' }
+  { name: 'support-to-application', priority: 210, source: internetEdge!.router_ip, targets: internetEdge!.sap_app_ips, port: '3200' }
+  { name: 'connector-to-application', priority: 220, source: internetEdge!.connector_ip, targets: internetEdge!.sap_app_ips, port: '44300' }
+]
+
 resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
   name: vnetName
   location: location
@@ -45,6 +65,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2023-05-01' = {
         properties: {
           addressPrefix: subnetAppPrefix
           networkSecurityGroup: { id: nsgApp.id }
+          ...(internetEdge != null ? { routeTable: { id: returnRoute!.id } } : {})
         }
       }
       {
@@ -92,6 +113,19 @@ resource nsgApp 'Microsoft.Network/networkSecurityGroups@2023-05-01' = {
   tags: tags
   properties: {
     securityRules: [
+      ...map(edgeRules, rule => {
+        name: rule.name
+        properties: {
+          priority: rule.priority
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Tcp'
+          sourcePortRange: '*'
+          destinationPortRange: rule.port
+          sourceAddressPrefix: rule.source
+          destinationAddressPrefixes: rule.targets
+        }
+      })
       ...(landscapeNetworking ? [
         inbound('landscape-sap-from-app', 110, subnetAppPrefix, subnetAppPrefix, ['3200-3299', '3600-3699', '4300-4399', '8000-8099'], 'Tcp')
         inbound('landscape-ascs-probe', 130, 'AzureLoadBalancer', subnetAppPrefix, [string(62100 + ascsInstance)], 'Tcp')

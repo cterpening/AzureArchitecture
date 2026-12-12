@@ -1,3 +1,33 @@
+run "internet_edge_return_and_private_paths" {
+  command = plan
+  variables { internet_edge = {
+    gateway_subnet = "10.1.2.0/24",
+    dispatcher_ips = [
+      "10.64.64.32",
+      "10.64.64.33"
+    ],
+    router_ip    = "10.66.0.10",
+    connector_ip = "10.66.0.11",
+    sap_app_ips = [
+      "10.64.64.16",
+      "10.64.64.17"
+    ],
+    perimeter_cidr = "10.66.0.0/24",
+    firewall_ip    = "10.1.1.4"
+  } }
+  assert {
+    condition = (
+      length(azurerm_subnet_route_table_association.internet_edge) == 1 &&
+      one(azurerm_route_table.internet_edge[0].route).address_prefix == var.internet_edge.perimeter_cidr &&
+      one(azurerm_route_table.internet_edge[0].route).next_hop_in_ip_address == var.internet_edge.firewall_ip &&
+      length([for r in azurerm_network_security_group.app.security_rule : r if r.name == "web-dispatcher-tls" && r.source_address_prefix == var.internet_edge.gateway_subnet && toset(r.destination_address_prefixes) == toset(var.internet_edge.dispatcher_ips) && r.destination_port_range == "443"]) == 1 &&
+      length([for r in azurerm_network_security_group.app.security_rule : r if r.name == "support-to-application" && r.source_address_prefix == var.internet_edge.router_ip && r.destination_port_range == "3200"]) == 1 &&
+      length([for r in azurerm_network_security_group.app.security_rule : r if r.name == "connector-to-application" && r.source_address_prefix == var.internet_edge.connector_ip && r.destination_port_range == "44300"]) == 1
+    )
+    error_message = "Only the regional WAF, router and connector should reach their corresponding SAP endpoints, with a perimeter return route."
+  }
+}
+
 run "landscape_recovery_pair" {
   command = plan
   variables {

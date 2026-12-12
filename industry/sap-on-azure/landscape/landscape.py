@@ -72,6 +72,8 @@ def make_sites(config, public_key):
         if partner is not None:
             params["hana_vm_size"] = config["production_hana_vm_size"]
             params["replication_peer_prefix"] = str(list(spaces[partner].subnets(new_prefix=24))[1])
+        if tier == "production" and config.get("internet_edge"):
+            params["internet_edge"] = config["internet_edge"]
         sites[tier] = {"params": params, "hub": hubs[role]["id"], "subscription": prod if partner is not None else nonprod}
     return sites
 

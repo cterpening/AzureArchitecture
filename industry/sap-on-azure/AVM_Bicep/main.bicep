@@ -1,5 +1,9 @@
 targetScope = 'subscription'
 
+import { internetEdgeConfig } from '../bicep/modules/internet-edge-type.bicep'
+@description('Optional SAP Web Dispatcher, support and Cloud Connector paths.')
+param internetEdge internetEdgeConfig?
+
 @description('Project identifier for resource naming (lowercase alphanumeric, max 12 chars)')
 @maxLength(12)
 param projectName string
@@ -168,6 +172,7 @@ module networking '../bicep/modules/networking.bicep' = {
     subnetBastionPrefix: subnetBastionPrefix
     enableBastion: enableBastion
     landscapeNetworking: landscapeNetworking
+    internetEdge: internetEdge
     replicationPeerPrefix: replicationPeerPrefix
     ascsInstance: sapAscsInstanceNum
     tags: commonTags
