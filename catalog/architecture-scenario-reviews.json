@@ -4430,10 +4430,10 @@
       "next_step": "On the authorized SLES and SAP hosts, mount the private SMB share with the real group identity, use the approved installation media and verify product installation, HA fencing, failover and monitoring.",
       "verification": {
         "date": "2026-12-11",
-        "evidence_commit": "5eba3bef6fd35d2a06b24c528c18ba712b1d12cb",
+        "evidence_commit": "4f5dc00b9eb59075a952cb360f793dfb17f9b388",
         "terraform_test": "industry/sap-on-azure/suse-automation/terraform/tests/media.tftest.hcl",
         "bicep_test": "industry/sap-on-azure/suse-automation/tests/access.py",
-        "local_checks": "Two Terraform plans and a Bicep snapshot verified the share role. Three isolated Linux guests ran Salt 3008.6 through first apply, clean reapply and drift repair. ASCS and PAS independently ran the SUSE NetWeaver directory state and repaired a removed directory. The vendor tuning states rendered.",
+        "local_checks": "Two Terraform plans and a Bicep snapshot checked the share-scoped group role. Five isolated Salt guests exercised configuration, clean reapply, drift repair and rendering of the primary and secondary HANA replication states with the selected peer. Twelve mismatched HA profiles on each HANA guest failed before Salt ran. Azure instance-view fixtures rejected stopped, deallocated and ambiguous VM states. Licensed activation and live replication remain open.",
         "sandbox_deployment": "not_verified"
       }
     },
