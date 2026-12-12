@@ -24,7 +24,9 @@ class Qem(BaseHTTPRequestHandler):
         assert self.headers["EnterpriseManager.APISessionID"]=="test-session"
         if self.path=="/logout": return self.send(200,{})
         assert self.path=="/servers/R1/tasks/pilot-accounts"
-        if not state["imported"]: return self.send(500,{"error_code":"AEM_TASK_NOT_FOUND"})
+        if not state["imported"]:
+            code, error = state.get("missing", (500, "AEM_TASK_NOT_FOUND"))
+            return self.send(code, {"error_code": error})
         return self.send(200,{"state":state["state"],"source_endpoint":{"name":"db2"},"target_endpoint":{"name":"eventhub"}})
     def do_POST(self):
         assert self.headers["EnterpriseManager.APISessionID"]=="test-session"
@@ -49,6 +51,16 @@ try:
     with requests.Session() as session:
         manager=Manager(session,f"http://127.0.0.1:{server.server_port}","R1","pilot-accounts","db2","eventhub")
         manager.login("pilot","test")
+        for code, error in ((404, "AEM_SERVER_NOT_FOUND"), (500, "AEM_SERVER_NOT_FOUND"), (403, "UNAUTHORIZED")):
+            state["missing"] = (code, error)
+            try:
+                manager.execute("import", export)
+            except requests.HTTPError:
+                pass
+            else:
+                raise AssertionError("An ambiguous failed lookup allowed a task import")
+            assert not state["imported"]
+        state.pop("missing")
         assert manager.execute("import",export)["state"]=="STOPPED"
         assert manager.execute("resume")["state"]=="RUNNING" and manager.execute("stop")["state"]=="STOPPED"
         try: manager.execute("import",export)

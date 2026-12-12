@@ -52,8 +52,13 @@ class Manager:
         if action=="import":
             if response.ok:
                 raise ValueError("The selected task already exists. Choose a fresh pilot name.")
-            info=response.json()
-            if response.status_code!=404 and info.get("error_code") not in {"AEM_TASK_NOT_FOUND","AEM_TASK_DOES_NOT_EXIST"}:
+            if response.status_code != 500:
+                response.raise_for_status()
+            try:
+                info = response.json()
+            except requests.exceptions.JSONDecodeError:
+                response.raise_for_status()
+            if not isinstance(info, dict) or info.get("error_code") != "AEM_TASK_NOT_FOUND":
                 response.raise_for_status()
             payload=task_export(template,self.name,self.source,self.target)
             self.request("POST",self.path,params={"action":"import"},json=payload).raise_for_status()
