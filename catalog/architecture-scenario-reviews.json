@@ -5,10 +5,28 @@
   "articles": {
     "aac-017ca009-3444-6aa3-b813-f93750771a92": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/ai-inferencing-on-azure-iaas",
-      "outcome": "no_matching_starter_found",
-      "candidate_paths": [],
-      "assessment": "No starter serves inference reads from a Silk Echo clone of live production data on Azure IaaS.",
-      "next_step": "Prototype inference reads from a Silk Echo clone. With a licensed Silk environment, compare clone freshness, inference latency and source-database load."
+      "outcome": "verified_infrastructure_subset",
+      "candidate_paths": [
+        "compute/aks-baseline"
+      ],
+      "assessment": "Adds an isolated AKS inference pool and a read-only SQL clone workflow with a Silk API adapter. Licensed Silk thin cloning, physical I/O offload, OneLake, Azure networking and production throughput require the selected environment.",
+      "verified_implementation": {
+        "catalog_id": "compute-aks-baseline",
+        "terraform": [
+          "compute/aks-baseline/firewall-egress/terraform/main.tf"
+        ],
+        "bicep": [
+          "compute/aks-baseline/firewall-egress/bicep/main.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "08299f6937de528ab65ea733b247594b2b2ef378",
+        "terraform_test": "compute/aks-baseline/firewall-egress/terraform/tests/egress.tftest.hcl",
+        "bicep_test": "compute/aks-baseline/firewall-egress/tests/check_egress.py",
+        "local_checks": "Six native Terraform plans, Bicep profiles, and SQL TLS DNS/IP verification passed. Two real SQL Server engines supplied the local source and restored clone. An ONNX predictor on Kubernetes served a ClusterIP request with verified TLS. The host benchmark measured eight tagged queries and 16 logical reads on the clone and zero on the source after its watermark advanced.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-8baf9729-fadf-83d7-e449-50a1b98e8159": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/analyze-video-computer-vision-machine-learning",
@@ -2875,12 +2893,28 @@
     },
     "aac-b4b964fc-b56a-f8a6-f619-ffc955204c55": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-switchless",
-      "outcome": "related_only",
+      "outcome": "verified_infrastructure_subset",
       "candidate_paths": [
         "hybrid/azure-stack-hci"
       ],
-      "assessment": "The foundation does not configure three or four physical nodes, direct storage links and redundant top-of-rack switches.",
-      "next_step": "Document and validate the physical node-to-node storage links and redundant uplinks. Compare the intended port map with a supported hardware inventory and link-failure test."
+      "assessment": "Compiles per-port three- and four-node switchless site schedules and installs Azure Local deployment settings, Network ATC intents and static addresses. OEM certification, physical RDMA, Storage Spaces Direct and independent switch failures need the target hardware.",
+      "verified_implementation": {
+        "catalog_id": "hybrid-azure-stack-hci",
+        "terraform": [
+          "hybrid/azure-stack-hci/terraform/switchless.tf"
+        ],
+        "bicep": [
+          "hybrid/azure-stack-hci/bicep/switchless.bicep"
+        ]
+      },
+      "verification": {
+        "date": "2026-12-11",
+        "evidence_commit": "bbdc46e9ab700cc896e84c1cda31eac4b9bceaae",
+        "terraform_test": "hybrid/azure-stack-hci/terraform/tests/switchless.tftest.hcl",
+        "bicep_test": "hybrid/azure-stack-hci/switchless/tests/test_bicep.py",
+        "local_checks": "Nine native Terraform plans and four Bicep profiles checked both site sizes and invalid inventory. A Linux packet drill exercised six or twelve direct links, removed a storage link and an uplink network, recovered the original payload hash and restored both paths.",
+        "sandbox_deployment": "not_verified"
+      }
     },
     "aac-0c80ab2c-83c0-e583-e514-baa17ce097c9": {
       "article_url": "https://learn.microsoft.com/en-us/azure/architecture/hybrid/azure-local-workload-virtual-desktop",
