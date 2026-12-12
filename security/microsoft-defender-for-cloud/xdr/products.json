@@ -1,0 +1,23 @@
+{
+  "microsoftDefenderForEndpoint": [
+    "Microsoft Defender for Endpoint",
+    "Microsoft Defender Advanced Threat Protection",
+    "Microsoft Defender ATP"
+  ],
+  "microsoftDefenderForOffice365": [
+    "Microsoft Defender for Office 365",
+    "Office 365 Advanced Threat Protection"
+  ],
+  "microsoftDefenderForCloud": [
+    "Microsoft Defender for Cloud",
+    "Azure Security Center"
+  ],
+  "microsoftDefenderForIdentity": [
+    "Microsoft Defender for Identity",
+    "Azure Advanced Threat Protection"
+  ],
+  "microsoftDefenderForCloudApps": [
+    "Microsoft Defender for Cloud Apps",
+    "Microsoft Cloud App Security"
+  ]
+}

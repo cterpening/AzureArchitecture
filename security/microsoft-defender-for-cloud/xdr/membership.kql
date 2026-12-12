@@ -1,0 +1,13 @@
+let incidentId = '__INCIDENT__';
+let current = SecurityIncident
+  | where ProviderIncidentId == incidentId and ProviderName in~ ('Microsoft 365 Defender', 'Microsoft Defender XDR')
+  | summarize arg_max(LastModifiedTime, *) by IncidentName
+  | mv-expand AlertId = AlertIds to typeof(string)
+  | project IncidentName, ProviderIncidentId, Workspace = TenantId, AlertId;
+current
+| join kind=leftouter (
+    SecurityAlert
+    | summarize arg_max(TimeGenerated, *) by SystemAlertId
+    | project AlertId = SystemAlertId, VendorOriginalId, ProductName, StartTime, EndTime
+  ) on AlertId
+| project IncidentName, ProviderIncidentId, Workspace, AlertId, VendorOriginalId, ProductName, StartTime, EndTime

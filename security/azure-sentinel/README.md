@@ -25,3 +25,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py securit
 ## AVM compatibility
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.SecurityInsights/onboardingStates, Microsoft.OperationsManagement/solutions.
+
+## Cross-product incident pilot
+
+Collect a permitted Defender XDR case, verify its Sentinel membership and check the assigned and unassigned analyst paths. [Incident comparison](../microsoft-defender-for-cloud/xdr/README.md)
