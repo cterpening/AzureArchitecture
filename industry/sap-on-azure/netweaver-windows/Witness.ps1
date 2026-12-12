@@ -5,6 +5,17 @@ function Get-SapProfileDigest([byte[]]$Content, [string]$Sid) {
     try { return [BitConverter]::ToString($hash.ComputeHash($Content)).Replace('-','').ToLowerInvariant() } finally { $hash.Dispose() }
 }
 
+function Assert-DistinctSapHosts($Names, [string]$Kind) {
+    $labels = @($Names | ForEach-Object { ([string]$_ -split '\.')[0].ToLowerInvariant() })
+    if ($labels.Count -lt 2 -or $labels -contains '' -or @($labels | Sort-Object -Unique).Count -ne $labels.Count) {
+        throw "Require distinct $Kind hosts."
+    }
+}
+
+function Assert-SapApplicationPair($Instances) {
+    Assert-DistinctSapHosts @($Instances | Where-Object feature -eq 'ABAP' | Select-Object -ExpandProperty host) 'SAP application'
+}
+
 function Get-SapInstances([string[]]$Listing, $Expected) {
     $rows = @()
     $header = 'hostname, instanceNr, httpPort, httpsPort, startPriority, features, dispstatus'
@@ -16,12 +27,18 @@ function Get-SapInstances([string[]]$Listing, $Expected) {
         if ($fields.Count -ne 7 -or $fields[1] -notmatch '^\d{1,2}$') { throw 'Malformed SAP instance row.' }
         $rows += [pscustomobject]@{ host=$fields[0]; number=('{0:d2}' -f [int]$fields[1]); features=@($fields[5] -split '\|'); status=$fields[6] }
     }
-    foreach ($expectedRow in $Expected) {
+    $matched = @(foreach ($expectedRow in $Expected) {
+        $expectedHost = $expectedRow.hostname.TrimEnd('.')
         $found = @($rows | Where-Object {
-            ($_.host -split '\.')[0] -ieq ($expectedRow.hostname -split '\.')[0] -and
+            $observedHost = $_.host.TrimEnd('.')
+            ($observedHost -ieq $expectedHost -or
+                (($observedHost -notlike '*.*' -or $expectedHost -notlike '*.*') -and
+                 ($observedHost -split '\.')[0] -ieq ($expectedHost -split '\.')[0])) -and
             $_.number -ceq $expectedRow.number -and $_.features -contains $expectedRow.feature -and $_.status -eq 'GREEN'
         })
         if ($found.Count -ne 1) { throw "Expected one healthy $($expectedRow.feature) at $($expectedRow.hostname) / $($expectedRow.number)." }
         [pscustomobject]@{ host=$found[0].host.ToLowerInvariant(); number=$found[0].number; feature=$expectedRow.feature }
-    }
+    })
+    Assert-SapApplicationPair $matched
+    $matched
 }

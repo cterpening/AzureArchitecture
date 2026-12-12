@@ -40,6 +40,12 @@ try {
     $instances = @(Get-SapInstances $table $site.instances)
     Assert-Rejected { Get-SapInstances ($table -replace 'ENQREP, GREEN', 'ENQREP, YELLOW') $site.instances } 'Expected one healthy'
     Assert-Rejected { Get-SapInstances ($table + $table[-1]) $site.instances } 'Expected one healthy'
+    $aliases = @($site.instances[0..2]) + @([pscustomobject]@{hostname='nw-app1.contoso.example';number='02';feature='ABAP'})
+    Assert-Rejected { Get-SapInstances $table[0..5] $aliases } 'distinct SAP application hosts'
+    Assert-Rejected { Assert-DistinctSapHosts @('NW-CENTRAL1','nw-central1.example') 'WSFC' } 'distinct WSFC hosts'
+    Assert-Rejected { Assert-DistinctSapHosts @('nw-sql1.example','NW-SQL1') 'SQL AG' } 'distinct SQL AG hosts'
+    $differentDomain = @($site.instances[0..2]) + @([pscustomobject]@{hostname='nw-app2.other.example';number='02';feature='ABAP'})
+    Assert-Rejected { Get-SapInstances ($table -replace 'nw-app2,', 'nw-app2.contoso.example,') $differentDomain } 'Expected one healthy'
     Assert-Rejected { Get-SapProfileDigest ([IO.File]::ReadAllBytes($file)) 'TST' } 'ambiguous SID'
     $before = [ordered]@{ captured=[datetime]::UtcNow.ToString('o'); sid=$site.sid; cluster=$site.cluster
         ascs=@{group=$site.ascsGroup;owner='nw-central1'}; ers=@{group=$site.ersGroup;owner='nw-central2'}
@@ -60,6 +66,14 @@ try {
     $after | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $b
     $comparison = Join-Path $root 'Compare-NetWeaverWitness.ps1'
     & $comparison -Before $a -After $b | Out-Null
+    $after.instances[3].host = $after.instances[2].host + '.contoso.example'
+    $after | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $b
+    Assert-Rejected { & $comparison -Before $a -After $b } 'distinct SAP application hosts'
+    $after.instances[3].host = $instances[3].host
+    $after.ers.owner = $after.ascs.owner
+    $after | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $b
+    Assert-Rejected { & $comparison -Before $a -After $b } 'separate nodes'
+    $after.ers.owner = 'nw-central1'
     $after.sql.primary='nw-sql1'
     $after | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $b
     Assert-Rejected { & $comparison -Before $a -After $b } 'did not reverse'

@@ -15,16 +15,9 @@ foreach ($role in @('WebFrontEndWithDistributedCache','ApplicationWithSearch')) 
 $content = Get-SPContentDatabase -Site $Site.AbsoluteUri
 if (@($content).Count -ne 1) { throw 'Identify exactly one content database for the pilot site collection.' }
 $farmConnection = New-Object System.Data.SqlClient.SqlConnectionStringBuilder $content.DatabaseConnectionString
-$configured = $farmConnection.DataSource
+$configured = $farmConnection['Data Source']
 if ($configured -ine $SqlListener) { throw "The pilot content database uses '$configured'. Supply the listener name configured in SharePoint." }
-$builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
-$builder.DataSource = $SqlListener
-$builder.InitialCatalog = 'master'
-$builder.IntegratedSecurity = $true
-$builder.Encrypt = $true
-$builder.TrustServerCertificate = $false
-$builder.MultiSubnetFailover = $true
-$conn = New-Object System.Data.SqlClient.SqlConnection $builder.ConnectionString
+$conn = & (Join-Path $PSScriptRoot '../../../scripts/New-SqlWitnessConnection.ps1') -Listener $SqlListener -Database 'master'
 try {
     $conn.Open()
     $command = $conn.CreateCommand()
@@ -35,7 +28,8 @@ select convert(nvarchar(128),serverproperty('ServerName')) as primary_server,
        convert(nvarchar(36),db.group_database_id) as group_database_id,
        (select count(*) from sys.dm_hadr_database_replica_states r join sys.availability_replicas a
          on r.replica_id=a.replica_id where r.group_database_id=db.group_database_id and r.is_local=0
-         and a.availability_mode_desc='SYNCHRONOUS_COMMIT' and r.synchronization_state_desc='SYNCHRONIZED') as synced_secondaries
+         and a.availability_mode_desc='SYNCHRONOUS_COMMIT' and r.synchronization_state_desc='SYNCHRONIZED'
+         and r.is_suspended=0) as synced_secondaries
 from sys.databases db where db.name=@content
 '@
     $null = $command.Parameters.Add('@content',[System.Data.SqlDbType]::NVarChar,128)
@@ -51,5 +45,7 @@ from sys.databases db where db.name=@content
         sql_listener=$SqlListener; database=[string]$row.content_database; database_group_id=[string]$row.group_database_id
         sql_primary=[string]$row.primary_server; observed_utc=[datetime]::UtcNow.ToString('o')
         nodes=@($nodes | Select-Object Address, @{name='role';expression={$_.Role.ToString()}}) }
-    [IO.File]::WriteAllText($OutFile, ($witness | ConvertTo-Json -Depth 5))
+    $bytes = [Text.Encoding]::UTF8.GetBytes(($witness | ConvertTo-Json -Depth 5))
+    $stream = [IO.File]::Open($OutFile, 'CreateNew', 'Write', 'None')
+    try { $stream.Write($bytes, 0, $bytes.Length) } finally { $stream.Dispose() }
 } finally { $conn.Dispose() }

@@ -28,9 +28,11 @@ Run the collector before the change. Have the SAP and database operators carry o
 ./Compare-NetWeaverWitness.ps1 -Before before.json -After after.json -Transition Both
 ```
 
-The collector checks SAP's instance list, the ASCS and ERS cluster owners, the shared profile SID and hash, and the SQL AG and database identities on the listener. The comparison checks role movement. Confirm an authorized application transaction through the SAP client, reopen it after failover, and retain client-side timing for user-visible recovery. Capture intervals also include operator time. [SAP instance discovery fields](https://userapps.support.sap.com/sap/support/knowledge/en/2492751)
+The collector requires two distinct healthy application hosts and separate ASCS and ERS cluster owners after redundancy is restored. It checks the shared profile SID and hash and the SQL AG and database identities on the listener. Run the collector from the checkout so it can load the shared SQL connection script. The comparison checks role movement. Confirm an authorized application transaction through the SAP client, reopen it after failover, and retain client-side timing for user-visible recovery. Capture intervals also include operator time. [SQL connection script](../../../scripts/New-SqlWitnessConnection.ps1) · [SAP instance discovery fields](https://userapps.support.sap.com/sap/support/knowledge/en/2492751)
 
 ## Local verification
+
+Run `../../../scripts/tests/Test-SqlWitnessConnection.ps1` to verify the listener, database, Windows authentication and TLS settings without contacting SQL Server.
 
 Run `terraform test` from the initialized Terraform directory. From this directory, run `python tests/test_infrastructure.py --bicep bicep` for the Windows topology and rejected inputs. The following test starts a network-isolated Samba server, rereads its shared profile after a server restart, changes the file and checks that the changed digest fails. SAP and WSFC/SQL role records in this test are fixtures. A licensed SAP/WSFC/AG deployment is required to observe actual instance discovery, role moves and transaction recovery.
 
