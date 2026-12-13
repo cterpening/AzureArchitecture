@@ -32,3 +32,18 @@ For an existing 3.x deployment, back up the state and retain the current lock fi
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.StreamAnalytics/streamingjobs.
 
 **Terraform.** The original deploys Microsoft.StreamAnalytics/streamingjobs. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload. The streaming job is the focal resource. No Event Hubs namespace is declared in this root to support a partial variant.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $7.92 | $240.90 | $2,890.80 |
+| Including example usage | $8.37 | $254.70 | $3,056.40 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

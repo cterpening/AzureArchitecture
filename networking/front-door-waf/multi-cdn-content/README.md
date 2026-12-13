@@ -58,3 +58,18 @@ python scripts/audit-terraform.py --root networking/front-door-waf/multi-cdn-con
 cfn-lint -r us-east-1 -t networking/front-door-waf/multi-cdn-content/cloudfront/stack.json
 python networking/front-door-waf/multi-cdn-content/tests/check_content.py
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $18.29 | $556.30 | $6,675.60 |
+| Including example usage | $18.78 | $571.10 | $6,853.14 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

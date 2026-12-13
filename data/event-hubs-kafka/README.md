@@ -79,6 +79,20 @@ Kafka clients connect using:
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $3.12 | $94.90 | $1,138.80 |
+| Including example usage | $3.58 | $108.93 | $1,307.21 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Standard tier: ~$0.015/throughput unit/hour + ingress fees
 - Capture: additional cost per GB archived
 

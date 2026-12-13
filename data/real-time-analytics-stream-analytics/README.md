@@ -265,6 +265,20 @@ Connection strings and credentials stored in Key Vault:
 
 ## Cost Optimization
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $10.33 | $314.13 | $3,769.61 |
+| Including example usage | $10.78 | $327.96 | $3,935.57 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Recommendations
 
 1. **Right-size Streaming Units**: Start with 3 SUs and scale based on metrics

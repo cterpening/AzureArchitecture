@@ -79,3 +79,18 @@ python compute/aks-baseline/firewall-egress/tests/check_egress.py --bicep bicep
    | project TimeGenerated, SourceIp, Fqdn, Action, Rule
    | order by TimeGenerated desc
    ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $39.34 | $1,196.47 | $14,357.64 |
+| Including example usage | $39.79 | $1,210.31 | $14,523.72 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

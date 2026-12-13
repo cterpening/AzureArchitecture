@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,SecretOperations,StandardBaseUnitHours,Notes
+Mgmt_LogAnalytics,integration/service-bus-messaging/azurerm_log_analytics_workspace.main,integration/service-bus-messaging,USD,eastus2,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Security_KeyVault,integration/service-bus-messaging/azurerm_key_vault.main,integration/service-bus-messaging,USD,eastus2,Standard,,10000,,"Example. 10,000 secret operations per vault per month."
+Integration_ServiceBus,integration/service-bus-messaging/azurerm_servicebus_namespace.main,integration/service-bus-messaging,USD,eastus2,Standard,,,730,Capacity. One Standard subscription base charge over 730 hours.

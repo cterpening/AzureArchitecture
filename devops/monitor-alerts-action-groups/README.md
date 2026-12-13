@@ -95,6 +95,19 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Log Analytics: ~\$2.76/GB ingested (PerGB2018 pricing)
 - Metric alerts: first 1,000 alerts/month free; ~\$0.10 per alert rule beyond
 - Activity log alerts: free

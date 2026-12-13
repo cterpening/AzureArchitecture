@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Notes
+Starter_PublicIPv4,compute/azure-virtual-desktop/windows-365/azurerm_public_ip.egress,compute/azure-virtual-desktop/windows-365,USD,eastus2,730,Capacity. Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.

@@ -107,3 +107,17 @@ Build and import a versioned PySpark notebook into a Fabric lakehouse on the sta
 ## End-to-end Fabric reporting
 
 Trace a source order through the notebook to a paginated Power BI report. Regional totals are checked against silver records and their latest bronze revisions. [Report, dataset and acceptance checks](reporting/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

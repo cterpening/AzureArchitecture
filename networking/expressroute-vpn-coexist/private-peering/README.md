@@ -66,3 +66,13 @@ python networking/expressroute-vpn-coexist/private-peering/tests/check_peering.p
 ```
 
 The Terraform plans mock the carrier readiness state and the existing gateway. Both suites check ordering and activation separately, including the derived `/30` links and circuit-to-gateway binding. Carrier provisioning, session convergence, routes and failover require access to the network.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

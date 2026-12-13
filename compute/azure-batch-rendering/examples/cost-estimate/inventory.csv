@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,AccountKind,Redundancy,AccessTier,CapacityGB,Transactions10K,SkuOrTier,SecretOperations,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
+Storage_Accounts,compute/azure-batch-rendering/azurerm_storage_account.main,compute/azure-batch-rendering,USD,eastus2,StorageV2,LRS,Hot,10,1,,,,,,,"Example. Example assumes StorageV2 Hot flat namespace blobs with 10 GB and 10,000 writes per account monthly."
+Security_KeyVault,compute/azure-batch-rendering/azurerm_key_vault.main,compute/azure-batch-rendering,USD,eastus2,,,,,,Standard,10000,,,,,"Example. 10,000 secret operations per vault per month."
+Compute_VM,compute/azure-batch-rendering/azurerm_batch_pool.render,compute/azure-batch-rendering,USD,eastus2,,,,,,Standard_D4s_v3,,Linux,2,730,,Capacity. Dedicated Ubuntu batch nodes allocated continuously.
+Mgmt_LogAnalytics,compute/azure-batch-rendering/azurerm_log_analytics_workspace.main,compute/azure-batch-rendering,USD,eastus2,,,,,,Pay-As-You-Go,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

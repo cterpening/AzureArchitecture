@@ -111,6 +111,19 @@ databricks metastores assign \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.75 | $22.93 | $275.10 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - DBUs billed per cluster hour; workspace itself has no fixed cost
 - Premium SKU enables Unity Catalog, row/column-level security, and audit logs
 - ADLS Gen2 for metastore is minimal cost (metadata only)

@@ -1,0 +1,8 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,SecretOperations,IngestedGB,Quantity,Notes
+Web_AppServiceLinux,"web/multi-region-web-app/azurerm_service_plan.regional[""primary""]",web/multi-region-web-app,USD,eastus,S1,Linux,1,730,,,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Web_AppServiceLinux,"web/multi-region-web-app/azurerm_service_plan.regional[""secondary""]",web/multi-region-web-app,USD,westus2,S1,Linux,1,730,,,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Security_KeyVault,"web/multi-region-web-app/azurerm_key_vault.regional[""primary""]",web/multi-region-web-app,USD,eastus,Standard,,,,10000,,,"Example. 10,000 secret operations per vault per month."
+Security_KeyVault,"web/multi-region-web-app/azurerm_key_vault.regional[""secondary""]",web/multi-region-web-app,USD,westus2,Standard,,,,10000,,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,web/multi-region-web-app/azurerm_log_analytics_workspace.main,web/multi-region-web-app,USD,eastus,Pay-As-You-Go,,,,,10,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_SqlS0,"web/multi-region-web-app/azurerm_mssql_database.regional[""primary""]",web/multi-region-web-app,USD,eastus,,,,,,,30.416666666666668,Capacity. S0 standalone database billed in database-days.
+Starter_SqlS0,"web/multi-region-web-app/azurerm_mssql_database.regional[""secondary""]",web/multi-region-web-app,USD,westus2,,,,,,,30.416666666666668,Capacity. S0 standalone database billed in database-days.

@@ -83,6 +83,19 @@ secret = client.get_secret("my-secret")
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Logs or secrets only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Logs or secrets only | $0.45 | $13.83 | $165.96 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Key Vault Standard: ~$0.03/10,000 operations
 - Managed HSM Standard_B1: ~$1.60/hour (only deploy when required)
 

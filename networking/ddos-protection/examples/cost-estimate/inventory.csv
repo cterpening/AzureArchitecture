@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_PublicIPv4,networking/ddos-protection/azurerm_public_ip.web,networking/ddos-protection,USD,eastus2,730,,,Capacity. Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+Mgmt_LogAnalytics,networking/ddos-protection/azurerm_log_analytics_workspace.main,networking/ddos-protection,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

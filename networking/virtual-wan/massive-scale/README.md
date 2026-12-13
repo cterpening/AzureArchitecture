@@ -33,3 +33,13 @@ The routing owner can update connections independently of the workload owner. Fo
 - `python tests/check_deployment.py --bicep <bicep>` evaluates both Bicep roots in distinct subscription contexts and matches the generated connections to the actual workload VNet resource IDs. It checks two spoke counts, the expansion-batch address boundary, primary/backup weighting and invalid input handling.
 - `docker build -t massive-vwan-routing:local -f tests/Dockerfile tests` and `python tests/exercise_routes.py --openssl <openssl>` run a representative two-hub topology on unmasqueraded, disposable Docker wires with default routes removed. Real FRRouting eBGP peers establish primary and backup routes, withdraw the preferred peer and restore it. TLS requests validate return traffic and source addresses. nftables counters distinguish local and cross-hub spoke traffic from inspected office and Internet paths. No public test server or carrier circuit is involved.
 - In Azure, verify effective routes, published aggregate advertisements, load balancer health and availability of new sessions through each inspector. Test a scheduled primary circuit withdrawal with the carrier, confirm that both directions still use the local inspection tier, and test a zonal appliance failure. Benchmark sustained throughput and flow counts, including circuit and NVA failover, against your own targets. [Virtual WAN routing](https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

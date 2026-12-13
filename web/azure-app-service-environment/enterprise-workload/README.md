@@ -36,3 +36,18 @@ python tests/exercise.py
 ```
 
 The Bicep check evaluates the deployment and two rejected configurations. The Terraform suite runs full-graph mock plans. The traffic test creates nine disposable containers on separate internal Docker networks. It uses the deployed web/API code and Microsoft's Cosmos DB emulator. Local adapters verify audience and caller identity, model App Service authentication and translate the test data-plane token to the emulator credential. Requests verify identity restrictions, private network reachability, dependency-aware health and recovery of the stored item after the database restarts.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $58.45 | $1,777.82 | $21,333.84 |
+| Including example usage | $58.91 | $1,791.72 | $21,500.64 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

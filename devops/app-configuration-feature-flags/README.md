@@ -143,6 +143,20 @@ builder.Configuration.AddAzureAppConfiguration(options =>
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.20 | $36.50 | $438.00 |
+| Including example usage | $1.65 | $50.33 | $603.96 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - **Free tier**: 1 store per subscription, 10 KB storage, 1,000 requests/day — suitable for dev/test.
 - **Standard tier**: ~$1.20/day per store, 4 replicas included, 200 KB storage, unlimited requests.
 - Feature flags and KV references count as regular key-value operations.

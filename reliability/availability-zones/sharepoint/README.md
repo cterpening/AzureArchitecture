@@ -36,3 +36,17 @@ Capture adds a unique document with overwrite disabled, then downloads it throug
 Run `../../../scripts/tests/Test-SqlWitnessConnection.ps1` to exercise the listener connection settings using the installed .NET SQL client.
 
 Run `terraform test` after initialization, `python tests/test_infrastructure.py --bicep <bicep-cli>` and `python -m unittest discover -s tests -p test_farm.py -v` with PowerShell 7 installed. The fixture persists the file and its identity across separate local HTTP server processes and exercises the original PowerShell probe, including rejection of an unchanged primary and corrupted bytes. These offline checks cover placement and the acceptance protocol. Installing the licensed farm, observing a real SQL role transition, checking service and search continuity, and measuring downtime require an authorized site.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity only · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $72.19 | $2,195.84 | $26,350.08 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

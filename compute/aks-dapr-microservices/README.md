@@ -76,6 +76,20 @@ az k8s-extension create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $14.81 | $450.57 | $5,406.81 |
+| Including example usage | $15.28 | $464.90 | $5,578.77 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - AKS: ~$200/month for 3× D4s_v3 system nodes
 - ACR Standard: ~$20/month
 - Service Bus Standard: ~$10/month base

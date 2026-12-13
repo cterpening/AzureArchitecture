@@ -71,3 +71,13 @@ python tests/test_app.py
 ```
 
 The Windows app test compiles the actual WinForms executable with the .NET Framework compiler, drives its save button and opens the persisted profile in separate Windows processes. PowerShell fixtures cover matching and mismatched Arc locations, mixed-pool rejection, token reuse and the live evidence command's process, user and digest checks. The Terraform plan and Bicep snapshot verify the published executable, pilot assignment and diagnostics. Real Azure Local hardware, Arc connectivity, Microsoft broker registration, FSLogix VHDX attachment and licensed user launch need the authorized environment above.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

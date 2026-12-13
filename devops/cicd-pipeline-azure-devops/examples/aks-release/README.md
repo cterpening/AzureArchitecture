@@ -45,3 +45,13 @@ kind delete cluster --name aks-release-proof --kubeconfig /tmp/aks-release-proof
 The Helm exercise also publishes and pulls the chart in an actual OCI registry, compares the downloaded chart SHA-256, deploys both versions to two namespaces and tests an altered archive checksum. A second failed upgrade serves the wrong revision despite passing readiness. The post-upgrade Job detects the mismatch and Helm rolls back. The same mismatch during a first installation exercises atomic cleanup.
 
 The test builds each release once, pushes it to an isolated OCI registry, copies it to a second registry with digest preservation and compares the manifest digests. It primes each kind node from the appropriate registry on the private Docker network. Two versions are deployed to two namespaces. A third image omits the readiness file. The test checks the Kubernetes 404 readiness event, the failed staging command, the restored digest and the live response in both namespaces. This exercises the release logic without Azure credentials. Azure DevOps orchestration, Entra federation, ACR import and AKS access require a connected run.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

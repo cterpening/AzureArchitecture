@@ -116,3 +116,18 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## AVM compatibility
 
 **Bicep.** The original creates private MySQL 8.4 without changing Microsoft Defender enrollment. Releases supporting this version always write the Advanced Threat Protection child, enabling paid protection or explicitly disabling it. None of the 26 published releases supports both this MySQL contract and leaving Defender unmanaged. The original deploys no AKS cluster or NetApp volume. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.11.2/avm/res/db-for-my-sql/flexible-server/main.bicep) · [Source 2](https://github.com/Azure/bicep-registry-modules/blob/avm/res/db-for-my-sql/flexible-server/0.5.0/avm/res/db-for-my-sql/flexible-server/main.bicep) · [Source 3](https://mcr.microsoft.com/v2/bicep/avm/res/db-for-my-sql/flexible-server/tags/list)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.36 | $132.63 | $1,591.56 |
+| Including example usage | $4.36 | $132.69 | $1,592.28 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

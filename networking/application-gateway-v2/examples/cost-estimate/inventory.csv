@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_PublicIPv4,networking/application-gateway-v2/azurerm_public_ip.appgw,networking/application-gateway-v2,USD,eastus2,730,,,Capacity. Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+Starter_ApplicationGatewayWAFv2,networking/application-gateway-v2/azurerm_application_gateway.main,networking/application-gateway-v2,USD,eastus2,730,,,Capacity. Assume 730 total provisioned hours. WAF v2 fixed fee only. Assume the regular rate without discounts.
+Mgmt_LogAnalytics,networking/application-gateway-v2/azurerm_log_analytics_workspace.main,networking/application-gateway-v2,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

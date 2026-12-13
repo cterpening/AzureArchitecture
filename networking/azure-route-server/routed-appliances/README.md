@@ -33,3 +33,13 @@ python tests/regional_overlay.py
 The Linux containers run real BGP sessions and encrypted UDP tunnels with throwaway keys. They use isolated bridge networks without masquerading or a default route. The first test carries spoke and branch traffic in both directions, rejects an unapproved route and stops the primary VM surrogate. The second runs two regional BGP hubs, disconnects the inter-hub overlay and verifies route withdrawal, local continuity and recovery. The fixture uses accelerated BGP timers solely for local testing.
 
 In Azure, inspect both Route Server peers’ learned and advertised routes and both spokes’ effective NIC routes. Verify traffic in each direction before and after an appliance shutdown. Record packet loss, convergence, stateful session recovery and behavior under your actual policies, appliance image and transport. The lab measured new-flow reachability. Azure convergence, physical underlay performance and vendor appliances require a target deployment. [Highly available NVA designs](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/network-virtual-appliance-high-availability)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

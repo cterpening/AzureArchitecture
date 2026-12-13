@@ -1,0 +1,250 @@
+"""Add strict, single-meter imports locally to the estimator's normal registry."""
+
+import json
+import shutil
+from pathlib import Path
+
+import disks
+import infrastructure
+from azure_cost_est.paths import data_directory
+
+H = 730
+PROFILES = (
+    disks.PROFILES
+    + infrastructure.PROFILES
+    + [
+        (
+            "Starter_PgDsv3",
+            "Azure Database for PostgreSQL",
+            "Azure Database for PostgreSQL Flexible Server General Purpose Dsv3 Series Compute",
+            "vCore",
+            "vCore",
+            "1 Hour",
+        ),
+        (
+            "Starter_SqlPool100",
+            "SQL Database",
+            "SQL Database Elastic Pool - Standard",
+            "100 DTU Pack",
+            "eDTUs",
+            "1/Day",
+        ),
+        *[
+            ("Starter_" + key, "Foundry Models", "Azure OpenAI", sku, sku + " Tokens", "1K")
+            for key, sku in [
+                ("GPT4oInput", "gpt 4o 1120 Inp regnl"),
+                ("GPT4oOutput", "gpt 4o 1120 Outp regnl"),
+                ("MiniInput", "gpt-4o-mini-0718-Inp-regnl"),
+                ("MiniOutput", "gpt-4o-mini-0718-Outp-regnl"),
+                ("Embedding", "text-embedding-3-large-regional"),
+            ]
+        ],
+        ("Starter_SqlBasic", "SQL Database", "SQL Database Single Basic", "B", "B DTU", "1/Day"),
+        ("Starter_SqlS0", "SQL Database", "SQL Database Single Standard", "S0", "S0 DTUs", "1/Day"),
+        ("Starter_SqlS1", "SQL Database", "SQL Database Single Standard", "S1", "S1 DTUs", "1/Day"),
+        (
+            "Starter_MysqlDds4",
+            "Azure Database for MySQL",
+            "Azure Database for MySQL Flexible Server General Purpose Series Compute",
+            "vCore",
+            "vCore",
+            "1 Hour",
+        ),
+        (
+            "Starter_PostgresD2ds5",
+            "Azure Database for PostgreSQL",
+            "Azure Database for PostgreSQL Flexible Server General Purpose Ddsv5 Series Compute",
+            "2 vCore",
+            "vCore",
+            "1 Hour",
+        ),
+        (
+            "Starter_RedisC1",
+            "Redis Cache",
+            "Azure Redis Cache Standard",
+            "C1",
+            "C1 Cache",
+            "1 Hour",
+        ),
+        ("Starter_RedisP1", "Redis Cache", "Azure Redis Cache Premium", "P1", "P1 Cache", "1 Hour"),
+        (
+            "Starter_RedisB3",
+            "Redis Cache",
+            "Azure Managed Redis - Balanced",
+            "B3",
+            "B3 Cache Instance",
+            "1 Hour",
+        ),
+        (
+            "Starter_EP1Cpu",
+            "Functions",
+            "Premium Functions",
+            "Premium",
+            "Premium vCPU Duration",
+            "1 Hour",
+        ),
+        (
+            "Starter_EP1Ram",
+            "Functions",
+            "Premium Functions",
+            "Premium",
+            "Premium Memory Duration",
+            "1 GiB Hour",
+        ),
+    ]
+)
+
+
+def definitions(target):
+    target = Path(target)
+    target.mkdir(parents=True, exist_ok=True)
+    for f in data_directory("service-definitions").glob("*.json"):
+        shutil.copyfile(f, target / f.name)
+    for key, service, product, sku, meter, unit, *place in PROFILES:
+        inputs = [
+            dict(name=name, required=name not in ("Notes", "Currency"), description=name)
+            for name in ("ScenarioName", "Region", "Quantity", "Currency", "Notes")
+        ]
+        component = dict(
+            name=meter,
+            inputField="Quantity",
+            usageUnit="tokens" if unit == "1K" else "meter-units",
+            formula="Quantity * UnitPrice",
+            exactMeterName=meter,
+            exactSkuName=sku,
+            exactProductName=product,
+            exactUnitOfMeasure=unit,
+            strictMeterMatch=True,
+        )
+        if place:
+            component["pricingRegion"] = place[0]
+        data = dict(
+            schemaVersion=1,
+            serviceId=key,
+            serviceName=product,
+            workspacePath="Starter/" + key,
+            columnsPath="README.md",
+            samplePattern="inventory.csv",
+            estimator="generic",
+            pricingModel="consumption",
+            retailApiServiceNames=[service],
+            priceTypes=["Consumption"],
+            inputs=inputs,
+            components=[component],
+        )
+        (target / (key + ".json")).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return str(target)
+
+
+def map_resource(r, resources):
+    t, a, n = r["type"].removeprefix("azurerm_"), r["attrs"], r["count"]
+    sku = a.get("sku_name")
+
+    def fixed(key, units, note, gap):
+        return [("Starter_" + key, {"Quantity": n * units}, "capacity", note)], [gap]
+
+    if (
+        t == "cognitive_deployment"
+        and a.get("model")
+        and a.get("sku")
+        and a["sku"][0].get("name") == "Standard"
+    ):
+        model = a["model"][0]
+        pin = model.get("name"), model.get("version")
+        meters = {
+            ("gpt-4o", "2024-11-20"): ["GPT4oInput", "GPT4oOutput"],
+            ("gpt-4o-mini", "2024-07-18"): ["MiniInput", "MiniOutput"],
+            ("text-embedding-3-large", "1"): ["Embedding"],
+        }.get(pin, [])
+        if meters and model.get("format") == "OpenAI":
+            rows = []
+            for key in meters:
+                amount = 250000 if key.endswith("Output") else 1000000
+                side = "output" if key.endswith("Output") else "uncached input"
+                note = f"Example for {pin[0]} {pin[1]} at {amount:,} {side} tokens per deployment monthly."
+                rows.append(("Starter_" + key, {"Quantity": n * amount}, "example", note))
+            return rows, [
+                "Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability."
+            ]
+    if (
+        t == "mssql_elasticpool"
+        and a.get("sku")
+        and (a["sku"][0].get("name"), a["sku"][0].get("capacity")) == ("StandardPool", 100)
+    ):
+        return fixed(
+            "SqlPool100",
+            365 / 12,
+            "One Standard 100 eDTU pack per pool per day.",
+            "Verify elastic pool storage, backup and geo-replication charges.",
+        )
+    if t == "postgresql_flexible_server" and sku == "GP_Standard_D2s_v3":
+        return fixed(
+            "PgDsv3",
+            2 * H,
+            "Two Dsv3 vCores per primary for 730 hours.",
+            "Add replicas, standby servers, storage and backup overages.",
+        )
+    if (
+        t == "mssql_database"
+        and sku in ("Basic", "S0", "S1")
+        and "elastic_pool_id" not in a
+        and "create_mode" not in a
+    ):
+        return fixed(
+            "Sql" + sku,
+            365 / 12,
+            f"{sku} standalone database billed in database-days.",
+            "Verify DTU tier, extra storage, replicas and backup retention.",
+        )
+    if (t, sku) in (
+        ("mysql_flexible_server", "GP_Standard_D2ds_v4"),
+        ("postgresql_flexible_server", "GP_Standard_D2ds_v5"),
+    ):
+        ha = bool(a.get("high_availability"))
+        for block in a.get("dynamic", []):
+            if "high_availability" in block:
+                instances = block["high_availability"].get("for_each")
+                if instances is None:
+                    return [], ["Confirm high availability mode and billable standby count."]
+                ha = bool(instances)
+        copies = 2 if ha else 1
+        mysql = t.startswith("mysql")
+        return fixed(
+            "MysqlDds4" if mysql else "PostgresD2ds5",
+            copies * H * (2 if mysql else 1),
+            f"{sku} compute. Servers × vCores per deployment = {copies} × 2.",
+            "Add provisioned storage, backup, throughput, replication and paid I/O.",
+        )
+    if t == "redis_cache" and not any(
+        k in a for k in ("shard_count", "replicas_per_primary", "replicas_per_master")
+    ):
+        size = str(a.get("family")) + str(a.get("capacity"))
+        if (sku, size) in [("Standard", "C1"), ("Premium", "P1")]:
+            return fixed(
+                "Redis" + size,
+                H,
+                f"One complete {size} cache per resource including its standard replica.",
+                "Verify clustering, extra replicas, migration timeline and transfer.",
+            )
+    if t == "managed_redis" and sku == "Balanced_B3" and a.get("high_availability_enabled") is True:
+        return fixed(
+            "RedisB3",
+            2 * H,
+            "Assume two billed B3 nodes for high availability.",
+            "Confirm B3 node count, persistence, replication and bandwidth.",
+        )
+    if t == "service_plan" and sku in ("EP1", "WS1"):
+        workers = a.get("worker_count", 1)
+        if not workers:
+            return [], ["Specify plan worker count and actual scaling hours."]
+        hours = n * workers * H
+        note = f"Assume {workers * H:,} {sku} worker-hours per plan at one vCPU and 3.5 GiB per worker."
+        gap = ["Measure scale-out hours, storage, executions and connector charges."]
+        if sku == "WS1":
+            fields = dict(SkuOrTier="Standard", VcpuHours=hours, MemoryGBHours=hours * 3.5)
+            return [("IoT_LogicApps", fields, "capacity", note)], gap
+        return [
+            ("Starter_EP1Cpu", {"Quantity": hours}, "capacity", note),
+            ("Starter_EP1Ram", {"Quantity": hours * 3.5}, "capacity", note),
+        ], gap
+    return None

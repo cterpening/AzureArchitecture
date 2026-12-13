@@ -98,3 +98,17 @@ With monitoring enabled, Terraform exports `AuditEvent` from the starter's asses
 **Bicep.** The original Bicep entry point does not deploy Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances.
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.AzureArcData/sqlServerInstances, Microsoft.AzureArcData/sqlManagedInstances.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.46 | $14.06 | $168.77 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

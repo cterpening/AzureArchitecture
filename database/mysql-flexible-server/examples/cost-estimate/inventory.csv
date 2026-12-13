@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,ComputeProfile,ComputeUnitHours,StorageRedundancy,IOBillingModel,Notes
+Mgmt_LogAnalytics,database/mysql-flexible-server/azurerm_log_analytics_workspace.main,database/mysql-flexible-server,USD,eastus2,Pay-As-You-Go,10,,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+DB_MySQL,database/mysql-flexible-server/azurerm_mysql_flexible_server.main,database/mysql-flexible-server,USD,eastus2,,,Burstable B1ms,730,LRS,Provisioned IOPS,Capacity. B_Standard_B1ms for 730 hours. Assumed standby count is 0.

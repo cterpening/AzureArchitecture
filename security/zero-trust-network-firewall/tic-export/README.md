@@ -9,3 +9,13 @@ Apply either [Terraform](terraform/main.tf) or [Bicep](bicep/main.bicep). Choose
 Install `azure-identity`, `azure-eventhub` and `aiohttp` on the collector host, use the collector host's managed identity and run `python receipt.py profile.local.json --namespace <namespace-label> --wait-seconds 300`. Preserve the JSON output with the profile and source observations. Exit code 2 identifies missing witnesses. The collector filters by resource, category, UTC window, addresses, ports, protocol and action. Allow time for Azure Monitor delivery. Rerun within the retention window to reproduce a receipt. This pilot uses the documented `AzureFirewallNetworkRule` diagnostic message format. [Azure Firewall log schema](https://learn.microsoft.com/azure/firewall/firewall-structured-logs)
 
 Run `terraform test` after initialization in `terraform/`, then `python tests/check_infra.py --bicep bicep` and `python tests/check_receiver.py`. To exercise receipt handling locally, install `kafka-python==3.0.13` and run `python tests/broker_drill.py` with Docker. The drill sends representative firewall records through a two-partition Kafka broker, checks durable offsets after an independent consumer reads them, and rejects a stale flow, wrong resource, wrong source port and late delivery. Live Azure Monitor export, receipt at the agency destination and acceptance against the agency's selected TIC profile require the tenant pilot.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

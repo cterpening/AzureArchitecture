@@ -95,3 +95,17 @@ Use `--bicep <executable>` to point the snapshot checker at a specific CLI. The 
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.Quantum/workspaces.
 
 **Terraform.** The original deploys Microsoft.Quantum/workspaces. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.39 | $11.76 | $141.10 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

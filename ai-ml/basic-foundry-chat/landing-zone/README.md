@@ -65,3 +65,13 @@ docker run --rm --network none -e PYTHONPATH=/app -v "$PWD/tests:/proof:ro" \
 ```
 
 The Terraform provider mocks and Bicep deployment snapshots cover the agent version, application-scoped grant, assigned identity, private site and endpoints, central DNS groups and invalid inputs. The network fixture accepts the expected hub route and rejects a public account, missing injection, incorrect subnet delegation or size, and missing firewall route. The container test uses the real Azure Identity client against a loopback App Service identity fixture and a TLS Responses server that validates signed JWTs. It exercises allowed and denied callers, sibling-application denial, an invalid token audience, anonymous web access and an authenticated chat turn. An air-gapped build can supply Linux/Alpine wheels in a temporary build context at `wheels/` and pass `--build-arg PIP_NO_INDEX=1 --build-arg PIP_FIND_LINKS=file:///context/wheels`. Host sign-in, real model output, Azure RBAC propagation, private DNS, gateway health and zone failover require the target deployment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Tier,WorkloadType,DBUPerHour,HoursPerMonth,SkuOrTier,SecretOperations,IngestedGB,Notes
+Analytics_Databricks,data/databricks-modern-analytics/azurerm_databricks_workspace.main,data/databricks-modern-analytics,USD,eastus2,Premium,Jobs Compute,1,30.416666666666668,,,,Example. Example of one Jobs Compute DBU per hour for one hour daily per workspace.
+Security_KeyVault,data/databricks-modern-analytics/azurerm_key_vault.main,data/databricks-modern-analytics,USD,eastus2,,,,,Standard,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,data/databricks-modern-analytics/azurerm_log_analytics_workspace.main,data/databricks-modern-analytics,USD,eastus2,,,,,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

@@ -88,6 +88,19 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.75 | $22.96 | $275.46 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Databricks Premium: DBU cost depends on cluster size — separate from workspace cost
 - ADLS Gen2: ~$0.02/GB/month storage + $0.004/10,000 operations
 - Key Vault Standard: ~$0.03/10,000 operations

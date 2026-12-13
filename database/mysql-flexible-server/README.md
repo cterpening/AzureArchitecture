@@ -80,6 +80,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.41 | $12.41 | $148.92 |
+| Including example usage | $0.86 | $26.21 | $314.52 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - **Burstable B-Series**: `B_Standard_B1ms` is an economical entry tier for dev/test environments.
 - **Storage**: Storage autogrowth can be configured to prevent out-of-space downtime.
 - **High Availability**: Enabling HA provisions a standby compute instance, doubling compute costs.

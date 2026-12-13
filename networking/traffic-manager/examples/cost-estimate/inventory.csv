@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,OperatingSystem,InstanceCount,HoursPerMonth,Notes
+Mgmt_LogAnalytics,networking/traffic-manager/azurerm_log_analytics_workspace.main,networking/traffic-manager,USD,eastus2,Pay-As-You-Go,10,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Web_AppServiceLinux,networking/traffic-manager/azurerm_service_plan.primary,networking/traffic-manager,USD,eastus2,B1,,Linux,1,730,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Web_AppServiceLinux,networking/traffic-manager/azurerm_service_plan.secondary,networking/traffic-manager,USD,westus2,B1,,Linux,1,730,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.

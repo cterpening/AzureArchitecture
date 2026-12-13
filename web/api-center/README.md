@@ -72,6 +72,20 @@ terraform apply -var="project_name=myproj" -var="apim_publisher_email=ops@mycomp
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.58 | $48.03 | $576.41 |
+| Including example usage | $2.03 | $61.83 | $742.01 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - API Center: Free tier for up to 5 APIs; Premium for governance at scale
 - APIM Developer: ~$0.07/hour; use BasicV2/StandardV2 for production
 

@@ -29,3 +29,13 @@ kubectl -n agent-pool rollout status deployment/factory
 From this directory, with Docker and Python 3.13 available, install the runtime requirements and `redis==8.2.0 httpx==0.29.0 PyYAML`. Run `python drill.py`, `python tests/verify_infra.py --bicep bicep`, then run `terraform init -backend=false` and `terraform test` in `terraform/`.
 
 The drill builds a real Redis HNSW index containing 248 utterances from 244 registered agents. The local HTTP model fixture supplies deterministic embeddings and selector responses. Requests use the production routing code and Azure request shapes. The drill checks direct selection, ambiguous selection, a different capability, unlisted choices, read-only failover, two unavailable agents, catalog replay, a partial upload, scoped conversation history and a conditional-write retry. Azure AI Search ranking, live model quality and quotas, Entra role propagation, private endpoint connectivity and AKS autoscaling need a tenant pilot using representative traffic.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

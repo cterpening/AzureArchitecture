@@ -61,3 +61,13 @@ python verify_site.py processes --instance 00 --process msg_server
 python verify_site.py hana --hdbnsutil /usr/sap/PRD/HDB00/exe/hdbnsutil --role primary --peer hana-prd-0dr
 python verify_site.py share --mount /sapmnt/PRD --file checks/recovery-canary --sha256 "$SOURCE_SHA256"
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

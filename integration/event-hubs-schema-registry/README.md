@@ -83,6 +83,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.72 | $21.90 | $262.80 |
+| Including example usage | $1.17 | $35.70 | $428.40 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 The Standard tier namespace is billed per throughput unit (TU). At 1 TU, throughput is 1 MB/s ingress and 2 MB/s egress. Schema Registry in Standard tier includes schema storage at no additional cost.
 
 ## Terraform with Azure Verified Modules

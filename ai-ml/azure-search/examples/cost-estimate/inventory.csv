@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Tier,ReplicaCount,PartitionCount,HoursPerMonth,SkuOrTier,IngestedGB,Notes
+AI_CognitiveSearch,ai-ml/azure-search/azurerm_search_service.main,ai-ml/azure-search,USD,eastus2,S1,1,1,730,,,"Capacity. S1, 730 hours. Services × replicas × partitions = 1 × 1 × 1."
+Mgmt_LogAnalytics,ai-ml/azure-search/azurerm_log_analytics_workspace.main,ai-ml/azure-search,USD,eastus2,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

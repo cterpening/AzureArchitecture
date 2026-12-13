@@ -1,0 +1,6 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,SecretOperations,Quantity,TierFamily,Tier,Units,HoursPerMonth,Notes
+Mgmt_LogAnalytics,ai-ml/openai-apim-gateway/azurerm_log_analytics_workspace.main,ai-ml/openai-apim-gateway,USD,eastus2,Pay-As-You-Go,10,,,,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Security_KeyVault,ai-ml/openai-apim-gateway/azurerm_key_vault.main,ai-ml/openai-apim-gateway,USD,eastus2,Standard,,10000,,,,,,"Example. 10,000 secret operations per vault per month."
+Starter_GPT4oInput,ai-ml/openai-apim-gateway/azurerm_cognitive_deployment.gpt4#1,ai-ml/openai-apim-gateway,USD,eastus,,,,1000000,,,,,"Example. Example for gpt-4o 2024-11-20 at 1,000,000 uncached input tokens per deployment monthly."
+Starter_GPT4oOutput,ai-ml/openai-apim-gateway/azurerm_cognitive_deployment.gpt4#2,ai-ml/openai-apim-gateway,USD,eastus,,,,250000,,,,,"Example. Example for gpt-4o 2024-11-20 at 250,000 output tokens per deployment monthly."
+Web_ApiManagement,ai-ml/openai-apim-gateway/azurerm_api_management.main,ai-ml/openai-apim-gateway,USD,eastus2,,,,,Classic,Developer,1,730,Capacity. Primary API Management capacity at 730 hours per unit.

@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,SecretOperations,ComputeProfile,ComputeVCoreHours,ZoneRedundantVCoreHours,StorageRedundancy,PITRBackupRedundancy,LTRBackupRedundancy,StorageGBMonths,Notes
+Mgmt_LogAnalytics,database/sql-managed-instance/azurerm_log_analytics_workspace.main,database/sql-managed-instance,USD,eastus2,Pay-As-You-Go,10,,,,,,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Security_KeyVault,database/sql-managed-instance/azurerm_key_vault.main,database/sql-managed-instance,USD,eastus2,Standard,,10000,,,,,,,,"Example. 10,000 secret operations per vault per month."
+DB_SqlManagedInstance,database/sql-managed-instance/azurerm_mssql_managed_instance.main,database/sql-managed-instance,USD,eastus2,,,,General Purpose Gen5,2920,0,LRS,LRS,LRS,32,Capacity. 4 total vCores for 730 hours. Backup storage is excluded.

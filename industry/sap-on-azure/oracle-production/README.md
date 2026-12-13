@@ -31,3 +31,13 @@ python continuity.py monitor "${common[@]}" --baseline before.json --output afte
 - Run `terraform init -backend=false` and `terraform test`, then `python tests/test_infrastructure.py --bicep <bicep-cli>`. These verify ten private zonal hosts, eight dedicated Oracle disks, observer placement, image versions and metrics.
 - Run `python -m unittest discover -s tests -p test_site.py -v` with python-oracledb installed. It exercises role swaps, changed SAP fields, wrong DB identity and out-of-sync destination rejection.
 - With a disposable Oracle Database Free PDB listening only on loopback, set `ORACLE_PROOF_DSN=127.0.0.1:<port>/FREEPDB1` and `ORACLE_PROOF_SYSTEM_PASSWORD` in the local test environment. Run `python -m unittest discover -s tests -p test_oracle.py -v`. The test creates uniquely named disposable schemas, commits three lines, performs an Oracle Data Pump export and import, and rereads the restored fields from an independent HTTP endpoint. Recreate the disposable local instance after testing. It also checks that Oracle Free fails the live Data Guard primary gate. Licensed SAP Gateway, Data Guard physical redo/observers, NFS, ASCS clustering and user-facing recovery require the site test.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

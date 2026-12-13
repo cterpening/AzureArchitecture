@@ -78,6 +78,20 @@ terraform -chdir=terraform apply -var="project_name=myproj" -var="environment=pr
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $14.06 | $427.78 | $5,133.36 |
+| Including example usage | $14.52 | $441.58 | $5,298.96 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Price the ErGw1AZ and VpnGw1AZ gateways in the deployment region. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 - Both run 24/7 — consider reserved capacity
 

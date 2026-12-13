@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_PublicIPv4,networking/expressroute-vpn-coexist/azurerm_public_ip.vpn_gw,networking/expressroute-vpn-coexist,USD,eastus2,730,,,Capacity. Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+Starter_VpnGw2AZ,networking/expressroute-vpn-coexist/azurerm_virtual_network_gateway.vpn,networking/expressroute-vpn-coexist,USD,eastus2,730,,,Capacity. Assume 730 total provisioned hours. VpnGw2AZ hours per VPN gateway. Connections are separate.
+Mgmt_LogAnalytics,networking/expressroute-vpn-coexist/azurerm_log_analytics_workspace.main,networking/expressroute-vpn-coexist,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

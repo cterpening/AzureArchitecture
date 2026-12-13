@@ -84,6 +84,19 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.46 | $14.03 | $168.41 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Container Apps Jobs are billed per vCPU-second and memory GiB-second of execution time.
 - Idle environments with no running replicas incur only the environment base fee.
 - Storage account costs are minimal for queue and blob; review if job output volume is large.

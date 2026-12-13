@@ -45,3 +45,17 @@ kind delete cluster --name local-aks-test
 ```
 
 The test checks commit-pinned reconciliation, repair of replica drift, a request from outside Kubernetes to the advertised Layer 2 address, denial from an unauthorized pod, restricted pod admission, a voluntary eviction, and persistence after a storage pod replacement. It uses a read-only SSH Git fixture and node-local test storage. On the registered Azure Local cluster verify Hyper-V anti-affinity, quorum during physical host maintenance, real CSI volume remount and restore, Entra role admission, managed Arc extensions, DCR/log ingestion, Azure Policy compliance and service reachability from another LAN host.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.38 | $11.50 | $138.00 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

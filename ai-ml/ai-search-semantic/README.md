@@ -111,6 +111,20 @@ curl -X PUT "https://srch-srch-dev.search.windows.net/indexes/my-index?api-versi
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $8.06 | $245.28 | $2,943.36 |
+| Including example usage | $8.53 | $259.31 | $3,111.77 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Standard: ~\$0.101/SU/hour; 1 SU = 1 replica × 1 partition
 - Semantic ranker free tier: 1,000 queries/month; beyond that, ~\$1,000/month for standard
 - Storage account cost is minimal for metadata indexing

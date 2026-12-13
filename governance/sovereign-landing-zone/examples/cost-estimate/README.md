@@ -1,0 +1,38 @@
+# Cost estimate for `governance/sovereign-landing-zone`
+
+**Partial · Logs or secrets only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Logs or secrets only | $0.45 | $13.83 | $165.96 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
+
+Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
+
+## Priced items
+
+Each amount is part of the same monthly estimate. The daily and yearly amounts use the unrounded monthly value. Capacity assumes continuous allocation unless stated otherwise.
+
+| Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
+|---|---|---|---:|---:|---:|
+| [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
+| [`azurerm_key_vault.main`](../../terraform/sovereign-landing-zone.tf) | eastus2 | Example · Operations (10K) · 1 × $0.03 | $0.000986 | $0.03 | $0.36 |
+
+## Quantity assumptions
+
+- `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
+- `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
+
+[Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
+
+## What to confirm
+
+- Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
+- Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
+- Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/sovereign-landing-zone.tf)
+- Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
+
+See the [measurement guide](../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

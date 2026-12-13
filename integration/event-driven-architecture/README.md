@@ -278,6 +278,20 @@ See `examples/` directory for sample Function code with Event Grid and Service B
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.32 | $9.81 | $117.74 |
+| Including example usage | $0.73 | $22.14 | $265.68 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Estimated Monthly Costs (Development)
 
 - Event Grid: ~$0.60 per million operations

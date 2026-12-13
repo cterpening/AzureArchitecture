@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,StandardBaseUnitHours,RegistryUnitDays,IngestedGB,Notes
+Integration_ServiceBus,compute/container-apps-dapr/azurerm_servicebus_namespace.sb,compute/container-apps-dapr,USD,eastus2,Standard,730,,,Capacity. One Standard subscription base charge over 730 hours.
+Containers_ACR,compute/container-apps-dapr/azurerm_container_registry.acr,compute/container-apps-dapr,USD,eastus2,Basic,,30.416666666666668,,Capacity. Registry count of 1 for a full month in the primary region.
+Mgmt_LogAnalytics,compute/container-apps-dapr/azurerm_log_analytics_workspace.law,compute/container-apps-dapr,USD,eastus2,Pay-As-You-Go,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

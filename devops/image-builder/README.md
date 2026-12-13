@@ -97,3 +97,17 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py devops/
 ## AVM compatibility
 
 **Bicep.** The published orphaned AVM uses the existing workload and environment as the template name prefix and stable suffix. The Gen2 source retains its default D2ds_v4 builder SKU and source OS-disk size. source image, customization and gallery distribution are preserved. [Source 1](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/image-builder-json)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

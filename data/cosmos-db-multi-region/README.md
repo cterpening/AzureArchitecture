@@ -103,3 +103,17 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py data/co
 ## Terraform provider upgrade
 
 This starter pins AzureRM 5.16.0. Diagnostic settings retain `Requests` through `enabled_metric`. Key Vault explicitly uses Azure RBAC for data access. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Logs or secrets only · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Logs or secrets only | $0.38 | $11.53 | $138.36 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

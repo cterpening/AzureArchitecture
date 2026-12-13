@@ -49,3 +49,18 @@ From the repository root, the Terraform suite uses the real schema and full mock
 python scripts/audit-terraform.py --root networking/apim-internal-vnet/protected-api/terraform --output api-audit.json
 python networking/apim-internal-vnet/protected-api/tests/check_api.py --traffic-test
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $14.33 | $435.93 | $5,231.21 |
+| Including example usage | $14.79 | $449.83 | $5,398.01 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

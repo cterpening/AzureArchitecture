@@ -88,6 +88,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $8.76 | $266.45 | $3,197.40 |
+| Including example usage | $9.21 | $280.25 | $3,363.00 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - **Fixed Gateway Hour**: Billed per gateway-hour for WAF_v2.
 - **Capacity Units (CU)**: Dynamic compute/bandwidth cost based on active connections, throughput, and SSL evaluations.
 - **Public IP**: Standard Static Public IP billed hourly.

@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,MultiRegionWrites,HoursPerMonth,ProvisionedRUBlocks,IngestedGB,Notes
+DB_CosmosDB,data/cosmos-db-synapse-link/azurerm_cosmosdb_account.main,data/cosmos-db-synapse-link,USD,eastus2,Provisioned,No,730,4.0,,Capacity. 400 RU/s across explicitly provisioned databases and containers for 730 hours.
+Mgmt_LogAnalytics,data/cosmos-db-synapse-link/azurerm_log_analytics_workspace.main,data/cosmos-db-synapse-link,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

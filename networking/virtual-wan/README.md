@@ -76,6 +76,19 @@ terraform apply tfplan
 ```
 
 ## Cost Considerations
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
 - **VPN Gateway**: ~$140–280/month depending on scale units and active connections
 - **Virtual Hub**: Hourly charge per hub (~$1.25/hour = ~$900/month) plus data processing
 - **ExpressRoute Gateway** (if enabled): Additional ~$110–550/month depending on scale units

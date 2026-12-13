@@ -24,3 +24,13 @@ python collect.py --tenant "$TENANT" --workspace "$WORKSPACE_GUID" --client "$PU
 The collector pages through expanded alerts, queries `SecurityIncident` and `SecurityAlert`, and matches exact identifiers. It requires the same members, products and activity windows within two minutes. It rejects duplicate cases, partial query results and missing signals. Logs ingestion can lag the source case. Preserve the mismatch and rerun after ingestion. To verify second-layer analyst access, repeat the permitted read with an unassigned pilot identity and record the service's authorization denial. Use the same tenant, workspace and case number for both attempts. [Graph incident API](https://learn.microsoft.com/en-us/graph/api/security-list-incidents) · [Sentinel incident fields](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/securityincident)
 
 Run `python tests/test_incidents.py`, `python tests/check_deployment.py --bicep bicep` and the native Terraform tests locally. The synthetic case includes three product signals. It exercises paging, identity scopes, identifier mapping, discrepancies and denied reads. A licensed cross-product detection and real analyst authorization still need confirmation in a tenant.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

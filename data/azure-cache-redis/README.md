@@ -88,6 +88,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.13 | $125.56 | $1,506.72 |
+| Including example usage | $4.58 | $139.39 | $1,672.68 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Standard C1: ~$55/month
 - Premium P1: ~$380/month (zone-redundant, supports geo-replication + backup)
 - Basic C0 (dev): ~$16/month

@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
+Mgmt_LogAnalytics,compute/azure-hpc-cache/azurerm_log_analytics_workspace.main,compute/azure-hpc-cache,USD,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

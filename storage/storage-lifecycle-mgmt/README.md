@@ -55,3 +55,17 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py storage
 From [AVM_Terraform](AVM_Terraform/main.tf), run `terraform init -backend=false`, `terraform validate` and `terraform test` with Terraform 1.17.3. The 5 mock plans run locally. The workload uses [avm-res-storage-storageaccount 0.11.0](https://registry.terraform.io/modules/Azure/avm-res-storage-storageaccount/azurerm/0.11.0). After initialization, run `python scripts/avm_terraform_plans.py storage/storage-lifecycle-mgmt/AVM_Terraform` from the repository root to check properties inside the published module. Set `enable_avm_telemetry` to opt in to module usage telemetry.
 
 Use a separate Terraform state for a new installation. To adopt existing resources, review their ARM IDs and import or move the state bindings before applying a plan.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.47 | $14.27 | $171.22 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

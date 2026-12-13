@@ -114,6 +114,20 @@ az network bastion rdp --name bas-bastion-dev --resource-group rg-bastion-dev --
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.68 | $142.35 | $1,708.20 |
+| Including example usage | $5.13 | $156.15 | $1,873.80 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Basic: ~\$0.19/hr ≈ ~\$139/month
 - Standard: ~\$0.32/hr ≈ ~\$234/month (add \$0.012/connection-hour for extra features)
 - Developer SKU: Free (preview, single VNet, limited features)

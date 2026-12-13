@@ -86,6 +86,19 @@ terraform apply -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - F0: Free (10,000 messages/month, Teams only)
 - S1: ~\$0.50/1,000 messages (all channels)
 

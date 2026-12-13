@@ -72,6 +72,19 @@ terraform apply -var-file=terraform.tfvars.example
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.47 | $14.30 | $171.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 Cosmos DB bills for consumed request units and stored data. Retained data and optional monitoring can incur charges when the app is idle. Enabling the outbox also provisions a dedicated S1 plan and a Standard Service Bus namespace. [Azure Cosmos DB pricing](https://azure.microsoft.com/pricing/details/cosmos-db/)
 
 ## Security Considerations

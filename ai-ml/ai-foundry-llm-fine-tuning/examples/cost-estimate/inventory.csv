@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,RegistryUnitDays,SecretOperations,IngestedGB,Notes
+Containers_ACR,ai-ml/ai-foundry-llm-fine-tuning/azurerm_container_registry.main,ai-ml/ai-foundry-llm-fine-tuning,USD,eastus2,Basic,30.416666666666668,,,Capacity. Registry count of 1 for a full month in the primary region.
+Security_KeyVault,ai-ml/ai-foundry-llm-fine-tuning/azurerm_key_vault.main,ai-ml/ai-foundry-llm-fine-tuning,USD,eastus2,Standard,,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,ai-ml/ai-foundry-llm-fine-tuning/azurerm_log_analytics_workspace.main,ai-ml/ai-foundry-llm-fine-tuning,USD,eastus2,Pay-As-You-Go,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

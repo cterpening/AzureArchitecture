@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,Units,Tier,ThroughputUnits,HoursPerMonth,CaptureEnabled,IngestedGB,Notes
+IoT_IoTHub,industry/azure-digital-twins/azurerm_iothub.main,industry/azure-digital-twins,USD,eastus2,S1,1,,,,,,Capacity. Configured IoT Hub units for one month.
+Analytics_EventHubs,industry/azure-digital-twins/azurerm_eventhub_namespace.main,industry/azure-digital-twins,USD,eastus2,,,Standard,1,730,No,,Capacity. Standard with 1 throughput unit for 730 hours.
+Mgmt_LogAnalytics,industry/azure-digital-twins/azurerm_log_analytics_workspace.main,industry/azure-digital-twins,USD,eastus2,Pay-As-You-Go,,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

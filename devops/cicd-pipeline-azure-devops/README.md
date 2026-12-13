@@ -121,6 +121,20 @@ This solution implements a complete CI/CD pipeline using Azure DevOps services i
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.86 | $26.07 | $312.81 |
+| Including example usage | $1.24 | $37.86 | $454.26 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Azure DevOps Costs
 - **Free Tier**: 1 free parallel job, unlimited private repos
 - **Additional Parallel Jobs**: $40/month per Microsoft-hosted job

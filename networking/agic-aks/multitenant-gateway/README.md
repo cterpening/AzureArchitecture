@@ -46,3 +46,18 @@ kind delete cluster --name agc-tenants
 ```
 
 The suite compiles and evaluates Bicep, renders the pinned Microsoft controller chart and checks the rendered tenant chart. It substitutes Envoy Gateway's local class and frontend and allows the local gateway namespace in the workload NetworkPolicy. The controller and real TLS requests verify both tenant routes, rejection of an ungranted backend, rejection of attachment to another tenant's listener, separate certificates and ten RBAC decisions. Azure controller reconciliation, DNS, managed WAF enforcement, identity propagation and Azure CNI network policy enforcement require a deployed environment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $15.58 | $473.77 | $5,685.24 |
+| Including example usage | $16.37 | $497.79 | $5,973.48 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

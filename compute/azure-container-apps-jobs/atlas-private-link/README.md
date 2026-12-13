@@ -58,3 +58,13 @@ For endpoint traffic, inspect `PEBytesIn` and `PEBytesOut` in Azure Monitor Metr
 | `python tests/verify.py` | An actual MongoDB server, ephemeral CA and DNS SRV responder run on an isolated Docker network. The client verifies TLS and authenticated write/read twice. A wrong endpoint IP and access to a second database are rejected. A separate internal network cannot open the private MongoDB socket. |
 
 Local verification exercises the database client with one community MongoDB server. Atlas-operated replication, real Azure DNS and partner acceptance, rejection from a public Azure client, and backup restoration require an authorized Atlas project and Azure subscription.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

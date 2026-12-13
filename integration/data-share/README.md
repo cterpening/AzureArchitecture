@@ -91,3 +91,17 @@ The `start_time` for the daily snapshot is set to today's date at `06:00 UTC`. F
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.DataShare/accounts.
 
 **Terraform.** The reviewed Terraform registry has no published workload module for Microsoft.DataShare/accounts. A storage account module covers the data source only.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.51 | $15.55 | $186.66 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

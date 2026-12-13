@@ -34,3 +34,13 @@ terraform -chdir=terraform test
 ```
 
 The local exercise covers AD protocol behavior and both infrastructure graphs. Windows Server promotion, Azure networking, system-state backup and recovery, and cross-site convergence on the organization's actual schedule require an authorized pilot.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

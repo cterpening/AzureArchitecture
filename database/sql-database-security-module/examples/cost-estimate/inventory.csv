@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Notes
+Starter_SqlS0,database/sql-database-security-module/azurerm_mssql_database.main,database/sql-database-security-module,USD,eastus,30.416666666666668,Capacity. S0 standalone database billed in database-days.

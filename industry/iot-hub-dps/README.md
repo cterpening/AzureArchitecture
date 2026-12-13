@@ -48,3 +48,18 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py industr
 ## AVM compatibility
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Devices/IotHubs, Microsoft.Devices/provisioningServices.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.82 | $25.00 | $300.00 |
+| Including example usage | $1.31 | $39.80 | $477.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

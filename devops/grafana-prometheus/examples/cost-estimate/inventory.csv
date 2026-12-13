@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,MetricSamplesIngestedMillions,GrafanaUsers,GrafanaNodes,HoursPerMonth,Notes
+Mgmt_LogAnalytics,devops/grafana-prometheus/azurerm_log_analytics_workspace.main,devops/grafana-prometheus,USD,eastus2,Pay-As-You-Go,10,,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Mgmt_Prometheus,devops/grafana-prometheus/azurerm_monitor_workspace.prometheus,devops/grafana-prometheus,USD,eastus2,,,100,,,,Example. 100 million ingested metric samples per workspace per month.
+Mgmt_Grafana,devops/grafana-prometheus/azurerm_dashboard_grafana.main,devops/grafana-prometheus,USD,eastus2,Standard,,,5,2,730,Example. Five active users and two Standard nodes per workspace.

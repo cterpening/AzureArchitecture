@@ -54,3 +54,13 @@ python tests/local_rotation.py --accept-sql-eula
 ```
 
 The last check starts two disposable SQL Server 2022 Developer containers on an isolated Docker network. It encrypts a real database, changes the certificate protecting its AES-256 database encryption key, exercises the live witness script, writes another transaction, and restores both backups into the other engine. Each restore initially fails with SQL error 33111 until the matching protector is installed. The pre-rotation ledger had 2 rows totaling 200 and the post-rotation ledger had 3 totaling 280. Both independent restores matched their original ordered SHA-256 hashes. This certificate-backed test checks SQL encryption, rotation and recovery locally. Managed HSM access, geo-replication, private DNS, Entra authentication, SQL MI failover timing and hardware-backed rotation require an Azure deployment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

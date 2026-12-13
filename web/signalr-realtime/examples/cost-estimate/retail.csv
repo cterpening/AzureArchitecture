@@ -1,0 +1,6 @@
+serviceName,armRegionName,currencyCode,type,productName,skuName,armSkuName,meterName,unitOfMeasure,tierMinimumUnits,unitPrice,meterId,productId,skuId,effectiveStartDate
+Azure App Service,eastus2,USD,Consumption,Azure App Service Basic Plan - Linux,B1,,B1,1 Hour,0.0,0.017,5c8c5208-4a7c-4d65-986d-5c276880540a,DZH318Z0BXW9,DZH318Z0BXW9/0012,2019-06-01T00:00:00Z
+Log Analytics,eastus2,USD,Consumption,Log Analytics,Analytics Logs,,Analytics Logs Data Ingestion,1 GB,0.0,0.0,ec00a25a-ab14-4b7b-a94f-66581f123295,DZH318Z0BQD2,DZH318Z0BQD2/004B,2018-02-01T00:00:00Z
+Log Analytics,eastus2,USD,Consumption,Log Analytics,Analytics Logs,,Analytics Logs Data Ingestion,1 GB,5.0,2.76,ec00a25a-ab14-4b7b-a94f-66581f123295,DZH318Z0BQD2,DZH318Z0BQD2/004B,2018-02-01T00:00:00Z
+SignalR,eastus2,USD,Consumption,SignalR,Standard,,Standard Message,1M,0.0,1.0,3ea783b4-8e3d-44f1-87ec-0967d5e9ecf7,DZH318Z0BP4V,DZH318Z0BP4V/0008,2019-01-01T00:00:00Z
+SignalR,eastus2,USD,Consumption,SignalR,Standard,,Standard Unit,1/Day,0.0,1.61,9706e6a9-3463-4a29-bcd2-7cb69683bff2,DZH318Z0BP4V,DZH318Z0BP4V/0008,2018-12-11T00:00:00Z

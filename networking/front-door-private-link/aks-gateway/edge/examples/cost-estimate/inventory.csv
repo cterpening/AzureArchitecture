@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,TrafficZone,Sku,ProfileCount,Requests10K,DataTransferInGB,DataTransferOutGB,Notes
+Networking_FrontDoor,networking/front-door-private-link/aks-gateway/edge/azurerm_cdn_frontdoor_profile.main#1,networking/front-door-private-link/aks-gateway/edge,USD,Zone 1,Premium,1,0,0,0,"Capacity. One monthly Premium fee per profile using Zone 1, counted once."
+Networking_FrontDoor,networking/front-door-private-link/aks-gateway/edge/azurerm_cdn_frontdoor_profile.main#2,networking/front-door-private-link/aks-gateway/edge,USD,Zone 1,Premium,0,10,1,10,"Example. Example per profile in Zone 1 assumes 100,000 requests monthly, 1 GB from edge to origin and 10 GB to clients."

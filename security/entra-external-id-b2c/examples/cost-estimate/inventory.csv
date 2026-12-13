@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,SecretOperations,IngestedGB,Notes
+Web_AppServiceLinux,security/entra-external-id-b2c/azurerm_service_plan.main,security/entra-external-id-b2c,USD,eastus2,B1,Linux,1,730,,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Security_KeyVault,security/entra-external-id-b2c/azurerm_key_vault.main,security/entra-external-id-b2c,USD,eastus2,Standard,,,,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,security/entra-external-id-b2c/azurerm_log_analytics_workspace.main,security/entra-external-id-b2c,USD,eastus2,Pay-As-You-Go,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

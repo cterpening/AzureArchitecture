@@ -76,6 +76,20 @@ terraform apply -var="project_name=myalz" -var="environment=prod"
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $30.12 | $916.15 | $10,993.80 |
+| Including example usage | $30.57 | $929.95 | $11,159.40 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Azure Firewall Standard: ~$924/month fixed + $0.016/GB processed data
 - Log Analytics: ~$2/GB ingested
 

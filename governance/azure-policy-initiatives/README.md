@@ -91,3 +91,17 @@ An upgrade can plan removal of the former resource-level diagnostic setting. The
 **Bicep.** The default subscription deployment creates one policy definition and one policy-set definition. No matching definition or initiative Bicep AVM is published. The tag pilot uses a separate resource-group assignment.
 
 **Terraform.** The default starter defines subscription policy artifacts. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

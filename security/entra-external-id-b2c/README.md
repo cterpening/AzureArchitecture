@@ -79,6 +79,20 @@ terraform apply \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.41 | $12.41 | $148.92 |
+| Including example usage | $0.86 | $26.24 | $314.88 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - B2C: free for first 50,000 MAU, then ~$0.0016/MAU
 - App Service B1: ~$0.018/hour
 - Key Vault and App Insights: minimal

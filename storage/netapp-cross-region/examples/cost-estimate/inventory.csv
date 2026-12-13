@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,ServiceLevel,ProvisionedCapacityGiBHours,Notes
+Mgmt_LogAnalytics,storage/netapp-cross-region/azurerm_log_analytics_workspace.main,storage/netapp-cross-region,USD,eastus2,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Storage_NetAppFiles,storage/netapp-cross-region/azurerm_netapp_pool.primary,storage/netapp-cross-region,USD,eastus2,,,Premium,2990080,Capacity. 4 TiB per pool for 730 hours. Volumes share the pool charge.
+Storage_NetAppFiles,storage/netapp-cross-region/azurerm_netapp_pool.secondary,storage/netapp-cross-region,USD,westus2,,,Premium,2990080,Capacity. 4 TiB per pool for 730 hours. Volumes share the pool charge.

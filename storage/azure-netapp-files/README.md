@@ -100,6 +100,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $19.86 | $604.00 | $7,247.95 |
+| Including example usage | $20.31 | $617.80 | $7,413.55 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Billed on capacity pool size (provisioned TiB), not consumed volume space
 - Standard ≈ \$0.000202/GiB-hour; Premium ≈ \$0.000350/GiB-hour; Ultra ≈ \$0.000700/GiB-hour
 - Minimum pool size is 4 TiB — right-size carefully

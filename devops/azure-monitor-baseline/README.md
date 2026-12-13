@@ -118,6 +118,19 @@ From the starter directory, run `terraform -chdir=terraform init -backend=false`
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Log Analytics charges per GB ingested and per GB retained beyond the free tier (first 5 GB/day free).
 - Application Insights sampling reduces ingestion cost for high-throughput applications.
 - Metric alerts have a small per-rule monthly cost; scheduled query rules are billed per evaluation.

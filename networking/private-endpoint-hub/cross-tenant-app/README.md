@@ -31,3 +31,18 @@ python tests/check_connection.py --bicep bicep --traffic-test
 ```
 
 The test compiles the [Bicep entry point](bicep/main.bicep) and checks both tenant graphs. Disposable service-response fixtures exercise the production DNS guard through approved, pending, rejected, disconnected and mismatched connections. Three local DNS resolvers and TLS listeners exercise actual requests to the shipped app under those states. Azure RBAC, enrollment, approval propagation, public DNS and App Service TLS need two live tenants. [App Service private endpoint documentation](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $5.09 | $154.97 | $1,859.62 |
+| Including example usage | $5.55 | $168.83 | $2,025.94 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

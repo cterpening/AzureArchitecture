@@ -78,6 +78,19 @@ terraform -chdir=terraform apply -var="project_name=myproj" -var="deploy_firewal
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - vWAN infrastructure unit: ~$1.25/hour per hub
 - VNet connections billed per GB processed
 - Azure Firewall adds significant cost (~$1.25/hour + data processing)

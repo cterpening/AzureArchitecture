@@ -25,3 +25,13 @@ From a client application in the same Container Apps environment, use a UUID for
 In a Python 3.13 virtual environment, install `requirements.txt`. Run `python tests/verify_tokens.py`, then start Docker and run `python tests/verify.py`. The latter starts a disposable Microsoft Cosmos DB emulator bound to loopback, runs both Microsoft Agent Framework agents and both API applications, and removes the emulator afterward. The fixture transport supplies model responses and interrupts the reviewer once. The test restarts the coordinator and drops a stockroom acknowledgement after persistence. The orders ledger must contain exactly one 1,920-cent order. It also checks role separation, self-approval, denial and changed request IDs.
 
 Run `python tests/verify_infra.py --bicep bicep` from this directory. In the Terraform directory run `terraform init -backend=false`, `terraform validate` and `terraform test`. Local checks cover the compiled deployment graph, mock plans, signature validation, durable handoffs and retry behavior. A tenant pilot still needs to demonstrate private ingress, role propagation, actual managed-identity tokens and hosted model behavior on representative requests.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

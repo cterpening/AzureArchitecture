@@ -1,0 +1,15 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,Quantity,SecretOperations,IngestedGB,Notes
+Compute_VM,"industry/sap-on-azure/azurerm_linux_virtual_machine.app[""0""]#1",industry/sap-on-azure,USD,eastus2,Standard_D8s_v5,Linux,1,730,,,,Capacity. Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+Starter_DiskP10LRS,"industry/sap-on-azure/azurerm_linux_virtual_machine.app[""0""]#2",industry/sap-on-azure,USD,eastus2,,,,,1,,,Capacity. Monthly OS disk count of 1 on the 128 GiB P10 LRS tier.
+Compute_VM,"industry/sap-on-azure/azurerm_linux_virtual_machine.app[""1""]#1",industry/sap-on-azure,USD,eastus2,Standard_D8s_v5,Linux,1,730,,,,Capacity. Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+Starter_DiskP10LRS,"industry/sap-on-azure/azurerm_linux_virtual_machine.app[""1""]#2",industry/sap-on-azure,USD,eastus2,,,,,1,,,Capacity. Monthly OS disk count of 1 on the 128 GiB P10 LRS tier.
+Compute_VM,industry/sap-on-azure/azurerm_linux_virtual_machine.ascs#1,industry/sap-on-azure,USD,eastus2,Standard_D4s_v5,Linux,2,730,,,,"Capacity. Linux compute for 1,460 total instance-hours. PAYG compute only. Image and application licenses are excluded."
+Starter_DiskP10LRS,industry/sap-on-azure/azurerm_linux_virtual_machine.ascs#2,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly OS disk count of 2 on the 128 GiB P10 LRS tier.
+Compute_VM,industry/sap-on-azure/azurerm_linux_virtual_machine.hana#1,industry/sap-on-azure,USD,eastus2,Standard_E16s_v5,Linux,2,730,,,,"Capacity. Linux compute for 1,460 total instance-hours. PAYG compute only. Image and application licenses are excluded."
+Starter_DiskP15LRS,industry/sap-on-azure/azurerm_linux_virtual_machine.hana#2,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly OS disk count of 2 on the 256 GiB P15 LRS tier.
+Starter_DiskP20LRS,industry/sap-on-azure/azurerm_managed_disk.hana_data,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly managed disk count of 2 on the 512 GiB P20 LRS tier.
+Starter_DiskP15LRS,industry/sap-on-azure/azurerm_managed_disk.hana_log,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly managed disk count of 2 on the 256 GiB P15 LRS tier.
+Starter_DiskP15LRS,industry/sap-on-azure/azurerm_managed_disk.hana_shared,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly managed disk count of 2 on the 256 GiB P15 LRS tier.
+Starter_DiskS30LRS,industry/sap-on-azure/azurerm_managed_disk.hana_backup,industry/sap-on-azure,USD,eastus2,,,,,2,,,Capacity. Monthly managed disk count of 2 on the 1024 GiB S30 LRS tier.
+Security_KeyVault,industry/sap-on-azure/azurerm_key_vault.main,industry/sap-on-azure,USD,eastus2,Standard,,,,,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,industry/sap-on-azure/azurerm_log_analytics_workspace.main,industry/sap-on-azure,USD,eastus2,Pay-As-You-Go,,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

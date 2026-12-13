@@ -156,3 +156,18 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` throug
 ## Timestamped video analysis
 
 Train and register a small classifier, score a video on the batch cluster and join its predictions to named time intervals. The example includes separate identity-based input and output datastores and a lossless local fixture with a deliberate gap. [Video workflow and acceptance checks](examples/video-analysis/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.17 | $5.07 | $60.81 |
+| Including example usage | $0.62 | $18.90 | $226.77 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Tier,ThroughputUnits,HoursPerMonth,CaptureEnabled,SkuOrTier,IngestedGB,Notes
+Analytics_EventHubs,integration/event-grid-mqtt/azurerm_eventhub_namespace.ehn,integration/event-grid-mqtt,USD,eastus2,Standard,1,730,No,,,Capacity. Standard with 1 throughput unit for 730 hours.
+Mgmt_LogAnalytics,integration/event-grid-mqtt/azurerm_log_analytics_workspace.law,integration/event-grid-mqtt,USD,eastus2,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

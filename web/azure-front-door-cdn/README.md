@@ -126,3 +126,18 @@ The native Terraform starter now manages the index and error documents in `azure
 ```shell
 terraform -chdir=terraform import 'azurerm_storage_account_static_website.origin[0]' "/subscriptions/<subscription-id>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<account-name>"
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.15 | $35.00 | $420.00 |
+| Including example usage | $1.64 | $49.74 | $596.82 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

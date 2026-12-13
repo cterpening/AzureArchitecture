@@ -63,6 +63,19 @@ terraform apply -var-file=terraform.tfvars.example
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - F0: Free tier (limited calls/minute, dev/test only)
 - S0: Pay-per-use; pricing varies by service and call volume
 - See [Azure AI pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/)

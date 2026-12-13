@@ -105,6 +105,19 @@ curl -H "Ocp-Apim-Subscription-Key: <key>" \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.57 | $17.30 | $207.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Consumption: first 1 million calls/month free; ~\$3.50/million calls beyond
 - No base fee — scale to zero when idle
 - Standard: ~\$700/month (fixed, regardless of call volume)

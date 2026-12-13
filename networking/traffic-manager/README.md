@@ -124,6 +124,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.82 | $24.82 | $297.84 |
+| Including example usage | $1.27 | $38.62 | $463.44 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - ~\$0.36/million DNS queries
 - ~\$0.54/health check endpoint/month (for basic monitoring interval)
 - Endpoints: first 5 are included; beyond that ~\$0.012/endpoint/month

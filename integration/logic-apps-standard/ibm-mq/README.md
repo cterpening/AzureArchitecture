@@ -23,3 +23,13 @@ Send two disposable text messages with a common correlation ID. Confirm two dist
 ## Local proof
 
 Use a Linux Docker engine with access to IBM's MQ Developer and Microsoft's Azurite images. The drill explicitly accepts the IBM MQ Developer license in a disposable container. Install `requests`, `azure-storage-blob` and `azure-storage-queue` in a Python environment and run `python tests/drill.py`. It executes the checked-in workflow actions against the MQ messaging API and the Blob and Queue REST APIs, restarts the queue manager after an injected failure between archival and acknowledgment, and exercises empty queue, repeat delivery, colliding receipt and two messages sharing a correlation ID. The HTTP adapter supplies ephemeral scoped SAS tokens and accepts only the disposable MQ container's loopback certificate. The workflow deployed to Azure uses managed identity for storage and platform TLS validation. Validate those paths, the managed workflow runtime, licensed queue permissions, certificate trust and throughput in the target tenant. Run `terraform test` from `terraform/` after initialization and `python tests/bicep_inbox.py` with Bicep on PATH for local infrastructure checks.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

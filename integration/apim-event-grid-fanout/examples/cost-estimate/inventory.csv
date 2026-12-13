@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,TierFamily,Tier,Units,HoursPerMonth,SkuOrTier,Operations100K,IngestedGB,Notes
+Web_ApiManagement,integration/apim-event-grid-fanout/azurerm_api_management.main,integration/apim-event-grid-fanout,USD,eastus2,Classic,Developer,1,730,,,,Capacity. Primary API Management capacity at 730 hours per unit.
+IoT_EventGrid,integration/apim-event-grid-fanout/azurerm_eventgrid_topic.main,integration/apim-event-grid-fanout,USD,eastus2,,,,,Basic,10,,Example. 1 million monthly operations in total. Apply the allowance once across topics and domains.
+Mgmt_LogAnalytics,integration/apim-event-grid-fanout/azurerm_log_analytics_workspace.main,integration/apim-event-grid-fanout,USD,eastus2,,,,,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

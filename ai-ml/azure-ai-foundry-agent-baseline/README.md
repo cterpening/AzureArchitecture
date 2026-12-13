@@ -170,3 +170,18 @@ Two agents prepare and review a request before a separate approver releases it t
 ## Dynamic agent pool
 
 The private AKS factory routes a request by capability and sample utterances, falls back to a second specialist during an outage, and keeps conversation history per caller. [Deploy and exercise the agent pool](agent-pool/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $2.42 | $73.73 | $884.76 |
+| Including example usage | $3.01 | $91.49 | $1,097.89 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

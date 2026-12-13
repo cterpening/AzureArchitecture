@@ -79,6 +79,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $15.94 | $484.98 | $5,819.71 |
+| Including example usage | $16.41 | $499.01 | $5,988.11 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Logic Apps Standard WS1: ~$148/month
 - Service Bus Standard: $10/month base + $0.80/million operations
 - Integration Account Basic: ~$30/month

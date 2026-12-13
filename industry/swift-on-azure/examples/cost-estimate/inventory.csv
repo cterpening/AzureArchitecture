@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,SecretOperations,PremiumMessagingUnitHours,Notes
+Mgmt_LogAnalytics,industry/swift-on-azure/azurerm_log_analytics_workspace.main,industry/swift-on-azure,USD,eastus2,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Security_KeyVault,industry/swift-on-azure/azurerm_key_vault.main,industry/swift-on-azure,USD,eastus2,Premium,,10000,,"Example. 10,000 secret operations per vault per month."
+Integration_ServiceBus,industry/swift-on-azure/azurerm_servicebus_namespace.main,industry/swift-on-azure,USD,eastus2,Premium,,,730,Capacity. Provisioned messaging units × hours = 1 × 730.

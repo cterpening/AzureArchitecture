@@ -50,3 +50,18 @@ Build from `AVM_Bicep/` with `bicep build main.bicep`. For the local comparison 
 Azure preview uses `az deployment group what-if --resource-group <resource-group> --template-file main.bicep`. Both Bicep variants default to the target group's location and omit workload monitoring. Reusing the same group and environment targets the same disk IDs. Review the what-if before adopting existing disks.
 
 AVM usage telemetry defaults off in both languages. Opt in with `enable_avm_telemetry` for Terraform or `enableAvmTelemetry` for Bicep. Verification used local mock plans and snapshots. Regional provisioning, VM attachment and data durability require an Azure deployment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.17 | $126.72 | $1,520.64 |
+| Including example usage | $4.62 | $140.52 | $1,686.24 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

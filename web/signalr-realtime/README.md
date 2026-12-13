@@ -75,14 +75,19 @@ az deployment group create \
 ## Operational Considerations
 
 - **Default Mode Connections**: In Default mode, the backend App Service establishes a persistent pool of 5 server connections per hub per unit to Azure SignalR. Ensure the web app remains reachable.
-- **Connection Limits**: Standard S1 provides 1,000 concurrent client connections per unit (up to 1,000,000 messages/day/unit).
+- **Connection limits** — Standard S1 supports 1,000 concurrent connections per unit. The [first million counted messages per unit each day](https://azure.microsoft.com/en-us/pricing/details/signalr-service/) are included. Additional messages incur charges.
 - **Auto-reconnection**: Implement client-side automatic reconnection policies (`withUrl().withAutomaticReconnect()`) to tolerate transient network renegotiations.
 
 ## Cost Considerations
 
-- **SignalR Standard S1**: Billed per unit/day plus messaging overage charges.
-- **App Service Plan (B1)**: Low-cost dedicated compute plan suitable for development and light production workloads.
-- **Log Analytics**: Ingestion costs based on GB ingested and retention period (configured to 30 days by default).
+For one continuously provisioned deployment in **East US 2** (the Terraform default), the estimate uses one Standard S1 SignalR unit and assumes one Linux B1 worker. Prices are USD retail as of December 13, 2026.
+
+| Scope | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Provisioned capacity | $2.02 | $61.38 | $736.57 |
+| Capacity plus example messages and logs | $3.47 | $105.60 | $1,267.17 |
+
+**Partial estimate.** The second row includes the first. It assumes 2 million counted messages each day and 10 GB of logs per month with the full 5 GB allowance available. Network transfer remains unpriced. See the [cost breakdown, missing inputs and import files](examples/cost-estimate/README.md) before budgeting.
 
 ## Security Considerations
 

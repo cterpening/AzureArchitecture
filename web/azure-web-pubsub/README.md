@@ -109,6 +109,19 @@ await client.sendToGroup("myGroup", "Hello!", "text");
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Free_F1: Free (20 connections, 20,000 messages/day, dev/test only)
 - Standard_S1: ~\$49/unit/month (1,000 connections, unlimited messages)
 - Scale units up for high-concurrency scenarios

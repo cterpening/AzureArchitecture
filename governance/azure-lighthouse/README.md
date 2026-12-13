@@ -50,3 +50,17 @@ An upgrade can plan removal of the former resource-level diagnostic setting. The
 **Bicep.** All three published Lighthouse releases use one registrationId for both subscription resources. The original derives separate registration and assignment GUIDs and exposes both IDs. The module cannot preserve both identities. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/managed-services/registration-definition/0.1.2/avm/res/managed-services/registration-definition/main.bicep)
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.ManagedServices/registrationDefinitions.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

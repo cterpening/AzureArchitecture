@@ -37,3 +37,18 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Bicep with Azure Verified Modules
 
 From the repository root, run `python scripts/avm-bicep-batches/check.py networking/application-gateway-v2/AVM_Bicep` with Bicep CLI 0.49.2 on PATH. The check builds [AVM_Bicep/main.bicep](AVM_Bicep/main.bicep) and compares the resource IDs, properties and outputs with the original for default and custom inputs. Supply `enableAvmTelemetry=true` to opt in to module usage telemetry. The workload uses [avm/res/network/application-gateway-web-application-firewall-policy 0.3.0](https://github.com/Azure/bicep-registry-modules/tree/avm/res/network/application-gateway-web-application-firewall-policy/0.3.0/avm/res/network/application-gateway-web-application-firewall-policy). The current AVM manages a dedicated WAF policy. The gateway retains its existing routing and capacity, with OWASP 3.2 in Prevention mode. Review existing WAF configuration with the Azure migration workflow before adopting a policy.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $8.76 | $266.45 | $3,197.40 |
+| Including example usage | $9.21 | $280.25 | $3,363.00 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

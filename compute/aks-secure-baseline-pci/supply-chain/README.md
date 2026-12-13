@@ -32,3 +32,18 @@ python tests/verify_supply_chain.py --kubeconfig /tmp/kind-config --cache-dir /t
 ```
 
 The verification scans an actual Alpine application, exercises a harmless synthetic secret finding, proves that its manifest never reaches the approved registry, and compares the exact digest in the Kubernetes allowlist. It runs the admitted HTTP workload and checks rejection of a tag, a quarantine reference and an unauthorized init container. A restricted service account exercises the promoter's Kubernetes permissions. Azure DevOps federation, private DNS, kubelet pulls on AKS, Entra authorization and Azure diagnostic ingestion need a connected acceptance run.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $3.81 | $115.98 | $1,391.82 |
+| Including example usage | $3.81 | $116.02 | $1,392.30 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

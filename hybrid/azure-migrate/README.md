@@ -69,3 +69,17 @@ The optional Terraform `exadata_target` input and Bicep `exadataTarget` paramete
 The [evaluation helper](oracle/check_evaluation.py) supports the ZDM 26.1 logical offline workflow. On the ZDM host, use `evaluate --help` with the top-level response-file argument to construct the evaluation. Record the returned job ID and response-file digest. Use `check` with both values to validate the job type, response file, status and required Data Pump phases. The owner runs the actual ZDM evaluation on the restored source and entitled target. [Oracle logical migration procedure](https://docs.oracle.com/en/database/oracle/zero-downtime-migration/zdmpl/)
 
 The [local Data Pump test](oracle/test_datapump.py) exports receipt tables, restores them into a fresh schema and verifies columns, keys, line counts, values and a new transaction after reconnect. Run it only against a disposable loopback Oracle Free PDB, using `ORACLE_PROOF_DSN` and its local `ORACLE_PROOF_SYSTEM_PASSWORD`. The test creates disposable schemas and a dump file. Record the application interruption separately during an actual Exadata rehearsal.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.46 | $14.03 | $168.41 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -106,6 +106,19 @@ Run `python bicep/tests/validate.py --bicep <bicep-cli>` from this starter to ch
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $3.14 | $95.40 | $1,144.79 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Managed Grafana Standard: ~\$60/month/instance
 - Azure Monitor workspace: ~\$0.30/million samples/month
 - Log Analytics: ~\$2.76/GB ingested

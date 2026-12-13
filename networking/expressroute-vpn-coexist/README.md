@@ -71,6 +71,20 @@ terraform -chdir=terraform apply tfplan
 ```
 
 ## Cost Considerations
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $13.08 | $397.85 | $4,774.20 |
+| Including example usage | $13.53 | $411.65 | $4,939.80 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
 - Gateway charges depend on the region, VPN SKU and whether ExpressRoute is enabled. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 - Both gateways run continuously — use `enable_expressroute = false` until ER circuit is available
 - Gateway deployment can take 30–45 minutes

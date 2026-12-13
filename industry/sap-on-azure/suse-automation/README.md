@@ -53,3 +53,13 @@ terraform -chdir=terraform test
 ```
 
 The convergence test applies and repairs host configuration on three isolated real Salt guests using synthetic read-only media. ASCS and PAS also recreate their instance directories with the pinned NetWeaver formula. Two additional HANA guests render SUSE's `hana.sr_primary_enabled` and `hana.sr_secondary_registered` states. The test rejects absent roles, incorrect peers, site or instance mismatches and non-running Azure VMs before activation. The native access tests verify the share-specific SMB grant. Supply `BICEP_CLI` if Bicep is outside the normal search path.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

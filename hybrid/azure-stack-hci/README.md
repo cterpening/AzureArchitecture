@@ -50,6 +50,19 @@ terraform apply -var="project_name=myhci" -var="environment=prod"
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Logs or secrets only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Logs or secrets only | $0.45 | $13.83 | $165.96 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Azure Stack HCI: billed per physical core per month (~$0.0138/core-hour with Azure Hybrid Benefit)
 - Host hardware: purchased/leased separately
 - Azure Arc management: ~$46/server/month for Arc-enabled servers

@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,AccountKind,Redundancy,AccessTier,CapacityGB,Transactions10K,Tier,ThroughputUnits,HoursPerMonth,CaptureEnabled,SkuOrTier,IngestedGB,Notes
+Storage_Accounts,data/event-hubs-kafka/azurerm_storage_account.capture,data/event-hubs-kafka,USD,eastus2,StorageV2,LRS,Hot,10,1,,,,,,,"Example. Example assumes StorageV2 Hot flat namespace blobs with 10 GB and 10,000 writes per account monthly."
+Analytics_EventHubs,data/event-hubs-kafka/azurerm_eventhub_namespace.main,data/event-hubs-kafka,USD,eastus2,,,,,,Standard,1,730,Yes,,,Capacity. Standard with 1 throughput unit for 730 hours. Includes Standard Capture.
+Mgmt_LogAnalytics,data/event-hubs-kafka/azurerm_log_analytics_workspace.main,data/event-hubs-kafka,USD,eastus2,,,,,,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

@@ -30,3 +30,13 @@ Rerun the playbook from the same incident after recording approval. Check Workfl
 Install [the test dependency](tests/requirements.txt) in a Python virtual environment. Run `python tests/exercise.py` with PowerShell 7 and Docker available. It invokes the shipped PowerShell decision routine against a loopback-only Azurite instance with independently scoped container SAS credentials. A real HTTP application checks the storage markers. The drill covers an unrelated user, missing and denied approvals, a changed decision, storage denial, a lost success acknowledgement, repeated jobs and operator release.
 
 Run `python tests/check_deployment.py --bicep bicep` and the native Terraform tests. The Bicep and Terraform checks verify trigger scope, workflow and runbook linkage, the release hash, the approval boundary and the opt-in rule. The Linux fixture uses synthetic callers. Tenant acceptance still requires a Sentinel-generated callback, actual managed identities, an authorized analyst, Automation job creation and sign-in to the protected pilot workload.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

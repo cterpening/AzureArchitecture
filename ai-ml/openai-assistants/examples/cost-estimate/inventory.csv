@@ -1,0 +1,6 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Quantity,AccountKind,Redundancy,AccessTier,CapacityGB,Transactions10K,Notes
+Mgmt_LogAnalytics,ai-ml/openai-assistants/azurerm_log_analytics_workspace.main,ai-ml/openai-assistants,USD,eastus2,Pay-As-You-Go,10,,,,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_GPT4oInput,ai-ml/openai-assistants/azurerm_cognitive_deployment.gpt4o#1,ai-ml/openai-assistants,USD,eastus2,,,1000000,,,,,,"Example. Example for gpt-4o 2024-11-20 at 1,000,000 uncached input tokens per deployment monthly."
+Starter_GPT4oOutput,ai-ml/openai-assistants/azurerm_cognitive_deployment.gpt4o#2,ai-ml/openai-assistants,USD,eastus2,,,250000,,,,,,"Example. Example for gpt-4o 2024-11-20 at 250,000 output tokens per deployment monthly."
+Starter_Embedding,ai-ml/openai-assistants/azurerm_cognitive_deployment.text_embedding,ai-ml/openai-assistants,USD,eastus2,,,1000000,,,,,,"Example. Example for text-embedding-3-large 1 at 1,000,000 uncached input tokens per deployment monthly."
+Storage_Accounts,ai-ml/openai-assistants/azurerm_storage_account.main,ai-ml/openai-assistants,USD,eastus2,,,,StorageV2,LRS,Hot,10,1,"Example. Example assumes StorageV2 Hot flat namespace blobs with 10 GB and 10,000 writes per account monthly."

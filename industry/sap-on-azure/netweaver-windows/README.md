@@ -41,3 +41,13 @@ $image = 'netweaver-smb-test'
 docker build -t $image -f ../../../compute/azure-virtual-desktop/bcdr/tests/Dockerfile.smb ../../../compute/azure-virtual-desktop/bcdr/tests
 ./tests/Test-Recovery.ps1 -SmbImage $image
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

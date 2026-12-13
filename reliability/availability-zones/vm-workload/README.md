@@ -27,3 +27,13 @@ Run `terraform -chdir=terraform test` after initialization. Run `python tests/ch
 With Docker available, install the Python `cryptography` package and run `python tests/traffic.py`. It starts the shipped guest code on isolated networks and checks HTTPS through NGINX, the front end and a transparent TCP load balancer. A client cannot connect directly to either VM tier. The API’s journal advances after its container restarts.
 
 In the target landing zone, run `python platform/verify.py profile.json platform.json --resource-group <workload-rg>` with read access to the two VNets, policy assignments and Azure Policy compliance states. The command checks both peering directions and requires a current compliant record for each scale set under the specified built-in Allowed locations assignment. Allow time for policy evaluation. From an authorized client, request `https://<listener-host>/status` and check the gateway diagnostics, healthy backend instances and private route after draining a zone. A target deployment is needed to verify identity propagation, image boot and mounting, effective Azure routing, actual zone recovery and WAF behavior.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
