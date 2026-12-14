@@ -126,9 +126,10 @@ GUIDANCE = {
         "and billable network paths."
     ),
     "networking/virtual-wan/massive-scale": (
-        "Confirm both regions and verify the four hubs, eight Standard_D4s_v5 inspection VMs "
-        "and four NAT gateways. Check four ExpressRoute gateways, eight provider circuits, "
-        "load balancers, disks, NAT processing and traffic through each hub."
+        "The topology includes four hubs, eight inspection VMs, four NAT gateways, four "
+        "ExpressRoute gateways, eight connections and four load balancers. Confirm the "
+        "test inputs, then add provider circuits, disks, processed data and transfer by "
+        "path."
     ),
     "networking/virtual-wan/massive-scale/workload-spokes": (
         "Confirm both regions and the default layout of two spokes per hub across four hubs. "

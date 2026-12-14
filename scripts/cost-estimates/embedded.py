@@ -189,12 +189,23 @@ def _expand(template, profile, region, platform):
         )
         add(label, "public_ip", sku="Standard", allocation_method="Static")
     gateway = resource("gateway", GATEWAY)["properties"]
+    sku = gateway["sku"]
     _require(
-        gateway["sku"] == {"name": "WAF_v2", "tier": "WAF_v2", "capacity": 2}
-        and "autoscaleConfiguration" not in gateway,
+        isinstance(sku, dict)
+        and sku.get("name") == sku.get("tier") == "WAF_v2"
+        and set(sku) <= {"name", "tier", "capacity"},
         "Review the application gateway SKU and scaling settings.",
     )
-    add("gateway", "application_gateway", sku=[gateway["sku"]])
+    # Preserve the fixed fee when a scaling expression cannot be read literally.
+    attrs = {"sku": [sku]}
+    if "autoscaleConfiguration" in gateway:
+        scale = gateway["autoscaleConfiguration"]
+        names = {"minCapacity": "min_capacity", "maxCapacity": "max_capacity"}
+        settings = (
+            {names[k]: v for k, v in scale.items() if k in names} if isinstance(scale, dict) else {}
+        )
+        attrs["autoscale_configuration"] = [settings]
+    add("gateway", "application_gateway", **attrs)
     issues.append(
         (
             PARENT,
@@ -208,8 +219,10 @@ def _expand(template, profile, region, platform):
         (
             PARENT,
             FILE,
-            f"Add {route} and internal load balancer charges, processed traffic and "
-            "WAF capacity units. Review remaining ARM resources separately.",
+            (
+                f"Add {route} and internal load balancer charges, processed traffic and "
+                "any extra WAF capacity. Review remaining ARM resources separately."
+            ),
         )
     )
     return rows, issues

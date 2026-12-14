@@ -107,11 +107,12 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `Requests` through 
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Logs or secrets only · eastus**
+**Partial · Capacity + examples · eastus, westus**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Logs or secrets only | $0.38 | $11.53 | $138.36 |
+| Priced capacity | $6.14 | $186.88 | $2,242.56 |
+| Including example usage | $6.52 | $198.41 | $2,380.92 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

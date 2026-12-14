@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from math import isfinite
 
+import wan_charges
+
 HOURS = 730
 
 
@@ -298,6 +300,9 @@ _GAPS = {
 
 def map_resource(r, resources):
     """Return estimator rows and missing costs, or None for a different mapper."""
+    capacity = wan_charges.map_resource(r)
+    if capacity is not None:
+        return capacity
     t, a = r["type"], r["attrs"]
     if t == "azapi_resource":
         kind = (a.get("type") or "").split("@")[0].lower()

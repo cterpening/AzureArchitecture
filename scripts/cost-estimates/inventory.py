@@ -58,6 +58,11 @@ def lookup(expr, env):
         return []
     if expr == "{}":
         return {}
+    if expr == "coalesce(each.value.throughput, var.default_throughput)":
+        # Terraform uses the fallback for an omitted optional field, never for an
+        # expression that we could not resolve.
+        value = lookup("each.value.throughput", env)
+        return lookup("var.default_throughput", env) if value is None else value
     if expr == "{for name , node in var.region.nodes : name => node if node.underlayIpId == null}":
         nodes = lookup("var.region.nodes", env)
         if (
@@ -245,6 +250,34 @@ def _collection(expr, env):
     return result
 
 
+def _cosmos_containers(databases):
+    """Project the reviewed nested database/container map without guessing counts."""
+    if not isinstance(databases, dict) or len(databases) > MAX_EXPANSION:
+        return UNKNOWN
+    result = {}
+    for db_key, db in databases.items():
+        children = db.get("containers") if isinstance(db, dict) else None
+        if not isinstance(db_key, str) or not isinstance(children, dict):
+            return UNKNOWN
+        for name, child in children.items():
+            key = f"{db_key}/{name}"
+            if (
+                not isinstance(name, str)
+                or not isinstance(child, dict)
+                or key in result
+                or len(result) >= MAX_EXPANSION
+            ):
+                return UNKNOWN
+            result[key] = {
+                "key": key,
+                "db_key": db_key,
+                "container_key": name,
+                "partition_key": child.get("partition_key"),
+                "throughput": resolve(child.get("throughput"), {}),
+            }
+    return result
+
+
 def resolve(value, env):
     if isinstance(value, list):
         return [resolve(item, env) for item in value]
@@ -252,6 +285,13 @@ def resolve(value, env):
         return {k: resolve(v, env) for k, v in value.items()}
     if not isinstance(value, str) or "${" not in value:
         return value
+    if value == (
+        "${{for pair in flatten([for db_key , db in var.databases : [for c_key , c in "
+        'db.containers : {"key": "${db_key}/${c_key}", "db_key": "${db_key}", '
+        '"container_key": "${c_key}", "partition_key": "${c.partition_key}", '
+        '"throughput": "${c.throughput}"}]]) : pair.key => pair}}'
+    ):
+        return _cosmos_containers(lookup("var.databases", env))
     # Nested interpolations in comprehensions must be bound to their loop index.
     if value.startswith(("${merge([for ", "${{for i in range(")) and value.endswith("}"):
         return _collection(value[2:-1], env)
@@ -539,6 +579,63 @@ def _dual_stack_locals(local, variables):
         local["probes"] = local["subnets"] if switch.strip() else {}
 
 
+def _cosmos_locations(attrs, detail):
+    """Expand only the direct passthrough of declared failover locations."""
+    template = {
+        key: "${geo_location.value." + key + "}"
+        for key in ("location", "failover_priority", "zone_redundant")
+    }
+    for raw, block in zip(attrs.get("dynamic", []), detail.get("dynamic", [])):
+        geo = raw.get("geo_location", {})
+        targets = block.get("geo_location", {}).get("for_each")
+        if (
+            set(geo) == {"for_each", "content"}
+            and geo["content"] == [template]
+            and isinstance(targets, list)
+            and len(targets) <= MAX_EXPANSION
+            and all(isinstance(v, dict) for v in targets)
+        ):
+            detail.setdefault("geo_location", []).extend(targets)
+            block["geo_location"]["for_each"] = []
+
+
+def _sql_links(kind, attrs, detail):
+    """A computed ID cannot prove that a second database copy will be provisioned."""
+
+    def ref(value):
+        match = re.fullmatch(r"\$\{(azurerm_mssql_\w+\.[\w-]+)\.id\}", str(value))
+        return match[1] if match else None
+
+    detail["source_server"] = ref(attrs.get("server_id"))
+    if kind == "azurerm_mssql_failover_group":
+        databases = attrs.get("databases")
+        if isinstance(databases, list):
+            detail["database_refs"] = [ref(db) for db in databases]
+        detail["partners"] = [ref(b.get("id")) for b in attrs.get("partner_server", [])]
+
+
+def _registry_replicas(attrs, detail):
+    """Project only a direct iteration over location names into static replica blocks."""
+    dynamic = attrs.get("dynamic")
+    if "georeplications" in attrs or not isinstance(dynamic, list) or len(dynamic) != 1:
+        return
+    block = dynamic[0].get("georeplications") if isinstance(dynamic[0], dict) else None
+    if not isinstance(block, dict) or set(block) != {"for_each", "content"}:
+        return
+    content = block["content"]
+    locations = detail["dynamic"][0]["georeplications"]["for_each"]
+    if (
+        isinstance(content, list)
+        and len(content) == 1
+        and isinstance(content[0], dict)
+        and content[0].get("location") == "${georeplications.value}"
+        and isinstance(locations, list)
+        and len(locations) <= MAX_EXPANSION
+    ):
+        detail["georeplications"] = [{"location": location} for location in locations]
+        del detail["dynamic"]
+
+
 def extract(case, folder, files):
     variables, local, blocks = {}, {}, []
     optional_underlay = False
@@ -652,6 +749,12 @@ def extract(case, folder, files):
         for key, value in items.items():
             scope = {**env, "each": {"key": key, "value": value}}
             detail = resolve(attrs, scope)
+            if kind == "azurerm_cosmosdb_account":
+                _cosmos_locations(attrs, detail)
+            if kind in ("azurerm_mssql_database", "azurerm_mssql_failover_group"):
+                _sql_links(kind, attrs, detail)
+            if kind == "azurerm_container_registry":
+                _registry_replicas(attrs, detail)
             place = region(detail.get("location"))
             keypart = "[" + json.dumps(key) + "]" if indexed else ""
             resources.append(

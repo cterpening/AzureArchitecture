@@ -51,11 +51,12 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $529.10 | $16,093.46 | $193,121.47 |
+| Including example usage | $529.55 | $16,107.26 | $193,287.07 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

@@ -129,12 +129,12 @@ docker push <registry-name>.azurecr.io/myapp:latest
 ## Cost Considerations
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · eastus**
+**Partial · Capacity + examples · eastus, westeurope, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $1.67 | $50.69 | $608.31 |
-| Including example usage | $2.05 | $62.22 | $746.67 |
+| Priced capacity | $5.00 | $152.08 | $1,824.93 |
+| Including example usage | $5.38 | $163.61 | $1,963.29 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

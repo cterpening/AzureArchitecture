@@ -3,6 +3,8 @@
 import math
 import re
 
+from inventory import region
+
 HOURS = 730
 DAYS = 365 / 12
 
@@ -82,6 +84,59 @@ def _sql(attrs, n):
     return rows, gaps
 
 
+def _failover_group(group, resources):
+    """Charge one automatic GP secondary only when the primary and partner are unambiguous."""
+    unresolved = _gap("Confirm the failover partner, replicated databases, SKU and license mode.")
+    attrs = group["attrs"]
+    dbs = [r for r in resources if r["type"] == "azurerm_mssql_database"]
+    groups = [r for r in resources if r["type"] == "azurerm_mssql_failover_group"]
+    servers = {
+        r["address"]: r["region"]
+        for r in resources
+        if r["type"] == "azurerm_mssql_server" and r["count"] == 1
+    }
+    partners = attrs.get("partners", [])
+    if (
+        len(dbs) != 1
+        or len(groups) != 1
+        or group["count"] != 1
+        or dbs[0]["count"] != 1
+        or attrs.get("database_refs") != [dbs[0]["address"]]
+        or len(partners) != 1
+        or attrs.get("dynamic")
+    ):
+        return unresolved
+    primary = dbs[0]
+    config = primary["attrs"]
+    source = attrs.get("source_server")
+    partner = servers.get(partners[0])
+    if (
+        not partner
+        or not servers.get(source)
+        or servers[source] == partner
+        or primary["region"] != servers[source]
+        or config.get("source_server") != source
+        or config.get("license_type") != "LicenseIncluded"
+        or not re.fullmatch(r"GP_Gen5_[1-9]\d*", str(config.get("sku_name")))
+        or config.get("create_mode", "Default") != "Default"
+        or "elastic_pool_id" in config
+        or "secondary_type" in config
+    ):
+        return unresolved
+    # The group creates a matching secondary. Storage and standby entitlement
+    # cannot be inferred from the primary's provisioned size or failover policy.
+    charges, _ = _sql({"sku_name": config["sku_name"], "license_type": "LicenseIncluded"}, 1)
+    return [
+        (name, dict(fields, Region=partner), basis, f"Automatic secondary in {partner}. {note}")
+        for name, fields, basis, note in charges
+    ], [
+        (
+            "Assumes a readable secondary. Remove only its SQL license after verifying a designated standby. "
+            "Add secondary storage, backup and replication transfer. Use distinct regional resource group names."
+        )
+    ]
+
+
 def _managed_instance(attrs, n):
     profile = {"GP_Gen5": "General Purpose Gen5", "BC_Gen5": "Business Critical Gen5"}.get(
         attrs.get("sku_name")
@@ -91,7 +146,10 @@ def _managed_instance(attrs, n):
         not profile
         or type(cores) is not int
         or cores <= 0
-        or attrs.get("license_type") != "LicenseIncluded"
+        or (
+            attrs.get("license_type") != "LicenseIncluded"
+            and not (profile == "General Purpose Gen5" and attrs.get("license_type") == "BasePrice")
+        )
     ):
         return _gap("Confirm managed instance vCores, hardware and license benefit before pricing.")
     zone = attrs.get("zone_redundant_enabled", False)
@@ -124,7 +182,11 @@ def _managed_instance(attrs, n):
         f"{cores * n} total vCores for 730 hours.{storage} Backup storage is excluded.",
         *gaps,
     )
-    if profile == "General Purpose Gen5":
+    if attrs["license_type"] == "BasePrice":
+        gaps.append(
+            "BasePrice assumes Azure Hybrid Benefit. Verify eligible licenses for all vCores or add SQL licensing."
+        )
+    elif profile == "General Purpose Gen5":
         rows.append(_gp_license("Starter_SqlMIGPLicense", inputs["ComputeVCoreHours"]))
     else:
         gaps.append("Add the separate Business Critical SQL license rate for all vCore-hours.")
@@ -179,7 +241,70 @@ def _flexible(attrs, n, postgres):
     return _row("DB_" + engine, inputs, notes, *gaps)
 
 
+def _multi_write(attrs, n, resources):
+    """Use the regional multi-master meter once per copy of the provisioned throughput."""
+    gap = _gap("Verify per-container throughput, write regions, free tier and zone redundancy.")
+    locations = _blocks(attrs, "geo_location")
+    regions = [region(b.get("location")) for b in locations]
+    databases = [r for r in resources if r["type"] == "azurerm_cosmosdb_sql_database"]
+    containers = [r for r in resources if r["type"] == "azurerm_cosmosdb_sql_container"]
+    if (
+        n != 1
+        or sum(r["count"] for r in resources if r["type"] == "azurerm_cosmosdb_account") != 1
+        or attrs.get("kind") != "GlobalDocumentDB"
+        or attrs.get("offer_type") != "Standard"
+        or attrs.get("free_tier_enabled", False) is not False
+        or attrs.get("capabilities")
+        or attrs.get("capacity")
+        or any(
+            not isinstance(v, dict) or v.get("for_each") not in ([], {})
+            for b in _blocks(attrs, "dynamic")
+            for v in b.values()
+        )
+        or len(regions) < 2
+        or not all(regions)
+        or len(set(regions)) != len(regions)
+        or any(b.get("zone_redundant", False) is not False for b in locations)
+        or not containers
+        or not databases
+        or any("throughput" in r["attrs"] or "autoscale_settings" in r["attrs"] for r in databases)
+    ):
+        return gap
+    owners = {r["attrs"].get("name") for r in databases}
+    ru = 0
+    for r in containers:
+        config = r["attrs"]
+        value = config.get("throughput")
+        if (
+            not config.get("database_name")
+            or config["database_name"] not in owners
+            or "autoscale_settings" in config
+            or type(value) is not int
+            or value < 400
+            or value % 100
+        ):
+            return gap
+        ru += value * r["count"]
+    return [
+        (
+            "DB_CosmosDB",
+            {
+                "Region": place,
+                "SkuOrTier": "Provisioned",
+                "MultiRegionWrites": "Yes",
+                "ProvisionedRUBlocks": ru // 100,
+                "HoursPerMonth": HOURS,
+            },
+            "capacity",
+            f"{ru} RU/s of dedicated container throughput in {place} for 730 hours. Multiple writes.",
+        )
+        for place in regions
+    ], ["Add storage, indexes, backup overages and replication traffic for each region."]
+
+
 def _cosmos(attrs, n, resources):
+    if attrs.get("multiple_write_locations_enabled") is True:
+        return _multi_write(attrs, n, resources)
     locations = _blocks(attrs, "geo_location")
     extra = [b["geo_location"] for b in _blocks(attrs, "dynamic") if "geo_location" in b]
     if len(locations) != 1 or any(
@@ -199,7 +324,7 @@ def _cosmos(attrs, n, resources):
         )
     if sum(r["count"] for r in resources if r["type"] == "azurerm_cosmosdb_account") != 1:
         return _gap("Match provisioned Cosmos throughput to the owning account and region.")
-    if attrs.get("multiple_write_locations_enabled"):
+    if attrs.get("multiple_write_locations_enabled", False) is not False:
         return _gap("Verify all Cosmos write regions and replicated throughput before pricing.")
     amount = 0
     gaps = ["Add Cosmos transactional and analytical storage, backup and any zone surcharge."]
@@ -397,7 +522,6 @@ def _databricks(attrs, n):
 
 _UNMAPPED = {
     "mssql_elasticpool": "Price the SQL elastic pool by exact pool SKU, capacity and storage.",
-    "mssql_failover_group": "Check SQL standby capacity and traffic in the partner region.",
     "mssql_managed_instance_failover_group": "Check secondary capacity and replication charges.",
     "mariadb_server": "Confirm the replacement for MariaDB and price its compute and storage.",
     "redis_cache": "Add Redis cache tier, capacity, replicas, shards and any migration costs.",
@@ -429,6 +553,8 @@ def map_resource(r, resources):
     attrs, n = r["attrs"], r["count"]
     if kind in _UNMAPPED:
         return _gap(_UNMAPPED[kind])
+    if kind == "mssql_failover_group":
+        return _failover_group(r, resources)
     if kind == "mssql_database":
         return _sql(attrs, n)
     if kind == "mssql_managed_instance":

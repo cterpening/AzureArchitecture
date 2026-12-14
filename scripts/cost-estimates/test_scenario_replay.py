@@ -82,6 +82,30 @@ def _periods(monthly):
 
 
 class ScenarioReplayTests(unittest.TestCase):
+    def test_review_amounts_and_open_inputs_match_the_current_catalog(self):
+        baseline = _catalog("cost-estimates.csv")
+        inputs = _catalog("cost-input-review.csv")
+        for case, row in inputs.items():
+            item = baseline[case]
+            self.assertEqual(row["CurrentScope"], item["Scope"], case)
+            self.assertEqual(row["CurrentMonthUSD"], item["PricedSubtotalMonth"], case)
+            self.assertEqual(row["Evidence"], item["Details"], case)
+            self.assertTrue(row["NextInput"].strip(), case)
+            if row["NewCapacityMonthUSD"]:
+                self.assertEqual(row["NewCapacityMonthUSD"], item["CapacityMonth"], case)
+        for case, item in baseline.items():
+            if item["Scope"] in {"No priced rows", "Log ingestion only", "Logs or secrets only"}:
+                self.assertIn(case, inputs)
+
+        reviews = calculator_coverage.read_csv(Path(__file__).with_name("scope-checks.csv"))
+        self.assertEqual(len(reviews), len({row["Path"] for row in reviews}))
+        for row in reviews:
+            case = row["Path"]
+            self.assertEqual(row["PublishedMUSD"], baseline[case]["PricedSubtotalMonth"], case)
+            self.assertEqual(
+                row["Decision"] == "Included", row["PreviousMUSD"] != row["PublishedMUSD"], case
+            )
+
     def test_all_published_sizes_and_capacity(self):
         baseline = _catalog("cost-estimates.csv")
         scenarios = _catalog("cost-scenarios.csv")

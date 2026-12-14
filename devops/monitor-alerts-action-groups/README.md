@@ -96,11 +96,12 @@ az deployment group create \
 ## Cost Considerations
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $0.05 | $1.50 | $18.00 |
+| Including example usage | $0.50 | $15.30 | $183.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

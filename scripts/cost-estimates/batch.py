@@ -9,9 +9,11 @@ import data_services
 import disks
 import embedded
 import infrastructure
+import narrow_charges
 import network
 import platform_services
 import profiles
+import wan_charges
 import workloads
 from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
 from azure_cost_est.pricing.client import pricing_instant
@@ -94,7 +96,15 @@ def mapping(r, resources):
         return infra[0] + network.map_resource(r, resources)[0], infra[1]
     if infra:
         return infra
-    for module in [workloads, profiles, platform_services, compute, data_services, network]:
+    for module in [
+        narrow_charges,
+        workloads,
+        profiles,
+        platform_services,
+        compute,
+        data_services,
+        network,
+    ]:
         match = module.map_resource(r, resources)
         if match is not None:
             return match
@@ -121,6 +131,9 @@ def build(parsed=None):
             continue
         resources, unresolved, places, used = (
             parsed[case] if parsed else extract(case, folder, parse(folder))
+        )
+        resources, unresolved, places, used = wan_charges.expand(
+            case, folder, resources, unresolved, places, used
         )
         extra, issues = embedded.expand(case, folder, resources, used)
         if extra:

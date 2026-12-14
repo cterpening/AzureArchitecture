@@ -54,12 +54,12 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py devops/
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · eastus2**
+**Partial · Capacity + examples · eastus2, northeurope, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $1.67 | $50.69 | $608.31 |
-| Including example usage | $2.12 | $64.49 | $773.91 |
+| Priced capacity | $5.00 | $152.08 | $1,824.93 |
+| Including example usage | $5.45 | $165.88 | $1,990.53 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

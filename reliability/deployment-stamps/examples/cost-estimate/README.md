@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** Only one native App Service endpoint per region is supported within a Traffic Manager profile. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items
@@ -52,7 +54,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 ## What to confirm
 
-- Check DNS queries, monitored endpoints and health checks. [`azurerm_traffic_manager_profile.main`](../../terraform/deployment-stamps.tf)
+- Traffic Manager allows only one native App Service endpoint per region in a profile. Choose distinct regions or price external endpoints before adding monitoring charges. [`azurerm_traffic_manager_profile.main`](../../terraform/deployment-stamps.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.stamp["01"]`](../../terraform/deployment-stamps.tf), [`azurerm_service_plan.stamp["02"]`](../../terraform/deployment-stamps.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $14.33 | $435.93 | $5,231.21 |
-| Including example usage | $14.79 | $449.83 | $5,398.01 |
+| Priced capacity | $21.24 | $646.17 | $7,754.09 |
+| Including example usage | $21.70 | $660.07 | $7,920.89 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -32,6 +32,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_private_dns_zone.apim`](../../terraform/main.tf) | Zone 1 | Example · Private Queries (1M) · 0.1 × $0.4 | $0.001315 | $0.04 | $0.48 |
 | [`azurerm_public_ip.gateway`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_application_gateway.regional`](../../terraform/main.tf) | eastus2 | Capacity · Standard Fixed Cost (1/Hour) · 730 × $0.36 | $8.64 | $262.80 | $3,153.60 |
+| [`azurerm_application_gateway.regional`](../../terraform/main.tf) | eastus2 | Capacity · Standard Capacity Units (1/Hour) · 14,600 × $0.0144 | $6.91 | $210.24 | $2,522.88 |
 | [`azurerm_log_analytics_workspace.stamp`](../../terraform/main.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 
 ## Quantity assumptions
@@ -45,7 +46,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_private_dns_zone.apim` — Hosted private zones for one month, assuming commercial billing Zone 1.
 - `azurerm_private_dns_zone.apim` — Example assumes 100,000 monthly queries per private zone in Zone 1.
 - `azurerm_public_ip.gateway` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
-- `azurerm_application_gateway.regional` — Assume 730 total provisioned hours. WAF v2 fixed fee only. Assume the regular rate without discounts.
+- `azurerm_application_gateway.regional` — Assume 730 total provisioned hours. WAF v2 fixed fee at the regular rate without discounts.
+- `azurerm_application_gateway.regional` — Gateway count × reserved instances × capacity units per instance × hours = 1 × 2 × 10 × 730 = 14,600 capacity-unit hours.
 - `azurerm_log_analytics_workspace.stamp` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
@@ -64,10 +66,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $14.33 | $435.96 | $5,231.51 |
-| M (1×) | $14.79 | $449.83 | $5,398.01 |
-| L (4×) | $17.52 | $532.93 | $6,395.21 |
-| XL (10×) | $22.99 | $699.13 | $8,389.61 |
+| S (0.25×) | $21.24 | $646.20 | $7,754.39 |
+| M (1×) | $21.70 | $660.07 | $7,920.89 |
+| L (4×) | $24.43 | $743.17 | $8,918.09 |
+| XL (10×) | $29.90 | $909.37 | $10,912.49 |
 
 Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -80,7 +82,7 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.stamp`](../../terraform/main.tf)
 - Check bandwidth, DDoS protection and any service-specific address allowances. [`azurerm_public_ip.gateway`](../../terraform/main.tf)
 - Check WAF policy, rule and request charges by gateway SKU. [`azurerm_web_application_firewall_policy.regional`](../../terraform/main.tf)
-- Verify billable capacity-unit hours, CAPTCHA sessions and bandwidth. [`azurerm_application_gateway.regional`](../../terraform/main.tf)
+- Add hourly capacity above the reserved minimum, CAPTCHA sessions and bandwidth. [`azurerm_application_gateway.regional`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.stamp`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

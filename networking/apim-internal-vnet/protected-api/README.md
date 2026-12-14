@@ -57,8 +57,8 @@ python networking/apim-internal-vnet/protected-api/tests/check_api.py --traffic-
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $14.33 | $435.93 | $5,231.21 |
-| Including example usage | $14.79 | $449.83 | $5,398.01 |
+| Priced capacity | $21.24 | $646.17 | $7,754.09 |
+| Including example usage | $21.70 | $660.07 | $7,920.89 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

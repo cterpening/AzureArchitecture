@@ -287,7 +287,7 @@ def headline(s):
     return "\n".join(lines)
 
 
-def details(case, item, s, date, scenario):
+def details(case, item, s, date, scenario, caveat=""):
     import blocked
     import limited
     import sizing
@@ -309,6 +309,14 @@ def details(case, item, s, date, scenario):
         f"[Comparison and assumptions]({link(folder, CAT / 'cost-estimates.md')})",
         "",
     ]
+    if caveat:
+        lines += [
+            (
+                f"**Deployment check.** {caveat} "
+                f"[Review assumptions]({link(folder, ROOT / 'scripts/cost-estimates/scope-checks.csv')})"
+            ),
+            "",
+        ]
     if item["places"]:
         lines += [
             "Deployment locations in the source include " + ", ".join(item["places"]) + ". "
@@ -325,6 +333,14 @@ def details(case, item, s, date, scenario):
     elif "../topology.json#networks" in item["used"]:
         lines += [
             f"The [topology]({tf('../topology.json')}) supplies network and appliance counts.",
+            "",
+        ]
+    elif "../topology.example.json#regions" in item["used"]:
+        lines += [
+            (
+                f"The [example topology]({tf('../topology.example.json')}) supplies two regional "
+                "deployments. For a single region, keep the shared zone once and only that region's resources."
+            ),
             "",
         ]
     if any("#" not in x for x in item["used"]):
@@ -504,7 +520,10 @@ def comparison(summaries, date):
     lines = [
         "# Azure architecture cost comparison",
         "",
-        "[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md)",
+        (
+            "[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · "
+            "[Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv)"
+        ),
         "",
         f"USD retail · {date} · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)",
         "",
@@ -581,10 +600,18 @@ def publish(run, catalog, date):
         raise ValueError(f"Missing guidance for {missing}")
     variants = scenarios.compare(mapping, catalog, date)
     by_case = {r["Path"]: r for r in variants}
+    with (
+        Path(__file__)
+        .with_name("scope-checks.csv")
+        .open(encoding="utf-8-sig", newline="") as stream
+    ):
+        caveats = {
+            row["Path"]: row["DeploymentCaveat"] for row in csv.DictReader(stream, strict=True)
+        }
     summaries = [pilot()]
     for case, item in sorted(mapping.items()):
         result = summarize(case, item)
-        details(case, item, result, date, by_case[case])
+        details(case, item, result, date, by_case[case], caveats.get(case))
         summaries.append(result)
     write_csv(CAT / "cost-rates.csv", rates_used, PRICE_FIELDS)
     comparison(sorted(summaries, key=lambda s: s["case"]), date)

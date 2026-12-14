@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $58.45 | $1,777.82 | $21,333.84 |
-| Including example usage | $58.91 | $1,791.72 | $21,500.64 |
+| Priced capacity | $65.36 | $1,988.06 | $23,856.72 |
+| Including example usage | $65.82 | $2,001.96 | $24,023.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -26,6 +26,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_private_endpoint.cosmos`](../../terraform/data.tf) | Global | Example · Standard Data Processed - Ingress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_private_endpoint.cosmos`](../../terraform/data.tf) | Global | Example · Standard Data Processed - Egress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_application_gateway.regional`](../../terraform/ingress.tf) | eastus2 | Capacity · Standard Fixed Cost (1/Hour) · 730 × $0.36 | $8.64 | $262.80 | $3,153.60 |
+| [`azurerm_application_gateway.regional`](../../terraform/ingress.tf) | eastus2 | Capacity · Standard Capacity Units (1/Hour) · 14,600 × $0.0144 | $6.91 | $210.24 | $2,522.88 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/ingress.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 | [`azurerm_public_ip.main["gateway"]`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_public_ip.main["firewall"]`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
@@ -41,7 +42,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_private_dns_zone.cosmos` — Example assumes 100,000 monthly queries per private zone in Zone 1.
 - `azurerm_private_endpoint.cosmos` — Assume 730 total provisioned hours. Assume the Standard private endpoint hourly meter in the Global catalog.
 - `azurerm_private_endpoint.cosmos` — Example uses 1 GB per direction per private endpoint monthly, no peering.
-- `azurerm_application_gateway.regional` — Assume 730 total provisioned hours. WAF v2 fixed fee only. Assume the regular rate without discounts.
+- `azurerm_application_gateway.regional` — Assume 730 total provisioned hours. WAF v2 fixed fee at the regular rate without discounts.
+- `azurerm_application_gateway.regional` — Gateway count × reserved instances × capacity units per instance × hours = 1 × 2 × 10 × 730 = 14,600 capacity-unit hours.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 - `azurerm_public_ip.main["gateway"]` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
 - `azurerm_public_ip.main["firewall"]` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
@@ -66,10 +68,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $58.45 | $1,777.85 | $21,334.14 |
-| M (1×) | $58.91 | $1,791.72 | $21,500.64 |
-| L (4×) | $61.64 | $1,874.82 | $22,497.84 |
-| XL (10×) | $67.10 | $2,041.02 | $24,492.24 |
+| S (0.25×) | $65.36 | $1,988.09 | $23,857.02 |
+| M (1×) | $65.82 | $2,001.96 | $24,023.52 |
+| L (4×) | $68.55 | $2,085.06 | $25,020.72 |
+| XL (10×) | $74.01 | $2,251.26 | $27,015.12 |
 
 Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -80,7 +82,7 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.cosmos`](../../terraform/data.tf), [`azurerm_private_dns_zone.ase`](../../terraform/main.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.cosmos`](../../terraform/data.tf)
 - Check WAF policy, rule and request charges by gateway SKU. [`azurerm_web_application_firewall_policy.regional`](../../terraform/ingress.tf)
-- Verify billable capacity-unit hours, CAPTCHA sessions and bandwidth. [`azurerm_application_gateway.regional`](../../terraform/ingress.tf)
+- Add hourly capacity above the reserved minimum, CAPTCHA sessions and bandwidth. [`azurerm_application_gateway.regional`](../../terraform/ingress.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/ingress.tf)
 - Check bandwidth, DDoS protection and any service-specific address allowances. [`azurerm_public_ip.main["gateway"]`](../../terraform/main.tf), [`azurerm_public_ip.main["firewall"]`](../../terraform/main.tf)
 - Add processed GB, applicable capacity-unit hours, security add-ons and bandwidth. [`azurerm_firewall.egress`](../../terraform/main.tf)

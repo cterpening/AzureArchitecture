@@ -1,2 +1,3 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
-Mgmt_LogAnalytics,hybrid/azure-vmware-solution/azurerm_log_analytics_workspace.main,hybrid/azure-vmware-solution,USD,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_AV36,hybrid/azure-vmware-solution/azurerm_vmware_private_cloud.main,hybrid/azure-vmware-solution,USD,eastus2,2190,,,Capacity. 3 AV36 management cluster hosts per private cloud at 730 hours each. The PAYG rate requires portable VMware Cloud Foundation licenses.
+Mgmt_LogAnalytics,hybrid/azure-vmware-solution/azurerm_log_analytics_workspace.main,hybrid/azure-vmware-solution,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

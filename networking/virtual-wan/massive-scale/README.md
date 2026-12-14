@@ -41,8 +41,8 @@ The routing owner can update connections independently of the workload owner. Fo
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $65.66 | $1,997.28 | $23,967.36 |
-| Including example usage | $66.12 | $2,011.08 | $24,132.96 |
+| Priced capacity | $158.30 | $4,815.08 | $57,780.96 |
+| Including example usage | $158.76 | $4,828.88 | $57,946.56 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

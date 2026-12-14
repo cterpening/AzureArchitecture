@@ -93,8 +93,8 @@ az deployment group create \
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $8.76 | $266.45 | $3,197.40 |
-| Including example usage | $9.21 | $280.25 | $3,363.00 |
+| Priced capacity | $15.67 | $476.69 | $5,720.28 |
+| Including example usage | $16.13 | $490.49 | $5,885.88 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

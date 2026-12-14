@@ -202,12 +202,12 @@ From the starter directory, run `terraform -chdir=terraform init -backend=false`
 ## Cost Considerations
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · eastus, westus2**
+**Partial · Capacity + examples · Global, eastus, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $5.17 | $157.19 | $1,886.25 |
-| Including example usage | $5.55 | $168.75 | $2,024.97 |
+| Priced capacity | $5.26 | $159.91 | $1,918.89 |
+| Including example usage | $5.64 | $171.47 | $2,057.61 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

@@ -54,7 +54,7 @@ On the deployed system, inspect the gateway's backend health and access/WAF logs
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $8.76 | $266.45 | $3,197.40 |
+| Priced capacity | $15.67 | $476.69 | $5,720.28 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

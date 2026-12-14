@@ -91,9 +91,17 @@ class SqlPricingTests(unittest.TestCase):
             self.assertFalse(rows)
             self.assertTrue(gaps)
 
+    def test_explicit_base_price_assumes_eligible_licenses(self):
+        item = resource("database/azure-sql-managed-instance-auto", "managed_instance")
+        rows, gaps = batch.mapping(item, [item])
+        self.assertEqual([row[0] for row in rows], ["DB_SqlManagedInstance"])
+        self.assertEqual(rows[0][1]["ComputeVCoreHours"], 2920)
+        self.assertEqual(rows[0][1]["StorageGBMonths"], 0)
+        self.assertTrue(any("Azure Hybrid Benefit" in gap for gap in gaps))
+
     def test_unverified_instance_and_pool_do_not_pick_a_license(self):
         item = resource("database/sql-managed-instance", "managed_instance")
-        for key, value in (("license_type", None), ("license_type", "BasePrice"), ("vcores", 1.5)):
+        for key, value in (("license_type", None), ("license_type", "unknown"), ("vcores", 1.5)):
             changed = dict(item, attrs={**item["attrs"], key: value})
             rows, gaps = batch.mapping(changed, [changed])
             self.assertFalse(rows)

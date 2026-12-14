@@ -6,6 +6,8 @@ from pathlib import Path
 
 import disks
 import infrastructure
+import narrow_charges
+import wan_charges
 import workloads
 from azure_cost_est.paths import data_directory
 
@@ -13,8 +15,28 @@ H = 730
 PROFILES = (
     disks.PROFILES
     + infrastructure.PROFILES
+    + narrow_charges.PROFILES
+    + wan_charges.PROFILES
     + workloads.PROFILES
     + [
+        (
+            "Starter_TrafficMonitor",
+            "Traffic Manager",
+            "Traffic Manager",
+            "Azure Endpoint",
+            "Azure Endpoint Health Checks",
+            "1",
+            "Global",
+        ),
+        (
+            "Starter_TrafficMonitorHTTPS",
+            "Traffic Manager",
+            "Traffic Manager",
+            "Azure Endpoint",
+            "Azure Endpoint HTTPS Health Check Add-On",
+            "1",
+            "Global",
+        ),
         (
             "Starter_PgDsv3",
             "Azure Database for PostgreSQL",
@@ -162,12 +184,73 @@ def definitions(target):
     return str(target)
 
 
+def _traffic_monitors(profile, resources):
+    """Bill standard interval HTTPS monitoring once per enabled Azure endpoint."""
+    fallback = "Check DNS queries, monitored endpoints, probe protocol and interval."
+    endpoints = [r for r in resources if r["type"] == "azurerm_traffic_manager_azure_endpoint"]
+    plans = [r for r in resources if r["type"] == "azurerm_service_plan"]
+    if endpoints and any(r["attrs"].get("sku_name") == "B1" for r in plans):
+        return [], [
+            (
+                "B1 Web Apps cannot register as native Traffic Manager endpoints. Price S1 or higher "
+                "and HTTPS monitoring for both regions, or supply the existing gateway endpoints."
+            )
+        ]
+    locations = [r.get("region") for r in endpoints]
+    if endpoints and plans and all(locations) and len(set(locations)) != len(locations):
+        return [], [
+            (
+                "Traffic Manager allows only one native App Service endpoint per region in a profile. "
+                "Choose distinct regions or price external endpoints before adding monitoring charges."
+            )
+        ]
+    probes = profile["attrs"].get("monitor_config") or []
+    if (
+        not endpoints
+        or not all(locations)
+        or any(r["count"] != 1 for r in endpoints)
+        or len(plans) != len(endpoints)
+        or {p.get("region") for p in plans} != set(locations)
+        or any(p["attrs"].get("sku_name") not in ("S1", "P1v3") for p in plans)
+        or sum(r["count"] for r in resources if r["type"] == profile["type"]) != 1
+        or len(probes) != 1
+        or not isinstance(probes[0], dict)
+        or probes[0].get("protocol") != "HTTPS"
+        or probes[0].get("interval_in_seconds") != 30
+        or any(
+            type(r["attrs"].get(k, False)) is not bool
+            for r in endpoints
+            for k in ("enabled", "always_serve_enabled")
+        )
+    ):
+        return [], [fallback]
+    active = sum(
+        r["count"]
+        for r in endpoints
+        if r["attrs"].get("enabled", True) and not r["attrs"].get("always_serve_enabled", False)
+    )
+    if not active:
+        return [], [fallback]
+    return [
+        (
+            "Starter_TrafficMonitor" + suffix,
+            {"Region": "Global", "Quantity": active},
+            "capacity",
+            f"{active} monitored Azure endpoints with 30-second probes. {label} for one month.",
+        )
+        for suffix, label in (("", "Basic monitoring"), ("HTTPS", "HTTPS surcharge"))
+    ], ["Measure Traffic Manager DNS queries and check endpoint eligibility and monitoring status."]
+
+
 def map_resource(r, resources):
     t, a, n = r["type"].removeprefix("azurerm_"), r["attrs"], r["count"]
     sku = a.get("sku_name")
 
     def fixed(key, units, note, gap):
         return [("Starter_" + key, {"Quantity": n * units}, "capacity", note)], [gap]
+
+    if t == "traffic_manager_profile":
+        return _traffic_monitors(r, resources)
 
     if (
         t == "cognitive_deployment"
