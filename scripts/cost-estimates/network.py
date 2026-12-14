@@ -267,7 +267,10 @@ _GAPS = {
     "firewall": "Price Azure Firewall tier, hours, processed GB and any secured hub fees.",
     "firewall_policy": "Check Firewall Manager policy charges across attached firewalls.",
     "lb": "Price Load Balancer rules and processed GB, including any outbound rules.",
-    "nat_gateway": "Price NAT Gateway hours and processed GB in both directions.",
+    "nat_gateway": (
+        "Confirm NAT Gateway SKU, billing region and gateway count before pricing hours. "
+        "Check processed GB in both directions, bandwidth and public IP costs separately."
+    ),
     "public_ip": "Price public IPv4 or IPv6 addresses by SKU, allocation and attached service.",
     "public_ip_prefix": "Check prefix size and avoid double counting allocated IPs.",
     "bastion_host": "Check Bastion tier, scale units, hours and outbound traffic.",

@@ -6,11 +6,18 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
+from datetime import date as calendar_date
 from decimal import ROUND_HALF_UP
 from decimal import Decimal as D
 from pathlib import Path
 
-from batch import PILOT, build, price, write_csv
+from azure_cost_est.pricing.catalog import catalog_item
+from azure_cost_est.pricing.client import (
+    effective_prices,
+    pricing_instant,
+    unique_price_object,
+)
+from batch import PILOT, PILOT_DATE, build, price, write_csv
 from inventory import ROOT, cases
 
 CAT = ROOT / "catalog"
@@ -76,8 +83,19 @@ def readme(path, section):
 
 
 def rates(path):
-    if path.suffix == ".json":
-        return json.loads(path.read_text(encoding="utf-8"), parse_float=D)
+    if path.suffix.lower() == ".json":
+        records = json.loads(
+            path.read_text(encoding="utf-8-sig"),
+            parse_float=D,
+            object_pairs_hook=unique_price_object,
+        )
+        if isinstance(records, dict):
+            if records.get("NextPageLink") or records.get("nextPageLink"):
+                raise ValueError("Combine all retail pages before publishing.")
+            records = records.get("Items")
+        if not isinstance(records, list):
+            raise ValueError("Expected a retail array or an Items object.")
+        return records
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -96,7 +114,41 @@ def rate_key(r):
     )
 
 
-def check(run, batch, rate_source):
+def snapshot_rates(rate_source, as_of):
+    catalog = rates(rate_source)
+    if as_of is None:
+        return catalog
+    # Select whole revisions exactly as the offline estimator does. An older
+    # schedule can remain open even after its replacement becomes effective.
+    items = []
+    for rate in catalog:
+        if not isinstance(rate, dict):
+            raise TypeError("Expected a retail price record.")
+        # The estimator accepts decimal strings. Keep the unrounded JSON price
+        # in the raw fields used for comparison and publication.
+        item = catalog_item({k: str(v) if isinstance(v, D) else v for k, v in rate.items()})
+        if item.currency_code.upper() == "USD" and item.price_type.casefold() == "consumption":
+            items.append(item)
+    selected = []
+    for item in effective_prices(items, pricing_instant(as_of)):
+        if not item.schedule_ambiguous:
+            row = item.raw.copy()
+            row["type"] = "Consumption"
+            row["currencyCode"] = "USD"
+            row.setdefault("meterId", "")
+            row.setdefault("skuName", "")
+            selected.append(row)
+    return selected
+
+
+def _schedule_key(rate, as_of):
+    # Multiple SKUs can share display names. Keep only the selected SKU's tiers.
+    if as_of is None:
+        return rate_key(rate)[:-2]
+    return (*rate_key(rate)[:-2], *(rate.get(k, "") for k in ("productId", "skuId", "armSkuName")))
+
+
+def check(run, batch, rate_source, *, as_of=None):
     files = list(run.glob("*/rows.json"))
     if len(files) != 1:
         raise ValueError("Supply a run folder containing exactly one estimator output.")
@@ -109,8 +161,14 @@ def check(run, batch, rate_source):
         or {r["data"]["ResourceId"] for r in records} != set(table)
     ):
         raise ValueError("Inputs and estimate rows do not agree.")
-    catalog = rates(rate_source)
-    lookup = {rate_key(r): r for r in catalog}
+    catalog = snapshot_rates(rate_source, as_of)
+    lookup = {}
+    ambiguous = set()
+    for rate in catalog:
+        key = rate_key(rate)
+        if as_of is not None and key in lookup and lookup[key] != rate:
+            ambiguous.add(key)
+        lookup[key] = rate
     used = set()
     for rec in records:
         row = table[rec["data"]["ResourceId"]]
@@ -139,7 +197,13 @@ def check(run, batch, rate_source):
                     band["meterId"],
                     band["tierMinimumUnits"],
                 )
+                if key not in lookup:
+                    raise ValueError(f"No matching rate in snapshot {as_of}: {key}")
+                if key in ambiguous:
+                    raise ValueError(f"Ambiguous meter in snapshot {as_of}: {key}")
                 rate = lookup[key]
+                if rate.get("effectiveEndDate"):
+                    rec.setdefault("rate_ends", {})[c["meterName"]] = rate["effectiveEndDate"]
                 if (
                     D(str(rate["unitPrice"])) != band["unitPrice"]
                     or rate["currencyCode"] != "USD"
@@ -151,7 +215,7 @@ def check(run, batch, rate_source):
                     )
                 ):
                     raise ValueError(key)
-                used.add(key[:-2])
+                used.add(_schedule_key(rate, as_of))
                 subtotal += band["billedQuantity"] * band["unitPrice"]
             if abs(subtotal - c["monthlyCost"]) > D("0.0000001"):
                 raise ValueError(row["resourceId"])
@@ -160,7 +224,9 @@ def check(run, batch, rate_source):
             raise ValueError(row["resourceId"])
         rec["result"] = row
     # Preserve complete schedules for the used identities, including free bands.
-    keep = [{k: r.get(k, "") for k in PRICE_FIELDS} for r in catalog if rate_key(r)[:-2] in used]
+    keep = [
+        {k: r.get(k, "") for k in PRICE_FIELDS} for r in catalog if _schedule_key(r, as_of) in used
+    ]
     return sorted(keep, key=rate_key)
 
 
@@ -256,6 +322,11 @@ def details(case, item, s, date, scenario):
             + " ".join(f"[{f}]({tf(f)})" for f in refs),
             "",
         ]
+    elif "../topology.json#networks" in item["used"]:
+        lines += [
+            f"The [topology]({tf('../topology.json')}) supplies network and appliance counts.",
+            "",
+        ]
     if any("#" not in x for x in item["used"]):
         lines += [
             f"[Example variables]({tf('terraform.tfvars.example')}) supplied missing required values. Explicit Terraform defaults take precedence.",
@@ -283,7 +354,10 @@ def details(case, item, s, date, scenario):
                     + format(b["unitPrice"], "f")
                     for b in c["rateBands"]
                 )
-                meter = f"{label} · {c['meterName']} ({c['unitOfMeasure']}) · {bands}"
+                name = c["meterName"]
+                if c["productName"].endswith(" - SQL License"):
+                    name = f"SQL license {name}"
+                meter = f"{label} · {name} ({c['unitOfMeasure']}) · {bands}"
                 lines.append(
                     f"| {ref} | {c['pricingRegion']} | {meter} | "
                     + figures(periods(c["monthlyCost"]))
@@ -350,6 +424,13 @@ def details(case, item, s, date, scenario):
         by_reason[why].append(f"[`{addr}`]({tf(file)})")
     for why, refs in by_reason.items():
         lines.append("- " + why + " " + ", ".join(dict.fromkeys(refs)))
+    for name, end in sorted(
+        {pair for rec in item["records"] for pair in rec.get("rate_ends", {}).items()}
+    ):
+        lines.append(
+            f"- The saved {name} rate ends at {end}. Refresh it for later usage. "
+            "The yearly figure assumes the snapshot price for all 12 months."
+        )
     lines.append(
         "- Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once."
     )
@@ -408,7 +489,7 @@ def comparison(summaries, date):
             Status=s["status"],
             Scope=s["scope"],
             Currency="USD",
-            Snapshot=date,
+            Snapshot=PILOT_DATE if s["case"] == PILOT else date,
             PricedRows=s["count"],
         )
         for column, name in [("capacity", "Capacity"), ("amount", "PricedSubtotal")]:
@@ -422,6 +503,8 @@ def comparison(summaries, date):
     areas = Counter(s["scope"] for s in summaries)
     lines = [
         "# Azure architecture cost comparison",
+        "",
+        "[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md)",
         "",
         f"USD retail · {date} · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)",
         "",
@@ -451,8 +534,10 @@ def comparison(summaries, date):
         "- **Requests and AI.** Use executions times average resource duration or input and output tokens per request. Example model rows use uncached regional token rates. Verify [model versions and availability](../ai-ml/MODEL_INVENTORY.md). Token quotas do not measure consumption.",
         "- **Shared services.** Reconcile DNS zone tiers, Service Bus base charges, logging and other free allowances across actual subscriptions and accounts. Confirm applicable discounts and taxes separately.",
         "",
-        "An asterisk after the region identifies a Terraform test fixture. Confirm its values before using the estimate. Zone-only prices use the stated billing zone. "
-        "The [SignalR pilot](../web/signalr-realtime/examples/cost-estimate/README.md) retains its own rate file from the same date.",
+        (
+            "An asterisk after the region identifies a Terraform test fixture. Confirm its values before using the estimate. Zone-only prices use the stated billing zone. "
+            f"The [SignalR pilot](../web/signalr-realtime/examples/cost-estimate/README.md) retains its own rate file from {PILOT_DATE}."
+        ),
         "",
     ]
     for group in ("Starter", "Companion"):
@@ -486,7 +571,7 @@ def publish(run, catalog, date):
     roots, starters = cases()
     if set(roots) != set(mapping) | {PILOT} or PILOT in mapping:
         raise ValueError("The run does not cover the current native roots exactly once.")
-    rates_used = check(run, mapping, catalog)
+    rates_used = check(run, mapping, catalog, as_of=date)
     missing = (
         {k for k, v in mapping.items() if not v["records"] or summarize(k, v)["scope"] in LIMITED}
         - blocked.GUIDANCE.keys()
@@ -522,7 +607,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--catalog", required=True, type=Path, help="Azure retail CSV or JSON snapshot"
     )
-    parser.add_argument("--date", required=True, help="Rate snapshot date in YYYY-MM-DD format")
+    parser.add_argument(
+        "--date",
+        required=True,
+        type=calendar_date.fromisoformat,
+        help="Rate snapshot date in YYYY-MM-DD format",
+    )
     parser.add_argument(
         "--estimate",
         action="store_true",
@@ -530,5 +620,5 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     if args.estimate:
-        price(build(), args.run, args.catalog)
-    publish(args.run, args.catalog, args.date)
+        price(build(), args.run, args.catalog, as_of=args.date.isoformat())
+    publish(args.run, args.catalog, args.date.isoformat())

@@ -31,6 +31,24 @@ PROFILES = (
             "eDTUs",
             "1/Day",
         ),
+        (
+            "Starter_SqlGPLicense",
+            "SQL Database",
+            "SQL Database Single/Elastic Pool General Purpose - SQL License",
+            "vCore",
+            "vCore",
+            "1 Hour",
+            "Global",
+        ),
+        (
+            "Starter_SqlMIGPLicense",
+            "SQL Managed Instance",
+            "SQL Managed Instance General Purpose - SQL License",
+            "vCore",
+            "vCore",
+            "1 Hour",
+            "Global",
+        ),
         *[
             ("Starter_" + key, "Foundry Models", "Azure OpenAI", sku, sku + " Tokens", "1K")
             for key, sku in [

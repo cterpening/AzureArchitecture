@@ -144,8 +144,8 @@ Both templates support a single private Windows Server 2025 VM on the workload s
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $0.24 | $7.30 | $87.60 |
-| Including example usage | $0.70 | $21.33 | $256.01 |
+| Priced capacity | $1.32 | $40.15 | $481.80 |
+| Including example usage | $1.78 | $54.18 | $650.21 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

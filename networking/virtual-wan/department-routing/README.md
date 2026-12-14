@@ -53,8 +53,8 @@ python networking/virtual-wan/department-routing/tests/check_routes.py --packet-
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $6.00 | $182.50 | $2,190.00 |
-| Including example usage | $6.45 | $196.30 | $2,355.60 |
+| Priced capacity | $13.01 | $395.66 | $4,747.92 |
+| Including example usage | $13.47 | $409.62 | $4,915.44 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

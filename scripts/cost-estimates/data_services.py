@@ -27,19 +27,41 @@ def _first(attrs, key):
     return next(iter(_blocks(attrs, key)), {})
 
 
+def _gp_license(service, core_hours):
+    return (
+        service,
+        {"Quantity": core_hours},
+        "capacity",
+        (
+            f"LicenseIncluded adds {core_hours:,} General Purpose SQL license vCore-hours "
+            "at the Global rate alongside regional compute."
+        ),
+    )
+
+
 def _sql(attrs, n):
     sku = attrs.get("sku_name") or "unresolved"
     if sku == "ElasticPool" or attrs.get("elastic_pool_id"):
         return [], []  # The parent pool owns compute.
-    match = re.fullmatch(r"(GP|BC|HS)_Gen5_(\d+)", sku, re.I)
-    if not match or attrs.get("license_type") == "BasePrice":
+    match = re.fullmatch(r"(GP|BC|HS)_Gen5_([1-9]\d*)", sku, re.IGNORECASE)
+    license_type = attrs.get("license_type")
+    if not match or license_type not in (None, "LicenseIncluded"):
         return _gap(f"Price SQL Database {sku} with its exact purchasing model and license.")
+    if "elastic_pool_id" in attrs:
+        return _gap("Confirm whether this database shares an elastic pool before pricing it.")
     family, cores = match.groups()
     tier = {"GP": "General Purpose", "BC": "Business Critical", "HS": "Hyperscale"}[family.upper()]
     inputs = dict(
         SkuOrTier=tier, ComputeModel="vCore", ComputeVcores=int(cores) * n, HoursPerMonth=HOURS
     )
-    gaps = ["Check SQL licensing, backup allowances, I/O, redundancy and read replicas."]
+    gaps = ["Check backup allowances, I/O, redundancy and read replicas."]
+    if license_type is None:
+        gaps.append(
+            "SQL license type is unspecified. Only the regional compute rate is included "
+            "for vCores. Verify the license type and add any separate license charge."
+        )
+    elif tier == "Business Critical":
+        gaps.append("Add the separate Business Critical SQL license rate for all vCore-hours.")
     size = attrs.get("max_size_gb")
     zone = attrs.get("zone_redundant", False)
     if tier != "Hyperscale" and _positive(size) and isinstance(zone, bool):
@@ -48,12 +70,16 @@ def _sql(attrs, n):
     else:
         gaps.append("Add billable SQL storage with the applicable redundancy.")
         storage = ""
-    return _row(
+    rows, gaps = _row(
         "DB_SqlDatabase",
         inputs,
         f"{sku} with {int(cores) * n} vCores for 730 hours.{storage}",
         *gaps,
     )
+    # The reviewed Hyperscale Gen5 PAYG price already matches its compute meter.
+    if tier == "General Purpose" and license_type == "LicenseIncluded":
+        rows.append(_gp_license("Starter_SqlGPLicense", inputs["ComputeVcores"] * HOURS))
+    return rows, gaps
 
 
 def _managed_instance(attrs, n):
@@ -61,7 +87,12 @@ def _managed_instance(attrs, n):
         attrs.get("sku_name")
     )
     cores = attrs.get("vcores")
-    if not profile or not _positive(cores) or attrs.get("license_type") != "LicenseIncluded":
+    if (
+        not profile
+        or type(cores) is not int
+        or cores <= 0
+        or attrs.get("license_type") != "LicenseIncluded"
+    ):
         return _gap("Confirm managed instance vCores, hardware and license benefit before pricing.")
     zone = attrs.get("zone_redundant_enabled", False)
     if not isinstance(zone, bool):
@@ -75,15 +106,29 @@ def _managed_instance(attrs, n):
         LTRBackupRedundancy="LRS",
     )
     size = attrs.get("storage_size_in_gb")
-    if _positive(size):
-        inputs["StorageGBMonths"] = size * n
-    return _row(
+    gaps = [
+        (
+            "Confirm data storage and IOPS. Replace placeholder backup redundancy before adding "
+            "billable short and long term backup GB."
+        )
+    ]
+    storage = ""
+    if type(size) is int and size >= 32 and size % 32 == 0:
+        inputs["StorageGBMonths"] = (size - 32) * n
+        storage = f" Each instance includes the first 32 GB of its {size} GB allocation."
+    else:
+        gaps.append("Confirm storage in 32 GB increments and deduct 32 GB per instance.")
+    rows, gaps = _row(
         "DB_SqlManagedInstance",
         inputs,
-        f"{cores * n} total vCores for 730 hours. Backup storage is excluded.",
-        "Confirm data storage and IOPS. Replace placeholder backup redundancy before adding "
-        "billable short and long term backup GB.",
+        f"{cores * n} total vCores for 730 hours.{storage} Backup storage is excluded.",
+        *gaps,
     )
+    if profile == "General Purpose Gen5":
+        rows.append(_gp_license("Starter_SqlMIGPLicense", inputs["ComputeVCoreHours"]))
+    else:
+        gaps.append("Add the separate Business Critical SQL license rate for all vCore-hours.")
+    return rows, gaps
 
 
 def _flexible(attrs, n, postgres):

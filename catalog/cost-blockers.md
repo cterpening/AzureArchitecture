@@ -5,8 +5,8 @@ The [comparison](cost-estimates.md) lists 336 deployment scenarios. This index h
 | Review group | Cases |
 |---|---:|
 | [Blocked estimates](#blocked-estimates) | 25 |
-| [Logs or secrets only](#logs-or-secrets-only) | 80 |
-| [Broader coverage](#broader-coverage) | 30 |
+| [Logs or secrets only](#logs-or-secrets-only) | 79 |
+| [Broader coverage](#broader-coverage) | 31 |
 
 **Partial** means the subtotal covers only the listed charges. Missing amounts remain unknown. Test inputs are examples. Confirm the deployment region and count shared resources and allowances once.
 
@@ -114,7 +114,6 @@ These partial estimates cover log ingestion, secret operations or both. Replace 
 | [integration/azure-notification-hubs](../integration/azure-notification-hubs/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The namespace selects Free. Compare monthly pushes and registered devices across its hubs with the tier limits. If the workload needs an upgrade, size one paid namespace and its overage pushes using delivery metrics. |
 | [networking/azure-firewall-manager](../networking/azure-firewall-manager/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The Premium firewall policy enables insights. Count distinct firewalls attached to the policy and use the applicable management terms for that scope. Price firewall deployment hours and processed GB with the firewall owners, then add insights ingestion once. |
 | [networking/azure-virtual-network-manager](../networking/azure-virtual-network-manager/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The network manager covers one subscription with connectivity and security administration. Export actual managed subscription and virtual network scopes, track active hours by feature, then add peering traffic and any separately enabled management features. |
-| [networking/ipv6-dual-stack](../networking/ipv6-dual-stack/examples/cost-estimate/README.md) | eastus | Log ingestion only | Use same-region hub and spoke traffic measurements for both IPv4 and IPv6. Sum monthly GB by direction and map ingress and egress at each peering end once. Add two B2s Debian probe VMs and disks only for enabled lab hours. |
 | [networking/load-balancer-internal](../networking/load-balancer-internal/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The internal Standard load balancer has one TCP rule on port 80. Apply the initial rule band for its configured hours and add monthly processed GB from metrics. Size backend machines separately from the probe and pool. |
 | [networking/private-link-service](../networking/private-link-service/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The provider exposes a Standard load balancer frontend through Private Link Service. Obtain configured rule hours and processed GB from the load balancer. Allocate private endpoint hours and traffic to the consuming subscriptions where those endpoints exist. |
 | [networking/virtual-wan/massive-scale/workload-spokes](../networking/virtual-wan/massive-scale/workload-spokes/examples/cost-estimate/README.md) | eastus2 (test input) | Log ingestion only | Confirm both regions and the default layout of two spokes per hub across four hubs. Measure traffic per spoke and diagnostic GB, then reconcile shared hub charges with the connectivity deployment. |
@@ -159,6 +158,7 @@ These previously blocked or limited cases now include other charges. They remain
 | [networking/azure-private-dns-resolver](../networking/azure-private-dns-resolver/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [networking/azure-route-server/routed-appliances](../networking/azure-route-server/routed-appliances/examples/cost-estimate/README.md) | Blocked | Capacity only |
 | [networking/dns-private-resolver](../networking/dns-private-resolver/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [networking/ipv6-dual-stack](../networking/ipv6-dual-stack/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [networking/virtual-wan](../networking/virtual-wan/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [networking/virtual-wan-hub-spoke](../networking/virtual-wan-hub-spoke/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [networking/virtual-wan/department-routing](../networking/virtual-wan/department-routing/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |

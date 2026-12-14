@@ -111,8 +111,9 @@ GUIDANCE = {
         "and IBM MQ connectivity."
     ),
     "networking/azure-route-server/routed-appliances": (
-        "Verify the test region and size for both Linux appliances. Add Premium OS disks, public IPv4 "
-        "hours, tunnel egress and diagnostics, and allocate the shared Route Server cost once."
+        "Verify the test region and size for both Linux appliances. Check whether existing IPs "
+        "replace the two new addresses. Add Premium OS disks, tunnel egress and diagnostics, "
+        "and allocate the shared Route Server cost once."
     ),
     "networking/expressroute-vpn-coexist/private-peering": (
         "Confirm provider, peering location, billing zone and circuit bandwidth. Price Standard "
@@ -125,9 +126,9 @@ GUIDANCE = {
         "and billable network paths."
     ),
     "networking/virtual-wan/massive-scale": (
-        "Specify both regions and size four hubs with four ExpressRoute gateways and eight "
-        "Standard_D4s_v5 inspection VMs. Include eight provider circuits, NAT gateways, load "
-        "balancers, disks and traffic through each hub."
+        "Confirm both regions and verify the four hubs, eight Standard_D4s_v5 inspection VMs "
+        "and four NAT gateways. Check four ExpressRoute gateways, eight provider circuits, "
+        "load balancers, disks, NAT processing and traffic through each hub."
     ),
     "networking/virtual-wan/massive-scale/workload-spokes": (
         "Confirm both regions and the default layout of two spokes per hub across four hubs. "

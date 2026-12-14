@@ -57,7 +57,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.ledger_digests`](../../terraform/sql.tf)
-- Check SQL licensing, backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.main`](../../terraform/sql.tf)
+- Check backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.main`](../../terraform/sql.tf)
+- SQL license type is unspecified. Only the regional compute rate is included for vCores. Verify the license type and add any separate license charge. [`azurerm_mssql_database.main`](../../terraform/sql.tf)
 - Add billable SQL storage with the applicable redundancy. [`azurerm_mssql_database.main`](../../terraform/sql.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

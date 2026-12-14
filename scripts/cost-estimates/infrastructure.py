@@ -5,6 +5,7 @@ _FIREWALL = {"Standard": "Starter_FirewallStandard", "Premium": "Starter_Firewal
 _GATEWAY = "Starter_ApplicationGatewayWAFv2"
 _BASTION = "Starter_BastionBasic"
 _ENDPOINT = "Starter_PrivateEndpoint"
+_NAT = "Starter_NatGateway"
 _VPN = {"VpnGw1AZ": "Starter_VpnGw1AZ", "VpnGw2AZ": "Starter_VpnGw2AZ"}
 
 PROFILES = [
@@ -29,6 +30,7 @@ PROFILES = [
         "1/Hour",
     ),
     (_BASTION, "Azure Bastion", "Azure Bastion", "Basic", "Basic Gateway", "1 Hour"),
+    (_NAT, "NAT Gateway", "NAT Gateway", "Standard", "Standard Gateway", "1 Hour", "Global"),
     (
         _ENDPOINT,
         "Virtual Network",
@@ -51,6 +53,26 @@ def _hours(service, count, note, gap):
 def map_resource(r, resources):
     """Match the provisioned resource once regardless of instance or connection counts."""
     kind, attrs, count = r["type"], r["attrs"], r["count"]
+    if kind == "azurerm_nat_gateway":
+        if type(count) is not int or count < 0:
+            return None
+        if count == 0:
+            return [], []
+        # The commercial meter is Global. US Gov has a different schedule.
+        if attrs.get("sku_name") != "Standard" or r.get("region") not in (
+            "eastus",
+            "eastus2",
+            "westus2",
+            "centralus",
+        ):
+            return None
+        return _hours(
+            _NAT,
+            count,
+            "Standard NAT Gateway at the Global rate, charged once per gateway.",
+            "Measure outbound and return GB processed. Check bandwidth and public IP costs "
+            "separately, counting each address only once.",
+        )
     if kind == "azurerm_public_ip":
         if (
             attrs.get("sku") != "Standard"

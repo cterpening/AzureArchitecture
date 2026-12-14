@@ -14,6 +14,7 @@ import platform_services
 import profiles
 import workloads
 from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
+from azure_cost_est.pricing.client import pricing_instant
 from azure_cost_est.validation.preflight import validate_requests
 from inventory import cases, extract, parse
 from resource_guidance import RESOURCE_GUIDANCE
@@ -21,6 +22,7 @@ from resource_guidance import RESOURCE_GUIDANCE
 import compute
 
 PILOT = "web/signalr-realtime"
+PILOT_DATE = "2026-12-13"
 EXCLUSIONS = {
     "monitor_metric_alert": "Check monitored time series, evaluation frequency and notifications.",
     "monitor_scheduled_query_rules_alert_v2": "Price log query frequency, time series and notifications.",
@@ -215,7 +217,8 @@ def prepare(batch, source, definitions):
     return len(requests)
 
 
-def price(batch, directory, catalog):
+def price(batch, directory, catalog, *, as_of=None):
+    instant = pricing_instant(as_of)
     directory = Path(directory)
     directory.mkdir(exist_ok=True, parents=True)
     source = directory / "inventory.csv"
@@ -227,6 +230,7 @@ def price(batch, directory, catalog):
             str(directory / "architecture.xlsx"),
             definitions_dir=definitions,
             retail_catalog_path=str(catalog),
+            pricing_as_of=instant,
         )
     (directory / "mapping.json").write_text(json.dumps(batch, indent=2), encoding="utf-8")
     return Path(result.rows_json_path)

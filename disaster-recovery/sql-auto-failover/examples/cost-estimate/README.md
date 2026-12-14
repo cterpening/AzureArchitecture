@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $7.31 | $222.24 | $2,666.84 |
-| Including example usage | $7.76 | $236.04 | $2,832.44 |
+| Priced capacity | $12.10 | $368.19 | $4,418.25 |
+| Including example usage | $12.56 | $381.99 | $4,583.85 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -21,11 +21,13 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 |---|---|---|---:|---:|---:|
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 | [`azurerm_mssql_database.main`](../../terraform/sql-auto-failover.tf) | eastus2 | Capacity · vCore (1 Hour) · 1,460 × $0.152217 | $7.31 | $222.24 | $2,666.84 |
+| [`azurerm_mssql_database.main`](../../terraform/sql-auto-failover.tf) | Global | Capacity · SQL license vCore (1 Hour) · 1,460 × $0.099966 | $4.80 | $145.95 | $1,751.40 |
 
 ## Quantity assumptions
 
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 - `azurerm_mssql_database.main` — GP_Gen5_2 with 2 vCores for 730 hours.
+- `azurerm_mssql_database.main` — LicenseIncluded adds 1,460 General Purpose SQL license vCore-hours at the Global rate alongside regional compute.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
@@ -41,10 +43,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $7.31 | $222.24 | $2,666.84 |
-| M (1×) | $7.76 | $236.04 | $2,832.44 |
-| L (4×) | $10.48 | $318.84 | $3,826.04 |
-| XL (10×) | $15.93 | $484.44 | $5,813.24 |
+| S (0.25×) | $12.10 | $368.19 | $4,418.25 |
+| M (1×) | $12.56 | $381.99 | $4,583.85 |
+| L (4×) | $15.28 | $464.79 | $5,577.45 |
+| XL (10×) | $20.73 | $630.39 | $7,564.65 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -52,7 +54,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
-- Check SQL licensing, backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.main`](../../terraform/sql-auto-failover.tf)
+- Check backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.main`](../../terraform/sql-auto-failover.tf)
 - Add billable SQL storage with the applicable redundancy. [`azurerm_mssql_database.main`](../../terraform/sql-auto-failover.tf)
 - Check SQL standby capacity and traffic in the partner region. [`azurerm_mssql_failover_group.main`](../../terraform/sql-auto-failover.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

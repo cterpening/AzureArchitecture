@@ -415,9 +415,9 @@ GUIDANCE = {
         "Include the optional firewall and public IP only when deployed."
     ),
     "networking/virtual-wan/department-routing": (
-        "Use one Standard hub, four workload networks and two inspection networks. Size the two "
-        "D2s_v5 appliances by running hours and disk size. Trace monthly GB across peering and "
-        "the hub by department and add any enabled NAT or ExpressRoute capacity."
+        "Verify the two D2s_v5 appliances, two public IPs and two NAT gateways against the "
+        "topology. Add disk charges and NAT processing. Replace peering examples with measured "
+        "GB and check hub traffic and any enabled ExpressRoute capacity."
     ),
     "security/azure-attestation": (
         "The attestation provider needs request volume by operation. Export monthly attestations "

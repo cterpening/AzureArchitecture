@@ -1,0 +1,22 @@
+ReviewDate,Path,Size,Region,Service,Configuration,CalculatorProductUSD,ComparableUSD,Notes
+2026-12-14,database/sql-managed-instance,M,eastus2,DB_SqlManagedInstance + Starter_SqlMIGPLicense,"4 vCores, Gen5 GP. USD 444.48 compute + 291.90 SQL license. First 32 GB included.",736.48,736.38,Excluded USD 0.10 restore storage.
+2026-12-14,disaster-recovery/sql-auto-failover,M,eastus2,DB_SqlDatabase + Starter_SqlGPLicense,"2 vCores, Gen5 GP primary. USD 222.24 compute + 145.95 SQL license.",368.49,368.19,Excluded USD 0.23 data and 0.07 log storage.
+2026-12-14,database/sql-hyperscale,M,eastus2,DB_SqlDatabase,"2 vCores, Gen5 Hyperscale, no replicas.",269.18,266.68,Excluded USD 2.50 storage.
+2026-12-14,database/sql-database-security-module,M,eastus,Starter_SqlS0,"East US, Standard S0, 10 DTUs, included 250 GB, one database.",14.72,14.72,
+2026-12-14,web/api-management-developer-portal,M,eastus2,Web_ApiManagement,"Classic Developer, one unit, no add-ons.",48.03,48.03,
+2026-12-14,integration/apim-developer-portal,M,eastus,Web_ApiManagement,"East US, Classic Developer, one unit, no add-ons.",48.03,48.03,Other lines outside sample.
+2026-12-14,integration/apim-consumption,M,eastus2,Web_ApiManagement,"Consumption, 2 million operations. Calculator input 200 groups of 10,000.",3.50,3.50,
+2026-12-14,data/cosmos-db-serverless,M,eastus2,DB_CosmosDB,"NoSQL serverless, 1 million RUs + 1 GB. One region and two periodic copies.",0.50,0.50,
+2026-12-14,data/cosmos-db-serverless,L,eastus2,DB_CosmosDB,"NoSQL serverless, 4 million RUs + 4 GB. One region and two periodic copies.",2.00,2.00,
+2026-12-14,web/api-management-developer-portal,S,eastus2,Mgmt_LogAnalytics,"Analytics Logs, 2.5 GB/month. Calculator input 0.08333334 GB/day × 30.",0.00,0.00,One 5 GB allowance. One month of interactive retention.
+2026-12-14,web/api-management-developer-portal,M,eastus2,Mgmt_LogAnalytics,"Analytics Logs, 10 GB/month. Calculator input 0.33333334 GB/day × 30.",13.80,13.80,One 5 GB allowance. One month of interactive retention.
+2026-12-14,web/api-management-developer-portal,L,eastus2,Mgmt_LogAnalytics,"Analytics Logs, 40 GB/month. Calculator input 1.33333334 GB/day × 30.",96.60,96.60,One 5 GB allowance. One month of interactive retention.
+2026-12-14,web/api-management-developer-portal,XL,eastus2,Mgmt_LogAnalytics,"Analytics Logs, 100 GB/month. Calculator input 3.33333334 GB/day × 30.",262.20,262.20,One 5 GB allowance. One month of interactive retention.
+2026-12-14,networking/nat-gateway-secure-egress,M,eastus2,Starter_NatGateway,"Standard NAT Gateway, one gateway, 730 hours, 0 GB processed.",32.85,32.85,Public IPs and bandwidth excluded.
+2026-12-14,compute/aks-baseline/firewall-egress,M,eastus2,Starter_FirewallStandard,"Standard Firewall, one logical unit, 730 hours, 0 GB processed.",912.50,912.50,No extra capacity units.
+2026-12-14,networking/firewall-premium,M,eastus2,Starter_FirewallPremium,"Premium Firewall, one logical unit, 730 hours, 0 GB processed.",1277.50,1277.50,No extra capacity units.
+2026-12-14,ai-ml/ai-search-semantic,M,eastus2,AI_CognitiveSearch,"Foundry IQ, Standard S1, one search unit for 730 hours.",245.28,245.28,Semantic ranker excluded.
+2026-12-14,ai-ml/ai-foundry-llm-fine-tuning,M,eastus2,Containers_ACR,"One Basic registry, 30.41666667 days.",5.07,5.07,"Registry only. Extra storage, builds and transfer contributed USD 0."
+2026-12-14,compute/aks-dapr-microservices,M,eastus2,Containers_ACR,"One Standard registry, 30.41666667 days.",20.28,20.28,"Registry only. Extra storage, builds and transfer contributed USD 0."
+2026-12-14,compute/aks-dapr-microservices,M,eastus2,Integration_ServiceBus,"Service Bus Standard, 730 base hours.",9.81,9.81,No billable connections or messages.
+2026-12-14,integration/apim-event-grid-fanout,M,eastus2,IoT_EventGrid,"Event Grid Basic, 1,000,000 operations.",0.54,0.54,"First 100,000 operations free once."
