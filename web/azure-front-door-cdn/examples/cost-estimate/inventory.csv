@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,TrafficZone,Sku,ProfileCount,Requests10K,DataTransferInGB,DataTransferOutGB,Region,SkuOrTier,IngestedGB,Notes
+Networking_FrontDoor,web/azure-front-door-cdn/azurerm_cdn_frontdoor_profile.main#1,web/azure-front-door-cdn,USD,Zone 1,Standard,1,0,0,0,,,,"Capacity. One monthly Standard fee per profile using Zone 1, counted once."
+Networking_FrontDoor,web/azure-front-door-cdn/azurerm_cdn_frontdoor_profile.main#2,web/azure-front-door-cdn,USD,Zone 1,Standard,0,10,1,10,,,,"Example. Example per profile in Zone 1 assumes 100,000 requests monthly, 1 GB from edge to origin and 10 GB to clients."
+Mgmt_LogAnalytics,web/azure-front-door-cdn/azurerm_log_analytics_workspace.main,web/azure-front-door-cdn,USD,,,,,,,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

@@ -26,3 +26,17 @@ python tests/verify_review.py
 ```
 
 The test creates two independent local Terraform states and applies actual saved plans signed by a disposable RSA key. It checks failed policy, unsigned artifacts, changed payloads, edited review text, wrong targets/builds/revisions and stale state, then validates the resulting state. The local stacks use the built-in Terraform data resource and their own fixture policy. The Azure workload has a separate native provider plan test. The Bicep test compiles and snapshots the actual template, exercises its production policy, signs the digest using a Key Vault protocol fixture, and intercepts the Azure CLI's what-if and create calls to verify drift handling and the deployment arguments. Azure DevOps approval checks, service connections, cloud signing, remote state and the two live deployment APIs require a tenant acceptance run.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.01 | $0.26 | $3.10 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

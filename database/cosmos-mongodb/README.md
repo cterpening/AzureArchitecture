@@ -26,3 +26,17 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## AVM compatibility
 
 **Bicep.** The original Mongo database has no shared database throughput. All 42 published account releases select the MongoDB account kind only when a database is supplied. All 42 matching database modules assign a minimum of 400 shared RU/s. This changes billing and throughput ownership. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/main.bicep) · [Source 2](https://github.com/Azure/bicep-registry-modules/blob/avm/res/document-db/database-account/0.21.2/avm/res/document-db/database-account/mongodb-database/main.bicep) · [Source 3](https://mcr.microsoft.com/v2/bicep/avm/res/document-db/database-account/tags/list)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

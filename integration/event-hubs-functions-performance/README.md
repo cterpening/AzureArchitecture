@@ -90,6 +90,20 @@ Application Insights provides:
 
 ## Cost Optimization
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $6.63 | $201.52 | $2,418.20 |
+| Including example usage | $7.01 | $213.34 | $2,560.07 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Evaluate a separate Flex Consumption host for variable workloads
 - Use Premium plan for consistent high-throughput scenarios
 - Configure appropriate retention periods

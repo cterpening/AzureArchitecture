@@ -81,6 +81,19 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Recovery Services Vault charges per protected instance and per GB of backup storage.
 - GeoRedundant storage doubles the storage cost compared to LocallyRedundant.
 - Cross-region restore incurs additional data transfer charges on restore operations.

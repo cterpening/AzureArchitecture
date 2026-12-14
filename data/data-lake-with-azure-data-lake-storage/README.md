@@ -87,6 +87,19 @@ These values can be adjusted to fit naming standards, resiliency requirements, a
 - Add Microsoft Defender for Storage and diagnostic settings in production environments
 
 ## Cost Considerations
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.39 | $11.74 | $140.86 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
 Primary cost drivers include:
 - Storage capacity and transaction volume
 - Selected replication type (LRS, ZRS, GRS, etc.)

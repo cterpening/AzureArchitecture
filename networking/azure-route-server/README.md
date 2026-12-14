@@ -39,3 +39,18 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## Redundant routed appliances
 
 The [regional appliance companion](routed-appliances/README.md) connects two independently zoned FRRouting and WireGuard nodes to Route Server, with a tested two-region SD-WAN option. The base Bicep template binds the Route Server IP configuration to its dedicated subnet and Standard public IP.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.12 | $3.65 | $43.80 |
+| Including example usage | $0.57 | $17.45 | $209.40 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

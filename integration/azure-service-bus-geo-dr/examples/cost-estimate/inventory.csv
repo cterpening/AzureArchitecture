@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,PremiumMessagingUnitHours,IngestedGB,Notes
+Integration_ServiceBus,integration/azure-service-bus-geo-dr/azurerm_servicebus_namespace.primary,integration/azure-service-bus-geo-dr,USD,eastus2,Premium,730,,Capacity. Provisioned messaging units × hours = 1 × 730.
+Integration_ServiceBus,integration/azure-service-bus-geo-dr/azurerm_servicebus_namespace.secondary,integration/azure-service-bus-geo-dr,USD,westus2,Premium,730,,Capacity. Provisioned messaging units × hours = 1 × 730.
+Mgmt_LogAnalytics,integration/azure-service-bus-geo-dr/azurerm_log_analytics_workspace.main,integration/azure-service-bus-geo-dr,USD,eastus2,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

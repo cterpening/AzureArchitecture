@@ -170,6 +170,19 @@ Both templates pair Canonical `ubuntu-24_04-lts:server:latest` with `batch.node.
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.39 | $11.79 | $141.46 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Primary Cost Drivers
 - **Compute Nodes**: Charged per hour based on VM size
 - **Storage**: Data storage and transactions

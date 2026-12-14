@@ -107,6 +107,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.08 | $2.50 | $30.00 |
+| Including example usage | $0.54 | $16.54 | $198.48 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Private DNS zones: ~\$0.50/zone/month
 - DNS queries: ~\$0.40/million queries
 - VNet links: free (no charge per link)

@@ -30,3 +30,13 @@ kind delete cluster --name flux-proof --kubeconfig /tmp/flux-proof.yaml
 ```
 
 The fixture serves a temporary Git repository read-only over SSH on Docker’s kind network, with a fresh host key and client key. The normal Flux polling loop deploys 1.0.0 to both namespaces, stages 2.0.0, promotes it and repairs a manual replica change. A Git revert restores production 1.0.0 while staging continues serving 2.0.0. The fixture removes its namespaces and Git server. First-time pulls require registry access. Hosted AKS extension installation and connectivity to the real Git origin require Azure verification.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

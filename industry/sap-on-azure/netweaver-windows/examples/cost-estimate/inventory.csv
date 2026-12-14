@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Notes
+Starter_DiskP20LRS,"industry/sap-on-azure/netweaver-windows/azurerm_managed_disk.sql[""sql1-data""]",industry/sap-on-azure/netweaver-windows,USD,eastus2,1,Capacity. Monthly managed disk count of 1 on the 512 GiB P20 LRS tier.
+Starter_DiskP10LRS,"industry/sap-on-azure/netweaver-windows/azurerm_managed_disk.sql[""sql1-log""]",industry/sap-on-azure/netweaver-windows,USD,eastus2,1,Capacity. Monthly managed disk count of 1 on the 128 GiB P10 LRS tier.
+Starter_DiskP20LRS,"industry/sap-on-azure/netweaver-windows/azurerm_managed_disk.sql[""sql2-data""]",industry/sap-on-azure/netweaver-windows,USD,eastus2,1,Capacity. Monthly managed disk count of 1 on the 512 GiB P20 LRS tier.
+Starter_DiskP10LRS,"industry/sap-on-azure/netweaver-windows/azurerm_managed_disk.sql[""sql2-log""]",industry/sap-on-azure/netweaver-windows,USD,eastus2,1,Capacity. Monthly managed disk count of 1 on the 128 GiB P10 LRS tier.

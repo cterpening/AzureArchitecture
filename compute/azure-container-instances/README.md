@@ -32,3 +32,17 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` throug
 ## AVM compatibility
 
 **Bicep.** All 13 MCR-published avm/res/container-instance/container-group releases from 0.1.0 through 0.7.1 require integer CPU requests. The original uses 0.5 CPU or a configurable decimal CPU allocation. A fractional request fails the registry interface before deployment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $1.59 | $48.24 | $578.85 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -73,3 +73,17 @@ az deployment group create \
 ## Approved incident response
 
 An incident-triggered Logic App and Automation runbook restrict access to one pilot application after independent approval. The receipt records the decision, denied writes and completed recovery. [Deploy and exercise the response](incident-response/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $1.60 | $48.60 | $583.20 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

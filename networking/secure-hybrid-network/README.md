@@ -192,6 +192,20 @@ tags = {
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $39.96 | $1,215.45 | $14,585.40 |
+| Including example usage | $40.34 | $1,226.95 | $14,723.40 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Primary Cost Drivers
 - **VPN Gateway**: ~$140-$500/month depending on SKU
 - **Azure Firewall**: ~$1.25/hour + data processing

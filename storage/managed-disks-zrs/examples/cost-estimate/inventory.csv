@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_DiskP10ZRS,storage/managed-disks-zrs/azurerm_managed_disk.zrs_os,storage/managed-disks-zrs,USD,eastus2,1,,,Capacity. Monthly managed disk count of 1 on the 128 GiB P10 ZRS tier.
+Starter_DiskP20ZRS,storage/managed-disks-zrs/azurerm_managed_disk.zrs_data,storage/managed-disks-zrs,USD,eastus2,1,,,Capacity. Monthly managed disk count of 1 on the 512 GiB P20 ZRS tier.
+Mgmt_LogAnalytics,storage/managed-disks-zrs/azurerm_log_analytics_workspace.main,storage/managed-disks-zrs,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

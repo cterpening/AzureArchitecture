@@ -132,6 +132,19 @@ az role assignment create \
 
 ## Cost Estimate
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.40 | $12.15 | $145.74 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 | Resource | Approximate Monthly Cost |
 |----------|--------------------------|
 | 2x Standard_D4s_v4 (8h/day, 22 days) | ~$200 |

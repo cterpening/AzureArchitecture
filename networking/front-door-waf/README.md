@@ -84,6 +84,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $14.57 | $443.15 | $5,317.80 |
+| Including example usage | $15.06 | $457.95 | $5,495.34 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Front Door Premium: ~$35/month + $0.02/GB data transfer
 - WAF policy: included in Premium SKU
 - App Service P1v3: ~$140/month

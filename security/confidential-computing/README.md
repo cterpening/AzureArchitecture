@@ -79,3 +79,18 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## AVM compatibility
 
 **Bicep.** The original requires ConfidentialVM, UEFI Secure Boot and vTPM, and guest-state-only encryption (DiskWithVMGuestState). The VM AVM 0.23.0 drops both UEFI switches for ConfidentialVM and does not forward the managed OS disk securityEncryptionType, as confirmed in the native comparison. All 41 published VM Bicep tags through 0.23.0 condition UEFI settings on TrustedLaunch or lack this coverage. The confidential-compute pattern in the pinned index is Terraform-only.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $9.22 | $280.32 | $3,363.84 |
+| Including example usage | $9.67 | $294.15 | $3,529.80 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

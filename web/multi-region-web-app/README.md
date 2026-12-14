@@ -200,6 +200,20 @@ az sql server list --resource-group <rg-name> --output table
 From the starter directory, run `terraform -chdir=terraform init -backend=false`, `terraform -chdir=terraform validate`, and `terraform -chdir=terraform test`. The mock plans check the default runtime on both apps and slots, routing, and monitoring and staging opt-outs. Run `python bicep/tests/validate.py` with Bicep CLI on PATH, or pass `--bicep <executable>`. It checks the group-scoped template and sample, including the runtime on both regional loops and the staging condition. Bicep always provisions its workspace and Application Insights. Only Terraform configures App Service diagnostic settings. The other Bicep fragments in this directory are outside the supported entry point.
 
 ## Cost Considerations
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · Global, eastus, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $5.26 | $159.91 | $1,918.89 |
+| Including example usage | $5.64 | $171.47 | $2,057.61 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
 - The defaults provision two S1 App Service plans, two S0 SQL databases, Traffic Manager and monitoring. For Terraform lab cleanup, review `terraform -chdir=terraform plan -destroy` in the same backend and workspace with the original inputs before destroying dedicated test resources. Bicep cleanup is described in the [deployment guide](bicep/README.md).
 - Cost is approximately doubled versus a single-region deployment because app and data tiers exist in both regions
 - Traffic Manager adds low overhead compared to regional application resources

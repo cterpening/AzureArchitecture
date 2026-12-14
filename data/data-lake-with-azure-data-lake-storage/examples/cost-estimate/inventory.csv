@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,SecretOperations,IngestedGB,Quantity,Notes
+Security_KeyVault,data/data-lake-with-azure-data-lake-storage/azurerm_key_vault.main,data/data-lake-with-azure-data-lake-storage,USD,eastus,Standard,10000,,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,data/data-lake-with-azure-data-lake-storage/azurerm_log_analytics_workspace.main,data/data-lake-with-azure-data-lake-storage,USD,eastus,Pay-As-You-Go,,10,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_LakeHotLRS,data/data-lake-with-azure-data-lake-storage/azurerm_storage_account.main,data/data-lake-with-azure-data-lake-storage,USD,eastus,,,,10,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.

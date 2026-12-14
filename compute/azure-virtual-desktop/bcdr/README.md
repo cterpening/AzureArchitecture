@@ -78,3 +78,18 @@ python tests/drill.py --image avd-smb-drill:local
 ```
 
 The drill uses PowerShell 7, Python with requests and Docker. Two isolated Samba servers store real, distinct copies of the profile markers. The test copies them over SMB to simulate a completed FSLogix flush, stops the primary server, exercises the cutover client against an ARM fixture, and checks both digests on failback. The fixture verifies single-region feed entitlement, blocked cutover with unavailable hosts or live sessions, and replay. Windows App, broker registration, FSLogix VHDX replication, tenant authorization and a real user session need licensed Windows hosts in Azure.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · centralus, eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.60 | $48.70 | $584.40 |
+| Including example usage | $1.60 | $48.74 | $584.88 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

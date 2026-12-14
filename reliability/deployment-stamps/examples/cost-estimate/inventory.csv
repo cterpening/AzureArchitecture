@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
+Web_AppServiceLinux,"reliability/deployment-stamps/azurerm_service_plan.stamp[""01""]",reliability/deployment-stamps,USD,eastus2,P1v3,Linux,1,730,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Web_AppServiceLinux,"reliability/deployment-stamps/azurerm_service_plan.stamp[""02""]",reliability/deployment-stamps,USD,eastus2,P1v3,Linux,1,730,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Mgmt_LogAnalytics,reliability/deployment-stamps/azurerm_log_analytics_workspace.main,reliability/deployment-stamps,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

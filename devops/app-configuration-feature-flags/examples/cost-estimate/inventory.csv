@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,SecretOperations,InstanceDays,IngestedGB,Notes
+Security_KeyVault,devops/app-configuration-feature-flags/azurerm_key_vault.main,devops/app-configuration-feature-flags,USD,eastus2,Standard,10000,,,"Example. 10,000 secret operations per vault per month."
+DeveloperTools_AppConfiguration,devops/app-configuration-feature-flags/azurerm_app_configuration.main,devops/app-configuration-feature-flags,USD,eastus2,Standard,,30.416666666666668,,Capacity. One continuously provisioned store per instance.
+Mgmt_LogAnalytics,devops/app-configuration-feature-flags/azurerm_log_analytics_workspace.main,devops/app-configuration-feature-flags,USD,eastus2,Pay-As-You-Go,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_LogAlert5m,devops/azure-monitor-baseline/azurerm_monitor_scheduled_query_rules_alert_v2.errors,devops/azure-monitor-baseline,USD,eastus2,1,,,"Capacity. One monthly fee per enabled five-minute log alert rule, including its first time series. The query window does not set the billing frequency."
+Mgmt_LogAnalytics,devops/azure-monitor-baseline/azurerm_log_analytics_workspace.main,devops/azure-monitor-baseline,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

@@ -27,3 +27,18 @@ Use one implementation. The operator needs rights to create the workloads, peer 
 From the office, resolve both output hostnames via office DNS. Confirm their addresses belong to `10.91.0.128/26`, then make HTTPS requests to the web root and `/dependencies`. The anonymous SCM request requires authentication. From an external network verify that a public address does not serve the app. Verify the office route and gateway return path, firewall application-rule logs for Blob and Key Vault, public network denials on each dependency and SQL TLS using the original server FQDN from an authorized integration client. Azure SQL data access requires an administrator-provisioned contained user and database permissions.
 
 `terraform test` in `terraform/` executes full mock plans for fresh DNS, existing DNS and two invalid inputs. `python tests/check_deployment.py --bicep <bicep>` evaluates equivalent ARM deployments. `python tests/exercise.py --openssl <openssl>` runs the sample application, two CoreDNS servers, TLS endpoints, Linux forwarding and scoped credential adapters on disposable local Docker networks. It verifies UDP and TCP forwarding, web and SCM TLS, public and unauthorized source denial, the app's authenticated Blob/Key Vault requests, and recovery after DNS and egress interruptions. Docker needs the local ranges 172.27.16.0/24 through 172.27.19.0/24 available. The local adapters model App Service, private endpoints, firewall application rules, Entra tokens and data metadata APIs. Azure routing, DNS zone-group registration, managed identity propagation, Azure SQL and provider enforcement require the live checks above.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.91 | $149.25 | $1,790.97 |
+| Including example usage | $5.38 | $163.63 | $1,963.57 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

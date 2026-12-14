@@ -41,3 +41,13 @@ Run `python tests/check_ibmi.py` for command construction, separate system/libra
 ## Verification
 
 Run the two Terraform mock plans and the Bicep snapshot from this directory with `terraform -chdir=terraform test` after initialization and `python tests/check_landing.py` with Bicep on PATH. Use `python tests/check_aix.py` with a POSIX shell, awk and OpenSSL available. Set `POSIX_SHELL` if needed. The local test executes the sample application and inventory script with fixture AIX commands and follows the same reconciliation used by the restore operator. Run `python tests/blob_drill.py <npm-azurite-dir>/dist/src/blob/main.js` using Node.js and Azurite 3.35.0 for a real offline transfer byte, replay and corruption test. The local tests use synthetic images and vendor API payloads. Native source inventory, licensed NIM/Skytap restore and application results from the restored guest are live acceptance items.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

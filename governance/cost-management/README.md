@@ -45,3 +45,17 @@ Terraform keeps the Log Analytics workspace in both monitoring-flag configuratio
 **Bicep.** The resource-group budget separates an 80 percent Forecasted notification and a 100 percent Actual notification. The RG budget 0.1.0 has one thresholdType across every threshold. All earlier published root budgets (0.1.0 through 0.3.8) use Actual only or one shared thresholdType, and the root budget targets subscription scope. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/rg-scope/0.1.0/avm/res/consumption/budget/rg-scope/main.bicep) · [Source 2](https://github.com/Azure/bicep-registry-modules/blob/avm/res/consumption/budget/0.3.8/avm/res/consumption/budget/main.bicep)
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.Consumption/budgets.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -20,3 +20,13 @@ docker run --rm --network none -v "$PWD:/pilot:ro" ims-probe-test
 ```
 
 Run the two mock Terraform plans after initialization and `python tests/database.py` with Bicep on PATH for database targeting and offline vendor-argument checks.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

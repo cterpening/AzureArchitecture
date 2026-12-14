@@ -33,3 +33,13 @@ The report lists one current observation per expected resource and assignment. I
 ## Local checks
 
 Run `python tests/test_evidence.py` and `python tests/verify_deployment.py --bicep bicep` from this directory. In `terraform`, run `terraform init -backend=false`, `terraform validate` and `terraform test`. The tests exercise both deployment modes and compare sanitized Policy Insights fixtures before and after a rescan. A connected pilot still needs Azure's own compliance results, workload connectivity, log delivery and a restore.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

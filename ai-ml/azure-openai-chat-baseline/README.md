@@ -57,3 +57,18 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py ai-ml/a
 ## Terraform provider upgrade
 
 This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics`, `Requests`, and `Transaction` through `enabled_metric`. Key Vault explicitly uses access policies. Check the parent storage account ARM ID for each container in the plan. [Upgrade an existing installation](../../catalog/terraform-provider-review.md#upgrading-an-existing-installation)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $11.78 | $358.43 | $4,301.16 |
+| Including example usage | $12.37 | $376.36 | $4,516.33 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

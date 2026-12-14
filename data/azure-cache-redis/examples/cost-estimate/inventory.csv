@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,SecretOperations,IngestedGB,Notes
+Starter_RedisC1,data/azure-cache-redis/azurerm_redis_cache.main,data/azure-cache-redis,USD,eastus2,730,,,,Capacity. One complete C1 cache per resource including its standard replica.
+Starter_AppServiceLinuxB2,data/azure-cache-redis/azurerm_service_plan.main,data/azure-cache-redis,USD,eastus2,730,,,,Capacity. Assume 730 Linux B2 worker-hours per plan. Apps share the plan.
+Security_KeyVault,data/azure-cache-redis/azurerm_key_vault.main,data/azure-cache-redis,USD,eastus2,,Standard,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,data/azure-cache-redis/azurerm_log_analytics_workspace.main,data/azure-cache-redis,USD,eastus2,,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

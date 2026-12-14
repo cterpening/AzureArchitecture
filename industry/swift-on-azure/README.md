@@ -51,6 +51,20 @@ This custom starter draws on [SWIFT Alliance Connect Virtual on Azure](https://l
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $22.26 | $677.08 | $8,124.90 |
+| Including example usage | $22.71 | $690.91 | $8,290.86 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Dedicated HSM (payShield10K): ~$5,000/month
 - Service Bus Premium: ~$677/month (1 MU)
 - Key Vault Premium: ~$1/10,000 operations

@@ -72,3 +72,18 @@ Restore verifies the transferred subscription's new tenant, role assignment, ori
 Run `terraform test` under `terraform/`. Run `python tests/bicep_sites.py` with Bicep CLI on PATH or `BICEP_CLI` set. Both formats exercise workload and sidecar profiles.
 
 The workload drill needs Python 3, Docker and the test dependencies in [tests/requirements.txt](tests/requirements.txt). Run `python tests/local_drill.py`. It runs the real HTTP workload twice, validates signed access tokens against two isolated issuer keys and enforces per-object roles in a test gateway. Three authenticated Azurite accounts hold the actual bytes. The drill changes the staging account's tenant and permissions, rejects cross-tenant reads and a conflicting destination, proves source and destination receipts, and preserves the current route on failed rollback. Azure management, Graph, managed identity issuance and the directory transfer are simulated locally. Real App Service deployment, Entra policy and group membership, Azure RBAC propagation, subscription eligibility, transfer and diagnostic ingestion require the two tenants.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.41 | $12.41 | $148.92 |
+| Including example usage | $0.42 | $12.67 | $152.02 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

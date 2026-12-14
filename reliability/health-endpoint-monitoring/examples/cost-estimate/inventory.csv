@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,AvailabilityTests,Notes
+Web_AppServiceLinux,reliability/health-endpoint-monitoring/azurerm_service_plan.main,reliability/health-endpoint-monitoring,USD,eastus2,S1,Linux,1,730,,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Mgmt_LogAnalytics,reliability/health-endpoint-monitoring/azurerm_log_analytics_workspace.main,reliability/health-endpoint-monitoring,USD,eastus2,Pay-As-You-Go,,,,10,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Mgmt_AppInsights,reliability/health-endpoint-monitoring/azurerm_application_insights_standard_web_test.health,reliability/health-endpoint-monitoring,USD,eastus2,,,,,,26280.0,Capacity. Assume enabled checks every 300 seconds in 3 locations.

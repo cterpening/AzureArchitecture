@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,SecretOperations,MultiRegionWrites,ProvisionedRUBlocks,HoursPerMonth,IngestedGB,Notes
+Security_KeyVault,data/cosmos-db-multi-region/azurerm_key_vault.main,data/cosmos-db-multi-region,USD,eastus,Standard,10000,,,,,"Example. 10,000 secret operations per vault per month."
+DB_CosmosDB,data/cosmos-db-multi-region/azurerm_cosmosdb_account.main#1,data/cosmos-db-multi-region,USD,eastus,Provisioned,,Yes,8,730,,Capacity. 800 RU/s of dedicated container throughput in eastus for 730 hours. Multiple writes.
+DB_CosmosDB,data/cosmos-db-multi-region/azurerm_cosmosdb_account.main#2,data/cosmos-db-multi-region,USD,westus,Provisioned,,Yes,8,730,,Capacity. 800 RU/s of dedicated container throughput in westus for 730 hours. Multiple writes.
+Mgmt_LogAnalytics,data/cosmos-db-multi-region/azurerm_log_analytics_workspace.main,data/cosmos-db-multi-region,USD,eastus,Pay-As-You-Go,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

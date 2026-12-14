@@ -148,6 +148,20 @@ Access via CDN: `https://<cdn-endpoint>.azureedge.net/media/image.jpg`
 
 ## Cost considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.30 | $9.00 | $108.00 |
+| Including example usage | $0.76 | $23.27 | $279.22 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 Include the existing classic CDN, GRS storage, Static Web Apps tier and log ingestion in the estimate. During parallel validation, budget for Front Door Standard's profile fee, requests and data transfer. [Front Door pricing](https://azure.microsoft.com/en-us/pricing/details/frontdoor/)
 
 ## Security Considerations

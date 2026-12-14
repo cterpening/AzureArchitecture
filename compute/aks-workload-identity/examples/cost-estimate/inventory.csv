@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,SecretOperations,IngestedGB,Notes
+Compute_VM,compute/aks-workload-identity/azurerm_kubernetes_cluster.aks,compute/aks-workload-identity,USD,eastus2,Standard_D2s_v3,Linux,2,730,,,"Capacity. Linux compute for 1,460 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management."
+Security_KeyVault,compute/aks-workload-identity/azurerm_key_vault.kv,compute/aks-workload-identity,USD,eastus2,Standard,,,,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,compute/aks-workload-identity/azurerm_log_analytics_workspace.law,compute/aks-workload-identity,USD,eastus2,Pay-As-You-Go,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

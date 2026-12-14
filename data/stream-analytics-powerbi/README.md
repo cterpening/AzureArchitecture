@@ -88,6 +88,20 @@ GROUP BY
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $8.64 | $262.80 | $3,153.60 |
+| Including example usage | $9.10 | $276.83 | $3,322.01 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - ASA billed per streaming unit-hour
 - Event Hubs Standard: ~$0.015/TU/hour
 - Blob output storage at standard LRS rates

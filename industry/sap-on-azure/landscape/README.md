@@ -61,3 +61,17 @@ python verify_site.py processes --instance 00 --process msg_server
 python verify_site.py hana --hdbnsutil /usr/sap/PRD/HDB00/exe/hdbnsutil --role primary --peer hana-prd-0dr
 python verify_site.py share --mount /sapmnt/PRD --file checks/recovery-canary --sha256 "$SOURCE_SHA256"
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity only · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $39.62 | $1,205.00 | $14,460.03 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

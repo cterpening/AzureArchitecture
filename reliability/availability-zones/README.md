@@ -75,3 +75,18 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py reliabi
 ## SharePoint Server farm
 
 The [SharePoint Server companion](sharepoint/README.md) places four private Windows hosts across zones and checks document continuity through a planned SQL availability-group failover.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $20.35 | $619.04 | $7,428.48 |
+| Including example usage | $20.81 | $632.84 | $7,594.08 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Region,Currency,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,UnitDays,MessagesMillions,IngestedGB,Notes
+Web_SignalR,azurerm_signalr_service.main,SignalR dev - Standard S1,eastus2,USD,Standard,,,,30.416666666666668,60.833333333333336,,One unit 24/7. Example only - 2 million counted messages per day before allowance. Network transfer excluded.
+Web_AppServiceLinux,azurerm_service_plan.main,SignalR dev - Linux plan,eastus2,USD,B1,Linux,1,730,,,,Assume one continuously provisioned worker. Web app shares the plan.
+Mgmt_LogAnalytics,azurerm_log_analytics_workspace.main[0],SignalR dev - shared telemetry,eastus2,USD,Pay-As-You-Go,,,,,,10,Example only - combined Application Insights and SignalR diagnostics before the full 5 GB monthly billing account allowance. 30 days retention.

@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,OperatingSystem,InstanceCount,HoursPerMonth,Notes
+Mgmt_LogAnalytics,compute/service-fabric-managed/azurerm_log_analytics_workspace.main,compute/service-fabric-managed,USD,eastus2,Pay-As-You-Go,10,,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Compute_VM,compute/service-fabric-managed/azurerm_service_fabric_managed_cluster.main,compute/service-fabric-managed,USD,eastus2,Standard_D2s_v3,,Windows,3,730,Capacity. Windows Server PAYG based on the declared Service Fabric nodes for 730 hours per node.

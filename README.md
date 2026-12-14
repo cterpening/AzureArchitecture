@@ -30,6 +30,8 @@ Run `terraform state list` to confirm you can see your existing resources. Revie
 
 | Question | Where to look |
 | --- | --- |
+| What does each starter cost per day, month and year? | [Cost comparison](catalog/cost-estimates.md) · [Excel](catalog/cost-estimates.xlsx) · [CSV](catalog/cost-estimates.csv) |
+| How do I fill gaps or price a different workload size? | [Missing inputs by case](catalog/cost-blockers.md) / [S, M, L and XL estimates](catalog/cost-scenarios.csv) / [Sizing and network traffic](scripts/cost-estimates/SIZING.md) / [Private charges](scripts/cost-estimates/SUPPLEMENTAL.md) |
 | Which Microsoft architectures have a starter, and what’s missing? | [Architecture Center coverage](catalog/architecture-center-coverage.md) |
 | What implementation work is still on the public roadmap? | [Open roadmap items and their next steps](https://cterpening.github.io/azure-architecture-starter-site/?coverage=open#roadmap) |
 | Can I try a CAF fix on one resource group? | [Audit missing tags, optionally enforce inheritance, and choose when to backfill](governance/azure-policy-initiatives/README.md#optional-caf-tag-inheritance) |

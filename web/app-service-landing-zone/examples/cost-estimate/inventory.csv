@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,SecretOperations,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
+Security_KeyVault,web/app-service-landing-zone/azurerm_key_vault.main,web/app-service-landing-zone,USD,eastus2,Standard,10000,,,,,"Example. 10,000 secret operations per vault per month."
+Web_AppServiceLinux,web/app-service-landing-zone/azurerm_service_plan.main,web/app-service-landing-zone,USD,eastus2,P1v3,,Linux,1,730,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Mgmt_LogAnalytics,web/app-service-landing-zone/azurerm_log_analytics_workspace.main,web/app-service-landing-zone,USD,eastus2,Pay-As-You-Go,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

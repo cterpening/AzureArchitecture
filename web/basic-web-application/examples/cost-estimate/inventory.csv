@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,SecretOperations,IngestedGB,Quantity,Notes
+Web_AppServiceLinux,web/basic-web-application/azurerm_service_plan.main,web/basic-web-application,USD,eastus,B1,Linux,1,730,,,,Capacity. Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
+Security_KeyVault,web/basic-web-application/azurerm_key_vault.main,web/basic-web-application,USD,eastus,Standard,,,,10000,,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,web/basic-web-application/azurerm_log_analytics_workspace.main,web/basic-web-application,USD,eastus,Pay-As-You-Go,,,,,10,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_SqlS0,web/basic-web-application/azurerm_mssql_database.main,web/basic-web-application,USD,eastus,,,,,,,30.416666666666668,Capacity. S0 standalone database billed in database-days.

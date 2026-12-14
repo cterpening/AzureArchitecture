@@ -43,3 +43,13 @@ python tests/test_iac.py
 ```
 
 The tests verify immutable bindings, conflicts, approved inputs and equivalent rendered parameters. They evaluate both the create and adopt paths through native mock Terraform plans and the published AVM’s Bicep deployment snapshots. Azure billing acceptance, eventual consistency, inherited policy effects and live role propagation require a tenant run.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

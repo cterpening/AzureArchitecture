@@ -278,6 +278,20 @@ az network route-table list --resource-group <rg-name> --output table
 - Introduce Private DNS Zones and DNS forwarders in the hub for name resolution consistency
 
 ## Cost Considerations
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $30.12 | $916.15 | $10,993.80 |
+| Including example usage | $30.50 | $927.73 | $11,132.76 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
 - VNet peering incurs data transfer charges
 - Azure Firewall adds significant hourly and data processing cost
 - Public IPs, Bastion, and gateways increase baseline network spend

@@ -86,6 +86,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $10.85 | $330.00 | $3,960.00 |
+| Including example usage | $11.34 | $344.80 | $4,137.54 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Premium SKU base fee applies regardless of traffic volume.
 - Charges include: outbound data transfer, routing rules, health probe requests, and WAF (if enabled).
 - Private Link incurs additional hourly charges per Private Endpoint connection.

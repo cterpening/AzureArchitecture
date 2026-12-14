@@ -141,6 +141,20 @@ Password retrieved from Key Vault at app startup (use Secrets Store CSI Driver o
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.55 | $16.59 | $199.08 |
+| Including example usage | $1.00 | $30.46 | $365.52 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 | SKU | vCores | RAM | Est. monthly |
 |---|---|---|---|
 | `B_Standard_B1ms` (dev) | 1 burstable | 2 GB | ~$14 |

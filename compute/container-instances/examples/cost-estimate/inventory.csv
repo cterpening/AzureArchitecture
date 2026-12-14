@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,RegistryUnitDays,VcpuHours,MemoryGBHours,IngestedGB,Notes
+Containers_ACR,compute/container-instances/azurerm_container_registry.main,compute/container-instances,USD,eastus2,Standard,30.416666666666668,,,,Capacity. Registry count of 1 for a full month in the primary region.
+Containers_ACI,compute/container-instances/azurerm_container_group.web,compute/container-instances,USD,eastus2,Standard,,730,1095.0,,Example. Example runtime of 730 total group-hours. Assume rounded requests of 1 vCPU and 1.5 GB per group.
+Containers_ACI,compute/container-instances/azurerm_container_group.init,compute/container-instances,USD,eastus2,Standard,,1,0.5,,Example. Example runtime of 1 total group-hours. Assume rounded requests of 1 vCPU and 0.5 GB per group.
+Mgmt_LogAnalytics,compute/container-instances/azurerm_log_analytics_workspace.main,compute/container-instances,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

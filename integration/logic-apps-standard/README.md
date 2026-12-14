@@ -104,6 +104,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $5.76 | $175.16 | $2,101.96 |
+| Including example usage | $6.22 | $189.20 | $2,270.37 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - WS1: ~\$0.027/vCore-hour (~\$20/month base) + storage + execution time
 - Charged by vCores consumed, storage for workflow state, and connector operations
 - Much more predictable than Consumption for high-volume integrations

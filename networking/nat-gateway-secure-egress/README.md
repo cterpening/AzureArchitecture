@@ -139,6 +139,20 @@ Both templates support a single private Windows Server 2025 VM on the workload s
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.32 | $40.15 | $481.80 |
+| Including example usage | $1.78 | $54.18 | $650.21 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 Bastion, NAT Gateway, processed data, public IP resources, log ingestion and storage have separate meters. The Windows option adds compute and managed disks. Model the selected region and usage in the [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
 
 ## Security Considerations

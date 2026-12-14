@@ -46,3 +46,18 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py storage
 ## AVM compatibility
 
 **Terraform.** The reviewed registry snapshot contains no published resource module for Microsoft.ElasticSan/elasticSans.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $2.69 | $81.92 | $983.04 |
+| Including example usage | $3.15 | $95.72 | $1,148.64 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

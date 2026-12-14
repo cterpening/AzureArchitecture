@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
+Compute_VM,compute/azure-red-hat-openshift/azurerm_redhat_openshift_cluster.main#1,compute/azure-red-hat-openshift,USD,eastus2,Standard_D8s_v3,Linux,3,730,,"Capacity. 2,190 Linux VM hours. Three OpenShift control nodes per cluster."
+Compute_VM,compute/azure-red-hat-openshift/azurerm_redhat_openshift_cluster.main#2,compute/azure-red-hat-openshift,USD,eastus2,Standard_D4s_v3,Linux,3,730,,"Capacity. 2,190 Linux VM hours. Configured OpenShift workers."
+Mgmt_LogAnalytics,compute/azure-red-hat-openshift/azurerm_log_analytics_workspace.main,compute/azure-red-hat-openshift,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

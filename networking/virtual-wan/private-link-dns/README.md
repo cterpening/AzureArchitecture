@@ -47,3 +47,18 @@ The graph check evaluates single- and two-region deployments, the hub connection
 Microsoft’s designs cover [Private Link DNS in Virtual WAN](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide), [a single-region workload](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-single-region-workload) and [the virtual hub extension pattern](https://learn.microsoft.com/en-us/azure/architecture/networking/guide/private-link-virtual-wan-dns-virtual-hub-extension-pattern).
 
 From an Azure test host attached to the provided reader identity, run `tests/probe.ps1 -Account <account> -ExpectedAddress <endpoint-ip> -ClientId <probe-client-id>`. The probe checks the normal DNS answer, signs in using the specified managed identity and lists at most one container over HTTPS. The identity has Blob Data Reader on the configured accounts. Each regional workspace collects StorageRead events as well as firewall diagnostics.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $96.33 | $2,930.10 | $35,161.20 |
+| Including example usage | $96.33 | $2,930.14 | $35,161.68 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

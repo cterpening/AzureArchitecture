@@ -65,6 +65,19 @@ terraform -chdir=terraform apply -var="project_name=myfhir" -var="environment=de
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.46 | $14.06 | $168.77 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - FHIR Service: ~$0.36/1,000 requests
 - DICOM Service: ~$0.001/image stored
 - Key Vault Premium: ~$1/10,000 operations

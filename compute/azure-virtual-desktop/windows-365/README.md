@@ -54,3 +54,17 @@ terraform test
 ```
 
 The HTTPS fixture exercises the actual client across creation, pagination, health polling, policy assignment, replay, drift, failed Cloud PCs and an application response. Bicep snapshots and Terraform mock plans cover DNS, outbound access and all three RBAC scopes. The tests simulate Graph and start a local private-application endpoint. Microsoft-managed health checks, real licensing and enrollment, desktop sign-in and corporate route reachability require a tenant and a provisioned Cloud PC.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity only · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.20 | $36.50 | $438.00 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

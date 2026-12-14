@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,RegistryUnitDays,ReplicationUnitDays,IngestedGB,Notes
+Containers_ACR,devops/acr-premium/azurerm_container_registry.main#1,devops/acr-premium,USD,eastus2,Premium,30.416666666666668,,,Capacity. Registry count of 1 for a full month in the primary region.
+Containers_ACR,devops/acr-premium/azurerm_container_registry.main#2,devops/acr-premium,USD,westus2,Premium,0,30.416666666666668,,Capacity. Premium replica count of 1 in westus2 for a full month.
+Containers_ACR,devops/acr-premium/azurerm_container_registry.main#3,devops/acr-premium,USD,northeurope,Premium,0,30.416666666666668,,Capacity. Premium replica count of 1 in northeurope for a full month.
+Mgmt_LogAnalytics,devops/acr-premium/azurerm_log_analytics_workspace.main,devops/acr-premium,USD,eastus2,Pay-As-You-Go,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

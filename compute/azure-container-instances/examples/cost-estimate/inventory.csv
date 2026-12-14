@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,VcpuHours,MemoryGBHours,IngestedGB,Notes
+Containers_ACI,compute/azure-container-instances/azurerm_container_group.main,compute/azure-container-instances,USD,eastus2,Standard,730,1095.0,,Example. Example runtime of 730 total group-hours. Assume rounded requests of 1 vCPU and 1.5 GB per group.
+Mgmt_LogAnalytics,compute/azure-container-instances/azurerm_log_analytics_workspace.main,compute/azure-container-instances,USD,eastus2,Pay-As-You-Go,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

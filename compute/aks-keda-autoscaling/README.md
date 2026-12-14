@@ -146,6 +146,20 @@ spec:
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $19.42 | $590.73 | $7,088.73 |
+| Including example usage | $19.88 | $604.79 | $7,257.50 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - KEDA itself is free; cost savings come from scale-to-zero during idle periods.
 - Scale-to-zero means node pool VM costs drop to zero when no messages are in the queue.
 - Service Bus Standard tier has per-operation pricing; use Premium for dedicated capacity requirements.

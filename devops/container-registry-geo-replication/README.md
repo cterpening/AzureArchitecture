@@ -128,6 +128,20 @@ docker push <registry-name>.azurecr.io/myapp:latest
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus, westeurope, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $5.00 | $152.08 | $1,824.93 |
+| Including example usage | $5.38 | $163.61 | $1,963.29 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Premium SKU: ~$0.667/day base + per-replica storage and operations.
 - Each replica is billed at the same rate as the primary (~$0.667/day).
 - Zone redundancy within each region is included in the Premium SKU.

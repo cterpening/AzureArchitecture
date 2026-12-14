@@ -55,3 +55,17 @@ The Terraform mocks check the directory groups, Reader and policy assignment sco
 The [Exchange access pilot](exchange-pilot/README.md) applies scoped Conditional Access rules and provides separate acceptance procedures for Outlook desktop, Outlook mobile and Outlook on the web.
 
 The single-account AWS pilot grants a dedicated SAML role to one Entra user and verifies the assigned session and the excluded-user sign-in decision. [Configure and exercise AWS federation](aws-federation/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

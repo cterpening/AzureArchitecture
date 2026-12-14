@@ -29,3 +29,13 @@ For named-reference attachment bytes or FSC recovery, use the separate [Teamcent
 ## Offline verification
 
 Run `terraform init -backend=false` and `terraform test`, `python tests/test_infrastructure.py --bicep <bicep-cli>` and `python -m unittest discover -s tests -p test_revision.py -v`. The snapshot checks subnet associations and evaluates permitted and denied source addresses against the deployed rules. The revision fixtures exercise the Siemens document structure, mismatched master, wrong object, duplicated capture and persisted revision reference. Product certification, actual SSO, installed tier connectivity and committing a licensed Teamcenter revision require the live environment.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus2 (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

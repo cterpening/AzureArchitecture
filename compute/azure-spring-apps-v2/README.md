@@ -98,3 +98,18 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` throug
 **Bicep.** The published Bicep index has no matching workload module or scoped pattern for Microsoft.AppPlatform/Spring.
 
 **Terraform.** The original deploys Microsoft.AppPlatform/Spring. The pinned Terraform resource and pattern indexes have no published module confirmed for this workload.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $13.92 | $423.40 | $5,080.80 |
+| Including example usage | $14.37 | $437.23 | $5,246.76 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

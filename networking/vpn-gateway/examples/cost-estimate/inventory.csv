@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Quantity,Notes
+Mgmt_LogAnalytics,networking/vpn-gateway/azurerm_log_analytics_workspace.main,networking/vpn-gateway,USD,eastus2,Pay-As-You-Go,10,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_PublicIPv4,networking/vpn-gateway/azurerm_public_ip.vpngw,networking/vpn-gateway,USD,eastus2,,,730,Capacity. Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+Starter_VpnGw1AZ,networking/vpn-gateway/azurerm_virtual_network_gateway.main,networking/vpn-gateway,USD,eastus2,,,730,Capacity. Assume 730 total provisioned hours. VpnGw1AZ hours per VPN gateway. Connections are separate.

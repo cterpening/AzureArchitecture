@@ -41,3 +41,17 @@ $image = 'netweaver-smb-test'
 docker build -t $image -f ../../../compute/azure-virtual-desktop/bcdr/tests/Dockerfile.smb ../../../compute/azure-virtual-desktop/bcdr/tests
 ./tests/Test-Recovery.ps1 -SmbImage $image
 ```
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity only · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $5.55 | $168.96 | $2,027.52 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

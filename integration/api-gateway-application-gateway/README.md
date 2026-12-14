@@ -151,6 +151,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $17.27 | $525.22 | $6,302.69 |
+| Including example usage | $17.65 | $536.79 | $6,441.53 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - **Estimated Cost (Dev, Developer APIM)**: ~$250–400/month
 - **Estimated Cost (Prod, Standard APIM)**: ~$900–1,200/month
 - **Cost Drivers**: Application Gateway WAF v2 capacity units (~$0.25/hr fixed + ~$0.008/hr per CU) and APIM SKU (Developer $50/mo, Standard $750/mo)

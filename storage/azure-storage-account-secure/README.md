@@ -36,3 +36,17 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py storage
 ## Forensic evidence collection
 
 The optional custody container stores signed, linked handoff receipts alongside a supplied disk image. An independent reader can verify the original image digest and the last approved receipt. [Deploy and test the custody profile](custody/README.md)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.47 | $14.27 | $171.22 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

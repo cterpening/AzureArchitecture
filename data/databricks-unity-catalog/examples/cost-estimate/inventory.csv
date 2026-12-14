@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Tier,WorkloadType,DBUPerHour,HoursPerMonth,SkuOrTier,IngestedGB,Notes
+Starter_LakeHotLRS,data/databricks-unity-catalog/azurerm_storage_account.unity,data/databricks-unity-catalog,USD,eastus2,10,,,,,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Analytics_Databricks,data/databricks-unity-catalog/azurerm_databricks_workspace.main,data/databricks-unity-catalog,USD,eastus2,,Premium,Jobs Compute,1,30.416666666666668,,,Example. Example of one Jobs Compute DBU per hour for one hour daily per workspace.
+Mgmt_LogAnalytics,data/databricks-unity-catalog/azurerm_log_analytics_workspace.main,data/databricks-unity-catalog,USD,eastus2,,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

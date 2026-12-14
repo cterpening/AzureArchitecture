@@ -1,0 +1,4 @@
+serviceName,armRegionName,currencyCode,type,productName,skuName,armSkuName,meterName,unitOfMeasure,tierMinimumUnits,unitPrice,meterId,productId,skuId,effectiveStartDate,effectiveEndDate
+Log Analytics,eastus,USD,Consumption,Log Analytics,Analytics Logs,,Analytics Logs Data Retention,1 GB/Month,0.0,0.1,05bac6df-17ab-48ba-bf46-450c59ad0780,DZH318Z0BQD2,DZH318Z0BQD2/000W,2018-02-01T00:00:00Z,
+Log Analytics,eastus2,USD,Consumption,Log Analytics,Analytics Logs,,Analytics Logs Data Retention,1 GB/Month,0.0,0.12,cbdc2b70-dd7e-4840-bb94-e314bfa53828,DZH318Z0BQD2,DZH318Z0BQD2/004B,2018-02-01T00:00:00Z,
+Log Analytics,westus2,USD,Consumption,Log Analytics,Analytics Logs,,Analytics Logs Data Retention,1 GB/Month,0.0,0.1,05bac6df-17ab-48ba-bf46-450c59ad0780,DZH318Z0BQD2,DZH318Z0BQD2/004T,2018-02-01T00:00:00Z,

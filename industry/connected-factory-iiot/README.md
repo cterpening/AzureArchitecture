@@ -89,6 +89,20 @@ After deployment, register DTDL (Digital Twins Definition Language) models to re
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.54 | $46.90 | $562.80 |
+| Including example usage | $2.00 | $60.93 | $731.21 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - IoT Hub S1: ~$25/month per unit (400,000 messages/day)
 - Digital Twins: ~$0.20 per 1M operations
 - Event Hubs Standard (1 TU): ~$10/month

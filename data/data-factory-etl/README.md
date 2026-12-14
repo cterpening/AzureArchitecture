@@ -96,6 +96,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.97 | $29.43 | $353.21 |
+| Including example usage | $1.80 | $54.63 | $655.59 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - ADF: ~$1/1,000 activity runs + $0.25/DIU-hour for data flows
 - ADLS Gen2: ~$0.02/GB/month
 - SQL S1: ~$15/month

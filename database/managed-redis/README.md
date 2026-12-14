@@ -95,6 +95,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $13.56 | $412.45 | $4,949.40 |
+| Including example usage | $14.01 | $426.27 | $5,115.24 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 The Premium P1 SKU (capacity=1) is approximately **$0.554/hour** in East US. Adjust `capacity` for throughput needs. Private endpoints incur additional hourly charges (~$0.01/hour per endpoint).
 
 ## Terraform with Azure Verified Modules

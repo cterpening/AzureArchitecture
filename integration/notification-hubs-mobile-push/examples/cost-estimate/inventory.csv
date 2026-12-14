@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,StandardUnits,StandardBaseUnitHours,Notes
+Mgmt_LogAnalytics,integration/notification-hubs-mobile-push/azurerm_log_analytics_workspace.main,integration/notification-hubs-mobile-push,USD,eastus2,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Mobile_NotificationHubs,integration/notification-hubs-mobile-push/azurerm_notification_hub_namespace.main,integration/notification-hubs-mobile-push,USD,eastus2,Standard,,1,,Capacity. One monthly unit per namespace.
+Integration_ServiceBus,integration/notification-hubs-mobile-push/azurerm_servicebus_namespace.main,integration/notification-hubs-mobile-push,USD,eastus2,Standard,,,730,Capacity. One Standard subscription base charge over 730 hours.

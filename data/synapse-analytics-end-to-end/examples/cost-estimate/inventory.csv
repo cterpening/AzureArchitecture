@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Quantity,SecretOperations,Notes
+Mgmt_LogAnalytics,data/synapse-analytics-end-to-end/azurerm_log_analytics_workspace.main,data/synapse-analytics-end-to-end,USD,eastus,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Starter_LakeHotLRS,data/synapse-analytics-end-to-end/azurerm_storage_account.main,data/synapse-analytics-end-to-end,USD,eastus,,,10,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Security_KeyVault,data/synapse-analytics-end-to-end/azurerm_key_vault.main,data/synapse-analytics-end-to-end,USD,eastus,Standard,,,10000,"Example. 10,000 secret operations per vault per month."

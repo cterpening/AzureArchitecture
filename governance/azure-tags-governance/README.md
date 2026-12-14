@@ -27,3 +27,17 @@ The tag policy assignment has no resource-scoped log category in the Azure Monit
 **Bicep.** This subscription deployment authors a standalone policy definition for inherited tags. The published policy assignment modules deploy a different resource, and ALZ definition patterns target management groups.
 
 **Terraform.** The starter defines subscription policy artifacts without assigning them. The published assignment pattern requires a policy definition ID and creates a new assignment. The ALZ pattern creates its custom policy artifacts at management-group scope.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

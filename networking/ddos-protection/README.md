@@ -71,6 +71,20 @@ terraform apply -var="project_name=myproj" -var="alert_email=ops@mycompany.com"
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $96.89 | $2,947.20 | $35,366.38 |
+| Including example usage | $97.35 | $2,961.00 | $35,531.98 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Standard plan: ~$2,944/month fixed + per-resource fees
 - Cost sharing: one plan covers multiple VNets — spread cost across workloads
 - Consider DDoS IP Protection for smaller deployments

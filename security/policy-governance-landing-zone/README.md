@@ -74,3 +74,17 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 ## AVM compatibility
 
 **Bicep.** The original publishes two policy definitions and a policy set with three exported IDs. No Bicep resource module publishes either scoped definition type. The available pattern creates a policy assignment, which would enforce governance absent from the original. [Source 1](https://github.com/Azure/bicep-registry-modules/blob/avm/ptn/authorization/policy-assignment/0.5.4/avm/ptn/authorization/policy-assignment/main.bicep)
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Log ingestion only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Log ingestion only | $0.45 | $13.80 | $165.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

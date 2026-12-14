@@ -108,6 +108,19 @@ main = df.Orchestrator.create(orchestrator_function)
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.46 | $14.03 | $168.41 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Consumption plan: first 1 million executions/month free; ~\$0.20/million beyond
 - Storage: minimal (task hub uses tables/queues/blobs at standard rates)
 - App Insights: ~\$2.88/GB ingested (workspace-based)

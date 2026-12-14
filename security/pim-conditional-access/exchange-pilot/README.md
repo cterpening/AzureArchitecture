@@ -54,3 +54,13 @@ Run [Get-PilotEvidence.ps1](Get-PilotEvidence.ps1) in an authorized read-only Gr
 Run `terraform -chdir=terraform test` after backend-disabled initialization and `python tests/test_policy.py --bicep bicep` with PowerShell 7 available. These checks exercise provider plans, both Bicep rollout modes, deployment against a Graph fixture, and the sign-in and mailbox evidence verifier. Outlook sign-in, device discovery, MFA enforcement and mailbox delivery require the tenant pilot.
 
 The policies live in the Entra directory. Azure resource tags, Azure resource managed identities and per-resource Azure Monitor diagnostic settings do not apply to these policy objects. Entra sign-in and audit logs provide their audit trail.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · Unresolved**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -91,6 +91,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus, westus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $53.76 | $1,635.24 | $19,622.88 |
+| Including example usage | $54.17 | $1,647.77 | $19,773.18 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Front Door Premium: ~$35/month base + data transfer
 - Two AKS clusters (3× D4s_v3 each): ~$600/month per stamp at list price
 - Cosmos DB serverless: pay-per-request

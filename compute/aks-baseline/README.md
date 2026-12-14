@@ -241,6 +241,20 @@ kubectl apply -f examples/ingress.yaml
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $30.71 | $934.24 | $11,210.83 |
+| Including example usage | $31.17 | $948.04 | $11,376.43 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 ### Compute Costs
 - **AKS Control Plane**: Free (managed by Azure)
 - **Worker Nodes**: Pay for VM instances

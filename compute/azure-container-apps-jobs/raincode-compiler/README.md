@@ -8,3 +8,17 @@ This manual Azure Container Apps Job compiles and runs the existing [fixed-recor
 4. For workstation acceptance the same command used in the image is `python pilot.py verify approved-reference.json --source ledger.cob --engine raincode`. A source digest or output mismatch fails. Each execution compiles in a new directory. Set `COBRC` or `RCLRUN` to an explicit installed executable path if the binaries are outside PATH.
 
 To check locally, install GnuCOBOL with `cobc` on PATH and run `python tests/verification.py`. It builds and runs the real COBOL source twice, checks return codes 0, 0 and 8 and rejects an incorrect return code. Run `terraform test` after initialization and `python tests/job.py` with Bicep on PATH to verify the native deployment options. The Raincode compiler, allowed distribution/activation, actual independently captured source outputs, and execution in the configured Azure environment remain licensed acceptance items.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Example usage only · eastus (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.06 | $1.80 | $21.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

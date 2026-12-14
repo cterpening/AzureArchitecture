@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Tier,WorkloadType,DBUPerHour,HoursPerMonth,SkuOrTier,SecretOperations,IngestedGB,Notes
+Starter_LakeHotLRS,data/databricks-delta-lake/azurerm_storage_account.delta,data/databricks-delta-lake,USD,eastus2,10,,,,,,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Analytics_Databricks,data/databricks-delta-lake/azurerm_databricks_workspace.main,data/databricks-delta-lake,USD,eastus2,,Premium,Jobs Compute,1,30.416666666666668,,,,Example. Example of one Jobs Compute DBU per hour for one hour daily per workspace.
+Security_KeyVault,data/databricks-delta-lake/azurerm_key_vault.main,data/databricks-delta-lake,USD,eastus2,,,,,,Standard,10000,,"Example. 10,000 secret operations per vault per month."
+Mgmt_LogAnalytics,data/databricks-delta-lake/azurerm_log_analytics_workspace.main,data/databricks-delta-lake,USD,eastus2,,,,,,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

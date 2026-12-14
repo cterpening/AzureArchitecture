@@ -1,0 +1,5 @@
+serviceName,armRegionName,currencyCode,type,productName,skuName,armSkuName,meterName,unitOfMeasure,tierMinimumUnits,unitPrice,meterId,productId,skuId,effectiveStartDate,effectiveEndDate
+Bandwidth,eastus2,USD,Consumption,Rtn Preference: MGN,Standard,,Standard Inter-Region Data Transfer,1 GB,0.0,0.02,1c635a85-6fa3-5044-af1c-5ddc1e3e7720,DZH318Z0BNVX,DZH318Z0BNVX/001F,2018-02-01T00:00:00Z,
+Azure NetApp Files,westus2,USD,Consumption,Azure NetApp Files,Cross Region Replication,,Cross Region Replication Minutes,1 GiB/Hour,0.0,0.14,3366a04a-b303-5836-8060-16c9c26a31b0,DZH318Z0BXV9,DZH318Z0BXV9/0068,2021-09-01T00:00:00Z,
+Azure NetApp Files,westus2,USD,Consumption,Azure NetApp Files,Cross Region Replication,,Cross Region Replication Hours,1 GiB/Hour,0.0,0.12,a96d5e31-3382-5311-841b-e58ae2b5832e,DZH318Z0BXV9,DZH318Z0BXV9/0068,2021-09-01T00:00:00Z,
+Azure NetApp Files,westus2,USD,Consumption,Azure NetApp Files,Cross Region Replication,,Cross Region Replication Days,1 GiB/Hour,0.0,0.11,96880cea-afba-5417-8088-1a4cc63d2328,DZH318Z0BXV9,DZH318Z0BXV9/0068,2021-09-01T00:00:00Z,

@@ -1,0 +1,4 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,RegistryUnitDays,Tier,ReplicaCount,PartitionCount,HoursPerMonth,IngestedGB,Notes
+Containers_ACR,ai-ml/basic-foundry-chat/azurerm_container_registry.images,ai-ml/basic-foundry-chat,USD,eastus2,Basic,30.416666666666668,,,,,,Capacity. Registry count of 1 for a full month in the primary region.
+AI_CognitiveSearch,ai-ml/basic-foundry-chat/azurerm_search_service.knowledge,ai-ml/basic-foundry-chat,USD,eastus2,,,Basic,1,1,730,,"Capacity. Basic, 730 hours. Services × replicas × partitions = 1 × 1 × 1."
+Mgmt_LogAnalytics,ai-ml/basic-foundry-chat/azurerm_log_analytics_workspace.logs,ai-ml/basic-foundry-chat,USD,eastus2,Pay-As-You-Go,,,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

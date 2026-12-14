@@ -21,3 +21,13 @@ The procedure locks accounts in a consistent order. A successful transfer update
 ## Local proof
 
 Install `requests`, run a Linux Docker engine with SQL Server Developer available, and run `python tests/sql_drill.py`. It executes the production T-SQL on SQL Server 2022, serves the production HTTP handler, and submits the synthetic trace through both. It also checks a lost reply, changed request content, simultaneous retries, unapproved terminal and incorrect opening balances. The local transport uses a loopback test token and administrator-owned SQL fixture. The production deployment uses Entra for terminal and database authentication. Use `terraform test` after initialization and `python tests/identity.py` with Bicep CLI on PATH for the identity bindings. Source CICS evidence, private tenant connectivity and native load/SLA acceptance remain live checks.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus (test example)**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

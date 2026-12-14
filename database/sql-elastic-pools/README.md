@@ -90,6 +90,20 @@ az deployment group create \
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $7.25 | $220.52 | $2,646.25 |
+| Including example usage | $7.70 | $234.32 | $2,811.85 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - Standard Pool 100 DTU: ~$150/month for the pool
 - Each additional database in the pool: $0 (share the pool DTU)
 - Log Analytics: ~$2–5/month for SQL audit logs

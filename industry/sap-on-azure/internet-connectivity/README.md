@@ -46,3 +46,17 @@ az deployment group what-if --subscription "$HUB_SUB" -g "$HUB_RG" -f bicep/main
 Run `python tests/check_deployment.py --bicep /path/to/bicep` for the generated inputs and three deployment graphs. Run `python tests/exercise_traffic.py --openssl /path/to/openssl` for the local packet drill. It uses HAProxy, nftables, a private test CA and separate Linux networks. It checks both TLS hops, both dispatchers, dispatcher failure, a denied administration request, authorized and unauthorized support connections, the Cloud Connector's private port and BTP SNI restrictions, and interruption and restoration of the production return route. The local TCP echo exercises the SAProuter transport path. The local TLS services represent SAP application and BTP endpoints.
 
 On the deployed system, inspect the gateway's backend health and access/WAF logs, confirm a normal Fiori login and the denied administration path, rotate the certificate, and drain one Web Dispatcher under change control. Have an approved support peer verify the SNC handshake and `saprouttab` permissions, confirm the external support path refuses a different source, then check the Cloud Connector subaccount tunnel, its registered BTP endpoints and a private backend request. Use Network Watcher effective routes or packet captures to confirm symmetric private returns, and verify the firewall logs report the expected source and target. Record the regional firewall policy, vendor host trust, SAP authentication and actual application transactions as live evidence.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Partial · Capacity only · eastus2 (test example)**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $15.67 | $476.69 | $5,720.28 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

@@ -79,3 +79,13 @@ pwsh -File tests/Test-Cutover.ps1
 ```
 
 The local checks evaluate both volume configurations, referral ordering and retries, and Windows file content and ACL comparison. A target environment is required to verify actual AD joins, initial synchronization, RPO, client referrals during a regional failure, fencing, reverse synchronization, and the recovered application's read/write behavior.
+
+## Cost estimate
+
+<!-- starter-cost:start -->
+**Blocked · No priced rows · eastus, westus2**
+
+No defensible subtotal is available. Missing prices are unknown.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->

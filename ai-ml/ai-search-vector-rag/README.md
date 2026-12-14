@@ -67,6 +67,20 @@ terraform apply -var="project_name=myrag" -var="environment=dev"
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus, eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $8.06 | $245.28 | $2,943.36 |
+| Including example usage | $8.71 | $264.99 | $3,179.84 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 Search capacity depends on service tier, replicas, partitions and semantic usage. The base model deployments are text-embedding-3-large and GPT-4o. Standard image extraction adds document analysis, model inference, Blob transactions and storage. Estimate the intended region and deployment size before using Azure. [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/)
 
 ## Known Gaps

@@ -138,6 +138,20 @@ from azure.ai.ml.components import RAIInsightsConstructComponent
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus2**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.67 | $20.28 | $243.31 |
+| Including example usage | $1.13 | $34.34 | $412.08 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 - AML workspace itself: free (pay only for compute used)
 - RAI pipeline run: compute cluster minutes (~30–60 min for medium datasets)
 - Storage: minimal (< 1 GB for typical RAI artefacts)

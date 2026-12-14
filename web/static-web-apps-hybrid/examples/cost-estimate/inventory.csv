@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,UsageQuantity,UsageUnit,Notes
+Mgmt_LogAnalytics,web/static-web-apps-hybrid/azurerm_log_analytics_workspace.main,web/static-web-apps-hybrid,USD,eastus2,Pay-As-You-Go,10,,,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+Web_StaticWebApps,web/static-web-apps-hybrid/azurerm_static_web_app.main,web/static-web-apps-hybrid,USD,eastus2,Standard App,,1,months,Capacity. One Standard app-month per deployed site.

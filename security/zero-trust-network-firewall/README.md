@@ -238,6 +238,20 @@ For non-production environments, set `firewall_sku_tier = "Standard"`. IDPS and 
 
 ## Cost Considerations
 
+<!-- starter-cost:start -->
+**Partial · Capacity + examples · eastus**
+
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $46.92 | $1,427.15 | $17,125.80 |
+| Including example usage | $47.31 | $1,438.94 | $17,267.26 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
+
+[2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
+<!-- starter-cost:end -->
+
+
 | Component | Estimated Monthly Cost (East US) |
 |-----------|----------------------------------|
 | Azure Firewall Premium (base) | ~$875/month |

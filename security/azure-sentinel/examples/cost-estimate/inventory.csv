@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
+Security_Sentinel,security/azure-sentinel/azurerm_log_analytics_workspace.main,security/azure-sentinel,USD,eastus2,Pay-as-you-go,10,Example. 10 GB per month on the Sentinel analysis meter only.

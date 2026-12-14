@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_LakeHotLRS,data/etl-data-factory-synapse/azurerm_storage_account.main,data/etl-data-factory-synapse,USD,eastus2,10,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Starter_AzureActivities,data/etl-data-factory-synapse/azurerm_data_factory.main#1,data/etl-data-factory-synapse,USD,eastus2,1000,,,"Example. Example assumes 1,000 activity runs per factory per month on public Azure Integration Runtime."
+Starter_AzureCopy,data/etl-data-factory-synapse/azurerm_data_factory.main#2,data/etl-data-factory-synapse,USD,eastus2,40,,,Example. Example assumes 10 hours of copy activity at four data integration units per factory per month.
+Mgmt_LogAnalytics,data/etl-data-factory-synapse/azurerm_log_analytics_workspace.main,data/etl-data-factory-synapse,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
