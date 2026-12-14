@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-Use one coordinator and two workers, each at two vCores and 131,072 MB of storage. Obtain separate coordinator and worker rates for the supported deployment, multiply by active hours and add storage and backup growth. HA is disabled.
+The example sets two vCores on each node. The multi-node limits start at four per node. Select a supported configuration for the coordinator and two workers, then verify storage by role and backup growth before pricing.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

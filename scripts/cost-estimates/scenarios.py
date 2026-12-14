@@ -9,7 +9,7 @@ import publish
 import sizing
 
 
-def reprice(cases, catalog):
+def reprice(cases, catalog, *, as_of=None):
     # A single import across scenario variants. Resource IDs must remain unique.
     variants = {}
     for records in cases.values():
@@ -24,13 +24,13 @@ def reprice(cases, catalog):
         return {}
     with TemporaryDirectory() as tmp:
         job = {"scenarios": {"records": [variants[k] for k in sorted(variants)]}}
-        result = batch.price(job, tmp, catalog)
-        publish.check(result.parent.parent, job, catalog)
+        result = batch.price(job, tmp, catalog, as_of=as_of)
+        publish.check(result.parent.parent, job, catalog, as_of=as_of)
     return {key: r["result"]["totalMonthlyCost"] for key, r in variants.items()}
 
 
-def usage_totals(cases, catalog):
-    variants = reprice(cases, catalog)
+def usage_totals(cases, catalog, *, as_of=None):
+    variants = reprice(cases, catalog, as_of=as_of)
     result = {}
     for case, records in cases.items():
         if not records:
@@ -49,7 +49,7 @@ def usage_totals(cases, catalog):
     return result
 
 
-def pilot_totals():
+def pilot_totals(*, as_of=batch.PILOT_DATE):
     # The pilot uses a different snapshot. Keep its allowance schedule separate.
     path = publish.ROOT / batch.PILOT / publish.DETAIL.parent
     with (path / "inventory.csv").open(encoding="utf-8", newline="") as stream:
@@ -57,9 +57,9 @@ def pilot_totals():
     catalog = path / "retail.csv"
     with TemporaryDirectory() as tmp:
         job = {batch.PILOT: {"records": records}}
-        result = batch.price(job, tmp, catalog)
-        publish.check(result.parent.parent, job, catalog)
-    totals = usage_totals({batch.PILOT: records}, catalog)[batch.PILOT]
+        result = batch.price(job, tmp, catalog, as_of=as_of)
+        publish.check(result.parent.parent, job, catalog, as_of=as_of)
+    totals = usage_totals({batch.PILOT: records}, catalog, as_of=as_of)[batch.PILOT]
     if tuple(publish.display(n, False) for n in publish.periods(totals["M"])) != tuple(
         str(n) for n in publish.pilot()["amount"]
     ):
@@ -67,10 +67,10 @@ def pilot_totals():
     return totals, records
 
 
-def compare(mapping, catalog, date):
+def compare(mapping, catalog, date, *, pilot_date=batch.PILOT_DATE):
     cases = {case: v["records"] for case, v in mapping.items()}
-    totals = usage_totals(cases, catalog)
-    totals[batch.PILOT], cases[batch.PILOT] = pilot_totals()
+    totals = usage_totals(cases, catalog, as_of=date)
+    totals[batch.PILOT], cases[batch.PILOT] = pilot_totals(as_of=pilot_date)
     summaries = {k: publish.summarize(k, v) for k, v in mapping.items()}
     summaries[batch.PILOT] = publish.pilot()
     rows = []
@@ -86,7 +86,7 @@ def compare(mapping, catalog, date):
             Region=s["region"],
             TestInputs="Yes" if s["fixture"] else "No",
             Currency="USD",
-            Snapshot=date,
+            Snapshot=pilot_date if case == batch.PILOT else date,
             UsageRowsScaled=scalable,
         )
         for size in sizing.FACTORS:

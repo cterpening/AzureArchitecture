@@ -93,6 +93,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Verify clustering, extra replicas, migration timeline and transfer. [`azurerm_redis_cache.main`](../../terraform/redis.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.assets`](../../terraform/storage.tf)
 - Add gross messages after fan-out and payload sizing. Check transfer and scaling. [`azurerm_web_pubsub.main`](../../terraform/web-pubsub.tf)
+- The saved F8s v2 rate ends at 2027-01-31T23:59:00Z. Refresh it for later usage. The yearly figure assumes the snapshot price for all 12 months.
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

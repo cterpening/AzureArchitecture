@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** B1 Web Apps are ineligible Traffic Manager endpoints. Use the documented S1 option or price existing gateway targets separately. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2, westus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items
@@ -54,7 +56,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.primary`](../../terraform/trafficmanager.tf), [`azurerm_service_plan.secondary`](../../terraform/trafficmanager.tf)
-- Check DNS queries, monitored endpoints and health checks. [`azurerm_traffic_manager_profile.main`](../../terraform/trafficmanager.tf)
+- B1 Web Apps cannot register as native Traffic Manager endpoints. Price S1 or higher and HTTPS monitoring for both regions, or supply the existing gateway endpoints. [`azurerm_traffic_manager_profile.main`](../../terraform/trafficmanager.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

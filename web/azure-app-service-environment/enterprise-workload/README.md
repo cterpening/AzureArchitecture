@@ -44,8 +44,8 @@ The Bicep check evaluates the deployment and two rejected configurations. The Te
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $58.45 | $1,777.82 | $21,333.84 |
-| Including example usage | $58.91 | $1,791.72 | $21,500.64 |
+| Priced capacity | $65.36 | $1,988.06 | $23,856.72 |
+| Including example usage | $65.82 | $2,001.96 | $24,023.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

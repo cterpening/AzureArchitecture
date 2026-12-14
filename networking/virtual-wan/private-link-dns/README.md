@@ -51,12 +51,12 @@ From an Azure test host attached to the provided reader identity, run `tests/pro
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · Zone 1 only**
+**Partial · Capacity + examples · eastus2, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $0.02 | $0.50 | $6.00 |
-| Including example usage | $0.02 | $0.54 | $6.48 |
+| Priced capacity | $96.33 | $2,930.10 | $35,161.20 |
+| Including example usage | $96.33 | $2,930.14 | $35,161.68 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

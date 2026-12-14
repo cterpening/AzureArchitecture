@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The embedded deployment specifies one payShield10K_LMK1_CPS60 payment HSM. Obtain approved region, device count and term from the service quote. Multiply provisioned devices by active hours and add a second device only if redundancy is required.
+The embedded deployment specifies one payShield10K_LMK1_CPS60 payment HSM. The supported regions do not list East US 2. Confirm an approved region, device count, redundancy and term before quoting.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

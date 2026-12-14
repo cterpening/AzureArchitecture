@@ -41,7 +41,7 @@ In Azure, inspect both Route Server peers’ learned and advertised routes and b
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $4.61 | $140.16 | $1,681.92 |
+| Priced capacity | $4.85 | $147.46 | $1,769.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

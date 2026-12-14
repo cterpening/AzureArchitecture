@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $5.09 | $154.97 | $1,859.62 |
-| Including example usage | $5.55 | $168.83 | $2,025.94 |
+| Priced capacity | $6.17 | $187.82 | $2,253.82 |
+| Including example usage | $6.63 | $201.68 | $2,420.14 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -26,6 +26,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_private_endpoint.app`](../../terraform/main.tf) | Global | Example · Standard Data Processed - Ingress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_private_endpoint.app`](../../terraform/main.tf) | Global | Example · Standard Data Processed - Egress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_public_ip.egress`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
+| [`azurerm_nat_gateway.client`](../../terraform/main.tf) | Global | Capacity · Standard Gateway (1 Hour) · 730 × $0.045 | $1.08 | $32.85 | $394.20 |
 | [`azurerm_linux_virtual_machine.client`](../../terraform/main.tf) | eastus2 | Capacity · B2s (1 Hour) · 730 × $0.0416 | $1.00 | $30.37 | $364.42 |
 | [`azurerm_log_analytics_workspace.local`](../../terraform/main.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 
@@ -37,6 +38,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_private_endpoint.app` — Assume 730 total provisioned hours. Assume the Standard private endpoint hourly meter in the Global catalog.
 - `azurerm_private_endpoint.app` — Example uses 1 GB per direction per private endpoint monthly, no peering.
 - `azurerm_public_ip.egress` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+- `azurerm_nat_gateway.client` — Assume 730 total provisioned hours. Standard NAT Gateway at the Global rate, charged once per gateway.
 - `azurerm_linux_virtual_machine.client` — Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
 - `azurerm_log_analytics_workspace.local` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
@@ -56,10 +58,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $5.10 | $154.98 | $1,859.80 |
-| M (1×) | $5.55 | $168.83 | $2,025.94 |
-| L (4×) | $8.28 | $251.81 | $3,021.70 |
-| XL (10×) | $13.73 | $417.77 | $5,013.22 |
+| S (0.25×) | $6.18 | $187.83 | $2,254.00 |
+| M (1×) | $6.63 | $201.68 | $2,420.14 |
+| L (4×) | $9.36 | $284.66 | $3,415.90 |
+| XL (10×) | $14.81 | $450.62 | $5,407.42 |
 
 Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -69,9 +71,10 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.apps`](../../terraform/main.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.app`](../../terraform/main.tf)
 - Check bandwidth, DDoS protection and any service-specific address allowances. [`azurerm_public_ip.egress`](../../terraform/main.tf)
-- Price NAT Gateway hours and processed GB in both directions. [`azurerm_nat_gateway.client`](../../terraform/main.tf)
+- Measure outbound and return GB processed. Check bandwidth and public IP costs separately, counting each address only once. [`azurerm_nat_gateway.client`](../../terraform/main.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_linux_virtual_machine.client`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.local`](../../terraform/main.tf)
+- The saved B2s rate ends at 2027-01-31T23:59:00Z. Refresh it for later usage. The yearly figure assumes the snapshot price for all 12 months.
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

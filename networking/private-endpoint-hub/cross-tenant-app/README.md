@@ -39,8 +39,8 @@ The test compiles the [Bicep entry point](bicep/main.bicep) and checks both tena
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $5.09 | $154.97 | $1,859.62 |
-| Including example usage | $5.55 | $168.83 | $2,025.94 |
+| Priced capacity | $6.17 | $187.82 | $2,253.82 |
+| Including example usage | $6.63 | $201.68 | $2,420.14 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

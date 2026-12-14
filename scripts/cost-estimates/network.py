@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from math import isfinite
 
+import wan_charges
+
 HOURS = 730
 
 
@@ -267,7 +269,10 @@ _GAPS = {
     "firewall": "Price Azure Firewall tier, hours, processed GB and any secured hub fees.",
     "firewall_policy": "Check Firewall Manager policy charges across attached firewalls.",
     "lb": "Price Load Balancer rules and processed GB, including any outbound rules.",
-    "nat_gateway": "Price NAT Gateway hours and processed GB in both directions.",
+    "nat_gateway": (
+        "Confirm NAT Gateway SKU, billing region and gateway count before pricing hours. "
+        "Check processed GB in both directions, bandwidth and public IP costs separately."
+    ),
     "public_ip": "Price public IPv4 or IPv6 addresses by SKU, allocation and attached service.",
     "public_ip_prefix": "Check prefix size and avoid double counting allocated IPs.",
     "bastion_host": "Check Bastion tier, scale units, hours and outbound traffic.",
@@ -295,6 +300,9 @@ _GAPS = {
 
 def map_resource(r, resources):
     """Return estimator rows and missing costs, or None for a different mapper."""
+    capacity = wan_charges.map_resource(r)
+    if capacity is not None:
+        return capacity
     t, a = r["type"], r["attrs"]
     if t == "azapi_resource":
         kind = (a.get("type") or "").split("@")[0].lower()

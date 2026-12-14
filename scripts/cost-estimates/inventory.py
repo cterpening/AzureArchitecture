@@ -58,6 +58,23 @@ def lookup(expr, env):
         return []
     if expr == "{}":
         return {}
+    if expr == "coalesce(each.value.throughput, var.default_throughput)":
+        # Terraform uses the fallback for an omitted optional field, never for an
+        # expression that we could not resolve.
+        value = lookup("each.value.throughput", env)
+        return lookup("var.default_throughput", env) if value is None else value
+    if expr == "{for name , node in var.region.nodes : name => node if node.underlayIpId == null}":
+        nodes = lookup("var.region.nodes", env)
+        if (
+            isinstance(nodes, dict)
+            and len(nodes) <= MAX_EXPANSION
+            and all(
+                isinstance(v, dict) and v.get("underlayIpId", UNKNOWN) is not UNKNOWN
+                for v in nodes.values()
+            )
+        ):
+            return {k: v for k, v in nodes.items() if v["underlayIpId"] is None}
+        return UNKNOWN
     # python-hcl2 serializes literal strings inside toset without their quotes.
     literals = re.fullmatch(r"toset\(\[([A-Za-z][\w-]*(?:, [A-Za-z][\w-]*)*)\]\)", expr)
     if literals:
@@ -233,6 +250,34 @@ def _collection(expr, env):
     return result
 
 
+def _cosmos_containers(databases):
+    """Project the reviewed nested database/container map without guessing counts."""
+    if not isinstance(databases, dict) or len(databases) > MAX_EXPANSION:
+        return UNKNOWN
+    result = {}
+    for db_key, db in databases.items():
+        children = db.get("containers") if isinstance(db, dict) else None
+        if not isinstance(db_key, str) or not isinstance(children, dict):
+            return UNKNOWN
+        for name, child in children.items():
+            key = f"{db_key}/{name}"
+            if (
+                not isinstance(name, str)
+                or not isinstance(child, dict)
+                or key in result
+                or len(result) >= MAX_EXPANSION
+            ):
+                return UNKNOWN
+            result[key] = {
+                "key": key,
+                "db_key": db_key,
+                "container_key": name,
+                "partition_key": child.get("partition_key"),
+                "throughput": resolve(child.get("throughput"), {}),
+            }
+    return result
+
+
 def resolve(value, env):
     if isinstance(value, list):
         return [resolve(item, env) for item in value]
@@ -240,6 +285,13 @@ def resolve(value, env):
         return {k: resolve(v, env) for k, v in value.items()}
     if not isinstance(value, str) or "${" not in value:
         return value
+    if value == (
+        "${{for pair in flatten([for db_key , db in var.databases : [for c_key , c in "
+        'db.containers : {"key": "${db_key}/${c_key}", "db_key": "${db_key}", '
+        '"container_key": "${c_key}", "partition_key": "${c.partition_key}", '
+        '"throughput": "${c.throughput}"}]]) : pair.key => pair}}'
+    ):
+        return _cosmos_containers(lookup("var.databases", env))
     # Nested interpolations in comprehensions must be bound to their loop index.
     if value.startswith(("${merge([for ", "${{for i in range(")) and value.endswith("}"):
         return _collection(value[2:-1], env)
@@ -342,7 +394,7 @@ def _sizes_by_role(value):
     return {k: {"size": v["size"]} for k, v in value.items()}
 
 
-def _example_input(key, value):
+def _example_input(key, value, optional_underlay=False):
     """Project only the topology and sizing attributes used by the estimator."""
     if key == "profiles":
         return _sizes_by_role(value)
@@ -379,6 +431,16 @@ def _example_input(key, value):
                 )
             ):
                 projected["nodes"] = {k: {} for k in nodes}
+                if optional_underlay:
+                    for name, node in nodes.items():
+                        # Keep only whether the node needs a new public IP.
+                        existing = node.get("underlayIpId")
+                        if existing is None:
+                            projected["nodes"][name]["underlayIpId"] = None
+                        elif (
+                            isinstance(existing, str) and existing.strip() and "${" not in existing
+                        ):
+                            projected["nodes"][name]["underlayIpId"] = "existing"
             return projected or UNKNOWN
         if key == "layout":
             zones = value.get("zones")
@@ -411,14 +473,180 @@ def _example_input(key, value):
     return UNKNOWN
 
 
+def _read_department_networks(folder):
+    """Read only the named topology, retaining network keys and appliance presence."""
+    path = ROOT / folder / "../topology.json"
+    expected = ROOT.resolve() / "networking/virtual-wan/department-routing/topology.json"
+
+    def unique(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate topology key")
+        return obj
+
+    try:
+        if path.resolve() != expected or path.stat().st_size > 1_000_000:
+            return UNKNOWN
+        doc = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    except (OSError, ValueError, RecursionError):
+        return UNKNOWN
+    nets = doc.get("networks") if isinstance(doc, dict) else None
+    if not isinstance(nets, dict) or not 0 < len(nets) <= MAX_EXPANSION:
+        return UNKNOWN
+    result = {}
+    for name, spec in nets.items():
+        if (
+            not re.fullmatch(r"[A-Za-z][\w-]{0,63}", name)
+            or not isinstance(spec, dict)
+            or spec.get("department") not in ("ot", "it")
+        ):
+            return UNKNOWN
+        result[name] = {"department": spec["department"]}
+        if "appliance" in spec:
+            if not isinstance(spec["appliance"], str) or not spec["appliance"].strip():
+                return UNKNOWN
+            result[name]["appliance"] = UNKNOWN
+    return result
+
+
+def _department_locals(folder, local, used):
+    """Project the supported membership filters without retaining IP addresses."""
+    if (
+        local.get("topology") != '${jsondecode(file("${path.module}/../topology.json"))}'
+        or local.get("networks") != "${local.topology.networks}"
+    ):
+        return
+    nets = _read_department_networks(folder)
+    if nets is UNKNOWN:
+        return
+    used.append("../topology.json#networks")
+    local["networks"] = nets
+    loop = "${{for k , n in local.networks : k => n if "
+    if local.get("appliances") == loop + "can(n.appliance)}}":
+        local["appliances"] = {k: v for k, v in nets.items() if "appliance" in v}
+    if local.get("connections") == loop + 'k == "otTransit" || n.department == "it"}}':
+        local["connections"] = {
+            k: v for k, v in nets.items() if k == "otTransit" or v["department"] == "it"
+        }
+    if local.get("spokes") != loop + "!can(n.appliance)}}":
+        return
+    spokes = {k: v for k, v in nets.items() if "appliance" not in v}
+    local["spokes"] = spokes
+    # Compare the parsed form. The parser rewrites quoted interpolated map keys.
+    pairs = hcl2.loads("""
+        pairs = merge([for k, n in local.spokes : {
+          "${k}-to-inspection" = { from = k, to = "${n.department}Transit" }
+          "inspection-to-${k}" = { from = "${n.department}Transit", to = k }
+        }]...)
+    """)
+    if local.get("pairs") != pairs["pairs"] or 2 * len(spokes) > MAX_EXPANSION:
+        return
+    links = {}
+    for key, node in spokes.items():
+        peer = node["department"] + "Transit"
+        if peer not in nets or "appliance" not in nets[peer]:
+            return
+        links[key + "-to-inspection"] = {"from": key, "to": peer}
+        links["inspection-to-" + key] = {"from": peer, "to": key}
+    if len(links) == 2 * len(spokes):
+        local["pairs"] = links
+
+
+def _dual_stack_locals(local, variables):
+    """Only the literal roles and optional probe switch determine instance keys."""
+    loops = hcl2.loads("""
+        networks = { for index, role in ["hub", "spoke"] : role => {
+          ipv4 = cidrsubnet(var.ipv4_cidr, 4, index)
+          ipv6 = cidrsubnet(var.ipv6_cidr, 8, index)
+        } }
+        subnets = { for role, net in local.networks : role => {
+          ipv4 = cidrsubnet(net.ipv4, 4, 0)
+          ipv6 = cidrsubnet(net.ipv6, 8, 0)
+        } }
+        probes = { for role, subnet in local.subnets : role => {
+          ipv4 = cidrhost(subnet.ipv4, 10)
+          ipv6 = cidrhost(subnet.ipv6, 10)
+        } if trimspace(var.probe_ssh_public_key) != "" }
+    """)
+    if local.get("networks") != loops["networks"]:
+        return
+    local["networks"] = {"hub": {}, "spoke": {}}
+    if local.get("subnets") != loops["subnets"]:
+        return
+    local["subnets"] = local["networks"]
+    switch = variables.get("probe_ssh_public_key")
+    if local.get("probes") == loops["probes"] and isinstance(switch, str) and "${" not in switch:
+        local["probes"] = local["subnets"] if switch.strip() else {}
+
+
+def _cosmos_locations(attrs, detail):
+    """Expand only the direct passthrough of declared failover locations."""
+    template = {
+        key: "${geo_location.value." + key + "}"
+        for key in ("location", "failover_priority", "zone_redundant")
+    }
+    for raw, block in zip(attrs.get("dynamic", []), detail.get("dynamic", [])):
+        geo = raw.get("geo_location", {})
+        targets = block.get("geo_location", {}).get("for_each")
+        if (
+            set(geo) == {"for_each", "content"}
+            and geo["content"] == [template]
+            and isinstance(targets, list)
+            and len(targets) <= MAX_EXPANSION
+            and all(isinstance(v, dict) for v in targets)
+        ):
+            detail.setdefault("geo_location", []).extend(targets)
+            block["geo_location"]["for_each"] = []
+
+
+def _sql_links(kind, attrs, detail):
+    """A computed ID cannot prove that a second database copy will be provisioned."""
+
+    def ref(value):
+        match = re.fullmatch(r"\$\{(azurerm_mssql_\w+\.[\w-]+)\.id\}", str(value))
+        return match[1] if match else None
+
+    detail["source_server"] = ref(attrs.get("server_id"))
+    if kind == "azurerm_mssql_failover_group":
+        databases = attrs.get("databases")
+        if isinstance(databases, list):
+            detail["database_refs"] = [ref(db) for db in databases]
+        detail["partners"] = [ref(b.get("id")) for b in attrs.get("partner_server", [])]
+
+
+def _registry_replicas(attrs, detail):
+    """Project only a direct iteration over location names into static replica blocks."""
+    dynamic = attrs.get("dynamic")
+    if "georeplications" in attrs or not isinstance(dynamic, list) or len(dynamic) != 1:
+        return
+    block = dynamic[0].get("georeplications") if isinstance(dynamic[0], dict) else None
+    if not isinstance(block, dict) or set(block) != {"for_each", "content"}:
+        return
+    content = block["content"]
+    locations = detail["dynamic"][0]["georeplications"]["for_each"]
+    if (
+        isinstance(content, list)
+        and len(content) == 1
+        and isinstance(content[0], dict)
+        and content[0].get("location") == "${georeplications.value}"
+        and isinstance(locations, list)
+        and len(locations) <= MAX_EXPANSION
+    ):
+        detail["georeplications"] = [{"location": location} for location in locations]
+        del detail["dynamic"]
+
+
 def extract(case, folder, files):
     variables, local, blocks = {}, {}, []
+    optional_underlay = False
     for name, data in files.items():
         for b in data.get("variable", []):
             for k, spec in b.items():
                 variables[k] = spec.get("default", UNKNOWN)
                 # Terraform populates omitted optional fields in object defaults.
                 shape = str(spec.get("type", ""))
+                if k == "region" and case == "networking/azure-route-server/routed-appliances":
+                    optional_underlay = '"underlayIpId": "${optional(string)}"' in shape
                 if (
                     isinstance(variables[k], dict)
                     and shape.startswith("${object({")
@@ -454,7 +682,7 @@ def extract(case, folder, files):
                 ref = None
                 if isinstance(val, str) and "jsondecode" in val:
                     val, ref = _read_profile(ROOT / folder, key, val)
-                projected = _example_input(key, val)
+                projected = _example_input(key, val, optional_underlay)
                 if projected is not UNKNOWN:
                     variables[key] = projected
                     used.append(f"tests/{tests[0].name}#{key}")
@@ -477,6 +705,10 @@ def extract(case, folder, files):
                             }
                         }
                         used.append(f"tests/{tests[0].name}#mock resource group location")
+    if case == "networking/virtual-wan/department-routing":
+        _department_locals(folder, local, used)
+    if case == "networking/ipv6-dual-stack":
+        _dual_stack_locals(local, variables)
     for _ in range(5):
         env["local"] = resolve(local, env)
     resources, gaps = [], []
@@ -517,6 +749,12 @@ def extract(case, folder, files):
         for key, value in items.items():
             scope = {**env, "each": {"key": key, "value": value}}
             detail = resolve(attrs, scope)
+            if kind == "azurerm_cosmosdb_account":
+                _cosmos_locations(attrs, detail)
+            if kind in ("azurerm_mssql_database", "azurerm_mssql_failover_group"):
+                _sql_links(kind, attrs, detail)
+            if kind == "azurerm_container_registry":
+                _registry_replicas(attrs, detail)
             place = region(detail.get("location"))
             keypart = "[" + json.dumps(key) + "]" if indexed else ""
             resources.append(

@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** The regional resource groups share a name in one subscription. Assign distinct names before deployment. Check the multi-region bounded staleness requirements before selecting the Cosmos DB configuration. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2, westus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items
@@ -63,7 +65,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.primary`](../../terraform/mission-critical-web.tf), [`azurerm_kubernetes_cluster.secondary`](../../terraform/mission-critical-web.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.primary`](../../terraform/mission-critical-web.tf), [`azurerm_kubernetes_cluster.secondary`](../../terraform/mission-critical-web.tf)
 - Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.primary`](../../terraform/mission-critical-web.tf), [`azurerm_kubernetes_cluster.secondary`](../../terraform/mission-critical-web.tf)
-- Resolve Cosmos regions, write mode, zonal uplift and replicated storage per region. [`azurerm_cosmosdb_account.main`](../../terraform/mission-critical-web.tf)
+- Verify per-container throughput, write regions, free tier and zone redundancy. [`azurerm_cosmosdb_account.main`](../../terraform/mission-critical-web.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

@@ -62,7 +62,7 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.regional["primary"]`](../../terraform/main.tf), [`azurerm_service_plan.regional["secondary"]`](../../terraform/main.tf)
 - Check edge zones, cache hits, origin egress and any unbundled WAF or domain fees. [`azurerm_cdn_frontdoor_profile.main`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf)
-- Check DNS queries, monitored endpoints and health checks. [`azurerm_traffic_manager_profile.content`](../../terraform/main.tf)
+- Check DNS queries, monitored endpoints, probe protocol and interval. [`azurerm_traffic_manager_profile.content`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

@@ -62,7 +62,7 @@ The HTTPS fixture exercises the actual client across creation, pagination, healt
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $0.12 | $3.65 | $43.80 |
+| Priced capacity | $1.20 | $36.50 | $438.00 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

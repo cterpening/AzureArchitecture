@@ -87,12 +87,12 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py disaste
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · eastus2**
+**Partial · Capacity + examples · eastus2, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $7.31 | $222.24 | $2,666.84 |
-| Including example usage | $7.76 | $236.04 | $2,832.44 |
+| Priced capacity | $24.21 | $736.37 | $8,836.49 |
+| Including example usage | $24.66 | $750.17 | $9,002.09 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

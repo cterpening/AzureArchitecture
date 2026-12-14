@@ -37,9 +37,10 @@ GUIDANCE = {
         "and add only incremental hub or workload hours here."
     ),
     "compute/azure-red-hat-openshift": (
-        "Start with three D4s_v3 workers and a 128 GB disk per worker. Get the D8s_v3 control "
-        "plane count from the OpenShift plan, calculate VM hours per role, then add applicable "
-        "OpenShift fees, disks and ingress."
+        "The VM rows include three control nodes and three workers. Add the OpenShift worker "
+        "license separately. Three four-core workers at $0.171 per hour for 730 hours add "
+        "$374.49. The resulting $1,649.73 monthly example still excludes disks, ingress and "
+        "scaling."
     ),
     "compute/azure-spring-apps": (
         "The B0 Spring service declares an app without a running deployment profile. Obtain "
@@ -57,9 +58,9 @@ GUIDANCE = {
         "load balancer rules and processed GB."
     ),
     "data/azure-data-explorer": (
-        "Start with one Dev D11_v2 Data Explorer node and monthly running hours. Use daily "
-        "compressed ingestion to size 30 days of retained data and seven days of hot cache. Apply "
-        "the matching development SKU and any applicable service fees."
+        "One Dev D11 v2 node is priced at 730 hours with no development tier service "
+        "markup. Verify running hours and VM availability. Measure compressed ingestion, "
+        "30 days of retained data and seven days of hot cache."
     ),
     "data/azure-data-factory": (
         "A factory alone supplies no pipeline schedule. From activity run history, count monthly "
@@ -82,9 +83,10 @@ GUIDANCE = {
         "dedicated pool hours only if provisioned."
     ),
     "data/cosmos-db-multi-region": (
-        "The account targets East US and West US with multiple writes. Resolve the items and "
-        "sessions throughput assignments from the plan. Count shared database RU/s once or sum "
-        "dedicated container RU/s, then size replicated throughput and storage by region."
+        "The example provisions 400 RU/s on each of two dedicated containers. Both East US "
+        "and West US use multi-write pricing. Replace these quantities if the plan "
+        "switches to shared throughput or autoscale. Measure stored GB, backup overages "
+        "and replication traffic by region."
     ),
     "data/data-lake-with-azure-data-lake-storage": (
         "Use capacity reports for raw, curated, consumption and archive containers in the Hot LRS "
@@ -118,14 +120,14 @@ GUIDANCE = {
         "storage and replication traffic."
     ),
     "database/azure-sql-managed-instance-auto": (
-        "The General Purpose Gen5 instance requests four vCores and 32 GB with BasePrice. "
-        "Document eligible license coverage before using the benefit. Multiply vCores by running "
-        "hours and include applicable storage, excess backups and any license shortfall."
+        "The published four-vCore subtotal assumes Azure Hybrid Benefit under BasePrice. "
+        "Verify eligible license coverage. Without it, add the license-included charge of "
+        "$291.90 for 2,920 vCore-hours. The first 32 GB are included."
     ),
     "database/cosmos-db-postgresql": (
-        "Use one coordinator and two workers, each at two vCores and 131,072 MB of storage. "
-        "Obtain separate coordinator and worker rates for the supported deployment, multiply by "
-        "active hours and add storage and backup growth. HA is disabled."
+        "The example sets two vCores on each node. The multi-node limits start at four per "
+        "node. Select a supported configuration for the coordinator and two workers, then "
+        "verify storage by role and backup growth before pricing."
     ),
     "database/cosmos-mongodb": (
         "Read the MongoDB database and collection throughput settings from the deployed account. "
@@ -148,9 +150,9 @@ GUIDANCE = {
         "disk GB-months. Compare with any applicable monthly cap."
     ),
     "devops/azure-monitor-baseline": (
-        "The log rule checks a 15-minute request window every five minutes. Count monitored CPU "
-        "time series across target VMs, scheduled log rules by frequency and email deliveries "
-        "from alert history. Avoid adding the same App Insights logs twice."
+        "The five-minute log alert fee is included once. Its 15-minute query window does "
+        "not change the evaluation frequency. Measure other time series, query costs and "
+        "email deliveries. Count shared App Insights ingestion once."
     ),
     "devops/azure-monitor-logs": (
         "Container Insights and VM Insights are selected. Use billable table usage by cluster and "
@@ -193,9 +195,9 @@ GUIDANCE = {
         "units or size an equivalent supported classroom environment."
     ),
     "devops/monitor-alerts-action-groups": (
-        "Count CPU time series and the five-minute error log rule separately. Use alert history "
-        "for resource deletions and rule firings to estimate email deliveries per month, then "
-        "apply the action group's available notification allowances once."
+        "The published subtotal includes one five-minute error log rule. Measure CPU time "
+        "series, additional dimensions and action group deliveries. Apply the available "
+        "notification allowance once."
     ),
     "devops/monitor-workbooks": (
         "The workbook stores a report definition. Inspect its queries and refresh interval, "
@@ -329,9 +331,9 @@ GUIDANCE = {
         "host licensing and extension usage without treating these as public Azure VMs."
     ),
     "hybrid/azure-vmware-solution": (
-        "The private cloud starts with three AV36 hosts in its management cluster. Multiply each "
-        "host by provisioned hours under the chosen term and region. Include additional hosts, "
-        "connectivity, transferred GB and any separate licensing from the deployment quote."
+        "Three AV36 management hosts are priced for 730 hours each. Confirm the portable VCF "
+        "license cost separately. Add connectivity, additional hosts and transfer. Verify "
+        "availability and the AV36 migration plan."
     ),
     "industry/azure-maps": (
         "The Maps account selects G2. Export monthly calls by API from account metrics and "
@@ -369,9 +371,9 @@ GUIDANCE = {
         "its overage pushes using delivery metrics."
     ),
     "networking/azure-firewall-manager": (
-        "The Premium firewall policy enables insights. Count distinct firewalls attached to the "
-        "policy and use the applicable management terms for that scope. Price firewall deployment "
-        "hours and processed GB with the firewall owners, then add insights ingestion once."
+        "The estimate includes Policy Analytics for one full month. Verify enabled hours "
+        "independently of firewall count. Price firewall deployment, policy management and "
+        "processed GB separately. Count log ingestion once."
     ),
     "networking/azure-private-dns-resolver": (
         "The resolver declares one inbound endpoint. Match the deployment location to its "
@@ -395,9 +397,8 @@ GUIDANCE = {
         "probe VMs and disks only for enabled lab hours."
     ),
     "networking/load-balancer-internal": (
-        "The internal Standard load balancer has one TCP rule on port 80. Apply the initial rule "
-        "band for its configured hours and add monthly processed GB from metrics. Size backend "
-        "machines separately from the probe and pool."
+        "The initial rule band covers the internal balancer's one TCP rule on port 80 for "
+        "730 hours. Add processed GB from metrics. Size backend machines separately."
     ),
     "networking/private-link-service": (
         "The provider exposes a Standard load balancer frontend through Private Link Service. "
@@ -415,9 +416,9 @@ GUIDANCE = {
         "Include the optional firewall and public IP only when deployed."
     ),
     "networking/virtual-wan/department-routing": (
-        "Use one Standard hub, four workload networks and two inspection networks. Size the two "
-        "D2s_v5 appliances by running hours and disk size. Trace monthly GB across peering and "
-        "the hub by department and add any enabled NAT or ExpressRoute capacity."
+        "Verify the two D2s_v5 appliances, two public IPs and two NAT gateways against the "
+        "topology. Add disk charges and NAT processing. Replace peering examples with measured "
+        "GB and check hub traffic and any enabled ExpressRoute capacity."
     ),
     "security/azure-attestation": (
         "The attestation provider needs request volume by operation. Export monthly attestations "
@@ -435,9 +436,9 @@ GUIDANCE = {
         "certificate renewals, then add any private connectivity from the deployed network plan."
     ),
     "security/azure-payment-hsm": (
-        "The embedded deployment specifies one payShield10K_LMK1_CPS60 payment HSM. Obtain "
-        "approved region, device count and term from the service quote. Multiply provisioned "
-        "devices by active hours and add a second device only if redundancy is required."
+        "The embedded deployment specifies one payShield10K_LMK1_CPS60 payment HSM. The "
+        "supported regions do not list East US 2. Confirm an approved region, device count, "
+        "redundancy and term before quoting."
     ),
     "security/defender-for-cloud": (
         "The subscription enables six Defender plans. Export covered VM and SQL counts, container "

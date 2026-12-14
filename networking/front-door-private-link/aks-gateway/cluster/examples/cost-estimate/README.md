@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $18.55 | $564.29 | $6,771.48 |
-| Including example usage | $19.01 | $578.09 | $6,937.08 |
+| Priced capacity | $19.63 | $597.14 | $7,165.68 |
+| Including example usage | $20.09 | $610.94 | $7,331.28 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -20,6 +20,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
 | [`azurerm_public_ip.egress`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
+| [`azurerm_nat_gateway.nodes`](../../terraform/main.tf) | Global | Capacity · Standard Gateway (1 Hour) · 730 × $0.045 | $1.08 | $32.85 | $394.20 |
 | [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf) | eastus2 | Capacity · D4s v5 (1 Hour) · 1,460 × $0.192 | $9.22 | $280.32 | $3,363.84 |
 | [`azurerm_kubernetes_cluster_node_pool.apps`](../../terraform/main.tf) | eastus2 | Capacity · D4s v5 (1 Hour) · 1,460 × $0.192 | $9.22 | $280.32 | $3,363.84 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
@@ -27,6 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 ## Quantity assumptions
 
 - `azurerm_public_ip.egress` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
+- `azurerm_nat_gateway.nodes` — Assume 730 total provisioned hours. Standard NAT Gateway at the Global rate, charged once per gateway.
 - `azurerm_kubernetes_cluster.main` — Linux compute for 1,460 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management.
 - `azurerm_kubernetes_cluster_node_pool.apps` — Linux compute for 1,460 total instance-hours. AKS additional pool at configured capacity. Nodes are separate from cluster management.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
@@ -45,17 +47,17 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $18.55 | $564.29 | $6,771.48 |
-| M (1×) | $19.01 | $578.09 | $6,937.08 |
-| L (4×) | $21.73 | $660.89 | $7,930.68 |
-| XL (10×) | $27.17 | $826.49 | $9,917.88 |
+| S (0.25×) | $19.63 | $597.14 | $7,165.68 |
+| M (1×) | $20.09 | $610.94 | $7,331.28 |
+| L (4×) | $22.81 | $693.74 | $8,324.88 |
+| XL (10×) | $28.25 | $859.34 | $10,312.08 |
 
 Use the [sizing and traffic guide](../../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 
 - Check bandwidth, DDoS protection and any service-specific address allowances. [`azurerm_public_ip.egress`](../../terraform/main.tf)
-- Price NAT Gateway hours and processed GB in both directions. [`azurerm_nat_gateway.nodes`](../../terraform/main.tf)
+- Measure outbound and return GB processed. Check bandwidth and public IP costs separately, counting each address only once. [`azurerm_nat_gateway.nodes`](../../terraform/main.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf), [`azurerm_kubernetes_cluster_node_pool.apps`](../../terraform/main.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
 - Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)

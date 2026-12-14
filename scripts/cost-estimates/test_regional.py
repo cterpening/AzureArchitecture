@@ -1,0 +1,107 @@
+"""Keep regional copies, shared grants and chargeable endpoints distinct."""
+
+import unittest
+from copy import deepcopy
+
+import batch
+import inventory
+
+
+def extract(case):
+    folder = case + "/terraform"
+    rows, gaps, _, _ = inventory.extract(case, folder, inventory.parse(folder))
+    return rows, gaps
+
+
+def find(rows, kind):
+    return next(row for row in rows if row["type"] == "azurerm_" + kind)
+
+
+class RegionalTests(unittest.TestCase):
+    def test_failover_group_creates_one_licensed_copy_in_partner_region(self):
+        rows, _ = extract("disaster-recovery/sql-auto-failover")
+        group = find(rows, "mssql_failover_group")
+        charges, gaps = batch.mapping(group, rows)
+        self.assertEqual([row[0] for row in charges], ["DB_SqlDatabase", "Starter_SqlGPLicense"])
+        self.assertEqual([row[1]["Region"] for row in charges], ["westus2", "westus2"])
+        self.assertEqual(charges[0][1]["ComputeVcores"], 2)
+        self.assertEqual(charges[1][1]["Quantity"], 1460)
+        self.assertTrue(any("standby" in gap for gap in gaps))
+        for key, value in (
+            ("partners", ["azurerm_mssql_server.primary"]),
+            ("partners", [None]),
+            ("database_refs", [None]),
+            ("source_server", "unrelated"),
+        ):
+            changed = deepcopy(rows)
+            g = find(changed, "mssql_failover_group")
+            g["attrs"][key] = value
+            self.assertFalse(batch.mapping(g, changed)[0])
+        db = find(rows, "mssql_database")
+        self.assertFalse(batch.mapping(group, [*rows, db])[0])
+        db["attrs"]["license_type"] = "BasePrice"
+        self.assertFalse(batch.mapping(group, rows)[0])
+
+    def test_multi_write_counts_each_dedicated_container_in_each_region(self):
+        rows, unresolved = extract("data/cosmos-db-multi-region")
+        self.assertFalse(unresolved)
+        account = find(rows, "cosmosdb_account")
+        containers = [r for r in rows if r["type"] == "azurerm_cosmosdb_sql_container"]
+        self.assertEqual([r["attrs"]["throughput"] for r in containers], [400, 400])
+        for value, expected in ((400, 8), (600, 10)):
+            containers[0]["attrs"]["throughput"] = value
+            charges, _ = batch.mapping(account, rows)
+            self.assertEqual([r[1]["Region"] for r in charges], ["eastus", "westus"])
+            for service, inputs, basis, _ in charges:
+                self.assertEqual((service, basis), ("DB_CosmosDB", "capacity"))
+                self.assertEqual(inputs["MultiRegionWrites"], "Yes")
+                self.assertEqual(inputs["ProvisionedRUBlocks"], expected)
+                self.assertEqual(inputs["HoursPerMonth"], 730)
+
+    def test_incomplete_or_conflicting_throughput_is_not_guessed(self):
+        original, _ = extract("data/cosmos-db-multi-region")
+        for value in (None, 100, 450, True, 400.1):
+            rows = deepcopy(original)
+            find(rows, "cosmosdb_sql_container")["attrs"]["throughput"] = value
+            self.assertFalse(batch.mapping(find(rows, "cosmosdb_account"), rows)[0])
+        for key, value in (
+            ("free_tier_enabled", True),
+            ("capabilities", [{"name": "EnableServerless"}]),
+            ("geo_location", [{"location": "eastus"}, {"location": "East US"}]),
+            (
+                "geo_location",
+                [{"location": "eastus"}, {"location": "westus", "zone_redundant": True}],
+            ),
+            ("multiple_write_locations_enabled", None),
+        ):
+            rows = deepcopy(original)
+            account = find(rows, "cosmosdb_account")
+            account["attrs"][key] = value
+            self.assertFalse(batch.mapping(account, rows)[0])
+        find(original, "cosmosdb_sql_database")["attrs"]["throughput"] = 400
+        self.assertFalse(batch.mapping(find(original, "cosmosdb_account"), original)[0])
+
+    def test_only_enabled_supported_azure_endpoints_get_both_monitor_meters(self):
+        rows, _ = extract("web/multi-region-web-app")
+        profile = find(rows, "traffic_manager_profile")
+        endpoint = find(rows, "traffic_manager_azure_endpoint")
+        for enabled, always, expected in ((True, False, 2), (False, False, 1), (True, True, 1)):
+            endpoint["attrs"].update(enabled=enabled, always_serve_enabled=always)
+            charges, _ = batch.mapping(profile, rows)
+            self.assertEqual(
+                [r[0] for r in charges], ["Starter_TrafficMonitor", "Starter_TrafficMonitorHTTPS"]
+            )
+            self.assertEqual([r[1]["Quantity"] for r in charges], [expected, expected])
+        endpoint["attrs"]["enabled"] = None
+        self.assertFalse(batch.mapping(profile, rows)[0])
+        endpoint["attrs"]["enabled"] = True
+        profile["attrs"]["monitor_config"][0]["interval_in_seconds"] = 10
+        self.assertFalse(batch.mapping(profile, rows)[0])
+        rows, _ = extract("networking/traffic-manager")
+        charges, gaps = batch.mapping(find(rows, "traffic_manager_profile"), rows)
+        self.assertFalse(charges)
+        self.assertIn("B1", gaps[0])
+        rows, _ = extract("reliability/deployment-stamps")
+        charges, gaps = batch.mapping(find(rows, "traffic_manager_profile"), rows)
+        self.assertFalse(charges)
+        self.assertIn("one native App Service endpoint per region", gaps[0])

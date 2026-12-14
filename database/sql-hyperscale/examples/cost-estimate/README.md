@@ -51,7 +51,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
-- Check SQL licensing, backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.hyperscale`](../../terraform/sql-hyperscale.tf)
+- Check backup allowances, I/O, redundancy and read replicas. [`azurerm_mssql_database.hyperscale`](../../terraform/sql-hyperscale.tf)
 - Add billable SQL storage with the applicable redundancy. [`azurerm_mssql_database.hyperscale`](../../terraform/sql-hyperscale.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

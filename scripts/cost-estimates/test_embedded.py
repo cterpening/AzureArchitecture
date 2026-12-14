@@ -6,6 +6,7 @@ from copy import deepcopy
 from unittest.mock import patch
 
 import embedded
+import infrastructure
 import inventory
 
 
@@ -39,9 +40,30 @@ class EmbeddedTests(unittest.TestCase):
         (gateway,) = (r for r in rows if r["type"] == "azurerm_application_gateway")
         self.assertEqual(gateway["count"], 1)
         self.assertEqual(gateway["attrs"]["sku"][0]["capacity"], 2)
+        charges, _ = infrastructure.map_resource(gateway, rows)
+        self.assertEqual([inputs["Quantity"] for _, inputs, _, _ in charges], [730, 14600])
         self.assertEqual(sum(r["type"] == "azurerm_public_ip" for r in rows), 2)
         self.assertTrue(any("OS disk" in issue[2] for issue in gaps))
         self.assertTrue(any("NAT gateway" in issue[2] for issue in gaps))
+
+    def test_gateway_expressions_preserve_the_fee_without_guessing_capacity(self):
+        for minimum, quantities in [
+            (None, [730]),
+            ("[parameters('min')]", [730]),
+            (3, [730, 21900]),
+        ]:
+            with self.subTest(minimum=minimum):
+                template, profile, region, platform = deepcopy(self.inputs)
+                gateway = next(r for r in template["resources"] if r["type"] == embedded.GATEWAY)
+                props = gateway["properties"]
+                del props["sku"]["capacity"]
+                if minimum is not None:
+                    props["autoscaleConfiguration"] = {"minCapacity": minimum, "maxCapacity": 8}
+                rows, _ = embedded._expand(template, profile, region, platform)
+                (item,) = (r for r in rows if r["type"] == "azurerm_application_gateway")
+                charges, gaps = infrastructure.map_resource(item, rows)
+                self.assertEqual([x[1]["Quantity"] for x in charges], quantities)
+                self.assertTrue(gaps)
 
     def test_hub_profile_disables_the_nat_address_and_two_zones_reduce_disk_count(self):
         template, profile, region, _ = self.inputs

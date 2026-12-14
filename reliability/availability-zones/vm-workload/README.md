@@ -35,8 +35,8 @@ In the target landing zone, run `python platform/verify.py profile.json platform
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $23.89 | $726.58 | $8,718.96 |
-| Including example usage | $24.34 | $740.38 | $8,884.56 |
+| Priced capacity | $30.80 | $936.82 | $11,241.84 |
+| Including example usage | $31.25 | $950.62 | $11,407.44 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
