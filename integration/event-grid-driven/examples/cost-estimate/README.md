@@ -34,10 +34,31 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `IoT_EventGrid` — `Operations100K`
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.33 | $10.11 | $121.33 |
+| M (1×) | $0.82 | $24.99 | $299.83 |
+| L (4×) | $3.69 | $112.09 | $1,345.06 |
+| XL (10×) | $9.41 | $286.29 | $3,435.50 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Measure publish, delivery, filtering and retry operations. Check the shared free tier. [`azurerm_eventgrid_topic.orders+azurerm_eventgrid_domain.main`](../../terraform/event-grid-driven.tf)
-- Verify the billing model, SKU and usage of this resource separately. [`azurerm_eventgrid_domain_topic.inventory`](../../terraform/event-grid-driven.tf)
+- Include this topic's published and delivered events in the parent domain count and apply the shared allowance once. [`azurerm_eventgrid_domain_topic.inventory`](../../terraform/event-grid-driven.tf)
 - Check existing subscription base charges, brokered connections and messaging operations. [`azurerm_servicebus_namespace.main`](../../terraform/event-grid-driven.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.func`](../../terraform/event-grid-driven.tf)
 - Supply function execution count, duration, memory and applicable grants. [`azurerm_service_plan.func`](../../terraform/event-grid-driven.tf)

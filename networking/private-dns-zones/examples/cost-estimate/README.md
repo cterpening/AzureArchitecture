@@ -53,6 +53,27 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_AzureDnsPrivateZones` — `MonthlyQueries`
+- `Networking_VirtualNetwork` — `EgressGB`, `IngressGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.08 | $2.56 | $30.72 |
+| M (1×) | $0.54 | $16.54 | $198.48 |
+| L (4×) | $3.29 | $100.06 | $1,200.72 |
+| XL (10×) | $8.78 | $267.10 | $3,205.20 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Confirm remote regions and price matching traffic at each remote end. [`azurerm_virtual_network_peering.hub_to_spoke`](../../terraform/dns.tf), [`azurerm_virtual_network_peering.spoke_to_hub`](../../terraform/dns.tf)

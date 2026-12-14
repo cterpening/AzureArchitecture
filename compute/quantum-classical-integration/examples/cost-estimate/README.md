@@ -31,9 +31,29 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.002121 | $0.06 | $0.77 |
+| M (1×) | $0.39 | $11.76 | $141.10 |
+| L (4×) | $2.68 | $81.53 | $978.38 |
+| XL (10×) | $7.27 | $221.08 | $2,652.96 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_role_assignment.workspace_storage`](../../terraform/main.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.workspace_storage`](../../terraform/main.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azapi_resource.storage`](../../terraform/main.tf)
 - Verify the ARM resource type, service SKU and usage outside the native profiles. [`azapi_resource.workspace`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.this`](../../terraform/main.tf)

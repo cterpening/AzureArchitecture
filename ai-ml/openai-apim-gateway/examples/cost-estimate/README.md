@@ -37,6 +37,28 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+- `Starter_GPT4oInput` — `Quantity`
+- `Starter_GPT4oOutput` — `Quantity`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $1.62 | $49.42 | $593.00 |
+| M (1×) | $2.21 | $67.36 | $808.37 |
+| L (4×) | $5.48 | $166.75 | $2,001.05 |
+| XL (10×) | $12.02 | $365.53 | $4,386.41 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Verify the ARM resource type, service SKU and usage outside the native profiles. [`azapi_resource.monitor_logger`](../../terraform/gateway-monitoring.tf), [`azapi_resource.llm_diagnostic`](../../terraform/gateway-monitoring.tf)

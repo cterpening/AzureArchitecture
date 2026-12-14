@@ -33,6 +33,26 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_FrontDoor` — `DataTransferInGB`, `DataTransferOutGB`, `Requests10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $1.16 | $35.23 | $422.81 |
+| M (1×) | $1.64 | $49.74 | $596.82 |
+| L (4×) | $4.45 | $135.34 | $1,624.08 |
+| XL (10×) | $10.08 | $306.55 | $3,678.60 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Check edge zones, cache hits, origin egress and any unbundled WAF or domain fees. [`azurerm_cdn_frontdoor_profile.main`](../../terraform/azure-front-door-cdn.tf)

@@ -33,9 +33,28 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $2.59 | $78.80 | $945.57 |
+| M (1×) | $3.04 | $92.60 | $1,111.17 |
+| L (4×) | $5.77 | $175.40 | $2,104.77 |
+| XL (10×) | $11.21 | $341.00 | $4,091.97 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_role_assignment.calls`](../../terraform/conversation.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.calls`](../../terraform/conversation.tf)
 - Resolve exact rates for gpt-5.1 version 2025-11-13 and its deployment scope. Measure billed tokens separately from quota. [`azurerm_cognitive_deployment.model`](../../terraform/resources.tf)
 - Add excess registry storage, build tasks, geo-replicas and data transfer. [`azurerm_container_registry.images`](../../terraform/resources.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.knowledge`](../../terraform/resources.tf)

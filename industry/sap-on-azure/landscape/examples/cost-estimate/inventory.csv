@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,ServiceLevel,ProvisionedCapacityGiBHours,Notes
+Storage_NetAppFiles,industry/sap-on-azure/landscape/azurerm_netapp_pool.site,industry/sap-on-azure/landscape,USD,eastus2,Premium,2990080,Capacity. 4 TiB per pool for 730 hours. Volumes share the pool charge.

@@ -29,10 +29,29 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.82 | $25.00 | $300.00 |
+| M (1×) | $1.28 | $38.80 | $465.60 |
+| L (4×) | $4.00 | $121.60 | $1,459.20 |
+| XL (10×) | $9.44 | $287.20 | $3,446.40 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Confirm daily message size, count, device twins and peak throughput against the hub quota. [`azurerm_iothub.main`](../../terraform/defender.tf)
-- Verify the billing model, SKU and usage of this resource separately. [`azurerm_iot_security_solution.main`](../../terraform/defender.tf)
+- Inventory protected devices and the enabled Defender plan separately from IoT Hub messaging capacity. [`azurerm_iot_security_solution.main`](../../terraform/defender.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

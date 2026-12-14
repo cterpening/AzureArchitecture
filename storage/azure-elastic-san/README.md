@@ -50,11 +50,12 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py storage
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $2.69 | $81.92 | $983.04 |
+| Including example usage | $3.15 | $95.72 | $1,148.64 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

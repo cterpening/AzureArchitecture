@@ -95,11 +95,12 @@ Use the optional private zone, VNet links and outbound ruleset association to re
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $11.92 | $362.50 | $4,350.00 |
+| Including example usage | $12.37 | $376.30 | $4,515.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

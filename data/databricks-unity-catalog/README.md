@@ -116,7 +116,7 @@ databricks metastores assign \
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $0.75 | $22.93 | $275.10 |
+| Example usage only | $0.76 | $23.11 | $277.31 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

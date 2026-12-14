@@ -46,6 +46,32 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+- `Starter_Embedding` — `Quantity`
+- `Starter_GPT4oInput` — `Quantity`
+- `Starter_GPT4oOutput` — `Quantity`
+- `Starter_MiniInput` — `Quantity`
+- `Starter_MiniOutput` — `Quantity`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $2.48 | $75.30 | $903.54 |
+| M (1×) | $3.01 | $91.49 | $1,097.89 |
+| L (4×) | $5.89 | $179.27 | $2,151.29 |
+| XL (10×) | $11.67 | $354.84 | $4,258.08 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Measure ML training, inference, storage and registry use. [`azurerm_machine_learning_workspace.hub`](../../terraform/ai-hub.tf), [`azurerm_machine_learning_workspace.project`](../../terraform/ai-hub.tf)

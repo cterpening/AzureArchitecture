@@ -6,12 +6,14 @@ from pathlib import Path
 
 import disks
 import infrastructure
+import workloads
 from azure_cost_est.paths import data_directory
 
 H = 730
 PROFILES = (
     disks.PROFILES
     + infrastructure.PROFILES
+    + workloads.PROFILES
     + [
         (
             "Starter_PgDsv3",
@@ -108,7 +110,13 @@ def definitions(target):
         component = dict(
             name=meter,
             inputField="Quantity",
-            usageUnit="tokens" if unit == "1K" else "meter-units",
+            usageUnit=(
+                "operations"
+                if key == "Starter_AzureActivities"
+                else "tokens"
+                if unit == "1K"
+                else "meter-units"
+            ),
             formula="Quantity * UnitPrice",
             exactMeterName=meter,
             exactSkuName=sku,

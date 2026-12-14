@@ -7,13 +7,16 @@ from tempfile import TemporaryDirectory
 
 import data_services
 import disks
+import embedded
 import infrastructure
 import network
 import platform_services
 import profiles
+import workloads
 from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
 from azure_cost_est.validation.preflight import validate_requests
 from inventory import cases, extract, parse
+from resource_guidance import RESOURCE_GUIDANCE
 
 import compute
 
@@ -89,7 +92,7 @@ def mapping(r, resources):
         return infra[0] + network.map_resource(r, resources)[0], infra[1]
     if infra:
         return infra
-    for module in [profiles, platform_services, compute, data_services, network]:
+    for module in [workloads, profiles, platform_services, compute, data_services, network]:
         match = module.map_resource(r, resources)
         if match is not None:
             return match
@@ -100,7 +103,12 @@ def mapping(r, resources):
         return [], []
     if t.startswith(ANCILLARY):
         return [], []
-    return [], ["Verify the billing model, SKU and usage of this resource separately."]
+    return [], [
+        RESOURCE_GUIDANCE.get(
+            r["type"],
+            "Match the resource type, region and SKU from the release plan to a billing meter. Record the usage quantity, unit and rate source before adding it.",
+        )
+    ]
 
 
 def build(parsed=None):
@@ -112,7 +120,10 @@ def build(parsed=None):
         resources, unresolved, places, used = (
             parsed[case] if parsed else extract(case, folder, parse(folder))
         )
-        gaps = [(addr, file, why) for addr, file, why in unresolved]
+        extra, issues = embedded.expand(case, folder, resources, used)
+        if extra:
+            resources = [r for r in resources if r["address"] != embedded.PARENT] + extra
+        gaps = [*unresolved, *issues]
         records = []
         for r in resources:
             items, issues = mapping(r, resources)
@@ -135,7 +146,11 @@ def build(parsed=None):
                     r, address="+".join(v["address"] for v in resources if v["type"] == r["type"])
                 )
             for i, (service, fields, basis, note) in enumerate(items, 1):
-                if not r["region"] and not (fields.get("BillingZone") or fields.get("TrafficZone")):
+                if (
+                    not r["region"]
+                    and not fields.get("Region")
+                    and not (fields.get("BillingZone") or fields.get("TrafficZone"))
+                ):
                     issues.append(
                         "Supply the deployment region or resolve the referenced parent location."
                     )

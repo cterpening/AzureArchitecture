@@ -76,8 +76,8 @@ terraform apply -var="project_name=myproj" -var="alert_email=ops@mycompany.com"
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $0.12 | $3.65 | $43.80 |
-| Including example usage | $0.57 | $17.45 | $209.40 |
+| Priced capacity | $96.89 | $2,947.20 | $35,366.38 |
+| Including example usage | $97.35 | $2,961.00 | $35,531.98 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

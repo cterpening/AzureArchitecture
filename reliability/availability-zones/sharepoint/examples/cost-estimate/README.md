@@ -12,7 +12,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
-**Test inputs used.** Confirm the region and sizing against deployment inputs. [Fixture](../../tests/placement.tftest.hcl)
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [tests/placement.tftest.hcl](../../tests/placement.tftest.hcl)
 
 ## Priced items
 
@@ -33,6 +33,12 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_windows_virtual_machine.farm["app2"]` — Windows compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
+
+## How to complete this estimate
+
+Check the provisioned counts and hours in the [inventory](inventory.csv). This case has no variable usage example to resize. Add applicable metered usage separately.
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 

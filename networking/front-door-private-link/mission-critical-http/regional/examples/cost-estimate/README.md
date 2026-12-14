@@ -13,7 +13,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
-**Test inputs used.** Confirm the region and sizing against deployment inputs. [Fixture](../../terraform/tests/stamp.tftest.hcl)
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [tests/stamp.tftest.hcl](../../terraform/tests/stamp.tftest.hcl)
 
 ## Priced items
 
@@ -43,6 +43,27 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_log_analytics_workspace.stamp` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../../scripts/cost-estimates/README.md)
+
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_AzureDnsPrivateZones` — `MonthlyQueries`
+- `Networking_VirtualNetwork` — `PrivateLinkProcessedEgressGB`, `PrivateLinkProcessedIngressGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $12.74 | $387.42 | $4,648.98 |
+| M (1×) | $13.19 | $401.26 | $4,815.12 |
+| L (4×) | $15.92 | $484.24 | $5,810.88 |
+| XL (10×) | $21.38 | $650.20 | $7,802.40 |
+
+Use the [sizing and traffic guide](../../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 

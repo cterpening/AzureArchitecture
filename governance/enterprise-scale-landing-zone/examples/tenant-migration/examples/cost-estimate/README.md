@@ -13,7 +13,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 Deployment locations in the source include eastus. The headline identifies only priced regions for partial estimates.
 
-**Test inputs used.** Confirm the region and sizing against deployment inputs. [Fixture](../../terraform/tests/site.tftest.hcl)
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [tests/site.tftest.hcl](../../terraform/tests/site.tftest.hcl)
 
 ## Priced items
 
@@ -31,6 +31,25 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_service_plan.pilot` — Plan count × assumed workers per plan × hours = 1 × 1 × 730. Apps share capacity.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../../scripts/cost-estimates/README.md)
+
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.41 | $12.47 | $149.69 |
+| M (1×) | $0.42 | $12.67 | $152.02 |
+| L (4×) | $0.44 | $13.44 | $161.30 |
+| XL (10×) | $0.49 | $14.99 | $179.88 |
+
+Use the [sizing and traffic guide](../../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 

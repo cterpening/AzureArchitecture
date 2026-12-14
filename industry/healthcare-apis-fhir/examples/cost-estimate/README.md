@@ -31,9 +31,32 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.002170 | $0.07 | $0.79 |
+| M (1×) | $0.46 | $14.06 | $168.77 |
+| L (4×) | $3.21 | $97.66 | $1,171.87 |
+| XL (10×) | $8.71 | $264.84 | $3,178.08 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Verify the billing model, SKU and usage of this resource separately. [`azurerm_healthcare_workspace.main`](../../terraform/healthcare-apis-fhir.tf), [`azurerm_healthcare_fhir_service.main`](../../terraform/healthcare-apis-fhir.tf), [`azurerm_healthcare_dicom_service.main`](../../terraform/healthcare-apis-fhir.tf)
+- Group FHIR and DICOM usage by workspace and count shared storage and exported diagnostics once. [`azurerm_healthcare_workspace.main`](../../terraform/healthcare-apis-fhir.tf)
+- Record monthly FHIR requests by operation, retained data GB and bulk export volume. [`azurerm_healthcare_fhir_service.main`](../../terraform/healthcare-apis-fhir.tf)
+- Measure monthly imaging data ingested, retained GB and study retrieval traffic from DICOM service metrics. [`azurerm_healthcare_dicom_service.main`](../../terraform/healthcare-apis-fhir.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.fhir_export`](../../terraform/healthcare-apis-fhir.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/healthcare-apis-fhir.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

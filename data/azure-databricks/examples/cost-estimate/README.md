@@ -28,6 +28,26 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Analytics_Databricks` — `HoursPerMonth`
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.08 | $2.28 | $27.38 |
+| M (1×) | $0.75 | $22.93 | $275.10 |
+| L (4×) | $4.38 | $133.10 | $1,597.20 |
+| XL (10×) | $11.62 | $353.45 | $4,241.40 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Replace sample DBUs with observed usage. Add cluster VMs, disks, storage and networking. [`azurerm_databricks_workspace.main`](../../terraform/azure-databricks.tf)

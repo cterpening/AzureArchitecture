@@ -32,8 +32,8 @@ GUIDANCE = {
         "Windows host, user entitlements, FSLogix share capacity and broker log ingestion."
     ),
     "compute/azure-virtual-desktop/bcdr": (
-        "Size active and warm standby session hosts in both regions. Include two 100 GiB Premium "
-        "Files shares, private endpoints and cross-region FSLogix writes, plus recovery test hours."
+        "Size active and warm standby session hosts in both regions. Verify the two 100 GiB Premium "
+        "Files shares and endpoint counts. Measure cross-region FSLogix writes and recovery test hours."
     ),
     "data/event-hubs-kafka/mainframe-cdc": (
         "Measure the initial Db2 load separately from ongoing change events and replay traffic. "
@@ -48,7 +48,7 @@ GUIDANCE = {
     "database/sql-managed-instance/hsm-tde": (
         "For a full release, price one zone-redundant Business Critical Gen5 instance in each "
         "region with 8 vCores and 256 GB of storage each. Include the multi-region Managed HSM "
-        "pool, private endpoints, backups and replication."
+        "pool, backups and replication. Verify both endpoint charges against the release plan."
     ),
     "database/sql-managed-instance/ims-rehost": (
         "Measure IMS data volume, log growth and peak CPU during a representative "
@@ -80,25 +80,25 @@ GUIDANCE = {
     ),
     "industry/sap-on-azure/internet-connectivity": (
         "Select the hub region and measure WAF v2 capacity as the gateway scales from "
-        "two to eight instances. Add the public IP, firewall traffic, hub peering and logs."
+        "two to eight instances. Check the public IP allocation, then add firewall traffic, hub peering and logs."
     ),
     "industry/sap-on-azure/internet-connectivity/workload-side": (
         "Provide the site region and Linux VM size for two Web Dispatchers, SAProuter and Cloud "
-        "Connector. Include four Premium OS disks, workload-side peering traffic and diagnostics."
+        "Connector. Include four Premium OS disks and diagnostics. Replace the peering traffic example."
     ),
     "industry/sap-on-azure/landscape": (
         "Identify recovery sites within the six SAP environments. Size compute for each "
-        "and add hub transit, peering traffic, 4 TiB Premium NetApp pools and replicated changes "
-        "where configured."
+        "and add hub transit, peering traffic and replicated changes. Verify how many 4 TiB Premium "
+        "NetApp pools are needed beyond the priced allocation."
     ),
     "industry/sap-on-azure/netweaver-windows": (
         "Choose Windows VM sizes for the central services, application and SQL pairs across two "
-        "zones. Include SQL Server licensing, six OS disks, data and log disks for both database "
-        "hosts and the internal load balancers."
+        "zones. Add SQL Server licensing, six OS disks and internal load balancers. Check the four "
+        "priced data and log disks against the database layout."
     ),
     "industry/sap-on-azure/oracle-production": (
-        "Choose a Linux VM size for each of the five roles in both zones. Add four Premium data, "
-        "redo and recovery disks per database host, Oracle licensing and Data Guard traffic."
+        "Confirm VM sizes for each of the five roles in both zones and four Premium data, "
+        "redo and recovery disks per database host. Add Oracle licensing and Data Guard traffic."
     ),
     "industry/sap-on-azure/suse-automation": (
         "Start with the SAP deployment's SLES host sizes, uptime and subscription terms. Add "
@@ -111,7 +111,7 @@ GUIDANCE = {
         "and IBM MQ connectivity."
     ),
     "networking/azure-route-server/routed-appliances": (
-        "Supply the region and size for both Linux appliances. Add Premium OS disks, public IPv4 "
+        "Verify the test region and size for both Linux appliances. Add Premium OS disks, public IPv4 "
         "hours, tunnel egress and diagnostics, and allocate the shared Route Server cost once."
     ),
     "networking/expressroute-vpn-coexist/private-peering": (
@@ -135,14 +135,14 @@ GUIDANCE = {
         "the connectivity deployment."
     ),
     "networking/vpn-gateway/domain-replicas": (
-        "Price two Standard_D2s_v5 Windows Server hosts with Premium OS disks and one 64 GiB "
-        "directory disk each. Add replication traffic over the existing private connection and "
+        "Confirm two Standard_D2s_v5 Windows Server hosts and one 64 GiB directory disk each. "
+        "Add Premium OS disks, replication traffic over the existing private connection and "
         "VM monitoring."
     ),
     "reliability/availability-zones/vm-workload": (
-        "Read VM sizes and hourly instance counts for both scale sets from the deployment "
-        "profile. Add the WAF v2 gateway, internal load balancer, Premium ZRS journal disks "
-        "per API instance and log ingestion."
+        "Compare the linked profile with observed VM hours for both scale sets. Verify the WAF "
+        "gateway and one Premium ZRS journal disk per API instance. Add internal load balancer "
+        "hours and processed GB. Replace the illustrative log quantity with measured GB."
     ),
     "security/azure-sentinel-siem/incident-response": (
         "Estimate monthly incidents and retries, then count Consumption Logic App actions and "

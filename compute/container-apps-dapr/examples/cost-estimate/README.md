@@ -31,12 +31,31 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.49 | $14.88 | $178.55 |
+| M (1×) | $0.94 | $28.68 | $344.15 |
+| L (4×) | $3.67 | $111.48 | $1,337.75 |
+| XL (10×) | $9.11 | $277.08 | $3,324.95 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Check Container Apps plan, active and idle CPU and memory, requests and environment. [`azurerm_container_app_environment.env`](../../terraform/container-apps-dapr.tf), [`azurerm_container_app.order_processor`](../../terraform/container-apps-dapr.tf), [`azurerm_container_app.order_publisher`](../../terraform/container-apps-dapr.tf)
 - Check existing subscription base charges, brokered connections and messaging operations. [`azurerm_servicebus_namespace.sb`](../../terraform/container-apps-dapr.tf)
 - Add excess registry storage, build tasks, geo-replicas and data transfer. [`azurerm_container_registry.acr`](../../terraform/container-apps-dapr.tf)
-- Verify the billing model, SKU and usage of this resource separately. [`azurerm_container_app_environment_dapr_component.pubsub`](../../terraform/container-apps-dapr.tf)
+- Count Dapr publishes, deliveries and retries against the backing Service Bus namespace and include its base charge only once. [`azurerm_container_app_environment_dapr_component.pubsub`](../../terraform/container-apps-dapr.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.law`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

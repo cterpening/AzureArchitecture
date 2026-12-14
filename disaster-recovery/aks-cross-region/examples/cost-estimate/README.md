@@ -33,9 +33,28 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $29.31 | $891.65 | $10,699.83 |
+| M (1×) | $29.77 | $905.45 | $10,865.43 |
+| L (4×) | $32.49 | $988.25 | $11,859.03 |
+| XL (10×) | $37.93 | $1,153.85 | $13,846.23 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_role_assignment.kubelet_pull`](../../terraform/aks-cross-region.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.kubelet_pull`](../../terraform/aks-cross-region.tf)
 - Add excess registry storage, build tasks, geo-replicas and data transfer. [`azurerm_container_registry.main`](../../terraform/aks-cross-region.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.primary`](../../terraform/aks-cross-region.tf), [`azurerm_kubernetes_cluster.secondary`](../../terraform/aks-cross-region.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.primary`](../../terraform/aks-cross-region.tf), [`azurerm_kubernetes_cluster.secondary`](../../terraform/aks-cross-region.tf)

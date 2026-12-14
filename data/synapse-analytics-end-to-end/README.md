@@ -127,11 +127,11 @@ This starter pins AzureRM 5.16.0. Key Vault explicitly uses Azure RBAC for data 
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Logs or secrets only · eastus**
+**Partial · Example usage only · eastus**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Logs or secrets only | $0.38 | $11.53 | $138.36 |
+| Example usage only | $0.39 | $11.74 | $140.86 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

@@ -35,6 +35,26 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.49 | $14.89 | $178.64 |
+| M (1×) | $0.87 | $26.41 | $316.91 |
+| L (4×) | $3.14 | $95.50 | $1,145.99 |
+| XL (10×) | $7.68 | $233.68 | $2,804.15 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Check Container Apps plan, active and idle CPU and memory, requests and environment. [`azurerm_container_app_environment.main`](../../terraform/container-apps.tf), [`azurerm_container_app.apps["frontend"]`](../../terraform/container-apps.tf), [`azurerm_container_app.apps["api"]`](../../terraform/container-apps.tf)

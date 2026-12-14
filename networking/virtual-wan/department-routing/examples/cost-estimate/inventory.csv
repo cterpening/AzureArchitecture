@@ -1,2 +1,3 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
-Mgmt_LogAnalytics,networking/virtual-wan/department-routing/azurerm_log_analytics_workspace.main,networking/virtual-wan/department-routing,USD,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_WanHub,networking/virtual-wan/department-routing/azurerm_virtual_hub.main,networking/virtual-wan/department-routing,USD,eastus2,730,,,Capacity. Standard Virtual WAN hub at 730 hours per hub.
+Mgmt_LogAnalytics,networking/virtual-wan/department-routing/azurerm_log_analytics_workspace.main,networking/virtual-wan/department-routing,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

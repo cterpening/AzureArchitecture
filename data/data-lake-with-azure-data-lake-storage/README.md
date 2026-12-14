@@ -89,11 +89,11 @@ These values can be adjusted to fit naming standards, resiliency requirements, a
 ## Cost Considerations
 
 <!-- starter-cost:start -->
-**Partial · Logs or secrets only · eastus**
+**Partial · Example usage only · eastus**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Logs or secrets only | $0.38 | $11.53 | $138.36 |
+| Example usage only | $0.39 | $11.74 | $140.86 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

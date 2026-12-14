@@ -55,13 +55,33 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $92.28 | $2,806.73 | $33,680.73 |
+| M (1×) | $92.73 | $2,820.55 | $33,846.60 |
+| L (4×) | $95.46 | $2,903.44 | $34,841.28 |
+| XL (10×) | $100.91 | $3,069.22 | $36,830.64 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_role_assignment.hana_fence_peer`](../../terraform/hana-fencing.tf), [`azurerm_role_assignment.hana_fence_discovery`](../../terraform/hana-fencing.tf), [`azurerm_role_assignment.central_services_fence`](../../terraform/sap-application.tf), [`azurerm_role_assignment.central_services_discovery`](../../terraform/sap-application.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.hana_fence_peer`](../../terraform/hana-fencing.tf), [`azurerm_role_assignment.hana_fence_discovery`](../../terraform/hana-fencing.tf), [`azurerm_role_assignment.central_services_fence`](../../terraform/sap-application.tf), [`azurerm_role_assignment.central_services_discovery`](../../terraform/sap-application.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_linux_virtual_machine.app["0"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.app["1"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.ascs`](../../terraform/compute-ascs.tf), [`azurerm_linux_virtual_machine.hana`](../../terraform/compute-hana.tf)
 - Check the image offer and add any Linux distribution or marketplace software fees. [`azurerm_linux_virtual_machine.app["0"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.app["1"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.ascs`](../../terraform/compute-ascs.tf), [`azurerm_linux_virtual_machine.hana`](../../terraform/compute-hana.tf)
 - Check transactions, burst fees, disk sharing, snapshots and backup separately. [`azurerm_linux_virtual_machine.app["0"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.app["1"]`](../../terraform/compute-app.tf), [`azurerm_linux_virtual_machine.ascs`](../../terraform/compute-ascs.tf), [`azurerm_linux_virtual_machine.hana`](../../terraform/compute-hana.tf), [`azurerm_managed_disk.hana_data`](../../terraform/compute-hana.tf), [`azurerm_managed_disk.hana_log`](../../terraform/compute-hana.tf), [`azurerm_managed_disk.hana_shared`](../../terraform/compute-hana.tf), [`azurerm_managed_disk.hana_backup`](../../terraform/compute-hana.tf)
-- Verify the billing model, SKU and usage of this resource separately. [`azurerm_proximity_placement_group.main`](../../terraform/compute-ascs.tf)
+- Match group members to the priced VM inventory and adjust only for size or capacity changes required by placement. [`azurerm_proximity_placement_group.main`](../../terraform/compute-ascs.tf)
 - Price Load Balancer rules and processed GB, including any outbound rules. [`azurerm_lb.ascs`](../../terraform/compute-ascs.tf), [`azurerm_lb.hana`](../../terraform/compute-hana.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/key-vault.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

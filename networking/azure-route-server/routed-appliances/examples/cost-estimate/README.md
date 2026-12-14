@@ -1,18 +1,48 @@
 # Cost estimate for `networking/azure-route-server/routed-appliances`
 
-**Blocked · No priced rows · Unresolved**
+**Partial · Capacity only · eastus2 (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.61 | $140.16 | $1,681.92 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Companion · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../../catalog/cost-estimates.md)
 
-Supply the region and size for both Linux appliances. Add Premium OS disks, public IPv4 hours, tunnel egress and diagnostics, and allocate the shared Route Server cost once.
+Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
+
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [../region.example.json](../../region.example.json) [tests/edge.tftest.hcl](../../terraform/tests/edge.tftest.hcl)
+
+## Priced items
+
+Each amount is part of the same monthly estimate. The daily and yearly amounts use the unrounded monthly value. Capacity assumes continuous allocation unless stated otherwise.
+
+| Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
+|---|---|---|---:|---:|---:|
+| [`azurerm_linux_virtual_machine.edge["primary"]`](../../terraform/main.tf) | eastus2 | Capacity · D2s v5 (1 Hour) · 730 × $0.096 | $2.30 | $70.08 | $840.96 |
+| [`azurerm_linux_virtual_machine.edge["standby"]`](../../terraform/main.tf) | eastus2 | Capacity · D2s v5 (1 Hour) · 730 × $0.096 | $2.30 | $70.08 | $840.96 |
+
+## Quantity assumptions
+
+- `azurerm_linux_virtual_machine.edge["primary"]` — Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+- `azurerm_linux_virtual_machine.edge["standby"]` — Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+
+[Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
+
+## How to complete this estimate
+
+Verify the test region and size for both Linux appliances. Add Premium OS disks, public IPv4 hours, tunnel egress and diagnostics, and allocate the shared Route Server cost once.
+
+Check the provisioned counts and hours in the [inventory](inventory.csv). This case has no variable usage example to resize. Add applicable metered usage separately.
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_user_assigned_identity.edge`](../../terraform/main.tf), [`azurerm_role_assignment.tunnel`](../../terraform/main.tf), [`azurerm_public_ip.underlay`](../../terraform/main.tf), [`azurerm_network_security_group.edge`](../../terraform/main.tf), [`azurerm_network_interface.edge`](../../terraform/main.tf), [`azurerm_network_interface_security_group_association.edge`](../../terraform/main.tf), [`azurerm_linux_virtual_machine.edge`](../../terraform/main.tf), [`azurerm_route_server_bgp_connection.edge`](../../terraform/main.tf), [`azurerm_monitor_diagnostic_setting.edge`](../../terraform/main.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.tunnel`](../../terraform/main.tf), [`azurerm_public_ip.underlay`](../../terraform/main.tf)
+- Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_linux_virtual_machine.edge["primary"]`](../../terraform/main.tf), [`azurerm_linux_virtual_machine.edge["standby"]`](../../terraform/main.tf)
+- Check the image offer and add any Linux distribution or marketplace software fees. [`azurerm_linux_virtual_machine.edge["primary"]`](../../terraform/main.tf), [`azurerm_linux_virtual_machine.edge["standby"]`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
-- Confirm the actual deployment regions before adding regional charges.
-- Resolve these inputs before preparing a priced import.
 
 See the [measurement guide](../../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

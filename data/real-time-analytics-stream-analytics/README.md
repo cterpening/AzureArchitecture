@@ -271,7 +271,7 @@ Connection strings and credentials stored in Key Vault:
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
 | Priced capacity | $10.33 | $314.13 | $3,769.61 |
-| Including example usage | $10.78 | $327.96 | $3,935.57 |
+| Including example usage | $10.79 | $328.15 | $3,937.78 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

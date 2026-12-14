@@ -2,6 +2,11 @@
 
 # Map only explicit capacities. A performance override or different size needs review.
 _DISK_SKUS = {
+    ("Premium_LRS", 32): "P4 LRS",
+    ("Premium_ZRS", 32): "P4 ZRS",
+    ("Premium_LRS", 64): "P6 LRS",
+    ("Premium_LRS", 1024): "P30 LRS",
+    ("Premium_LRS", 2048): "P40 LRS",
     ("Premium_LRS", 128): "P10 LRS",
     ("Premium_LRS", 256): "P15 LRS",
     ("Premium_LRS", 512): "P20 LRS",

@@ -52,9 +52,30 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_AzureDnsPrivateZones` — `MonthlyQueries`
+- `Networking_VirtualNetwork` — `PrivateLinkProcessedEgressGB`, `PrivateLinkProcessedIngressGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $58.45 | $1,777.85 | $21,334.14 |
+| M (1×) | $58.91 | $1,791.72 | $21,500.64 |
+| L (4×) | $61.64 | $1,874.82 | $22,497.84 |
+| XL (10×) | $67.10 | $2,041.02 | $24,492.24 |
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_private_dns_a_record.ase`](../../terraform/main.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_private_dns_a_record.ase`](../../terraform/main.tf)
 - Add Cosmos transactional and analytical storage, backup and any zone surcharge. [`azurerm_cosmosdb_account.data`](../../terraform/data.tf)
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.cosmos`](../../terraform/data.tf), [`azurerm_private_dns_zone.ase`](../../terraform/main.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.cosmos`](../../terraform/data.tf)

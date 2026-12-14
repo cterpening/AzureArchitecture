@@ -136,11 +136,11 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py data/et
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Example usage only · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Example usage only | $0.82 | $24.98 | $299.81 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

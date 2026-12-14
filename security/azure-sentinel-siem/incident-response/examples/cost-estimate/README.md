@@ -8,9 +8,15 @@ No defensible subtotal is available. Missing prices are unknown.
 
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
-**Test inputs used.** Confirm the region and sizing against deployment inputs. [Fixture](../../terraform/tests/response.tftest.hcl)
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [tests/response.tftest.hcl](../../terraform/tests/response.tftest.hcl)
+
+## How to complete this estimate
 
 Estimate monthly incidents and retries, then count Consumption Logic App actions and Automation job minutes per incident. Add storage operations, evidence retention and incremental Sentinel ingestion.
+
+Start with the deployment plan or the owner of the existing environment. Record the region, SKU, unit, monthly quantity and price source for each missing item. Leave unknown quantities blank.
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 

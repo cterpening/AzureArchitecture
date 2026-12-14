@@ -79,11 +79,12 @@ terraform -chdir=terraform apply -var="project_name=myproj" -var="deploy_firewal
 ## Cost Considerations
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $6.00 | $182.50 | $2,190.00 |
+| Including example usage | $6.45 | $196.30 | $2,355.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

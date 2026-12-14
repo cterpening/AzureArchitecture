@@ -1,2 +1,4 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
-Mgmt_LogAnalytics,database/azure-cosmosdb-cassandra/azurerm_log_analytics_workspace.main,database/azure-cosmosdb-cassandra,USD,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,MultiRegionWrites,HoursPerMonth,ProvisionedRUBlocks,IngestedGB,Notes
+DB_CosmosDB,database/azure-cosmosdb-cassandra/azurerm_cosmosdb_account.main#1,database/azure-cosmosdb-cassandra,USD,eastus2,Provisioned,No,730,4.0,,Capacity. 400 RU/s of shared keyspace throughput in eastus2 for 730 hours. Single write region.
+DB_CosmosDB,database/azure-cosmosdb-cassandra/azurerm_cosmosdb_account.main#2,database/azure-cosmosdb-cassandra,USD,westus2,Provisioned,No,730,4.0,,Capacity. 400 RU/s of shared keyspace throughput in westus2 for 730 hours. Single write region.
+Mgmt_LogAnalytics,database/azure-cosmosdb-cassandra/azurerm_log_analytics_workspace.main,database/azure-cosmosdb-cassandra,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

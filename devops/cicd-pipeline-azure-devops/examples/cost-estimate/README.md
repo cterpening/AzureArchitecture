@@ -40,9 +40,30 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Security_KeyVault` — `SecretOperations`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.86 | $26.14 | $313.67 |
+| M (1×) | $1.24 | $37.86 | $454.26 |
+| L (4×) | $3.54 | $107.72 | $1,292.63 |
+| XL (10×) | $8.14 | $247.45 | $2,969.37 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Resolve the conditional count before including this resource. [`azurerm_role_definition.apiops_publisher`](../../terraform/apiops.tf), [`azurerm_role_assignment.apiops_publisher`](../../terraform/apiops.tf), [`azurerm_role_definition.apiops_group_lookup`](../../terraform/apiops.tf), [`azurerm_role_assignment.apiops_group_lookup`](../../terraform/apiops.tf)
+- Check the enabled flag and instance count in the release plan. Exclude disabled instances and size each active copy. [`azurerm_role_definition.apiops_publisher`](../../terraform/apiops.tf), [`azurerm_role_assignment.apiops_publisher`](../../terraform/apiops.tf), [`azurerm_role_definition.apiops_group_lookup`](../../terraform/apiops.tf), [`azurerm_role_assignment.apiops_group_lookup`](../../terraform/apiops.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.main`](../../terraform/app-service.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/key-vault.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

@@ -86,9 +86,32 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_AzureDnsPrivateZones` — `MonthlyQueries`
+- `Networking_VirtualNetwork` — `EgressGB`, `IngressGB`, `PrivateLinkProcessedEgressGB`, `PrivateLinkProcessedIngressGB`
+- `Security_KeyVault` — `SecretOperations`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $4.91 | $149.39 | $1,792.72 |
+| M (1×) | $5.38 | $163.63 | $1,963.57 |
+| L (4×) | $8.16 | $248.18 | $2,978.20 |
+| XL (10×) | $13.72 | $417.29 | $5,007.45 |
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_private_dns_zone_virtual_network_link.target`](../../terraform/main.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_private_dns_zone_virtual_network_link.target`](../../terraform/main.tf)
 - Confirm remote regions and price matching traffic at each remote end. [`azurerm_virtual_network_peering.hub_to_spoke["app"]`](../../terraform/main.tf), [`azurerm_virtual_network_peering.hub_to_spoke["endpoints"]`](../../terraform/main.tf), [`azurerm_virtual_network_peering.spoke_to_hub["app"]`](../../terraform/main.tf), [`azurerm_virtual_network_peering.spoke_to_hub["endpoints"]`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.app`](../../terraform/main.tf)

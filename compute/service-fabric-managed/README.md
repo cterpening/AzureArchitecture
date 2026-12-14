@@ -52,11 +52,12 @@ Inject `TF_VAR_admin_password` from your secret store before planning. For an ex
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $13.54 | $411.72 | $4,940.64 |
+| Including example usage | $13.99 | $425.52 | $5,106.24 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

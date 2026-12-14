@@ -31,9 +31,14 @@ In the target landing zone, run `python platform/verify.py profile.json platform
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · Unresolved**
+**Partial · Capacity + examples · eastus2 (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $23.89 | $726.58 | $8,718.96 |
+| Including example usage | $24.34 | $740.38 | $8,884.56 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

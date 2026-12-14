@@ -31,6 +31,25 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $44.52 | $1,354.15 | $16,249.80 |
+| M (1×) | $44.97 | $1,367.95 | $16,415.40 |
+| L (4×) | $47.70 | $1,450.75 | $17,409.00 |
+| XL (10×) | $53.14 | $1,616.35 | $19,396.20 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Verify partitions, messaging unit scaling and replication traffic. [`azurerm_servicebus_namespace.primary`](../../terraform/azure-service-bus-geo-dr.tf), [`azurerm_servicebus_namespace.secondary`](../../terraform/azure-service-bus-geo-dr.tf)

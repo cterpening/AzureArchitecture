@@ -1,0 +1,5 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,Quantity,Notes
+Compute_VM,"networking/vpn-gateway/domain-replicas/azurerm_windows_virtual_machine.dc[""azdc1""]",networking/vpn-gateway/domain-replicas,USD,eastus2,Standard_D2s_v5,Windows,1,730,,Capacity. Windows compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+Compute_VM,"networking/vpn-gateway/domain-replicas/azurerm_windows_virtual_machine.dc[""azdc2""]",networking/vpn-gateway/domain-replicas,USD,eastus2,Standard_D2s_v5,Windows,1,730,,Capacity. Windows compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+Starter_DiskP6LRS,"networking/vpn-gateway/domain-replicas/azurerm_managed_disk.directory[""azdc1""]",networking/vpn-gateway/domain-replicas,USD,eastus2,,,,,1,Capacity. Monthly managed disk count of 1 on the 64 GiB P6 LRS tier.
+Starter_DiskP6LRS,"networking/vpn-gateway/domain-replicas/azurerm_managed_disk.directory[""azdc2""]",networking/vpn-gateway/domain-replicas,USD,eastus2,,,,,1,Capacity. Monthly managed disk count of 1 on the 64 GiB P6 LRS tier.

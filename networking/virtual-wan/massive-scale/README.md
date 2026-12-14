@@ -37,9 +37,14 @@ The routing owner can update connections independently of the workload owner. Fo
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · Unresolved**
+**Partial · Capacity + examples · eastus2, westus2 (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $61.34 | $1,865.88 | $22,390.56 |
+| Including example usage | $61.80 | $1,879.68 | $22,556.16 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

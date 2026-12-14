@@ -31,6 +31,25 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $4.17 | $126.72 | $1,520.64 |
+| M (1×) | $4.62 | $140.52 | $1,686.24 |
+| L (4×) | $7.34 | $223.32 | $2,679.84 |
+| XL (10×) | $12.79 | $388.92 | $4,667.04 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Check transactions, burst fees, disk sharing, snapshots and backup separately. [`azurerm_managed_disk.zrs_os`](../../terraform/managed-disks-zrs.tf), [`azurerm_managed_disk.zrs_data`](../../terraform/managed-disks-zrs.tf)

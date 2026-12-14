@@ -97,12 +97,17 @@ def rate_key(r):
 
 
 def check(run, batch, rate_source):
-    results = json.loads(next(run.glob("*/rows.json")).read_text(encoding="utf-8"), parse_float=D)[
-        "rows"
-    ]
+    files = list(run.glob("*/rows.json"))
+    if len(files) != 1:
+        raise ValueError("Supply a run folder containing exactly one estimator output.")
+    results = json.loads(files[0].read_text(encoding="utf-8"), parse_float=D)["rows"]
     table = {r["resourceId"]: r for r in results}
     records = [x for v in batch.values() for x in v["records"]]
-    if len(results) != len(table) or {r["data"]["ResourceId"] for r in records} != set(table):
+    if (
+        len(results) != len(table)
+        or len(records) != len(results)
+        or {r["data"]["ResourceId"] for r in records} != set(table)
+    ):
         raise ValueError("Inputs and estimate rows do not agree.")
     catalog = rates(rate_source)
     lookup = {rate_key(r): r for r in catalog}
@@ -216,8 +221,10 @@ def headline(s):
     return "\n".join(lines)
 
 
-def details(case, item, s, date):
-    from blocked import GUIDANCE
+def details(case, item, s, date, scenario):
+    import blocked
+    import limited
+    import sizing
 
     starter = ROOT / case
     path = starter / DETAIL
@@ -243,13 +250,13 @@ def details(case, item, s, date):
             "",
         ]
     if s["fixture"]:
-        refs = sorted({u.split("#")[0] for u in item["used"] if u.startswith("tests/")})
+        refs = sorted({u.split("#")[0] for u in item["used"] if "#" in u})
         lines += [
             "**Test inputs used.** Confirm the region and sizing against deployment inputs. "
-            + " ".join(f"[Fixture]({tf(f)})" for f in refs),
+            + " ".join(f"[{f}]({tf(f)})" for f in refs),
             "",
         ]
-    if any(not x.startswith("tests/") for x in item["used"]):
+    if any("#" not in x for x in item["used"]):
         lines += [
             f"[Example variables]({tf('terraform.tfvars.example')}) supplied missing required values. Explicit Terraform defaults take precedence.",
             "",
@@ -292,8 +299,51 @@ def details(case, item, s, date):
             f"[Bulk import](inventory.csv) · [Retail rates]({link(folder, CAT / 'cost-rates.csv')}) · [Reproduction instructions]({link(folder, ROOT / 'scripts/cost-estimates/README.md')})",
             "",
         ]
+    guides = ROOT / "scripts/cost-estimates"
+    guidance = blocked.GUIDANCE.get(case) or limited.GUIDANCE.get(case)
+    lines += ["## How to complete this estimate", ""]
+    if guidance:
+        lines += [guidance, ""]
+    if scenario["UsageRowsScaled"]:
+        fields = {}
+        for rec in item["records"]:
+            inputs = sizing.usage_fields(rec["data"])
+            if inputs:
+                fields.setdefault(rec["data"]["ServiceId"], set()).update(inputs)
+        lines += [
+            "In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.",
+            "",
+            *[
+                f"- `{service}` — " + ", ".join(f"`{name}`" for name in sorted(names))
+                for service, names in sorted(fields.items())
+            ],
+            "",
+            "### Usage scenarios",
+            "",
+            "The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.",
+            "",
+            "| Usage size | Average day | Average month | Year |",
+            "|---|---:|---:|---:|",
+        ]
+        for size, factor in sizing.FACTORS.items():
+            amounts = [D(scenario[f"{size}_{period}"]) for period in ("Day", "Month", "Year")]
+            lines.append(f"| {size} ({factor}×) | " + figures(amounts) + " |")
+        lines.append("")
+    elif item["records"]:
+        lines += [
+            "Check the provisioned counts and hours in the [inventory](inventory.csv). This case has no variable usage example to resize. Add applicable metered usage separately.",
+            "",
+        ]
     else:
-        lines += [GUIDANCE[case], ""]
+        lines += [
+            "Start with the deployment plan or the owner of the existing environment. Record the region, SKU, unit, monthly quantity and price source for each missing item. Leave unknown quantities blank.",
+            "",
+        ]
+    lines += [
+        f"Use the [sizing and traffic guide]({link(folder, guides / 'SIZING.md')}) for measurements and examples. "
+        f"Use the [supplemental CSV]({link(folder, guides / 'SUPPLEMENTAL.md')}) for unpriced charges or private quotes. Check existing items first so each charge appears once.",
+        "",
+    ]
     lines += ["## What to confirm", ""]
     by_reason = defaultdict(list)
     for addr, file, why in item["gaps"]:
@@ -375,6 +425,8 @@ def comparison(summaries, date):
         "",
         f"USD retail · {date} · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)",
         "",
+        "[Excel comparison](cost-estimates.xlsx) · [Missing inputs by case](cost-blockers.md) · [S/M/L/XL estimates](cost-scenarios.csv) · [Sizing and traffic guide](../scripts/cost-estimates/SIZING.md) · [Private quotes](../scripts/cost-estimates/SUPPLEMENTAL.md)",
+        "",
         "**Read each row as a separate deployment.** Open its linked breakdown before comparing costs. A partial subtotal excludes unpriced components. A blank or dash means no supported amount was established. "
         "Companions can depend on their parent. Shared billing allowances and overlapping infrastructure make a sum of this table misleading.",
         "",
@@ -395,7 +447,7 @@ def comparison(summaries, date):
         "- **Time and scale.** One year is 365 days or 8,760 hours. An average month is 730 hours. Verify how many instances stay provisioned and the hours at each scale level. Annual amounts use unrounded monthly charges times 12. Daily amounts divide the annual figure by 365.",
         "- **Logs.** A workspace example uses 10 GB monthly across linked telemetry sources, including any Application Insights ingestion once. Check [billable usage](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/analyze-usage) and allocate the [5 GB monthly Azure Monitor allowance](https://azure.microsoft.com/en-us/pricing/details/monitor/) once per billing account. Add retained GB-months beyond included retention. Sentinel analysis has its own assumptions.",
         "- **Storage.** Example storage rows typically assume 10 GB and 10,000 writes per account monthly. Use average occupied GB, measured operations by type, retrieval, retention, snapshots and replication. Check whether an existing account already incurs part of the charge.",
-        "- **Traffic.** For each route multiply daily deliveries by mean delivered bytes and by 365/12, then divide by one billion for decimal GB per average month. For a 100 kB response, small (10,000/day), medium (100,000/day) and large (1 million/day) imply about 30.4, 304.2 and 3,041.7 GB respectively. Validate destinations, cache hits and [transfer pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/). A request can traverse multiple separately metered hops. Only explicitly listed traffic is priced.",
+        "- **Traffic.** For each route multiply daily deliveries by mean delivered bytes and by 365/12, then divide by one billion for decimal GB per average month. For a 100 kB response, 25,000, 100,000, 400,000 and 1 million deliveries per day imply about 76.0, 304.2, 1,216.7 and 3,041.7 GB respectively. Validate destinations, cache hits and [transfer pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/). A request can traverse multiple separately metered hops. Only explicitly listed traffic is priced.",
         "- **Requests and AI.** Use executions times average resource duration or input and output tokens per request. Example model rows use uncached regional token rates. Verify [model versions and availability](../ai-ml/MODEL_INVENTORY.md). Token quotas do not measure consumption.",
         "- **Shared services.** Reconcile DNS zone tiers, Service Bus base charges, logging and other free allowances across actual subscriptions and accounts. Confirm applicable discounts and taxes separately.",
         "",
@@ -425,23 +477,34 @@ def comparison(summaries, date):
 
 
 def publish(run, catalog, date):
-    from blocked import GUIDANCE
+    import blocked
+    import limited
+    import scenarios
+    from gap_report import LIMITED, write_report
 
     mapping = json.loads((run / "mapping.json").read_text(encoding="utf-8"))
     roots, starters = cases()
     if set(roots) != set(mapping) | {PILOT} or PILOT in mapping:
         raise ValueError("The run does not cover the current native roots exactly once.")
-    missing = {k for k, v in mapping.items() if not v["records"]} - GUIDANCE.keys()
+    rates_used = check(run, mapping, catalog)
+    missing = (
+        {k for k, v in mapping.items() if not v["records"] or summarize(k, v)["scope"] in LIMITED}
+        - blocked.GUIDANCE.keys()
+        - limited.GUIDANCE.keys()
+    )
     if missing:
         raise ValueError(f"Missing guidance for {missing}")
-    rates_used = check(run, mapping, catalog)
+    variants = scenarios.compare(mapping, catalog, date)
+    by_case = {r["Path"]: r for r in variants}
     summaries = [pilot()]
     for case, item in sorted(mapping.items()):
         result = summarize(case, item)
-        details(case, item, result, date)
+        details(case, item, result, date, by_case[case])
         summaries.append(result)
     write_csv(CAT / "cost-rates.csv", rates_used, PRICE_FIELDS)
     comparison(sorted(summaries, key=lambda s: s["case"]), date)
+    write_csv(CAT / "cost-scenarios.csv", variants, list(variants[0]))
+    write_report(CAT)
     print(
         f"{len(starters)} starters and {len(roots) - len(starters)} companions. "
         f"{sum(x['count'] for x in summaries)} priced rows including the retained pilot."

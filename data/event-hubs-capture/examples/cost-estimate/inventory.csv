@@ -1,3 +1,4 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,Tier,ThroughputUnits,HoursPerMonth,CaptureEnabled,SkuOrTier,IngestedGB,Notes
-Analytics_EventHubs,data/event-hubs-capture/azurerm_eventhub_namespace.main,data/event-hubs-capture,USD,eastus2,Standard,2,730,Yes,,,Capacity. Standard with 2 throughput units for 730 hours. Includes Standard Capture.
-Mgmt_LogAnalytics,data/event-hubs-capture/azurerm_log_analytics_workspace.main,data/event-hubs-capture,USD,eastus2,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Tier,ThroughputUnits,HoursPerMonth,CaptureEnabled,SkuOrTier,IngestedGB,Notes
+Starter_LakeHotLRS,data/event-hubs-capture/azurerm_storage_account.adls,data/event-hubs-capture,USD,eastus2,10,,,,,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Analytics_EventHubs,data/event-hubs-capture/azurerm_eventhub_namespace.main,data/event-hubs-capture,USD,eastus2,,Standard,2,730,Yes,,,Capacity. Standard with 2 throughput units for 730 hours. Includes Standard Capture.
+Mgmt_LogAnalytics,data/event-hubs-capture/azurerm_log_analytics_workspace.main,data/event-hubs-capture,USD,eastus2,,,,,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

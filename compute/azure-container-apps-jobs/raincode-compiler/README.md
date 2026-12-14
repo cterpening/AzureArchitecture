@@ -12,9 +12,13 @@ To check locally, install GnuCOBOL with `cobc` on PATH and run `python tests/ver
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · eastus (test example)**
+**Partial · Example usage only · eastus (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Example usage only | $0.06 | $1.80 | $21.60 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

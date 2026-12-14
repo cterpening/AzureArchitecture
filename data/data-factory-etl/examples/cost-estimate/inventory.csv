@@ -1,4 +1,8 @@
 ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,SecretOperations,IngestedGB,Notes
+Starter_LakeHotLRS,data/data-factory-etl/azurerm_storage_account.raw,data/data-factory-etl,USD,eastus2,10,,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
+Starter_LakeHotLRS,data/data-factory-etl/azurerm_storage_account.curated,data/data-factory-etl,USD,eastus2,10,,,,Example. Example assumes 10 GB of Hot LRS hierarchical data per account accessed through the Data Lake API.
 Starter_SqlS1,data/data-factory-etl/azurerm_mssql_database.main,data/data-factory-etl,USD,eastus2,30.416666666666668,,,,Capacity. S1 standalone database billed in database-days.
 Security_KeyVault,data/data-factory-etl/azurerm_key_vault.main,data/data-factory-etl,USD,eastus2,,Standard,10000,,"Example. 10,000 secret operations per vault per month."
+Starter_AzureActivities,data/data-factory-etl/azurerm_data_factory.main#1,data/data-factory-etl,USD,eastus2,1000,,,,"Example. Example assumes 1,000 activity runs per factory per month on public Azure Integration Runtime."
+Starter_AzureCopy,data/data-factory-etl/azurerm_data_factory.main#2,data/data-factory-etl,USD,eastus2,40,,,,Example. Example assumes 10 hours of copy activity at four data integration units per factory per month.
 Mgmt_LogAnalytics,data/data-factory-etl/azurerm_log_analytics_workspace.main,data/data-factory-etl,USD,eastus2,,Pay-As-You-Go,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

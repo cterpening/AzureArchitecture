@@ -32,6 +32,27 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `DevOps_LoadTesting` — `VirtualUserHours`
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Storage_Accounts` — `CapacityGB`, `Transactions10K`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $0.45 | $13.81 | $165.70 |
+| M (1×) | $1.28 | $39.03 | $468.41 |
+| L (4×) | $5.51 | $167.54 | $2,010.43 |
+| XL (10×) | $13.96 | $424.54 | $5,094.48 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
 - Confirm concurrent users, test time and billing tiers. [`azurerm_load_test.main`](../../terraform/azure-load-testing.tf)

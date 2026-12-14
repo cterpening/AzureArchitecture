@@ -82,9 +82,14 @@ The drill uses PowerShell 7, Python with requests and Docker. Two isolated Samba
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · Unresolved**
+**Partial · Capacity + examples · centralus, eastus2 (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $1.60 | $48.70 | $584.40 |
+| Including example usage | $1.60 | $48.74 | $584.88 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

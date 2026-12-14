@@ -13,7 +13,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
-**Test inputs used.** Confirm the region and sizing against deployment inputs. [Fixture](../../terraform/tests/boundaries.tftest.hcl)
+**Test inputs used.** Confirm the region and sizing against deployment inputs. [tests/boundaries.tftest.hcl](../../terraform/tests/boundaries.tftest.hcl)
 
 ## Priced items
 
@@ -50,9 +50,30 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
 
+## How to complete this estimate
+
+In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
+
+- `Mgmt_LogAnalytics` — `IngestedGB`
+- `Networking_AzureDnsPrivateZones` — `MonthlyQueries`
+- `Networking_VirtualNetwork` — `PrivateLinkProcessedEgressGB`, `PrivateLinkProcessedIngressGB`
+
+### Usage scenarios
+
+The sizes change only those examples. Provisioned capacity stays fixed. Each row is a separate partial estimate. A zero can result from an allowance. Missing charges remain unknown.
+
+| Usage size | Average day | Average month | Year |
+|---|---:|---:|---:|
+| S (0.25×) | $14.33 | $435.96 | $5,231.51 |
+| M (1×) | $14.79 | $449.83 | $5,398.01 |
+| L (4×) | $17.52 | $532.93 | $6,395.21 |
+| XL (10×) | $22.99 | $699.13 | $8,389.61 |
+
+Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
+
 ## What to confirm
 
-- Provide the instance map and locations for for_each. [`azurerm_subnet.main`](../../terraform/main.tf), [`azurerm_network_security_group.boundary`](../../terraform/main.tf), [`azurerm_subnet_network_security_group_association.boundary`](../../terraform/main.tf), [`azurerm_api_management_api.scoped`](../../terraform/main.tf), [`azurerm_api_management_api_operation.status`](../../terraform/main.tf), [`azurerm_api_management_api_policy.enforce`](../../terraform/main.tf), [`azurerm_api_management_subscription.scoped`](../../terraform/main.tf)
+- Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_subnet.main`](../../terraform/main.tf), [`azurerm_network_security_group.boundary`](../../terraform/main.tf), [`azurerm_subnet_network_security_group_association.boundary`](../../terraform/main.tf), [`azurerm_api_management_api.scoped`](../../terraform/main.tf), [`azurerm_api_management_api_operation.status`](../../terraform/main.tf), [`azurerm_api_management_api_policy.enforce`](../../terraform/main.tf), [`azurerm_api_management_subscription.scoped`](../../terraform/main.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.stamp`](../../terraform/main.tf)
 - Check regional replicas, workspace and self-hosted gateways, and data transfer. [`azurerm_api_management.internal`](../../terraform/main.tf)
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.sites`](../../terraform/main.tf), [`azurerm_private_dns_zone.apim`](../../terraform/main.tf)

@@ -34,6 +34,19 @@ The estimate covers one `dev` deployment from [AzureArchitecture at 126c71d](htt
 3. **Telemetry.** The example assumes 10 GB per month across both sources. Check [workspace usage](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/analyze-usage) for billable Analytics Logs over a representative month. The [first 5 GB are shared across the billing account](https://azure.microsoft.com/en-us/pricing/details/monitor/). If other workloads use the entire allowance, this example understates ingestion by $13.80 per month. Allocate the allowance once when combining estimates.
 4. **Network transfer.** Identify destinations and routes for SignalR deliveries and direct web responses. For example, 2 million deliveries of 1,000 bytes each imply about **60.83 GB per average month** of payload before protocol overhead. Compare [SignalR OutboundTraffic](https://learn.microsoft.com/en-us/azure/azure-signalr/monitor-signalr-reference) and [App Service BytesSent](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-metrics/microsoft-web-sites-metrics) with usage records. Separate internal hops from client delivery and confirm [applicable transfer charges](https://azure.microsoft.com/en-us/pricing/details/bandwidth/) and remaining allowances. Traffic counters alone cannot establish billable GB.
 
+## Usage scenarios
+
+Keep one SignalR unit and the Linux B1 worker. Vary only `MessagesMillions` and `IngestedGB` in the [inventory](inventory.csv). These examples assume even daily traffic, the full log allowance and no extra capacity. Check peak limits and price transfer separately.
+
+| Size | Messages/day | Log GB/month | Average day | Average month | Year |
+|---|---:|---:|---:|---:|---:|
+| S | 500,000 | 2.5 | $2.02 | $61.38 | $736.57 |
+| M | 2,000,000 | 10 | $3.47 | $105.60 | $1,267.17 |
+| L | 8,000,000 | 40 | $12.19 | $370.90 | $4,450.77 |
+| XL | 20,000,000 | 100 | $29.64 | $901.50 | $10,817.97 |
+
+Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) and this pilot's own [rate file](retail.csv). For missing charges or private quotes, follow the [supplemental import guide](../../../../scripts/cost-estimates/SUPPLEMENTAL.md).
+
 ## Review the calculation
 
 The [inventory](inventory.csv) uses Terraform resource addresses as row IDs. The [regional rates](retail.csv) preserve four meters and both log ingestion price bands from the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices), retrieved December 13, 2026 at 17:27 UTC. Pricing uses USD consumption rates before negotiated discounts and taxes.

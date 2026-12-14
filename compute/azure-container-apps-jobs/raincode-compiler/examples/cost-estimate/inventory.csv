@@ -1,0 +1,3 @@
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,Notes
+Starter_JobCPU,compute/azure-container-apps-jobs/raincode-compiler/azurerm_container_app_job.compiler#1,compute/azure-container-apps-jobs/raincode-compiler,USD,eastus,60000,"Example. Example per job uses 1,000 successful 60-second runs per month on Consumption with no retries. Shared grants assumed exhausted. CPU per run is 1 vCPU."
+Starter_JobMemory,compute/azure-container-apps-jobs/raincode-compiler/azurerm_container_app_job.compiler#2,compute/azure-container-apps-jobs/raincode-compiler,USD,eastus,120000.0,"Example. Example per job uses 1,000 successful 60-second runs per month on Consumption with no retries. Shared grants assumed exhausted. Memory per run is 2 GiB."

@@ -2,13 +2,16 @@
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import hcl2
 import yaml
+from lark.exceptions import LarkError
 
 ROOT = Path(__file__).resolve().parents[2]
 UNKNOWN = object()
+MAX_EXPANSION = 1024
 
 
 def cases():
@@ -107,6 +110,25 @@ def lookup(expr, env):
     if expr.startswith("!"):
         val = lookup(expr[1:], env)
         return not val if isinstance(val, bool) else UNKNOWN
+    # Integer index math used in replicas, zone pairs and numbered spoke names.
+    arithmetic = re.fullmatch(r"(\w+) ([+-]) (\w+)", expr)
+    if arithmetic:
+        a, b = lookup(arithmetic[1], env), lookup(arithmetic[3], env)
+        if type(a) is int and type(b) is int:
+            return a + b if arithmetic[2] == "+" else a - b
+        return UNKNOWN
+    half = re.fullmatch(r"floor\((\w+) / 2\)", expr)
+    if half:
+        index = lookup(half[1], env)
+        return index // 2 if type(index) is int else UNKNOWN
+    formatted = re.fullmatch(r'format\("%0([23])d", (\w+ \+ 1)\)', expr)
+    if formatted:
+        number = lookup(formatted[2], env)
+        return str(number).zfill(int(formatted[1])) if type(number) is int else UNKNOWN
+    string = re.fullmatch(r"tostring\((\w+ \+ 1)\)", expr)
+    if string:
+        number = lookup(string[1], env)
+        return str(number) if type(number) is int else UNKNOWN
     func = re.fullmatch(r"(length|toset|lower|upper)\((.+)\)", expr)
     if func:
         op, arg = func.groups()
@@ -130,9 +152,9 @@ def lookup(expr, env):
     if indexed:
         src, key, tail = indexed.groups()
         seq, i = lookup(src, env), lookup(key, env)
-        if isinstance(seq, dict) and i in seq:
-            item = seq[i]
-        elif isinstance(seq, list) and isinstance(i, int) and 0 <= i < len(seq):
+        if (isinstance(seq, dict) and isinstance(i, str) and i in seq) or (
+            isinstance(seq, list) and type(i) is int and 0 <= i < len(seq)
+        ):
             item = seq[i]
         else:
             return UNKNOWN
@@ -145,6 +167,72 @@ def lookup(expr, env):
     return val
 
 
+@lru_cache(maxsize=32)
+def _loop_body(text):
+    """Parse only a literal object. HCL parsing does not evaluate its expressions."""
+    try:
+        parsed = hcl2.loads("item = " + text)
+    except (LarkError, ValueError):
+        return UNKNOWN
+    item = parsed.get("item")
+    return item if list(parsed) == ["item"] and isinstance(item, dict) else UNKNOWN
+
+
+def _collection(expr, env):
+    """Expand bounded keyed ranges or a pair of loops with an explicit inner key."""
+    outer = re.fullmatch(
+        r"merge\(\[for (\w+) , (\w+) in ([\w.]+) : (\{for .+\})"
+        r'(?: if (\w+\.\w+ == "\w+"))?\]\)',
+        expr,
+    )
+    contexts = [env]
+    if outer:
+        key, value, source, expr, condition = outer.groups()
+        entries = lookup(source, env)
+        if not isinstance(entries, (list, dict)) or len(entries) > MAX_EXPANSION:
+            return UNKNOWN
+        contexts = []
+        for k, v in entries.items() if isinstance(entries, dict) else enumerate(entries):
+            scope = {**env, key: k, value: v}
+            include = lookup(condition, scope) if condition else True
+            if not isinstance(include, bool):
+                return UNKNOWN
+            if include:
+                contexts.append(scope)
+    inner = re.fullmatch(
+        r"\{for (\w+)(?: , (\w+))? in (range\([\w.]+\)|[\w.]+|\[data, log\])"
+        r' : "(.+?)" => (\{.+\})\}',
+        expr,
+    )
+    if not inner:
+        return UNKNOWN
+    index, name, source, key_expr, body = inner.groups()
+    template = _loop_body(body)
+    if template is UNKNOWN:
+        return UNKNOWN
+    result = {}
+    for scope in contexts:
+        if source.startswith("range("):
+            size = lookup(source[6:-1], scope)
+            if type(size) is not int or not 0 <= size <= MAX_EXPANSION:
+                return UNKNOWN
+            values = range(size)
+        elif source == "[data, log]":
+            values = ["data", "log"]
+        else:
+            values = lookup(source, scope)
+        if not isinstance(values, (list, range)) or len(values) + len(result) > MAX_EXPANSION:
+            return UNKNOWN
+        for pos, item in enumerate(values):
+            bindings = {index: pos, name: item} if name else {index: item}
+            active = {**scope, **bindings}
+            key = resolve(key_expr, active)
+            if not isinstance(key, str) or not key or "$" in key or key in result:
+                return UNKNOWN
+            result[key] = resolve(template, active)
+    return result
+
+
 def resolve(value, env):
     if isinstance(value, list):
         return [resolve(item, env) for item in value]
@@ -153,7 +241,8 @@ def resolve(value, env):
     if not isinstance(value, str) or "${" not in value:
         return value
     # Nested interpolations in comprehensions must be bound to their loop index.
-    # Only recognize the two complete stamp shapes used by the native starters.
+    if value.startswith(("${merge([for ", "${{for i in range(")) and value.endswith("}"):
+        return _collection(value[2:-1], env)
     if value == (
         '${[for i in range(var.stamp_count) : {"index": "${i}", '
         '"name": "${format("%02d", i + 1)}"}]}'
@@ -196,6 +285,132 @@ def region(value):
     return None
 
 
+def _read_profile(folder, key, expr):
+    """Read only documented local JSON inputs. Never evaluate file or merge calls."""
+    direct = re.fullmatch(
+        r'\$\{jsondecode\(file\("(tests/(?:audit\.tfvars|site)\.json)"\)\)\.(\w+)\}',
+        expr,
+    )
+    if direct and direct[2] == key:
+        base, ref = folder, direct[1]
+    elif key == "profile" and expr == '${jsondecode(file("../profile.example.json"))}':
+        base, ref = folder.parent, "profile.example.json"
+    elif key == "region" and re.fullmatch(
+        r'\$\{merge\(jsondecode\(file\("\.\./region\.example\.json"\)\), '
+        r'\{"sshPublicKey": "\$\{trimspace\(file\("[^"]+"\)\)\}"\}\)\}',
+        expr,
+    ):
+        # The SSH key override has no effect on sizing. Do not read it.
+        base, ref = folder.parent, "region.example.json"
+    else:
+        return UNKNOWN, None
+    path = base / ref
+    try:
+        if (
+            path.resolve() != base.resolve() / ref
+            or not path.resolve().is_relative_to(ROOT.resolve())
+            or path.stat().st_size > 1_000_000
+        ):
+            return UNKNOWN, None
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return UNKNOWN, None
+    if direct:
+        return (data.get(key, UNKNOWN) if isinstance(data, dict) else UNKNOWN), ref
+    return data, "../" + ref
+
+
+def _sizes_by_role(value):
+    if isinstance(value, str):
+        # A literal role list with one explicit database size and one other size.
+        model = re.fullmatch(
+            r'\$\{\{for role in \[([\w, ]+)\] : role => \{"image_id": "[^"]+", '
+            r'"size": "\$\{role == "(\w+)" \? "(Standard_\w+)" : "(Standard_\w+)"\}"\}\}\}',
+            value,
+        )
+        if not model:
+            return UNKNOWN
+        roles, selected, yes, no = model.groups()
+        value = {k: {"size": yes if k == selected else no} for k in roles.split(", ")}
+    if not isinstance(value, dict) or not value:
+        return UNKNOWN
+    if not all(
+        isinstance(v, dict) and re.fullmatch(r"Standard_\w+", str(v.get("size")))
+        for v in value.values()
+    ):
+        return UNKNOWN
+    return {k: {"size": v["size"]} for k, v in value.items()}
+
+
+def _example_input(key, value):
+    """Project only the topology and sizing attributes used by the estimator."""
+    if key == "profiles":
+        return _sizes_by_role(value)
+    if key == "regions" and isinstance(value, list):
+        if (
+            len(value) == 2
+            and all(region(v) for v in value)
+            and region(value[0]) != region(value[1])
+        ):
+            return value
+        return UNKNOWN
+    if isinstance(value, dict):
+        if key in ("regions", "settings"):
+            sites = {k: value.get(k) for k in ("primary", "secondary")}
+            if key == "regions" and set(value) != set(sites):
+                return UNKNOWN
+            if all(isinstance(s, dict) and region(s.get("location")) for s in sites.values()):
+                locations = {k: {"location": s["location"]} for k, s in sites.items()}
+                if len({region(s["location"]) for s in locations.values()}) == 2:
+                    return locations
+        if key in ("site", "edge", "profile", "region"):
+            projected = {k: value[k] for k in ("region", "location") if region(value.get(k))}
+            for field in ("size", "vmSize"):
+                if re.fullmatch(r"Standard_\w+", str(value.get(field))):
+                    projected[field] = value[field]
+            nodes = value.get("nodes")
+            if (
+                key == "region"
+                and isinstance(nodes, dict)
+                and len(nodes) == 2
+                and all(
+                    re.fullmatch(r"[a-zA-Z][\w-]*", k) and isinstance(node, dict)
+                    for k, node in nodes.items()
+                )
+            ):
+                projected["nodes"] = {k: {} for k in nodes}
+            return projected or UNKNOWN
+        if key == "layout":
+            zones = value.get("zones")
+            if (
+                isinstance(zones, list)
+                and len(zones) == 2
+                and all(v in ("1", "2", "3") for v in zones)
+                and zones[0] != zones[1]
+            ):
+                return {"zones": zones}
+        if (
+            key in ("disk_gib", "sql_disk_gib")
+            and value
+            and all(
+                k in ("data", "log", "redo_a", "redo_b", "recovery") and type(v) is int and v > 0
+                for k, v in value.items()
+            )
+        ):
+            return value
+        return UNKNOWN
+    if key in ("location", "primary_location", "secondary_location", "region") and region(value):
+        return value
+    if (
+        key in ("vm_size", "node_count", "instance_count", "vm_count", "sku_name")
+        and type(value) in (int, str)
+        and "$" not in str(value)
+        and value != "unknown"
+    ):
+        return value
+    return UNKNOWN
+
+
 def extract(case, folder, files):
     variables, local, blocks = {}, {}, []
     for name, data in files.items():
@@ -234,25 +449,17 @@ def extract(case, folder, files):
         fixture = hcl2.loads(tests[0].read_text(encoding="utf-8-sig"))
         for block in fixture.get("variables", []):
             for key, val in block.items():
-                if (
-                    key in variables
-                    and variables[key] is UNKNOWN
-                    and key
-                    in (
-                        "location",
-                        "primary_location",
-                        "secondary_location",
-                        "region",
-                        "vm_size",
-                        "node_count",
-                        "instance_count",
-                        "vm_count",
-                        "sku_name",
-                    )
-                ):
-                    if isinstance(val, (int, str)) and "$" not in str(val) and val != "unknown":
-                        variables[key] = val
-                        used.append(f"tests/{tests[0].name}#{key}")
+                if key not in variables or variables[key] is not UNKNOWN:
+                    continue
+                ref = None
+                if isinstance(val, str) and "jsondecode" in val:
+                    val, ref = _read_profile(ROOT / folder, key, val)
+                projected = _example_input(key, val)
+                if projected is not UNKNOWN:
+                    variables[key] = projected
+                    used.append(f"tests/{tests[0].name}#{key}")
+                    if ref:
+                        used.append(f"{ref}#{key}")
         for provider in fixture.get("mock_provider", []):
             for mock in provider.get("azurerm", {}).get("mock_data", []):
                 rg = mock.get("azurerm_resource_group", {}).get("defaults", {})
@@ -286,7 +493,11 @@ def extract(case, folder, files):
         count = resolve(attrs.get("count", 1), env)
         if type(count) is not int or count < 0:
             gaps.append(
-                (address, file, "Resolve the conditional count before including this resource.")
+                (
+                    address,
+                    file,
+                    "Check the enabled flag and instance count in the release plan. Exclude disabled instances and size each active copy.",
+                )
             )
             continue
         if not count:
@@ -295,7 +506,13 @@ def extract(case, folder, files):
         indexed = "for_each" in attrs
         items = resolve(attrs["for_each"], env) if indexed else {"": None}
         if not isinstance(items, dict) or any("$" in str(k) for k in items):
-            gaps.append((address, file, "Provide the instance map and locations for for_each."))
+            gaps.append(
+                (
+                    address,
+                    file,
+                    "Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries.",
+                )
+            )
             continue
         for key, value in items.items():
             scope = {**env, "each": {"key": key, "value": value}}

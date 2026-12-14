@@ -93,7 +93,7 @@ az deployment group create \
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $0.75 | $22.96 | $275.46 |
+| Example usage only | $0.76 | $23.14 | $277.67 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
