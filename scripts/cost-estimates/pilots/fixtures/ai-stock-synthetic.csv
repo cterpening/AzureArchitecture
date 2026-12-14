@@ -1,0 +1,3 @@
+Month,Basis,Role,Region,DeploymentType,Model,Version,Attempts,MeteredCalls,InputTokens,CachedInputTokens,OutputTokens
+2026-12,Synthetic,intake,eastus2,Standard,gpt-4o,2024-11-20,1000,1000,300000,0,40000
+2026-12,Synthetic,review,eastus2,Standard,gpt-4o,2024-11-20,1100,1000,500000,0,60000

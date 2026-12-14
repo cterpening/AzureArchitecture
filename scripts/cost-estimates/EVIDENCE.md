@@ -60,6 +60,8 @@ python scripts/cost-estimates/protection.py recovery --month 2026-12 --protected
 
 ## When a pilot would help
 
+The [offline pilots](pilots/README.md) cover agent routing and tokens, replication changes and log ingestion. They also identify when interactive retention might add a charge. Use the documented export formats to replace the synthetic inputs with existing measurements.
+
 The `PilotWhen` column lists 18 conditional tests. A blank means the review identified a better first source. For the 18, first look for equivalent measurements from an existing workload. Compare plausible low and high quantities using the same monthly scope and the same shared allowances. Skip the test if both results support the same budget decision.
 
 If the range changes the decision, pick one representative test, preferably on an existing isolated environment. Start with agent call counts and tokens per conversation, changed bytes per replication day, or billable logs per host. Use synthetic inputs, measure a normal path and a peak or retry path separately, and record the sample size and limitations. Obtain approval and set a spend limit and cleanup plan before creating billable resources. A short run can estimate units per operation. Use business volume or history to project monthly demand.

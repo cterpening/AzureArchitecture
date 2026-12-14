@@ -4,6 +4,8 @@ The [comparison](../../catalog/cost-estimates.md) contains **independent scenari
 
 ## Snapshot
 
+Start with the [three offline pilots](pilots/README.md) to check AI token consumption, replication traffic and log ingestion. Their measurements and [retention scenarios](pilots/retention-review.csv) stay separate from the published subtotals.
+
 Use the [Excel comparison](../../catalog/cost-estimates.xlsx) to filter by coverage and region. The [gap checklist](../../catalog/cost-blockers.md) explains what to collect for the 25 blocked cases and the 68 that cover only logs or secrets. The other 243 cases have broader partial estimates. The [usage scenarios](../../catalog/cost-scenarios.csv) show four sizes, with [measurement instructions](SIZING.md) and a [separate import for private charges](SUPPLEMENTAL.md).
 
 - Source configuration comes from [AzureArchitecture at 126c71d](https://github.com/cterpening/AzureArchitecture/tree/126c71dfd05fe42d563845a3075c002aea912602). The [starter catalog](../../catalog/azure-architecture-catalog.yaml) identifies the 279 starters. The [native Terraform audit](../../catalog/terraform-audit.json) adds 57 companion roots. Each root appears once. The template, repeated index titles, Bicep and AVM variants do not create additional deployments.
