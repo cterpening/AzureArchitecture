@@ -1,2 +1,3 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,IngestedGB,Notes
-Mgmt_LogAnalytics,compute/azure-spring-apps/azurerm_log_analytics_workspace.main,compute/azure-spring-apps,USD,eastus2,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
+Starter_SpringBasic,compute/azure-spring-apps/azurerm_spring_cloud_service.main,compute/azure-spring-apps,USD,eastus2,730,,,Capacity. One Basic base group per running service for 730 hours. Assumes an eligible existing customer and no remaining shared monthly grant.
+Mgmt_LogAnalytics,compute/azure-spring-apps/azurerm_log_analytics_workspace.main,compute/azure-spring-apps,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

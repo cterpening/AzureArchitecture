@@ -2,7 +2,20 @@
 
 from compute import HOURS
 
+SPRING_PLANS = {"B0": "Basic", "S0": "Standard"}
+
 PROFILES = [
+    *[
+        (
+            f"Starter_Spring{tier}",
+            "Azure Spring Cloud",
+            "Azure Spring Apps",
+            tier,
+            f"{tier} vCPU and Memory Group Duration",
+            "1 Hour",
+        )
+        for tier in SPRING_PLANS.values()
+    ],
     (
         "Starter_AV36",
         "Specialized Compute",
@@ -83,6 +96,19 @@ def map_resource(r, resources):
         )
     if "dynamic" in attrs:
         return None
+    if kind == "azurerm_spring_cloud_service":
+        sku = attrs.get("sku_name")
+        if not isinstance(sku, str) or sku not in SPRING_PLANS:
+            return None
+        tier = SPRING_PLANS[sku]
+        return _meter(
+            f"Starter_Spring{tier}",
+            HOURS * count,
+            f"One {tier} base group per running service for {HOURS} hours. "
+            "Assumes an eligible existing customer and no remaining shared monthly grant.",
+            "Confirm eligible Spring service hours and remaining monthly grant. Add only "
+            "compute and memory above the included group, plus network traffic.",
+        )
     if kind == "azurerm_monitor_scheduled_query_rules_alert_v2":
         criteria = _one(attrs.get("criteria"))
         if (

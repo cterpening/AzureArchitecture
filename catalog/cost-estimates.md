@@ -1,6 +1,6 @@
 # Azure architecture cost comparison
 
-[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · [Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv)
+[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · [Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv) · [Estimating before deployment](../scripts/cost-estimates/EVIDENCE.md)
 
 USD retail · 2026-12-13 · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)
 
@@ -13,7 +13,7 @@ USD retail · 2026-12-13 · [Download the comparison CSV](cost-estimates.csv) ·
 | Starter | 278 | 1 | 279 |
 | Companion | 33 | 24 | 57 |
 
-**70 cases cover only log ingestion or secret operations.** A low subtotal for one of these cases says little about the cost of running the workload. The CSV separates priced capacity from the subtotal including examples. Both figures describe the same deployment.
+**68 cases cover only log ingestion or secret operations.** A low subtotal for one of these cases says little about the cost of running the workload. The CSV separates priced capacity from the subtotal including examples. Both figures describe the same deployment.
 
 ## Estimating usage
 
@@ -73,8 +73,8 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [compute/azure-hpc-cache](../compute/azure-hpc-cache/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [compute/azure-kubernetes-fleet](../compute/azure-kubernetes-fleet/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [compute/azure-red-hat-openshift](../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $41.93 | $1,275.24 | $15,302.88 |
-| [compute/azure-spring-apps](../compute/azure-spring-apps/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [compute/azure-spring-apps-v2](../compute/azure-spring-apps-v2/examples/cost-estimate/README.md) | eastus2 | Partial | Logs or secrets only | $0.45 | $13.83 | $165.96 |
+| [compute/azure-spring-apps](../compute/azure-spring-apps/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $6.07 | $184.62 | $2,215.44 |
+| [compute/azure-spring-apps-v2](../compute/azure-spring-apps-v2/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $14.37 | $437.23 | $5,246.76 |
 | [compute/azure-virtual-desktop](../compute/azure-virtual-desktop/examples/cost-estimate/README.md) | eastus | Partial | Example usage only | $0.40 | $12.15 | $145.74 |
 | [compute/azure-vmss-autoscale](../compute/azure-vmss-autoscale/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.06 | $153.96 | $1,847.52 |
 | [compute/batch-processing-azure-batch](../compute/batch-processing-azure-batch/examples/cost-estimate/README.md) | eastus | Partial | Example usage only | $0.39 | $11.79 | $141.46 |

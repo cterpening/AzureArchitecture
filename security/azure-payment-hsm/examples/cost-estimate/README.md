@@ -10,6 +10,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** The original East US 2 location is outside the published region list. Confirm approved access, networking and availability. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items

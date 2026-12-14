@@ -522,7 +522,8 @@ def comparison(summaries, date):
         "",
         (
             "[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · "
-            "[Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv)"
+            "[Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv) · "
+            "[Estimating before deployment](../scripts/cost-estimates/EVIDENCE.md)"
         ),
         "",
         f"USD retail · {date} · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)",

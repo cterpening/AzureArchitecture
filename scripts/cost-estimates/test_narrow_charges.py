@@ -31,6 +31,19 @@ class NarrowChargeTests(unittest.TestCase):
         for size in sizing.FACTORS:
             self.assertEqual(sizing.resized(row, size), row)
 
+    def test_spring_charges_services_once_even_with_two_replicas(self):
+        for case, tier in (("azure-spring-apps", "Basic"), ("azure-spring-apps-v2", "Standard")):
+            item = resource("compute/" + case, "spring_cloud_service")
+            self.assert_meter(item, "Starter_Spring" + tier, 730)
+            self.assert_meter(dict(item, count=2), "Starter_Spring" + tier, 1460)
+            for sku in ("E0", "S1", None, {}, "${var.sku_name}"):
+                self.assert_unpriced(changed(item, sku_name=sku))
+            self.assert_unpriced(dict(item, count=0))
+            self.assert_unpriced(dict(item, region="westus2"))
+            self.assert_unpriced(changed(item, dynamic=[]))
+        for kind in ("spring_cloud_java_deployment", "spring_cloud_app"):
+            self.assert_unpriced(resource("compute/azure-spring-apps-v2", kind))
+
     def test_open_shift_uses_three_control_nodes_and_declared_workers(self):
         item = resource("compute/azure-red-hat-openshift", "redhat_openshift_cluster")
         profile = item["attrs"]["worker_profile"][0]

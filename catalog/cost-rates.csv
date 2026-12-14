@@ -109,6 +109,8 @@ Azure Monitor,eastus2,USD,Consumption,Azure Monitor,Metrics ingestion,Metrics in
 Azure Monitor,eastus2,USD,Consumption,Azure Monitor,Standard Web Test,,Standard Web Test Execution,1,0.0,0.0005,ba3a77ad-18be-599a-bd6b-5772f2d60916,DZH318Z0BQLB,DZH318Z0BQLB/08NZ,2021-09-01T00:00:00Z,
 Azure NetApp Files,eastus2,USD,Consumption,Azure NetApp Files,Premium,,Premium Capacity,1 GiB/Hour,0.0,0.000403,fccc3940-3b10-4432-b8da-13c201e9c081,DZH318Z0BXV9,DZH318Z0BXV9/000X,2019-05-28T00:00:00Z,
 Azure NetApp Files,eastus2,USD,Consumption,Azure NetApp Files,Standard,,Standard Capacity,1 GiB/Hour,0.0,0.000202,d649a28d-5890-40f2-bbed-0d4073b92833,DZH318Z0BXV9,DZH318Z0BXV9/002B,2019-05-28T00:00:00Z,
+Azure Spring Cloud,eastus2,USD,Consumption,Azure Spring Apps,Basic,,Basic vCPU and Memory Group Duration,1 Hour,0.0,0.234,dcc4f53b-1e63-56a6-9d92-e6d0672ded25,DZH318Z0CGV9,DZH318Z0CGV9/000J,2021-08-01T00:00:00Z,
+Azure Spring Cloud,eastus2,USD,Consumption,Azure Spring Apps,Standard,,Standard vCPU and Memory Group Duration,1 Hour,0.0,0.58,e34d42e2-642e-512c-a2a0-1e4d94f60b67,DZH318Z0CGV9,DZH318Z0CGV9/000P,2022-09-01T00:00:00Z,
 Container Instances,eastus2,USD,Consumption,Container Instances,Standard,,Standard Memory Duration,1 GB Hour,0.0,0.00445,7bf8201a-cd65-4956-b8f3-768aef9d988b,DZH318Z0BQV6,DZH318Z0BQV6/0009,2019-03-01T00:00:00Z,
 Container Instances,eastus2,USD,Consumption,Container Instances,Standard,,Standard vCPU Duration,1 Hour,0.0,0.0405,84276d57-640d-4904-a941-5d9b7e529dd8,DZH318Z0BQV6,DZH318Z0BQV6/0009,2019-03-01T00:00:00Z,
 Container Registry,eastus2,USD,Consumption,Container Registry,Basic,,Basic Registry Unit,1/Day,0.0,0.1666,5c9e7a65-5784-494c-9718-7749d4075dd9,DZH318Z0BQV5,DZH318Z0BQV5/000H,2018-01-01T00:00:00Z,

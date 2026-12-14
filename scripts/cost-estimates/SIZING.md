@@ -8,6 +8,8 @@ Start with the [comparison](../../catalog/cost-estimates.md) or [gap checklist](
 4. **Close each gap.** For an unpriced item, obtain a rate with matching region, tier, unit and effective date. Use the [supplemental CSV](SUPPLEMENTAL.md) for extra charges or negotiated replacements. A blocked case starts here without a replay. Leave unknown rates or quantities blank. Record who will confirm each unresolved item. Use an explicit zero only for confirmed zero usage or cost.
 5. **Reconcile.** Compare each meter with the relevant bill or quote. Allocate each shared plan and free allowance once. Check tax, discounts and currency separately. A successful import checks only submitted rows. Keep the estimate partial until the owner has reviewed the exclusions.
 
+For cases with missing workload inputs, consult the [evidence plan](evidence-plan.csv). The [pre-deployment guide](EVIDENCE.md) shows how to use existing measurements, price additional meters and decide whether a small test would change a budget decision.
+
 ## Four usage examples
 
 The [scenario CSV](../../catalog/cost-scenarios.csv) gives average daily, monthly and yearly USD subtotals for each size. **M reproduces the original example.** These multipliers are illustrative sensitivity tests. Choose by measured volume, independently of deployment size.

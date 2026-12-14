@@ -203,14 +203,14 @@ compute/azure-red-hat-openshift,S,Partial,Capacity + examples,1261.44,0,1,2,,Mgm
 compute/azure-red-hat-openshift,M,Partial,Capacity + examples,1275.24,0,1,2,,Mgmt_LogAnalytics,Compute_VM / Compute_VM
 compute/azure-red-hat-openshift,L,Partial,Capacity + examples,1358.04,0,1,2,,Mgmt_LogAnalytics,Compute_VM / Compute_VM
 compute/azure-red-hat-openshift,XL,Partial,Capacity + examples,1523.64,0,1,2,,Mgmt_LogAnalytics,Compute_VM / Compute_VM
-compute/azure-spring-apps,S,Partial,Log ingestion only,0.00,0,1,0,,Mgmt_LogAnalytics,
-compute/azure-spring-apps,M,Partial,Log ingestion only,13.80,0,1,0,,Mgmt_LogAnalytics,
-compute/azure-spring-apps,L,Partial,Log ingestion only,96.60,0,1,0,,Mgmt_LogAnalytics,
-compute/azure-spring-apps,XL,Partial,Log ingestion only,262.20,0,1,0,,Mgmt_LogAnalytics,
-compute/azure-spring-apps-v2,S,Partial,Logs or secrets only,0.01,0,1,1,,Mgmt_LogAnalytics,Security_KeyVault
-compute/azure-spring-apps-v2,M,Partial,Logs or secrets only,13.83,0,2,0,,Mgmt_LogAnalytics / Security_KeyVault,
-compute/azure-spring-apps-v2,L,Partial,Logs or secrets only,96.72,0,1,1,,Mgmt_LogAnalytics,Security_KeyVault
-compute/azure-spring-apps-v2,XL,Partial,Logs or secrets only,262.50,0,1,1,,Mgmt_LogAnalytics,Security_KeyVault
+compute/azure-spring-apps,S,Partial,Capacity + examples,170.82,0,1,1,,Mgmt_LogAnalytics,Starter_SpringBasic
+compute/azure-spring-apps,M,Partial,Capacity + examples,184.62,0,1,1,,Mgmt_LogAnalytics,Starter_SpringBasic
+compute/azure-spring-apps,L,Partial,Capacity + examples,267.42,0,1,1,,Mgmt_LogAnalytics,Starter_SpringBasic
+compute/azure-spring-apps,XL,Partial,Capacity + examples,433.02,0,1,1,,Mgmt_LogAnalytics,Starter_SpringBasic
+compute/azure-spring-apps-v2,S,Partial,Capacity + examples,423.41,0,1,2,,Mgmt_LogAnalytics,Security_KeyVault / Starter_SpringStandard
+compute/azure-spring-apps-v2,M,Partial,Capacity + examples,437.23,0,2,1,,Mgmt_LogAnalytics / Security_KeyVault,Starter_SpringStandard
+compute/azure-spring-apps-v2,L,Partial,Capacity + examples,520.12,0,1,2,,Mgmt_LogAnalytics,Security_KeyVault / Starter_SpringStandard
+compute/azure-spring-apps-v2,XL,Partial,Capacity + examples,685.90,0,1,2,,Mgmt_LogAnalytics,Security_KeyVault / Starter_SpringStandard
 compute/azure-virtual-desktop,S,Partial,Example usage only,0.16,0,1,2,,Mgmt_LogAnalytics,Security_KeyVault / Storage_Accounts
 compute/azure-virtual-desktop,M,Partial,Example usage only,12.15,0,2,1,,Mgmt_LogAnalytics / Security_KeyVault,Storage_Accounts
 compute/azure-virtual-desktop,L,Partial,Example usage only,83.08,0,1,2,,Mgmt_LogAnalytics,Security_KeyVault / Storage_Accounts

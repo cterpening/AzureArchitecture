@@ -67,6 +67,12 @@ def write_report(folder: Path) -> None:
         "Missing amounts remain unknown. Test inputs are examples. "
         "Confirm the deployment region and count shared resources and allowances once.",
         "",
+        (
+            "Find the [source and unit for each missing input](../scripts/cost-estimates/evidence-plan.csv). "
+            "The [pre-deployment guide](../scripts/cost-estimates/EVIDENCE.md) describes "
+            "alternative configurations and offline usage calculations."
+        ),
+        "",
         "Use the [sizing guide](../scripts/cost-estimates/SIZING.md) to replace sample "
         "quantities with measured usage. Follow the "
         "[supplemental charges guide](../scripts/cost-estimates/SUPPLEMENTAL.md) "

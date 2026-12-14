@@ -5,10 +5,12 @@ The [comparison](cost-estimates.md) lists 336 deployment scenarios. This index h
 | Review group | Cases |
 |---|---:|
 | [Blocked estimates](#blocked-estimates) | 25 |
-| [Logs or secrets only](#logs-or-secrets-only) | 70 |
-| [Broader coverage](#broader-coverage) | 40 |
+| [Logs or secrets only](#logs-or-secrets-only) | 68 |
+| [Broader coverage](#broader-coverage) | 42 |
 
 **Partial** means the subtotal covers only the listed charges. Missing amounts remain unknown. Test inputs are examples. Confirm the deployment region and count shared resources and allowances once.
+
+Find the [source and unit for each missing input](../scripts/cost-estimates/evidence-plan.csv). The [pre-deployment guide](../scripts/cost-estimates/EVIDENCE.md) describes alternative configurations and offline usage calculations.
 
 Use the [sizing guide](../scripts/cost-estimates/SIZING.md) to replace sample quantities with measured usage. Follow the [supplemental charges guide](../scripts/cost-estimates/SUPPLEMENTAL.md) to add an unpriced item or replace a priced row with a private quote.
 
@@ -56,10 +58,8 @@ These partial estimates cover log ingestion, secret operations or both. Replace 
 | [compute/aks-fleet-manager](../compute/aks-fleet-manager/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The fleet requests a hub profile. Resolve the member map from the Terraform plan, list hub and member clusters by region, then allocate each cluster's management hours, node VM hours and disks once across consumers. |
 | [compute/azure-hpc-cache](../compute/azure-hpc-cache/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The template requests a 3,072 GB Standard_2G HPC Cache. Establish a deployable replacement from measured peak throughput and working set, then price its provisioned hours, backing storage GB-months and data transfers. |
 | [compute/azure-kubernetes-fleet](../compute/azure-kubernetes-fleet/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The fleet declaration leaves hub and member sizing open. Inventory connected AKS clusters, their node pools and uptime. Keep existing cluster costs in a shared budget and add only incremental hub or workload hours here. |
-| [compute/azure-spring-apps](../compute/azure-spring-apps/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The B0 Spring service declares an app without a running deployment profile. Obtain replica counts and CPU and memory requests from the intended release. Compare those resource-hours with the plan's included capacity or size a supported migration target. |
-| [compute/azure-spring-apps-v2](../compute/azure-spring-apps-v2/examples/cost-estimate/README.md) | eastus2 | Logs or secrets only | The S0 Java deployment requests two replicas at 0.5 vCPU and 1 GiB each. Multiply by running hours, apply included service capacity once, then add excess compute, memory and traffic or size those replicas on the migration target. |
 | [data/azure-purview](../data/azure-purview/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | Use the Purview account's governance and scan reports to count governed assets and scan runs per source. Match the selected billing model to those assets and any metered processing hours, keeping shared catalog charges in one budget. |
-| [database/cosmos-db-postgresql](../database/cosmos-db-postgresql/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The example sets two vCores on each node. The multi-node limits start at four per node. Select a supported configuration for the coordinator and two workers, then verify storage by role and backup growth before pricing. |
+| [database/cosmos-db-postgresql](../database/cosmos-db-postgresql/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The example sets two vCores per node and 128 GiB per worker. The multi-node limits start at four vCores per node and 512 GiB per worker. Check service eligibility and select a supported size before including any compute or storage charge. |
 | [database/cosmos-mongodb](../database/cosmos-mongodb/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | Read the MongoDB database and collection throughput settings from the deployed account. Model dedicated or shared RU/s once per hour or use measured consumption for serverless. Include average data and index GB from account metrics. |
 | [database/mariadb](../database/mariadb/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | Use the legacy B_Gen5_1 profile, 5,120 MB initial storage and seven-day backup policy as migration inputs. Select a supported target from measured CPU, memory and IOPS, then size compute hours, growing storage and backup GB-months. |
 | [devops/azure-dashboard](../devops/azure-dashboard/examples/cost-estimate/README.md) | eastus2 | Log ingestion only | The portal dashboard defines a view. Inventory its tile data sources and multiply active sessions by refreshes per session to estimate queries. Allocate any metered data scans or external monitoring services to the owning workspace once. |
@@ -130,6 +130,8 @@ These previously blocked or limited cases now include other charges. They remain
 | [compute/azure-container-apps-jobs](../compute/azure-container-apps-jobs/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [compute/azure-container-apps-jobs/raincode-compiler](../compute/azure-container-apps-jobs/raincode-compiler/examples/cost-estimate/README.md) | Blocked | Example usage only |
 | [compute/azure-red-hat-openshift](../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [compute/azure-spring-apps](../compute/azure-spring-apps/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [compute/azure-spring-apps-v2](../compute/azure-spring-apps-v2/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [compute/azure-virtual-desktop/bcdr](../compute/azure-virtual-desktop/bcdr/examples/cost-estimate/README.md) | Blocked | Capacity + examples |
 | [compute/service-fabric-managed](../compute/service-fabric-managed/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [data/azure-data-explorer](../data/azure-data-explorer/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |

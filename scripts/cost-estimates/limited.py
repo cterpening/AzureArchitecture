@@ -43,14 +43,14 @@ GUIDANCE = {
         "scaling."
     ),
     "compute/azure-spring-apps": (
-        "The B0 Spring service declares an app without a running deployment profile. Obtain "
-        "replica counts and CPU and memory requests from the intended release. Compare those "
-        "resource-hours with the plan's included capacity or size a supported migration target."
+        "The Basic group includes two vCPUs and 4 GB per running service. The B0 app has no "
+        "deployment profile. Obtain replica counts and quotas to check overage. Only existing "
+        "customers are eligible. Plan migration before March 31, 2028."
     ),
     "compute/azure-spring-apps-v2": (
-        "The S0 Java deployment requests two replicas at 0.5 vCPU and 1 GiB each. Multiply by "
-        "running hours, apply included service capacity once, then add excess compute, memory and "
-        "traffic or size those replicas on the migration target."
+        "Both S0 Java replicas at 0.5 vCPU and 1 GiB each fit in one Standard group of six "
+        "vCPUs and 12 GB. Check other apps sharing the service before adding overage. Only "
+        "existing customers are eligible. Plan migration before March 31, 2028."
     ),
     "compute/service-fabric-managed": (
         "The Basic cluster requests three D2s_v3 Windows Server 2022 nodes. Multiply three by "
@@ -125,9 +125,9 @@ GUIDANCE = {
         "$291.90 for 2,920 vCore-hours. The first 32 GB are included."
     ),
     "database/cosmos-db-postgresql": (
-        "The example sets two vCores on each node. The multi-node limits start at four per "
-        "node. Select a supported configuration for the coordinator and two workers, then "
-        "verify storage by role and backup growth before pricing."
+        "The example sets two vCores per node and 128 GiB per worker. The multi-node limits "
+        "start at four vCores per node and 512 GiB per worker. Check service eligibility and "
+        "select a supported size before including any compute or storage charge."
     ),
     "database/cosmos-mongodb": (
         "Read the MongoDB database and collection throughput settings from the deployed account. "

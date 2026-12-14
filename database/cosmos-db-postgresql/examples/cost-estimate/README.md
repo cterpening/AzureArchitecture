@@ -10,6 +10,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** Per-node vCores and worker disk sizes in the template are below the multi-node minimum. Verify eligibility before sizing a replacement. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items
@@ -28,7 +30,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The example sets two vCores on each node. The multi-node limits start at four per node. Select a supported configuration for the coordinator and two workers, then verify storage by role and backup growth before pricing.
+The example sets two vCores per node and 128 GiB per worker. The multi-node limits start at four vCores per node and 512 GiB per worker. Check service eligibility and select a supported size before including any compute or storage charge.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
