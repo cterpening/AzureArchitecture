@@ -11,6 +11,11 @@ GUIDANCE = {
         "Multiply monthly documents by pages analyzed per document and add any custom model "
         "training hours separately."
     ),
+    "ai-ml/openai-assistants": (
+        "Microsoft lists August 26, 2026 as the Assistants API sunset date. The model rows "
+        "illustrate token charges only. Review the migration to the Responses API or Foundry "
+        "Agents and price tool calls, search and stored files for the replacement."
+    ),
     "ai-ml/cognitive-services": (
         "The S0 multi-service account leaves the API mix open. Export monthly calls by operation "
         "and split them into the applicable units, such as images, text records or audio hours, "
@@ -482,6 +487,12 @@ GUIDANCE = {
         "The resource group initiative combines tag and location policies. Use compliance results "
         "to count affected resources by assignment. Size any remediation deployments and exported "
         "compliance data in GB separately from existing governed workloads."
+    ),
+    "storage/azure-file-sync": (
+        "The single pay-as-you-go share has a 50 GiB quota. XL caps stored data at 50 GiB "
+        "and scales writes to 100,000. Its 20 registered servers include one free server. "
+        "XL illustrates the price at the limit. A full share can stop sync. "
+        "Leave space for growth or increase the quota."
     ),
     "storage/azure-container-storage": (
         "The three L8s v3 nodes include their local NVMe capacity. Confirm the extension version "

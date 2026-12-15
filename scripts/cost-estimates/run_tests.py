@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 ESTIMATOR_TESTS = {
+    "test_example_prices.ExamplePriceTests.test_full_replay_of_example_inputs",
     "test_calculator.CalculatorTests.test_comparable_charges_from_published_inventories",
     "test_costs.CostTests.test_published_scopes_and_imports",
     "test_nat_pricing.NatGatewayTests.test_only_the_hourly_global_schedule_prices_multiple_gateways",

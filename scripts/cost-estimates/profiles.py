@@ -19,6 +19,14 @@ PROFILES = (
     + workloads.PROFILES
     + [
         (
+            "Starter_QueuePuts",
+            "Storage",
+            "Queues v2",
+            "Standard LRS",
+            "LRS Class 1 Operations",
+            "10K",
+        ),
+        (
             "Starter_CosmosAutoscale",
             "Azure Cosmos DB",
             "Azure Cosmos DB",
@@ -168,7 +176,7 @@ def definitions(target):
             inputField="Quantity",
             usageUnit=(
                 "operations"
-                if key == "Starter_AzureActivities"
+                if key in ("Starter_AzureActivities", "Starter_QueuePuts")
                 else "tokens"
                 if unit == "1K"
                 else "meter-units"
@@ -340,8 +348,25 @@ def map_resource(r, resources):
                 side = "output" if key.endswith("Output") else "uncached input"
                 note = f"Example for {pin[0]} {pin[1]} at {amount:,} {side} tokens per deployment monthly."
                 rows.append(("Starter_" + key, {"Quantity": n * amount}, "example", note))
+            # https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule
+            lifecycle = {
+                "gpt-4o": "GPT-4o 2024-11-20 is legacy.",
+                "gpt-4o-mini": (
+                    "GPT-4o mini 2024-07-18 is deprecated. This subscription must have deployed "
+                    "that version before."
+                ),
+                "text-embedding-3-large": (
+                    "Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028."
+                ),
+            }[pin[0]]
+            if pin[0] != "text-embedding-3-large":
+                lifecycle += (
+                    " Active offers retire April 14, 2027. Annual figures extrapolate the current "
+                    "rate and exclude migration costs."
+                )
             return rows, [
-                "Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability."
+                lifecycle
+                + " Verify regional Standard access, actual token counts and cached usage."
             ]
     if (
         t == "mssql_elasticpool"

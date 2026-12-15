@@ -28,14 +28,15 @@ The second compares against the public API. Both print a summary and accept
 
 | File | Records in the December 2026 snapshot |
 | --- | ---: |
-| [Catalog](../../catalog/cost-rates.csv) | 287 |
+| [Catalog](../../catalog/cost-rates.csv) | 288 |
 | [SignalR](../../web/signalr-realtime/examples/cost-estimate/retail.csv) | 5 |
 | [Usage](usage-rates.csv) | 34 |
 | [Optional charges](optional-rates.csv) | 10 |
+| [Terraform example inputs](example-rates.csv) | 3 |
 | [Replication](pilots/fixtures/replication-rates.csv) | 4 |
 | [Retention](pilots/fixtures/retention-rates.csv) | 3 |
 
-On December 15, 2026 UTC the live check matched all 343 records across 280
+On December 15, 2026 UTC the live check matched all 347 records across 284
 schedules, with three expiry warnings. Each schedule is specific to one file,
 region, meter ID, SKU ID and meter name. Multiple names can share an ID and SKU.
 The same tier stored in two files is checked in both. All pinned tiers in one
@@ -100,6 +101,6 @@ Three East US 2 VM rates expire on January 31, 2027 at 23:59 UTC. Review
 before projecting beyond that date. Rehearse the failure locally with
 `--offline --as-of 2027-02-01`.
 
-Coverage is limited to rates present in the six files. A successful live check
+Coverage is limited to rates present in the seven files. A successful live check
 does not verify resource selection, usage assumptions, discounts, private
 charges or the total shown by the Azure Pricing Calculator.

@@ -25,13 +25,15 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## Quantity assumptions
 
-- `azurerm_storage_account.main` — Example assumes standard Files v2 on the account, independent of the share quota with 10 GB and 10,000 writes per account monthly.
+- `azurerm_storage_account.main` — Example assumes pay-as-you-go HDD Azure Files, transaction optimized with 10 GiB and 10,000 writes monthly. FileStorage selects the Files v2 meters on this Standard StorageV2 account. Stored data is limited by the share quota.
 - `azurerm_storage_sync.main` — Example assumes two servers per sync service, one included.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
 ## How to complete this estimate
+
+The single pay-as-you-go share has a 50 GiB quota. XL caps stored data at 50 GiB and scales writes to 100,000. Its 20 registered servers include one free server. XL illustrates the price at the limit. A full share can stop sync. Leave space for growth or increase the quota.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
@@ -48,7 +50,7 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 | S (0.25×) | $0.01 | $0.15 | $1.85 |
 | M (1×) | $0.64 | $19.42 | $232.98 |
 | L (4×) | $4.41 | $134.06 | $1,608.72 |
-| XL (10×) | $11.95 | $363.35 | $4,360.20 |
+| XL (10×) | $11.85 | $360.35 | $4,324.20 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 

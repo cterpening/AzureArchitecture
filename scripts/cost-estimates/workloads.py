@@ -390,7 +390,9 @@ def map_resource(r, resources):
                 "example",
             ),
         ], [
-            "Use run history to replace activity counts and billed DIU-hours. Price any managed VNet, self-hosted runtime, data flows and external compute separately."
+            "Count activity, trigger and debug runs. For each copy, round billed time up to the "
+            "minute before multiplying by data integration units. Add other execution time, "
+            "managed VNet, self-hosted runtime, data flows and external compute separately."
         ]
     if t == "service_fabric_managed_cluster":
         node = one(a.get("node_type"))

@@ -186,6 +186,7 @@ Storage,eastus2,USD,Consumption,Premium SSD Managed Disks,P4 LRS,,P4 LRS Disk,1/
 Storage,eastus2,USD,Consumption,Premium SSD Managed Disks,P4 ZRS,,P4 ZRS Disk,1/Month,0.0,7.2,f93b441d-a888-5edb-8c26-aa1a61153c57,DZH318Z0BP04,DZH318Z0BP04/023Z,2022-03-01T00:00:00Z,
 Storage,eastus2,USD,Consumption,Premium SSD Managed Disks,P40 LRS,Premium_SSD_Managed_Disks_P40,P40 LRS Disk,1/Month,0.0,235.52,19ca1ef9-e3c7-4a64-9184-b1e44de02430,DZH318Z0BP04,DZH318Z0BP04/00BL,2018-05-01T00:00:00Z,
 Storage,eastus2,USD,Consumption,Premium SSD Managed Disks,P6 LRS,Premium_SSD_Managed_Disk_P6,P6 LRS Disk,1/Month,0.0,9.2801,8b8ea5c2-3db4-4e90-9c45-e591e316a2ad,DZH318Z0BP04,DZH318Z0BP04/0018,2018-05-01T00:00:00Z,
+Storage,eastus2,USD,Consumption,Queues v2,Standard LRS,,LRS Class 1 Operations,10K,0.0,0.004,3d9656a5-22b8-424c-95f1-bff7afa0814e,DZH318Z0BNZ4,DZH318Z0BNZ4/0026,2017-11-01T00:00:00Z,
 Storage,eastus2,USD,Consumption,Standard HDD Managed Disks,S10 LRS,,S10 LRS Disk,1/Month,0.0,5.888,24fc3504-f2fe-4534-8833-38837ff09a7e,DZH318Z0BP0L,DZH318Z0BP0L/00BM,2017-10-01T00:00:00Z,
 Storage,eastus2,USD,Consumption,Standard HDD Managed Disks,S30 LRS,,S30 LRS Disk,1/Month,0.0,40.96,61499f11-0238-4494-b187-1d6f9f01d3da,DZH318Z0BP0L,DZH318Z0BP0L/0053,2017-10-01T00:00:00Z,
 Stream Analytics,eastus2,USD,Consumption,Stream Analytics,Standard,,Standard Streaming Unit,1 Hour,0.0,0.11,58112973-4292-4891-b7a2-3853e88dab34,DZH318Z0BQNN,DZH318Z0BQNN/0014,2017-02-01T00:00:00Z,

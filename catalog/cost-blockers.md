@@ -6,7 +6,7 @@ The [comparison](cost-estimates.md) lists 336 deployment scenarios. This index h
 |---|---:|
 | [Blocked estimates](#blocked-estimates) | 23 |
 | [Logs or secrets only](#logs-or-secrets-only) | 67 |
-| [Broader coverage](#broader-coverage) | 47 |
+| [Broader coverage](#broader-coverage) | 49 |
 
 **Partial** means the subtotal covers only the listed charges. Missing amounts remain unknown. Test inputs are examples. Confirm the deployment region and count shared resources and allowances once.
 
@@ -125,6 +125,7 @@ These previously blocked or limited cases now include other charges. They remain
 | Case | Previous coverage | Current scope |
 |---|---|---|
 | [ai-ml/basic-foundry-chat/landing-zone](../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md) | Blocked | Capacity + examples |
+| [ai-ml/openai-assistants](../ai-ml/openai-assistants/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [compute/aks-fleet-manager](../compute/aks-fleet-manager/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [compute/azure-container-apps-jobs](../compute/azure-container-apps-jobs/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [compute/azure-container-apps-jobs/atlas-private-link](../compute/azure-container-apps-jobs/atlas-private-link/examples/cost-estimate/README.md) | Blocked | Capacity + examples |
@@ -171,3 +172,4 @@ These previously blocked or limited cases now include other charges. They remain
 | [security/azure-ddos-ip-protection](../security/azure-ddos-ip-protection/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [storage/azure-container-storage](../storage/azure-container-storage/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [storage/azure-elastic-san](../storage/azure-elastic-san/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [storage/azure-file-sync](../storage/azure-file-sync/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |

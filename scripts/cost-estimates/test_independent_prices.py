@@ -249,6 +249,49 @@ class IndependentPriceTests(unittest.TestCase):
         self.assertEqual(comparable_usd([D("0.00015")]), "0.00")
         self.assertEqual(display(D("0.00015")), "0.000150")
 
+    def test_basic_event_grid_deliveries_and_queue_writes(self):
+        source = checks.inventory("integration/azure-event-grid")
+        self.assertCountEqual(
+            [r["ServiceId"] for r in source],
+            ["Starter_QueuePuts", "IoT_EventGrid", "Mgmt_LogAnalytics"],
+        )
+        for size, factor in sizing.FACTORS.items():
+            with self.subTest(size=size):
+                rows = {r["ServiceId"]: sizing.resized(r, size) for r in source}
+                puts, grid = rows["Starter_QueuePuts"], rows["IoT_EventGrid"]
+                events = 500_000 * factor
+                self.assertEqual(D(puts["Quantity"]), events)
+                self.assertEqual(D(grid["Operations100K"]) * 100_000, 2 * events)
+                self.assertEqual(self.catalog.monthly(puts), events / 10_000 * D("0.004"))
+                self.assertEqual(
+                    self.catalog.monthly(grid), (2 * events - 100_000) / 100_000 * D("0.06")
+                )
+
+    def test_public_factory_runs_and_copy_hours_are_distinct(self):
+        for path in (
+            "data/azure-data-factory",
+            "data/data-factory-etl",
+            "data/etl-data-factory-synapse",
+        ):
+            source = [
+                r
+                for r in checks.inventory(path)
+                if r["ServiceId"] in {"Starter_AzureActivities", "Starter_AzureCopy"}
+            ]
+            for size, factor in sizing.FACTORS.items():
+                with self.subTest(path=path, size=size):
+                    rows = {r["ServiceId"]: sizing.resized(r, size) for r in source}
+                    # A feasible example is 100 six-minute copies at 4 DIUs and
+                    # 900 other orchestration events, scaled in the same ratio.
+                    runs = (100 + 900) * factor
+                    diu_hours = 100 * factor * 6 * 4 / 60
+                    self.assertEqual(D(rows["Starter_AzureActivities"]["Quantity"]), runs)
+                    self.assertEqual(D(rows["Starter_AzureCopy"]["Quantity"]), diu_hours)
+                    self.assertEqual(
+                        sum(self.catalog.monthly(r) for r in rows.values()),
+                        runs / 1000 + diu_hours * D("0.25"),
+                    )
+
     def test_redis_p1_calculator_totals_scale_per_node_in_each_shard(self):
         row = next(
             r

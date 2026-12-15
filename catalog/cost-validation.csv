@@ -1,8 +1,8 @@
 Path,Size,Status,Scope,MonthlyUSD,DirectRows,SameInputsRows,DifferentRows,RetailOnlyRows,DirectServices,SameInputsServices,DifferentServices,RetailOnlyServices
-ai-ml/ai-content-safety,S,Partial,Capacity + examples,8.68,2,1,0,2,Networking_VirtualNetwork / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/ai-content-safety,S,Partial,Capacity + examples,8.68,4,1,0,0,Networking_VirtualNetwork / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,
 ai-ml/ai-content-safety,M,Partial,Capacity + examples,26.62,0,5,0,0,,Mgmt_LogAnalytics / Networking_VirtualNetwork / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PrivateEndpoint,,
-ai-ml/ai-content-safety,L,Partial,Capacity + examples,125.98,2,1,0,2,Networking_VirtualNetwork / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/ai-content-safety,XL,Partial,Capacity + examples,324.70,2,1,0,2,Networking_VirtualNetwork / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/ai-content-safety,L,Partial,Capacity + examples,125.98,4,1,0,0,Networking_VirtualNetwork / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,
+ai-ml/ai-content-safety,XL,Partial,Capacity + examples,324.70,4,1,0,0,Networking_VirtualNetwork / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PrivateEndpoint,Mgmt_LogAnalytics,,
 ai-ml/ai-document-intelligence,S,Partial,Example usage only,0.07,1,1,1,0,Storage_Accounts,Mgmt_LogAnalytics,Security_KeyVault,
 ai-ml/ai-document-intelligence,M,Partial,Example usage only,14.06,2,1,0,0,Security_KeyVault / Storage_Accounts,Mgmt_LogAnalytics,,
 ai-ml/ai-document-intelligence,L,Partial,Example usage only,97.66,2,1,0,0,Security_KeyVault / Storage_Accounts,Mgmt_LogAnalytics,,
@@ -15,14 +15,14 @@ ai-ml/ai-search-semantic,S,Partial,Capacity + examples,245.34,0,3,0,0,,AI_Cognit
 ai-ml/ai-search-semantic,M,Partial,Capacity + examples,259.31,1,2,0,0,AI_CognitiveSearch,Mgmt_LogAnalytics / Storage_Accounts,,
 ai-ml/ai-search-semantic,L,Partial,Capacity + examples,342.82,0,3,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Storage_Accounts,,
 ai-ml/ai-search-semantic,XL,Partial,Capacity + examples,509.82,0,3,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Storage_Accounts,,
-ai-ml/ai-search-vector-rag,S,Partial,Capacity + examples,246.76,0,3,1,3,,AI_CognitiveSearch / Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/ai-search-vector-rag,S,Partial,Capacity + examples,246.76,3,3,1,0,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,AI_CognitiveSearch / Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,
 ai-ml/ai-search-vector-rag,M,Partial,Capacity + examples,264.99,1,6,0,0,Starter_Embedding,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
-ai-ml/ai-search-vector-rag,L,Partial,Capacity + examples,365.51,0,4,0,3,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/ai-search-vector-rag,XL,Partial,Capacity + examples,566.55,1,4,0,2,Starter_Embedding,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/aks-azure-ai-foundry,S,Partial,Capacity + examples,634.71,0,7,1,3,,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,Security_KeyVault,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/ai-search-vector-rag,L,Partial,Capacity + examples,365.51,3,4,0,0,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
+ai-ml/ai-search-vector-rag,XL,Partial,Capacity + examples,566.55,3,4,0,0,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
+ai-ml/aks-azure-ai-foundry,S,Partial,Capacity + examples,634.71,1,9,1,0,Starter_Embedding,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,Security_KeyVault,
 ai-ml/aks-azure-ai-foundry,M,Partial,Capacity + examples,652.94,4,7,0,0,Compute_VM / Containers_ACR / Starter_GPT4oInput / Starter_GPT4oOutput,Compute_VM / Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,,
-ai-ml/aks-azure-ai-foundry,L,Partial,Capacity + examples,753.46,0,8,0,3,,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/aks-azure-ai-foundry,XL,Partial,Capacity + examples,954.50,0,8,0,3,,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/aks-azure-ai-foundry,L,Partial,Capacity + examples,753.46,1,10,0,0,Starter_Embedding,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,,
+ai-ml/aks-azure-ai-foundry,XL,Partial,Capacity + examples,954.50,1,10,0,0,Starter_Embedding,Compute_VM / Compute_VM / Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_PublicIPv4 / Starter_RegionalLoadBalancer / Storage_Accounts,,
 ai-ml/aml-batch-inference,S,Partial,Capacity + examples,5.12,0,2,2,0,,Containers_ACR / Mgmt_LogAnalytics,Security_KeyVault / Starter_LakeHotLRS,
 ai-ml/aml-batch-inference,M,Partial,Capacity + examples,19.08,0,3,1,0,,Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
 ai-ml/aml-batch-inference,L,Partial,Capacity + examples,102.52,0,3,1,0,,Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
@@ -31,10 +31,10 @@ ai-ml/azure-ai-foundry,S,Partial,Example usage only,0.07,0,2,1,0,,Mgmt_LogAnalyt
 ai-ml/azure-ai-foundry,M,Partial,Example usage only,14.06,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 ai-ml/azure-ai-foundry,L,Partial,Example usage only,97.66,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 ai-ml/azure-ai-foundry,XL,Partial,Example usage only,264.84,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
-ai-ml/azure-ai-foundry-agent-baseline,S,Partial,Capacity + examples,75.30,1,1,1,6,Storage_Accounts,Mgmt_LogAnalytics,Security_KeyVault,AI_CognitiveSearch / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_MiniInput / Starter_MiniOutput
+ai-ml/azure-ai-foundry-agent-baseline,S,Partial,Capacity + examples,75.30,3,4,1,1,Starter_MiniInput / Starter_MiniOutput / Storage_Accounts,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,Security_KeyVault,AI_CognitiveSearch
 ai-ml/azure-ai-foundry-agent-baseline,M,Partial,Capacity + examples,91.49,2,6,0,1,Starter_MiniInput / Starter_MiniOutput,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,AI_CognitiveSearch
-ai-ml/azure-ai-foundry-agent-baseline,L,Partial,Capacity + examples,179.27,2,1,0,6,Security_KeyVault / Storage_Accounts,Mgmt_LogAnalytics,,AI_CognitiveSearch / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_MiniInput / Starter_MiniOutput
-ai-ml/azure-ai-foundry-agent-baseline,XL,Partial,Capacity + examples,354.84,2,2,0,5,Security_KeyVault / Storage_Accounts,Mgmt_LogAnalytics / Starter_Embedding,,AI_CognitiveSearch / Starter_GPT4oInput / Starter_GPT4oOutput / Starter_MiniInput / Starter_MiniOutput
+ai-ml/azure-ai-foundry-agent-baseline,L,Partial,Capacity + examples,179.27,4,4,0,1,Security_KeyVault / Starter_MiniInput / Starter_MiniOutput / Storage_Accounts,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,,AI_CognitiveSearch
+ai-ml/azure-ai-foundry-agent-baseline,XL,Partial,Capacity + examples,354.84,4,4,0,1,Security_KeyVault / Starter_MiniInput / Starter_MiniOutput / Storage_Accounts,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput,,AI_CognitiveSearch
 ai-ml/azure-ai-foundry-agent-baseline/agent-pool,S,Blocked,No priced rows,,0,0,0,0,,,,
 ai-ml/azure-ai-foundry-agent-baseline/agent-pool,M,Blocked,No priced rows,,0,0,0,0,,,,
 ai-ml/azure-ai-foundry-agent-baseline/agent-pool,L,Blocked,No priced rows,,0,0,0,0,,,,
@@ -43,10 +43,10 @@ ai-ml/azure-ai-foundry-agent-baseline/stock-requests,S,Blocked,No priced rows,,0
 ai-ml/azure-ai-foundry-agent-baseline/stock-requests,M,Blocked,No priced rows,,0,0,0,0,,,,
 ai-ml/azure-ai-foundry-agent-baseline/stock-requests,L,Blocked,No priced rows,,0,0,0,0,,,,
 ai-ml/azure-ai-foundry-agent-baseline/stock-requests,XL,Blocked,No priced rows,,0,0,0,0,,,,
-ai-ml/azure-ai-foundry-rag,S,Partial,Capacity + examples,246.76,0,2,1,4,,Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,AI_CognitiveSearch / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/azure-ai-foundry-rag,S,Partial,Capacity + examples,246.76,0,5,1,1,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,Security_KeyVault,AI_CognitiveSearch
 ai-ml/azure-ai-foundry-rag,M,Partial,Capacity + examples,262.71,0,6,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,AI_CognitiveSearch
-ai-ml/azure-ai-foundry-rag,L,Partial,Capacity + examples,349.50,0,3,0,4,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,AI_CognitiveSearch / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/azure-ai-foundry-rag,XL,Partial,Capacity + examples,523.09,0,4,0,3,,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Storage_Accounts,,AI_CognitiveSearch / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/azure-ai-foundry-rag,L,Partial,Capacity + examples,349.50,0,6,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,AI_CognitiveSearch
+ai-ml/azure-ai-foundry-rag,XL,Partial,Capacity + examples,523.09,0,6,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,AI_CognitiveSearch
 ai-ml/azure-applied-ai-services,S,Partial,Example usage only,0.50,0,1,0,2,,Mgmt_LogAnalytics,,AI_Language / AI_Vision
 ai-ml/azure-applied-ai-services,M,Partial,Example usage only,15.80,0,1,0,2,,Mgmt_LogAnalytics,,AI_Language / AI_Vision
 ai-ml/azure-applied-ai-services,L,Partial,Example usage only,104.60,0,1,0,2,,Mgmt_LogAnalytics,,AI_Language / AI_Vision
@@ -63,14 +63,14 @@ ai-ml/azure-machine-learning-studio,S,Partial,Example usage only,0.07,0,2,1,0,,M
 ai-ml/azure-machine-learning-studio,M,Partial,Example usage only,14.06,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 ai-ml/azure-machine-learning-studio,L,Partial,Example usage only,97.66,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 ai-ml/azure-machine-learning-studio,XL,Partial,Example usage only,264.84,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
-ai-ml/azure-openai-chat-baseline,S,Partial,Capacity + examples,360.04,0,3,1,5,,Mgmt_LogAnalytics / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,AI_CognitiveSearch / DB_CosmosDB / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/azure-openai-chat-baseline,S,Partial,Capacity + examples,360.04,0,6,1,2,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,AI_CognitiveSearch / DB_CosmosDB
 ai-ml/azure-openai-chat-baseline,M,Partial,Capacity + examples,376.36,2,6,0,1,DB_CosmosDB / Web_AppServiceLinux,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,AI_CognitiveSearch
-ai-ml/azure-openai-chat-baseline,L,Partial,Capacity + examples,464.65,1,4,0,4,DB_CosmosDB,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_AppServiceLinux,,AI_CognitiveSearch / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/azure-openai-chat-baseline,XL,Partial,Capacity + examples,641.24,1,5,0,3,DB_CosmosDB,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Storage_Accounts / Web_AppServiceLinux,,AI_CognitiveSearch / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/azure-openai-embeddings,S,Partial,Example usage only,0.09,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding
+ai-ml/azure-openai-chat-baseline,L,Partial,Capacity + examples,464.65,1,7,0,1,DB_CosmosDB,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts / Web_AppServiceLinux,,AI_CognitiveSearch
+ai-ml/azure-openai-chat-baseline,XL,Partial,Capacity + examples,641.24,1,7,0,1,DB_CosmosDB,Mgmt_LogAnalytics / Security_KeyVault / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts / Web_AppServiceLinux,,AI_CognitiveSearch
+ai-ml/azure-openai-embeddings,S,Partial,Example usage only,0.09,0,3,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Storage_Accounts,,
 ai-ml/azure-openai-embeddings,M,Partial,Example usage only,14.18,1,2,0,0,Starter_Embedding,Mgmt_LogAnalytics / Storage_Accounts,,
-ai-ml/azure-openai-embeddings,L,Partial,Example usage only,98.11,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding
-ai-ml/azure-openai-embeddings,XL,Partial,Example usage only,265.97,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding
+ai-ml/azure-openai-embeddings,L,Partial,Example usage only,98.11,0,3,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Storage_Accounts,,
+ai-ml/azure-openai-embeddings,XL,Partial,Example usage only,265.97,0,3,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Storage_Accounts,,
 ai-ml/azure-search,S,Partial,Capacity + examples,245.28,0,2,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics,,
 ai-ml/azure-search,M,Partial,Capacity + examples,259.08,0,2,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics,,
 ai-ml/azure-search,L,Partial,Capacity + examples,341.88,0,2,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics,,
@@ -91,10 +91,10 @@ ai-ml/cognitive-services,S,Partial,Log ingestion only,0.00,0,1,0,0,,Mgmt_LogAnal
 ai-ml/cognitive-services,M,Partial,Log ingestion only,13.80,0,1,0,0,,Mgmt_LogAnalytics,,
 ai-ml/cognitive-services,L,Partial,Log ingestion only,96.60,0,1,0,0,,Mgmt_LogAnalytics,,
 ai-ml/cognitive-services,XL,Partial,Log ingestion only,262.20,0,1,0,0,,Mgmt_LogAnalytics,,
-ai-ml/document-intelligence-pipeline,S,Partial,Capacity + examples,246.72,0,3,1,2,,AI_CognitiveSearch / Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/document-intelligence-pipeline,S,Partial,Capacity + examples,246.72,0,5,1,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,Security_KeyVault,
 ai-ml/document-intelligence-pipeline,M,Partial,Capacity + examples,264.84,0,6,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
-ai-ml/document-intelligence-pipeline,L,Partial,Capacity + examples,364.94,0,4,0,2,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/document-intelligence-pipeline,XL,Partial,Capacity + examples,565.12,0,4,0,2,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/document-intelligence-pipeline,L,Partial,Capacity + examples,364.94,0,6,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
+ai-ml/document-intelligence-pipeline,XL,Partial,Capacity + examples,565.12,0,6,0,0,,AI_CognitiveSearch / Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
 ai-ml/mlops-v2,S,Partial,Capacity + examples,20.33,0,2,2,0,,Containers_ACR / Mgmt_LogAnalytics,Security_KeyVault / Starter_LakeHotLRS,
 ai-ml/mlops-v2,M,Partial,Capacity + examples,34.29,0,3,1,0,,Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
 ai-ml/mlops-v2,L,Partial,Capacity + examples,117.73,0,3,1,0,,Containers_ACR / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
@@ -103,14 +103,14 @@ ai-ml/multimodal-vision-language,S,Partial,Capacity + examples,48.35,0,3,1,1,,Mg
 ai-ml/multimodal-vision-language,M,Partial,Capacity + examples,63.10,0,4,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_ApiManagement,,AI_Vision
 ai-ml/multimodal-vision-language,L,Partial,Capacity + examples,149.69,0,4,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_ApiManagement,,AI_Vision
 ai-ml/multimodal-vision-language,XL,Partial,Capacity + examples,322.87,0,4,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_ApiManagement,,AI_Vision
-ai-ml/openai-apim-gateway,S,Partial,Capacity + examples,49.42,0,2,1,2,,Mgmt_LogAnalytics / Web_ApiManagement,Security_KeyVault,Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/openai-apim-gateway,S,Partial,Capacity + examples,49.42,0,4,1,0,,Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput / Web_ApiManagement,Security_KeyVault,
 ai-ml/openai-apim-gateway,M,Partial,Capacity + examples,67.36,2,3,0,0,Starter_GPT4oInput / Starter_GPT4oOutput,Mgmt_LogAnalytics / Security_KeyVault / Web_ApiManagement,,
-ai-ml/openai-apim-gateway,L,Partial,Capacity + examples,166.75,0,3,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Web_ApiManagement,,Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/openai-apim-gateway,XL,Partial,Capacity + examples,365.53,0,3,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Web_ApiManagement,,Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/openai-assistants,S,Partial,Example usage only,1.47,0,2,0,3,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/openai-apim-gateway,L,Partial,Capacity + examples,166.75,0,5,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Web_ApiManagement,,
+ai-ml/openai-apim-gateway,XL,Partial,Capacity + examples,365.53,0,5,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Starter_GPT4oInput / Starter_GPT4oOutput / Web_ApiManagement,,
+ai-ml/openai-assistants,S,Partial,Example usage only,1.47,0,5,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
 ai-ml/openai-assistants,M,Partial,Example usage only,19.68,0,5,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
-ai-ml/openai-assistants,L,Partial,Example usage only,120.11,0,2,0,3,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
-ai-ml/openai-assistants,XL,Partial,Example usage only,320.97,0,2,0,3,,Mgmt_LogAnalytics / Storage_Accounts,,Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput
+ai-ml/openai-assistants,L,Partial,Example usage only,120.11,0,5,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
+ai-ml/openai-assistants,XL,Partial,Example usage only,320.97,0,5,0,0,,Mgmt_LogAnalytics / Starter_Embedding / Starter_GPT4oInput / Starter_GPT4oOutput / Storage_Accounts,,
 ai-ml/openai-batch,S,Partial,Example usage only,0.06,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 ai-ml/openai-batch,M,Partial,Example usage only,14.03,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 ai-ml/openai-batch,L,Partial,Example usage only,97.54,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
@@ -211,10 +211,10 @@ compute/azure-spring-apps-v2,S,Partial,Capacity + examples,423.41,0,1,1,1,,Mgmt_
 compute/azure-spring-apps-v2,M,Partial,Capacity + examples,437.23,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Starter_SpringStandard
 compute/azure-spring-apps-v2,L,Partial,Capacity + examples,520.12,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Starter_SpringStandard
 compute/azure-spring-apps-v2,XL,Partial,Capacity + examples,685.90,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Starter_SpringStandard
-compute/azure-virtual-desktop,S,Partial,Example usage only,0.16,0,1,1,1,,Mgmt_LogAnalytics,Security_KeyVault,Storage_Accounts
-compute/azure-virtual-desktop,M,Partial,Example usage only,12.15,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
-compute/azure-virtual-desktop,L,Partial,Example usage only,83.08,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
-compute/azure-virtual-desktop,XL,Partial,Example usage only,224.95,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
+compute/azure-virtual-desktop,S,Partial,Example usage only,0.16,1,1,1,0,Storage_Accounts,Mgmt_LogAnalytics,Security_KeyVault,
+compute/azure-virtual-desktop,M,Partial,Example usage only,12.15,1,2,0,0,Storage_Accounts,Mgmt_LogAnalytics / Security_KeyVault,,
+compute/azure-virtual-desktop,L,Partial,Example usage only,83.08,1,2,0,0,Storage_Accounts,Mgmt_LogAnalytics / Security_KeyVault,,
+compute/azure-virtual-desktop,XL,Partial,Example usage only,224.95,1,2,0,0,Storage_Accounts,Mgmt_LogAnalytics / Security_KeyVault,,
 compute/azure-virtual-desktop/azure-local,S,Blocked,No priced rows,,0,0,0,0,,,,
 compute/azure-virtual-desktop/azure-local,M,Blocked,No priced rows,,0,0,0,0,,,,
 compute/azure-virtual-desktop/azure-local,L,Blocked,No priced rows,,0,0,0,0,,,,
@@ -283,10 +283,10 @@ data/azure-data-explorer,S,Partial,Capacity + examples,108.77,0,2,0,0,,Compute_V
 data/azure-data-explorer,M,Partial,Capacity + examples,122.57,1,1,0,0,Compute_VM,Mgmt_LogAnalytics,,
 data/azure-data-explorer,L,Partial,Capacity + examples,205.37,0,2,0,0,,Compute_VM / Mgmt_LogAnalytics,,
 data/azure-data-explorer,XL,Partial,Capacity + examples,370.97,0,2,0,0,,Compute_VM / Mgmt_LogAnalytics,,
-data/azure-data-factory,S,Partial,Example usage only,2.75,0,1,0,2,,Mgmt_LogAnalytics,,Starter_AzureActivities / Starter_AzureCopy
-data/azure-data-factory,M,Partial,Example usage only,24.80,0,1,0,2,,Mgmt_LogAnalytics,,Starter_AzureActivities / Starter_AzureCopy
-data/azure-data-factory,L,Partial,Example usage only,140.60,0,1,0,2,,Mgmt_LogAnalytics,,Starter_AzureActivities / Starter_AzureCopy
-data/azure-data-factory,XL,Partial,Example usage only,372.20,0,1,0,2,,Mgmt_LogAnalytics,,Starter_AzureActivities / Starter_AzureCopy
+data/azure-data-factory,S,Partial,Example usage only,2.75,2,1,0,0,Starter_AzureActivities / Starter_AzureCopy,Mgmt_LogAnalytics,,
+data/azure-data-factory,M,Partial,Example usage only,24.80,2,1,0,0,Starter_AzureActivities / Starter_AzureCopy,Mgmt_LogAnalytics,,
+data/azure-data-factory,L,Partial,Example usage only,140.60,2,1,0,0,Starter_AzureActivities / Starter_AzureCopy,Mgmt_LogAnalytics,,
+data/azure-data-factory,XL,Partial,Example usage only,372.20,2,1,0,0,Starter_AzureActivities / Starter_AzureCopy,Mgmt_LogAnalytics,,
 data/azure-databricks,S,Partial,Example usage only,2.28,0,1,0,1,,Mgmt_LogAnalytics,,Analytics_Databricks
 data/azure-databricks,M,Partial,Example usage only,22.93,0,1,0,1,,Mgmt_LogAnalytics,,Analytics_Databricks
 data/azure-databricks,L,Partial,Example usage only,133.10,0,1,0,1,,Mgmt_LogAnalytics,,Analytics_Databricks
@@ -315,10 +315,10 @@ data/cosmos-db-synapse-link,S,Partial,Capacity + examples,23.41,0,2,1,0,,DB_Cosm
 data/cosmos-db-synapse-link,M,Partial,Capacity + examples,37.34,1,1,1,0,DB_CosmosDB,Mgmt_LogAnalytics,Starter_LakeHotLRS,
 data/cosmos-db-synapse-link,L,Partial,Capacity + examples,120.70,0,2,1,0,,DB_CosmosDB / Mgmt_LogAnalytics,Starter_LakeHotLRS,
 data/cosmos-db-synapse-link,XL,Partial,Capacity + examples,287.40,0,2,1,0,,DB_CosmosDB / Mgmt_LogAnalytics,Starter_LakeHotLRS,
-data/data-factory-etl,S,Partial,Capacity + examples,32.28,0,1,3,3,,Mgmt_LogAnalytics,Security_KeyVault / Starter_LakeHotLRS / Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1
-data/data-factory-etl,M,Partial,Capacity + examples,54.63,0,2,2,3,,Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS / Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1
-data/data-factory-etl,L,Partial,Capacity + examples,171.63,0,2,2,3,,Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS / Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1
-data/data-factory-etl,XL,Partial,Capacity + examples,405.61,0,2,2,3,,Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS / Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1
+data/data-factory-etl,S,Partial,Capacity + examples,32.28,0,4,3,0,,Mgmt_LogAnalytics / Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1,Security_KeyVault / Starter_LakeHotLRS / Starter_LakeHotLRS,
+data/data-factory-etl,M,Partial,Capacity + examples,54.63,1,4,2,0,Starter_SqlS1,Mgmt_LogAnalytics / Security_KeyVault / Starter_AzureActivities / Starter_AzureCopy,Starter_LakeHotLRS / Starter_LakeHotLRS,
+data/data-factory-etl,L,Partial,Capacity + examples,171.63,0,5,2,0,,Mgmt_LogAnalytics / Security_KeyVault / Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1,Starter_LakeHotLRS / Starter_LakeHotLRS,
+data/data-factory-etl,XL,Partial,Capacity + examples,405.61,0,5,2,0,,Mgmt_LogAnalytics / Security_KeyVault / Starter_AzureActivities / Starter_AzureCopy / Starter_SqlS1,Starter_LakeHotLRS / Starter_LakeHotLRS,
 data/data-lake-with-azure-data-lake-storage,S,Partial,Example usage only,0.06,0,1,2,0,,Mgmt_LogAnalytics,Security_KeyVault / Starter_LakeHotLRS,
 data/data-lake-with-azure-data-lake-storage,M,Partial,Example usage only,11.74,0,2,1,0,,Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
 data/data-lake-with-azure-data-lake-storage,L,Partial,Example usage only,81.45,0,2,1,0,,Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,
@@ -335,10 +335,10 @@ data/databricks-unity-catalog,S,Partial,Example usage only,2.33,0,1,1,1,,Mgmt_Lo
 data/databricks-unity-catalog,M,Partial,Example usage only,23.11,0,1,1,1,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Analytics_Databricks
 data/databricks-unity-catalog,L,Partial,Example usage only,133.84,0,1,1,1,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Analytics_Databricks
 data/databricks-unity-catalog,XL,Partial,Example usage only,355.29,0,1,1,1,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Analytics_Databricks
-data/etl-data-factory-synapse,S,Partial,Example usage only,2.80,0,1,1,2,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy
-data/etl-data-factory-synapse,M,Partial,Example usage only,24.98,0,1,1,2,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy
-data/etl-data-factory-synapse,L,Partial,Example usage only,141.34,0,1,1,2,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy
-data/etl-data-factory-synapse,XL,Partial,Example usage only,374.04,0,1,1,2,,Mgmt_LogAnalytics,Starter_LakeHotLRS,Starter_AzureActivities / Starter_AzureCopy
+data/etl-data-factory-synapse,S,Partial,Example usage only,2.80,0,3,1,0,,Mgmt_LogAnalytics / Starter_AzureActivities / Starter_AzureCopy,Starter_LakeHotLRS,
+data/etl-data-factory-synapse,M,Partial,Example usage only,24.98,0,3,1,0,,Mgmt_LogAnalytics / Starter_AzureActivities / Starter_AzureCopy,Starter_LakeHotLRS,
+data/etl-data-factory-synapse,L,Partial,Example usage only,141.34,0,3,1,0,,Mgmt_LogAnalytics / Starter_AzureActivities / Starter_AzureCopy,Starter_LakeHotLRS,
+data/etl-data-factory-synapse,XL,Partial,Example usage only,374.04,0,3,1,0,,Mgmt_LogAnalytics / Starter_AzureActivities / Starter_AzureCopy,Starter_LakeHotLRS,
 data/event-hubs-capture,S,Partial,Capacity + examples,189.85,0,2,1,0,,Analytics_EventHubs / Mgmt_LogAnalytics,Starter_LakeHotLRS,
 data/event-hubs-capture,M,Partial,Capacity + examples,203.78,1,1,1,0,Analytics_EventHubs,Mgmt_LogAnalytics,Starter_LakeHotLRS,
 data/event-hubs-capture,L,Partial,Capacity + examples,287.14,0,2,1,0,,Analytics_EventHubs / Mgmt_LogAnalytics,Starter_LakeHotLRS,
@@ -363,10 +363,10 @@ data/purview-data-governance,S,Partial,Capacity + examples,21.96,0,3,0,0,,Analyt
 data/purview-data-governance,M,Partial,Capacity + examples,35.93,0,3,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics / Storage_Accounts,,
 data/purview-data-governance,L,Partial,Capacity + examples,119.44,0,3,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics / Storage_Accounts,,
 data/purview-data-governance,XL,Partial,Capacity + examples,286.44,0,3,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics / Storage_Accounts,,
-data/real-time-analytics-stream-analytics,S,Partial,Capacity + examples,314.19,0,3,2,1,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics,Security_KeyVault / Starter_LakeHotLRS,Starter_SqlS1
-data/real-time-analytics-stream-analytics,M,Partial,Capacity + examples,328.15,1,3,1,1,Analytics_StreamAnalytics,Analytics_EventHubs / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,Starter_SqlS1
-data/real-time-analytics-stream-analytics,L,Partial,Capacity + examples,411.59,0,4,1,1,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,Starter_SqlS1
-data/real-time-analytics-stream-analytics,XL,Partial,Capacity + examples,578.47,0,4,1,1,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics / Security_KeyVault,Starter_LakeHotLRS,Starter_SqlS1
+data/real-time-analytics-stream-analytics,S,Partial,Capacity + examples,314.19,0,4,2,0,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics / Starter_SqlS1,Security_KeyVault / Starter_LakeHotLRS,
+data/real-time-analytics-stream-analytics,M,Partial,Capacity + examples,328.15,1,4,1,0,Analytics_StreamAnalytics,Analytics_EventHubs / Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlS1,Starter_LakeHotLRS,
+data/real-time-analytics-stream-analytics,L,Partial,Capacity + examples,411.59,0,5,1,0,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlS1,Starter_LakeHotLRS,
+data/real-time-analytics-stream-analytics,XL,Partial,Capacity + examples,578.47,0,5,1,0,,Analytics_EventHubs / Analytics_StreamAnalytics / Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlS1,Starter_LakeHotLRS,
 data/stream-analytics,S,Partial,Capacity + examples,240.90,0,2,0,0,,Analytics_StreamAnalytics / Mgmt_LogAnalytics,,
 data/stream-analytics,M,Partial,Capacity + examples,254.70,0,2,0,0,,Analytics_StreamAnalytics / Mgmt_LogAnalytics,,
 data/stream-analytics,L,Partial,Capacity + examples,337.50,0,2,0,0,,Analytics_StreamAnalytics / Mgmt_LogAnalytics,,
@@ -447,10 +447,10 @@ database/sql-hyperscale,S,Partial,Capacity + examples,269.18,0,3,0,0,,DB_SqlData
 database/sql-hyperscale,M,Partial,Capacity + examples,282.98,2,1,0,0,DB_SqlDatabase / Starter_SqlHyperscaleStorage,Mgmt_LogAnalytics,,
 database/sql-hyperscale,L,Partial,Capacity + examples,365.78,0,3,0,0,,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlHyperscaleStorage,,
 database/sql-hyperscale,XL,Partial,Capacity + examples,531.38,0,3,0,0,,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlHyperscaleStorage,,
-database/sql-ledger,S,Partial,Capacity + examples,227.14,0,3,0,1,,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,Storage_Accounts
-database/sql-ledger,M,Partial,Capacity + examples,241.29,2,1,0,1,DB_SqlDatabase / Starter_SqlGPStorage,Mgmt_LogAnalytics,,Storage_Accounts
-database/sql-ledger,L,Partial,Capacity + examples,325.49,0,3,0,1,,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,Storage_Accounts
-database/sql-ledger,XL,Partial,Capacity + examples,493.90,0,3,0,1,,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,Storage_Accounts
+database/sql-ledger,S,Partial,Capacity + examples,227.14,1,3,0,0,Storage_Accounts,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,
+database/sql-ledger,M,Partial,Capacity + examples,241.29,3,1,0,0,DB_SqlDatabase / Starter_SqlGPStorage / Storage_Accounts,Mgmt_LogAnalytics,,
+database/sql-ledger,L,Partial,Capacity + examples,325.49,1,3,0,0,Storage_Accounts,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,
+database/sql-ledger,XL,Partial,Capacity + examples,493.90,1,3,0,0,Storage_Accounts,DB_SqlDatabase / Mgmt_LogAnalytics / Starter_SqlGPStorage,,
 database/sql-managed-instance,S,Partial,Capacity + examples,736.38,0,3,1,0,,DB_SqlManagedInstance / Mgmt_LogAnalytics / Starter_SqlMIGPLicense,Security_KeyVault,
 database/sql-managed-instance,M,Partial,Capacity + examples,750.21,2,2,0,0,DB_SqlManagedInstance / Starter_SqlMIGPLicense,Mgmt_LogAnalytics / Security_KeyVault,,
 database/sql-managed-instance,L,Partial,Capacity + examples,833.10,0,4,0,0,,DB_SqlManagedInstance / Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlMIGPLicense,,
@@ -463,10 +463,10 @@ database/sql-managed-instance/ims-rehost,S,Blocked,No priced rows,,0,0,0,0,,,,
 database/sql-managed-instance/ims-rehost,M,Blocked,No priced rows,,0,0,0,0,,,,
 database/sql-managed-instance/ims-rehost,L,Blocked,No priced rows,,0,0,0,0,,,,
 database/sql-managed-instance/ims-rehost,XL,Blocked,No priced rows,,0,0,0,0,,,,
-database/write-through-redis-sql,S,Partial,Capacity + examples,202.47,0,16,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlS0
-database/write-through-redis-sql,M,Partial,Capacity + examples,216.58,0,16,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlS0
-database/write-through-redis-sql,L,Partial,Capacity + examples,300.62,0,16,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlS0
-database/write-through-redis-sql,XL,Partial,Capacity + examples,468.71,0,16,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlS0
+database/write-through-redis-sql,S,Partial,Capacity + examples,202.47,0,17,0,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Starter_SqlS0 / Storage_Accounts / Web_AppServiceLinux,,
+database/write-through-redis-sql,M,Partial,Capacity + examples,216.58,1,16,0,0,Starter_SqlS0,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Storage_Accounts / Web_AppServiceLinux,,
+database/write-through-redis-sql,L,Partial,Capacity + examples,300.62,0,17,0,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Starter_SqlS0 / Storage_Accounts / Web_AppServiceLinux,,
+database/write-through-redis-sql,XL,Partial,Capacity + examples,468.71,0,17,0,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_RedisB3 / Starter_SqlS0 / Storage_Accounts / Web_AppServiceLinux,,
 devops/acr-premium,S,Partial,Capacity + examples,152.08,0,4,0,0,,Containers_ACR / Containers_ACR / Containers_ACR / Mgmt_LogAnalytics,,
 devops/acr-premium,M,Partial,Capacity + examples,165.88,2,2,0,0,Containers_ACR / Containers_ACR,Containers_ACR / Mgmt_LogAnalytics,,
 devops/acr-premium,L,Partial,Capacity + examples,248.68,0,4,0,0,,Containers_ACR / Containers_ACR / Containers_ACR / Mgmt_LogAnalytics,,
@@ -519,10 +519,10 @@ devops/chaos-studio,S,Partial,Log ingestion only,0.00,0,1,0,0,,Mgmt_LogAnalytics
 devops/chaos-studio,M,Partial,Log ingestion only,13.80,0,1,0,0,,Mgmt_LogAnalytics,,
 devops/chaos-studio,L,Partial,Log ingestion only,96.60,0,1,0,0,,Mgmt_LogAnalytics,,
 devops/chaos-studio,XL,Partial,Log ingestion only,262.20,0,1,0,0,,Mgmt_LogAnalytics,,
-devops/cicd-pipeline-azure-devops,S,Partial,Capacity + examples,26.14,0,3,1,2,,Mgmt_LogAnalytics / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,Mgmt_AppInsights / Starter_SqlBasic
-devops/cicd-pipeline-azure-devops,M,Partial,Capacity + examples,37.86,0,4,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights / Starter_SqlBasic
-devops/cicd-pipeline-azure-devops,L,Partial,Capacity + examples,107.72,0,4,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights / Starter_SqlBasic
-devops/cicd-pipeline-azure-devops,XL,Partial,Capacity + examples,247.45,0,4,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights / Starter_SqlBasic
+devops/cicd-pipeline-azure-devops,S,Partial,Capacity + examples,26.14,0,4,1,1,,Mgmt_LogAnalytics / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,Mgmt_AppInsights
+devops/cicd-pipeline-azure-devops,M,Partial,Capacity + examples,37.86,1,4,0,1,Starter_SqlBasic,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights
+devops/cicd-pipeline-azure-devops,L,Partial,Capacity + examples,107.72,0,5,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights
+devops/cicd-pipeline-azure-devops,XL,Partial,Capacity + examples,247.45,0,5,0,1,,Mgmt_LogAnalytics / Security_KeyVault / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,,Mgmt_AppInsights
 devops/cicd-pipeline-azure-devops/examples/aks-release,S,Blocked,No priced rows,,0,0,0,0,,,,
 devops/cicd-pipeline-azure-devops/examples/aks-release,M,Blocked,No priced rows,,0,0,0,0,,,,
 devops/cicd-pipeline-azure-devops/examples/aks-release,L,Blocked,No priced rows,,0,0,0,0,,,,
@@ -767,10 +767,10 @@ industry/iot-hub-dps,S,Partial,Capacity + examples,25.25,1,2,0,0,IoT_IoTHubDevic
 industry/iot-hub-dps,M,Partial,Capacity + examples,39.80,1,2,0,0,IoT_IoTHubDeviceProvisioningService,IoT_IoTHub / Mgmt_LogAnalytics,,
 industry/iot-hub-dps,L,Partial,Capacity + examples,125.60,1,2,0,0,IoT_IoTHubDeviceProvisioningService,IoT_IoTHub / Mgmt_LogAnalytics,,
 industry/iot-hub-dps,XL,Partial,Capacity + examples,297.20,1,2,0,0,IoT_IoTHubDeviceProvisioningService,IoT_IoTHub / Mgmt_LogAnalytics,,
-industry/retail-personalization,S,Partial,Capacity + examples,270.02,0,3,0,2,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
+industry/retail-personalization,S,Partial,Capacity + examples,270.02,0,5,0,0,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput,,
 industry/retail-personalization,M,Partial,Capacity + examples,287.94,0,5,0,0,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput,,
-industry/retail-personalization,L,Partial,Capacity + examples,387.24,0,3,0,2,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
-industry/retail-personalization,XL,Partial,Capacity + examples,585.84,0,3,0,2,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics,,Starter_GPT4oInput / Starter_GPT4oOutput
+industry/retail-personalization,L,Partial,Capacity + examples,387.24,0,5,0,0,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput,,
+industry/retail-personalization,XL,Partial,Capacity + examples,585.84,0,5,0,0,,AI_CognitiveSearch / DB_CosmosDB / Mgmt_LogAnalytics / Starter_GPT4oInput / Starter_GPT4oOutput,,
 industry/sap-on-azure,S,Partial,Capacity + examples,2843.23,0,15,1,0,,Compute_VM / Compute_VM / Compute_VM / Compute_VM / Mgmt_LogAnalytics / Starter_DiskP10LRS / Starter_DiskP10LRS / Starter_DiskP10LRS / Starter_DiskP15LRS / Starter_DiskP15LRS / Starter_DiskP15LRS / Starter_DiskP20LRS / Starter_DiskS30LRS / Starter_RegionalLoadBalancer / Starter_RegionalLoadBalancer,Security_KeyVault,
 industry/sap-on-azure,M,Partial,Capacity + examples,2857.05,5,11,0,0,Compute_VM / Starter_DiskP10LRS / Starter_DiskP15LRS / Starter_DiskP20LRS / Starter_DiskS30LRS,Compute_VM / Compute_VM / Compute_VM / Mgmt_LogAnalytics / Security_KeyVault / Starter_DiskP10LRS / Starter_DiskP10LRS / Starter_DiskP15LRS / Starter_DiskP15LRS / Starter_RegionalLoadBalancer / Starter_RegionalLoadBalancer,,
 industry/sap-on-azure,L,Partial,Capacity + examples,2939.94,0,16,0,0,,Compute_VM / Compute_VM / Compute_VM / Compute_VM / Mgmt_LogAnalytics / Security_KeyVault / Starter_DiskP10LRS / Starter_DiskP10LRS / Starter_DiskP10LRS / Starter_DiskP15LRS / Starter_DiskP15LRS / Starter_DiskP15LRS / Starter_DiskP20LRS / Starter_DiskS30LRS / Starter_RegionalLoadBalancer / Starter_RegionalLoadBalancer,,
@@ -815,18 +815,18 @@ integration/apim-developer-portal,S,Partial,Capacity + examples,48.11,0,3,1,0,,M
 integration/apim-developer-portal,M,Partial,Capacity + examples,59.82,1,3,0,0,Web_ApiManagement,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 integration/apim-developer-portal,L,Partial,Capacity + examples,129.69,0,4,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_ApiManagement,,
 integration/apim-developer-portal,XL,Partial,Capacity + examples,269.41,0,4,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts / Web_ApiManagement,,
-integration/apim-event-grid-fanout,S,Partial,Capacity + examples,48.12,0,2,0,1,,Mgmt_LogAnalytics / Web_ApiManagement,,IoT_EventGrid
+integration/apim-event-grid-fanout,S,Partial,Capacity + examples,48.12,1,2,0,0,IoT_EventGrid,Mgmt_LogAnalytics / Web_ApiManagement,,
 integration/apim-event-grid-fanout,M,Partial,Capacity + examples,62.37,1,2,0,0,IoT_EventGrid,Mgmt_LogAnalytics / Web_ApiManagement,,
-integration/apim-event-grid-fanout,L,Partial,Capacity + examples,146.97,0,2,0,1,,Mgmt_LogAnalytics / Web_ApiManagement,,IoT_EventGrid
-integration/apim-event-grid-fanout,XL,Partial,Capacity + examples,316.17,0,2,0,1,,Mgmt_LogAnalytics / Web_ApiManagement,,IoT_EventGrid
+integration/apim-event-grid-fanout,L,Partial,Capacity + examples,146.97,1,2,0,0,IoT_EventGrid,Mgmt_LogAnalytics / Web_ApiManagement,,
+integration/apim-event-grid-fanout,XL,Partial,Capacity + examples,316.17,1,2,0,0,IoT_EventGrid,Mgmt_LogAnalytics / Web_ApiManagement,,
 integration/azure-communication-services,S,Partial,Log ingestion only,0.00,0,1,0,0,,Mgmt_LogAnalytics,,
 integration/azure-communication-services,M,Partial,Log ingestion only,13.80,0,1,0,0,,Mgmt_LogAnalytics,,
 integration/azure-communication-services,L,Partial,Log ingestion only,96.60,0,1,0,0,,Mgmt_LogAnalytics,,
 integration/azure-communication-services,XL,Partial,Log ingestion only,262.20,0,1,0,0,,Mgmt_LogAnalytics,,
-integration/azure-event-grid,S,Partial,Example usage only,0.15,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
-integration/azure-event-grid,M,Partial,Example usage only,14.57,0,3,0,0,,IoT_EventGrid / Mgmt_LogAnalytics / Storage_Accounts,,
-integration/azure-event-grid,L,Partial,Example usage only,99.88,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
-integration/azure-event-grid,XL,Partial,Example usage only,270.48,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
+integration/azure-event-grid,S,Partial,Example usage only,0.14,1,2,0,0,Starter_QueuePuts,IoT_EventGrid / Mgmt_LogAnalytics,,
+integration/azure-event-grid,M,Partial,Example usage only,14.54,1,2,0,0,Starter_QueuePuts,IoT_EventGrid / Mgmt_LogAnalytics,,
+integration/azure-event-grid,L,Partial,Example usage only,99.74,1,2,0,0,Starter_QueuePuts,IoT_EventGrid / Mgmt_LogAnalytics,,
+integration/azure-event-grid,XL,Partial,Example usage only,270.14,1,2,0,0,Starter_QueuePuts,IoT_EventGrid / Mgmt_LogAnalytics,,
 integration/azure-logic-apps-consumption,S,Partial,Log ingestion only,0.00,0,1,0,0,,Mgmt_LogAnalytics,,
 integration/azure-logic-apps-consumption,M,Partial,Log ingestion only,13.80,0,1,0,0,,Mgmt_LogAnalytics,,
 integration/azure-logic-apps-consumption,L,Partial,Log ingestion only,96.60,0,1,0,0,,Mgmt_LogAnalytics,,
@@ -847,22 +847,22 @@ integration/data-share,S,Partial,Example usage only,0.44,0,2,0,1,,Mgmt_LogAnalyt
 integration/data-share,M,Partial,Example usage only,15.55,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Analytics_DataShare
 integration/data-share,L,Partial,Example usage only,103.62,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Analytics_DataShare
 integration/data-share,XL,Partial,Example usage only,279.75,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Analytics_DataShare
-integration/event-driven-architecture,S,Partial,Capacity + examples,9.97,0,2,1,2,,Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,Integration_ServiceBus / IoT_EventGrid
-integration/event-driven-architecture,M,Partial,Capacity + examples,22.14,0,3,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus / IoT_EventGrid
-integration/event-driven-architecture,L,Partial,Capacity + examples,93.80,0,3,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus / IoT_EventGrid
-integration/event-driven-architecture,XL,Partial,Capacity + examples,237.13,0,3,0,2,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus / IoT_EventGrid
-integration/event-grid-driven,S,Partial,Capacity + examples,10.11,0,3,0,1,,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
-integration/event-grid-driven,M,Partial,Capacity + examples,24.99,0,3,0,1,,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
-integration/event-grid-driven,L,Partial,Capacity + examples,112.09,0,3,0,1,,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
-integration/event-grid-driven,XL,Partial,Capacity + examples,286.29,0,3,0,1,,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,IoT_EventGrid
+integration/event-driven-architecture,S,Partial,Capacity + examples,9.97,1,2,1,1,IoT_EventGrid,Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,Integration_ServiceBus
+integration/event-driven-architecture,M,Partial,Capacity + examples,22.14,1,3,0,1,IoT_EventGrid,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus
+integration/event-driven-architecture,L,Partial,Capacity + examples,93.80,1,3,0,1,IoT_EventGrid,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus
+integration/event-driven-architecture,XL,Partial,Capacity + examples,237.13,1,3,0,1,IoT_EventGrid,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,Integration_ServiceBus
+integration/event-grid-driven,S,Partial,Capacity + examples,10.11,1,3,0,0,IoT_EventGrid,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,
+integration/event-grid-driven,M,Partial,Capacity + examples,24.99,1,3,0,0,IoT_EventGrid,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,
+integration/event-grid-driven,L,Partial,Capacity + examples,112.09,1,3,0,0,IoT_EventGrid,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,
+integration/event-grid-driven,XL,Partial,Capacity + examples,286.29,1,3,0,0,IoT_EventGrid,Integration_ServiceBus / Mgmt_LogAnalytics / Storage_Accounts,,
 integration/event-grid-mqtt,S,Partial,Capacity + examples,21.90,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
 integration/event-grid-mqtt,M,Partial,Capacity + examples,35.70,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
 integration/event-grid-mqtt,L,Partial,Capacity + examples,118.50,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
 integration/event-grid-mqtt,XL,Partial,Capacity + examples,284.10,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
-integration/event-hubs-functions-performance,S,Partial,Capacity + examples,201.60,0,2,0,3,,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram / Storage_Accounts
-integration/event-hubs-functions-performance,M,Partial,Capacity + examples,213.34,1,1,0,3,Analytics_EventHubs,Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram / Storage_Accounts
-integration/event-hubs-functions-performance,L,Partial,Capacity + examples,283.31,0,2,0,3,,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram / Storage_Accounts
-integration/event-hubs-functions-performance,XL,Partial,Capacity + examples,423.24,0,2,0,3,,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram / Storage_Accounts
+integration/event-hubs-functions-performance,S,Partial,Capacity + examples,201.60,1,2,0,2,Storage_Accounts,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram
+integration/event-hubs-functions-performance,M,Partial,Capacity + examples,213.34,2,1,0,2,Analytics_EventHubs / Storage_Accounts,Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram
+integration/event-hubs-functions-performance,L,Partial,Capacity + examples,283.31,1,2,0,2,Storage_Accounts,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram
+integration/event-hubs-functions-performance,XL,Partial,Capacity + examples,423.24,1,2,0,2,Storage_Accounts,Analytics_EventHubs / Mgmt_LogAnalytics,,Starter_EP1Cpu / Starter_EP1Ram
 integration/event-hubs-schema-registry,S,Partial,Capacity + examples,21.90,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
 integration/event-hubs-schema-registry,M,Partial,Capacity + examples,35.70,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
 integration/event-hubs-schema-registry,L,Partial,Capacity + examples,118.50,0,2,0,0,,Analytics_EventHubs / Mgmt_LogAnalytics,,
@@ -1187,10 +1187,10 @@ security/microsoft-defender-for-cloud/xdr,S,Blocked,No priced rows,,0,0,0,0,,,,
 security/microsoft-defender-for-cloud/xdr,M,Blocked,No priced rows,,0,0,0,0,,,,
 security/microsoft-defender-for-cloud/xdr,L,Blocked,No priced rows,,0,0,0,0,,,,
 security/microsoft-defender-for-cloud/xdr,XL,Blocked,No priced rows,,0,0,0,0,,,,
-security/pim,S,Partial,Example usage only,0.12,0,1,1,1,,Mgmt_LogAnalytics,Security_KeyVault,Storage_Accounts
-security/pim,M,Partial,Example usage only,14.30,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
-security/pim,L,Partial,Example usage only,98.59,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
-security/pim,XL,Partial,Example usage only,267.18,0,2,0,1,,Mgmt_LogAnalytics / Security_KeyVault,,Storage_Accounts
+security/pim,S,Partial,Example usage only,0.12,0,2,1,0,,Mgmt_LogAnalytics / Storage_Accounts,Security_KeyVault,
+security/pim,M,Partial,Example usage only,14.30,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
+security/pim,L,Partial,Example usage only,98.59,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
+security/pim,XL,Partial,Example usage only,267.18,0,3,0,0,,Mgmt_LogAnalytics / Security_KeyVault / Storage_Accounts,,
 security/pim-conditional-access,S,Partial,Log ingestion only,0.00,0,1,0,0,,Mgmt_LogAnalytics,,
 security/pim-conditional-access,M,Partial,Log ingestion only,13.80,0,1,0,0,,Mgmt_LogAnalytics,,
 security/pim-conditional-access,L,Partial,Log ingestion only,96.60,0,1,0,0,,Mgmt_LogAnalytics,,
@@ -1227,10 +1227,10 @@ storage/azure-elastic-san,S,Partial,Capacity + examples,81.92,0,1,0,1,,Mgmt_LogA
 storage/azure-elastic-san,M,Partial,Capacity + examples,95.72,0,1,0,1,,Mgmt_LogAnalytics,,Starter_ElasticBaseLRS
 storage/azure-elastic-san,L,Partial,Capacity + examples,178.52,0,1,0,1,,Mgmt_LogAnalytics,,Starter_ElasticBaseLRS
 storage/azure-elastic-san,XL,Partial,Capacity + examples,344.12,0,1,0,1,,Mgmt_LogAnalytics,,Starter_ElasticBaseLRS
-storage/azure-file-sync,S,Partial,Example usage only,0.15,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Storage_AzureFileSync
-storage/azure-file-sync,M,Partial,Example usage only,19.42,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Storage_AzureFileSync
-storage/azure-file-sync,L,Partial,Example usage only,134.06,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Storage_AzureFileSync
-storage/azure-file-sync,XL,Partial,Example usage only,363.35,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Storage_AzureFileSync
+storage/azure-file-sync,S,Partial,Example usage only,0.15,2,1,0,0,Storage_Accounts / Storage_AzureFileSync,Mgmt_LogAnalytics,,
+storage/azure-file-sync,M,Partial,Example usage only,19.42,2,1,0,0,Storage_Accounts / Storage_AzureFileSync,Mgmt_LogAnalytics,,
+storage/azure-file-sync,L,Partial,Example usage only,134.06,2,1,0,0,Storage_Accounts / Storage_AzureFileSync,Mgmt_LogAnalytics,,
+storage/azure-file-sync,XL,Partial,Example usage only,360.35,2,1,0,0,Storage_Accounts / Storage_AzureFileSync,Mgmt_LogAnalytics,,
 storage/azure-netapp-files,S,Partial,Capacity + examples,604.00,0,2,0,0,,Mgmt_LogAnalytics / Storage_NetAppFiles,,
 storage/azure-netapp-files,M,Partial,Capacity + examples,617.80,1,1,0,0,Storage_NetAppFiles,Mgmt_LogAnalytics,,
 storage/azure-netapp-files,L,Partial,Capacity + examples,700.60,0,2,0,0,,Mgmt_LogAnalytics / Storage_NetAppFiles,,
@@ -1239,10 +1239,10 @@ storage/azure-netapp-files/teamcenter/baseline,S,Blocked,No priced rows,,0,0,0,0
 storage/azure-netapp-files/teamcenter/baseline,M,Blocked,No priced rows,,0,0,0,0,,,,
 storage/azure-netapp-files/teamcenter/baseline,L,Blocked,No priced rows,,0,0,0,0,,,,
 storage/azure-netapp-files/teamcenter/baseline,XL,Blocked,No priced rows,,0,0,0,0,,,,
-storage/azure-storage-account-secure,S,Partial,Example usage only,0.12,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/azure-storage-account-secure,M,Partial,Example usage only,14.27,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/azure-storage-account-secure,L,Partial,Example usage only,98.47,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/azure-storage-account-secure,XL,Partial,Example usage only,266.88,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
+storage/azure-storage-account-secure,S,Partial,Example usage only,0.12,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/azure-storage-account-secure,M,Partial,Example usage only,14.27,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/azure-storage-account-secure,L,Partial,Example usage only,98.47,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/azure-storage-account-secure,XL,Partial,Example usage only,266.88,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 storage/managed-disks-zrs,S,Partial,Capacity + examples,126.72,0,3,0,0,,Mgmt_LogAnalytics / Starter_DiskP10ZRS / Starter_DiskP20ZRS,,
 storage/managed-disks-zrs,M,Partial,Capacity + examples,140.52,2,1,0,0,Starter_DiskP10ZRS / Starter_DiskP20ZRS,Mgmt_LogAnalytics,,
 storage/managed-disks-zrs,L,Partial,Capacity + examples,223.32,0,3,0,0,,Mgmt_LogAnalytics / Starter_DiskP10ZRS / Starter_DiskP20ZRS,,
@@ -1255,10 +1255,10 @@ storage/netapp-cross-region/enterprise-share,S,Blocked,No priced rows,,0,0,0,0,,
 storage/netapp-cross-region/enterprise-share,M,Blocked,No priced rows,,0,0,0,0,,,,
 storage/netapp-cross-region/enterprise-share,L,Blocked,No priced rows,,0,0,0,0,,,,
 storage/netapp-cross-region/enterprise-share,XL,Blocked,No priced rows,,0,0,0,0,,,,
-storage/storage-lifecycle-mgmt,S,Partial,Example usage only,0.12,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/storage-lifecycle-mgmt,M,Partial,Example usage only,14.27,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/storage-lifecycle-mgmt,L,Partial,Example usage only,98.47,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
-storage/storage-lifecycle-mgmt,XL,Partial,Example usage only,266.88,0,1,0,1,,Mgmt_LogAnalytics,,Storage_Accounts
+storage/storage-lifecycle-mgmt,S,Partial,Example usage only,0.12,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/storage-lifecycle-mgmt,M,Partial,Example usage only,14.27,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/storage-lifecycle-mgmt,L,Partial,Example usage only,98.47,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
+storage/storage-lifecycle-mgmt,XL,Partial,Example usage only,266.88,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 web/api-center,S,Partial,Capacity + examples,48.03,0,2,0,0,,Mgmt_LogAnalytics / Web_ApiManagement,,
 web/api-center,M,Partial,Capacity + examples,61.83,0,2,0,0,,Mgmt_LogAnalytics / Web_ApiManagement,,
 web/api-center,L,Partial,Capacity + examples,144.63,0,2,0,0,,Mgmt_LogAnalytics / Web_ApiManagement,,
@@ -1303,10 +1303,10 @@ web/basic-web-application,S,Partial,Capacity + examples,27.14,1,2,1,0,Mgmt_LogAn
 web/basic-web-application,M,Partial,Capacity + examples,38.66,3,1,0,0,Mgmt_LogAnalytics / Security_KeyVault / Web_AppServiceLinux,Starter_SqlS0,,
 web/basic-web-application,L,Partial,Capacity + examples,107.75,1,3,0,0,Mgmt_LogAnalytics,Security_KeyVault / Starter_SqlS0 / Web_AppServiceLinux,,
 web/basic-web-application,XL,Partial,Capacity + examples,245.93,1,3,0,0,Mgmt_LogAnalytics,Security_KeyVault / Starter_SqlS0 / Web_AppServiceLinux,,
-web/basic-web-application/private-onprem,S,Partial,Capacity + examples,149.39,0,23,1,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,Starter_SqlBasic
-web/basic-web-application/private-onprem,M,Partial,Capacity + examples,163.63,0,24,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlBasic
-web/basic-web-application/private-onprem,L,Partial,Capacity + examples,248.18,0,24,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlBasic
-web/basic-web-application/private-onprem,XL,Partial,Capacity + examples,417.29,0,24,0,1,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Storage_Accounts / Web_AppServiceLinux,,Starter_SqlBasic
+web/basic-web-application/private-onprem,S,Partial,Capacity + examples,149.39,0,24,1,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,Security_KeyVault,
+web/basic-web-application/private-onprem,M,Partial,Capacity + examples,163.63,1,24,0,0,Starter_SqlBasic,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Storage_Accounts / Web_AppServiceLinux,,
+web/basic-web-application/private-onprem,L,Partial,Capacity + examples,248.18,0,25,0,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,,
+web/basic-web-application/private-onprem,XL,Partial,Capacity + examples,417.29,0,25,0,0,,Mgmt_LogAnalytics / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_AzureDnsPrivateZones / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Networking_VirtualNetwork / Security_KeyVault / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_PrivateEndpoint / Starter_SqlBasic / Storage_Accounts / Web_AppServiceLinux,,
 web/cdn-blob-static-site,S,Partial,Example usage only,0.06,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 web/cdn-blob-static-site,M,Partial,Example usage only,14.03,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
 web/cdn-blob-static-site,L,Partial,Example usage only,97.54,0,2,0,0,,Mgmt_LogAnalytics / Storage_Accounts,,
@@ -1323,10 +1323,10 @@ web/signalr-realtime,S,Partial,Capacity + examples,61.38,1,2,0,0,Web_SignalR,Mgm
 web/signalr-realtime,M,Partial,Capacity + examples,105.60,1,2,0,0,Web_SignalR,Mgmt_LogAnalytics / Web_AppServiceLinux,,
 web/signalr-realtime,L,Partial,Capacity + examples,370.90,1,2,0,0,Web_SignalR,Mgmt_LogAnalytics / Web_AppServiceLinux,,
 web/signalr-realtime,XL,Partial,Capacity + examples,901.50,1,2,0,0,Web_SignalR,Mgmt_LogAnalytics / Web_AppServiceLinux,,
-web/static-web-apps-cdn,S,Partial,Capacity + examples,9.12,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Web_StaticWebApps
-web/static-web-apps-cdn,M,Partial,Capacity + examples,23.27,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Web_StaticWebApps
-web/static-web-apps-cdn,L,Partial,Capacity + examples,107.47,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Web_StaticWebApps
-web/static-web-apps-cdn,XL,Partial,Capacity + examples,275.88,0,1,0,2,,Mgmt_LogAnalytics,,Storage_Accounts / Web_StaticWebApps
+web/static-web-apps-cdn,S,Partial,Capacity + examples,9.12,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Web_StaticWebApps
+web/static-web-apps-cdn,M,Partial,Capacity + examples,23.27,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Web_StaticWebApps
+web/static-web-apps-cdn,L,Partial,Capacity + examples,107.47,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Web_StaticWebApps
+web/static-web-apps-cdn,XL,Partial,Capacity + examples,275.88,0,2,0,1,,Mgmt_LogAnalytics / Storage_Accounts,,Web_StaticWebApps
 web/static-web-apps-hybrid,S,Partial,Capacity + examples,9.00,0,1,0,1,,Mgmt_LogAnalytics,,Web_StaticWebApps
 web/static-web-apps-hybrid,M,Partial,Capacity + examples,22.80,0,1,0,1,,Mgmt_LogAnalytics,,Web_StaticWebApps
 web/static-web-apps-hybrid,L,Partial,Capacity + examples,105.60,0,1,0,1,,Mgmt_LogAnalytics,,Web_StaticWebApps

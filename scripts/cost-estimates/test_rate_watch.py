@@ -36,7 +36,10 @@ ROW = {
 LIVE = {**ROW, "retailPrice": ROW["unitPrice"]}
 
 PINNED_SHA256 = {
-    "catalog/cost-rates.csv": "dd51ed3dba755f867844ca16c2c34bc21dc980f9d0a8f50f87178d21d25316f2",
+    "scripts/cost-estimates/example-rates.csv": (
+        "25814a41dc14b5e67a6bca9b74b1f8302b1790d193a7e215e769bc8c75510f13"
+    ),
+    "catalog/cost-rates.csv": "f0f5a76d311a9f781bc30c089d273f7f1666ab91d4900807410d317ca5c5d4a7",
     "web/signalr-realtime/examples/cost-estimate/retail.csv": (
         "e00a54cc50bb89fa450c32ffd6562c26bac8d69997371054cc8a378dce9075b5"
     ),

@@ -685,6 +685,21 @@ def _cosmos_links(attrs, detail):
             detail[field + "_ref"] = match[1]
 
 
+def _queue_links(attrs, detail):
+    """Keep the destination references when the resource names cannot be resolved."""
+    endpoints = attrs.get("storage_queue_endpoint")
+    if not isinstance(endpoints, list) or len(endpoints) != 1 or not isinstance(endpoints[0], dict):
+        return
+    for key, value, kind, suffix in (
+        ("topic_ref", attrs.get("scope"), "eventgrid_topic", "id"),
+        ("account_ref", endpoints[0].get("storage_account_id"), "storage_account", "id"),
+        ("queue_ref", endpoints[0].get("queue_name"), "storage_queue", "name"),
+    ):
+        match = re.fullmatch(rf"\$\{{(azurerm_{kind}\.[\w-]+)\.{suffix}\}}", str(value))
+        if match:
+            detail[key] = match[1]
+
+
 def _sql_links(kind, attrs, detail):
     """A computed ID cannot prove that a second database copy will be provisioned."""
 
@@ -722,13 +737,24 @@ def _registry_replicas(attrs, detail):
         del detail["dynamic"]
 
 
-def extract(case, folder, files):
+def extract(case, folder, files, *, example_override=None):
     variables, local, blocks = {}, {}, []
+    if example_override is not None and (
+        Path(example_override).name != example_override
+        or not example_override.endswith(".tfvars.example")
+    ):
+        raise ValueError("Expected a local Terraform example filename")
+    example = ROOT / folder / (example_override or "terraform.tfvars.example")
+    if example_override is not None and not example.is_file():
+        raise FileNotFoundError(example)
+    inputs = hcl2.loads(example.read_text(encoding="utf-8-sig")) if example.is_file() else {}
     optional_underlay = False
     for name, data in files.items():
         for b in data.get("variable", []):
             for k, spec in b.items():
                 variables[k] = spec.get("default", UNKNOWN)
+                if example_override is not None and k in inputs:
+                    variables[k] = inputs[k]
                 # Terraform populates omitted optional fields in object defaults.
                 shape = str(spec.get("type", ""))
                 if k == "region" and case == "networking/azure-route-server/routed-appliances":
@@ -749,12 +775,11 @@ def extract(case, folder, files):
             for kind, definitions in b.items():
                 blocks.extend((name, kind, n, a) for n, a in definitions.items())
     used = []
-    example = ROOT / folder / "terraform.tfvars.example"
-    if example.exists():
-        for k, v in hcl2.loads(example.read_text(encoding="utf-8-sig")).items():
-            if k in variables and variables[k] is UNKNOWN:
+    for k, v in inputs.items():
+        if k in variables and (example_override is not None or variables[k] is UNKNOWN):
+            if variables[k] is UNKNOWN:
                 variables[k] = v
-                used.append(k)
+            used.append(k)
     env = {"var": variables}
     # An explicit test fixture is a labeled planning example for otherwise missing
     # input only. Never use test-run overrides, credentials or arbitrary expressions.
@@ -848,6 +873,8 @@ def extract(case, folder, files):
                 _cosmos_locations(attrs, detail)
             if kind in ("azurerm_cosmosdb_sql_database", "azurerm_cosmosdb_sql_container"):
                 _cosmos_links(attrs, detail)
+            if kind == "azurerm_eventgrid_event_subscription":
+                _queue_links(attrs, detail)
             if kind in ("azurerm_mssql_database", "azurerm_mssql_failover_group"):
                 _sql_links(kind, attrs, detail)
             if kind == "azurerm_container_registry":
@@ -875,7 +902,7 @@ def extract(case, folder, files):
                 detail["regional_gateway"] = True
                 place = value["region"]
             keypart = "[" + json.dumps(key) + "]" if indexed else ""
-            if kind == "azurerm_storage_share":
+            if kind in ("azurerm_storage_share", "azurerm_storage_queue"):
                 parent = re.fullmatch(
                     r"\$\{(azurerm_storage_account\.\w+)(\[each\.key\])?\.id\}",
                     str(attrs.get("storage_account_id")),

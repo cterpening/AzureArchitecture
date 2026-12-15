@@ -2,6 +2,8 @@
 
 import os
 import unittest
+from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 
@@ -125,6 +127,77 @@ class ChargeGuardTests(unittest.TestCase):
                     for row in actual:
                         del row["ScenarioName"]
                 self.assertCountEqual(actual, expected)
+
+    def test_payg_file_usage_respects_the_attached_share_quota(self):
+        quotas = {}
+        for case, (resources, *_) in self.parsed.items():
+            for row in checks.inventory(case):
+                if row["ServiceId"] != "Storage_Accounts" or row["AccountKind"] != "FileStorage":
+                    continue
+                with self.subTest(case=case):
+                    account = row["ResourceId"].removeprefix(case + "/")
+                    (share,) = [
+                        r
+                        for r in resources
+                        if r["type"] == "azurerm_storage_share"
+                        and r["attrs"].get("account_address") == account
+                    ]
+                    self.assertEqual(share["count"], 1)
+                    quota = share["attrs"]["quota"]
+                    quotas[row["ResourceId"]] = quota
+                    for size, factor in sizing.FACTORS.items():
+                        scaled = sizing.resized(row, size)
+                        self.assertEqual(Decimal(scaled["CapacityGB"]), min(10 * factor, quota))
+                        self.assertEqual(Decimal(scaled["Transactions10K"]), factor)
+        self.assertEqual(quotas, sizing.FILE_SHARE_QUOTAS_GIB)
+
+    def test_model_usage_matches_the_version_and_billing_scope(self):
+        models = {
+            ("gpt-4o", "2024-11-20"): {
+                "Starter_GPT4oInput": 1_000_000,
+                "Starter_GPT4oOutput": 250_000,
+            },
+            ("gpt-4o-mini", "2024-07-18"): {
+                "Starter_MiniInput": 1_000_000,
+                "Starter_MiniOutput": 250_000,
+            },
+            ("text-embedding-3-large", "1"): {"Starter_Embedding": 1_000_000},
+        }
+        observed = Counter()
+        for case, (resources, *_) in self.parsed.items():
+            for resource in resources:
+                if resource["type"] != "azurerm_cognitive_deployment":
+                    continue
+                address = case + "/" + resource["address"]
+                with self.subTest(address=address):
+                    (model,) = resource["attrs"]["model"]
+                    (sku,) = resource["attrs"]["sku"]
+                    pin = model["name"], model["version"]
+                    rows = [
+                        row for row in checks.inventory(case) if checks.resource(row) == address
+                    ]
+                    self.assertEqual(model["format"], "OpenAI")
+                    self.assertEqual(sku["name"], "Standard")
+                    self.assertEqual(resource["count"], 1)
+                    self.assertIn(resource["region"], ("eastus", "eastus2"))
+                    observed[pin[0]] += 1
+                    if pin == ("gpt-5.1", "2025-11-13"):
+                        # A deployment called gpt-4o can point to a different model.
+                        self.assertFalse(rows)
+                        continue
+                    self.assertIn(pin, models)
+                    self.assertTrue(all(r["Region"] == resource["region"] for r in rows))
+                    for size, factor in sizing.FACTORS.items():
+                        self.assertCountEqual(
+                            [
+                                (r["ServiceId"], Decimal(sizing.resized(r, size)["Quantity"]))
+                                for r in rows
+                            ],
+                            [(service, count * factor) for service, count in models[pin].items()],
+                        )
+        self.assertEqual(
+            observed, {"gpt-4o": 10, "gpt-4o-mini": 1, "text-embedding-3-large": 7, "gpt-5.1": 2}
+        )
 
     def test_resolved_network_capacity_in_every_root(self):
         # These fixed fees are owed per instance even with no example traffic.

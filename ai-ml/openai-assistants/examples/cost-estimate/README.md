@@ -37,6 +37,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
+Microsoft lists August 26, 2026 as the Assistants API sunset date. The model rows illustrate token charges only. Review the migration to the Responses API or Foundry Agents and price tool calls, search and stored files for the replacement.
+
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
 - `Mgmt_LogAnalytics` — `IngestedGB`
@@ -61,7 +63,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/openai-assistants.tf), [`azurerm_cognitive_deployment.text_embedding`](../../terraform/openai-assistants.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/openai-assistants.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.text_embedding`](../../terraform/openai-assistants.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.main`](../../terraform/openai-assistants.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

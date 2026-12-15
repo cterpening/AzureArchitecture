@@ -64,7 +64,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Verify the ARM resource type, service SKU and usage outside the native profiles. [`azapi_resource.monitor_logger`](../../terraform/gateway-monitoring.tf), [`azapi_resource.llm_diagnostic`](../../terraform/gateway-monitoring.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/openai-apim-gateway.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.gpt4`](../../terraform/openai-apim-gateway.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.gpt4`](../../terraform/openai-apim-gateway.tf)
 - Check regional replicas, workspace and self-hosted gateways, and data transfer. [`azurerm_api_management.main`](../../terraform/openai-apim-gateway.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

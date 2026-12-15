@@ -59,7 +59,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Check the API and access tier. Measure average stored GB and add reads, writes, directory operations, SFTP time and transfer separately. [`azurerm_storage_account.main`](../../terraform/etl-data-factory-synapse.tf)
-- Use run history to replace activity counts and billed DIU-hours. Price any managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/etl-data-factory-synapse.tf)
+- Count activity, trigger and debug runs. For each copy, round billed time up to the minute before multiplying by data integration units. Add other execution time, managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/etl-data-factory-synapse.tf)
 - Measure Synapse serverless SQL scans, pipelines and storage separately. [`azurerm_synapse_workspace.main`](../../terraform/etl-data-factory-synapse.tf)
 - Add Spark pool node sizes, active node hours and auto-pause behavior. [`azurerm_synapse_spark_pool.main`](../../terraform/etl-data-factory-synapse.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

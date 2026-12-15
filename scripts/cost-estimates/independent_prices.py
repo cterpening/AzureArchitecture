@@ -96,7 +96,7 @@ def split_bands(quantity, prices):
 class Catalog:
     """Resolve a single regional meter before applying any price bands."""
 
-    def __init__(self, *, pilot=False):
+    def __init__(self, *, pilot=False, supplemental=None):
         path = (
             publish.ROOT / batch.PILOT / publish.DETAIL.parent / "retail.csv"
             if pilot
@@ -104,7 +104,10 @@ class Catalog:
         )
         self.rates = defaultdict(list)
         self.machines = defaultdict(set)
-        for r in checks.read_csv(path):
+        records = checks.read_csv(path)
+        if supplemental is not None:
+            records.extend(checks.read_csv(supplemental))
+        for r in records:
             if r["currencyCode"] != "USD" or r["type"] != "Consumption":
                 raise ValueError(f"Unsupported retail schedule: {r}")
             for key in ("tierMinimumUnits", "unitPrice"):
@@ -168,7 +171,7 @@ class Catalog:
                 "Quantity",
                 meter,
                 unit,
-                1000 if unit == "1K" else 1,
+                {"1K": 1_000, "10K": 10_000}.get(unit, 1),
                 location=override[0] if override else region,
                 serviceName=name,
                 productName=product,

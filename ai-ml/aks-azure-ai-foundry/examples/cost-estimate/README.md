@@ -77,7 +77,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Add excess registry storage, build tasks, geo-replicas and data transfer. [`azurerm_container_registry.main`](../../terraform/acr.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf), [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/aks.tf), [`azurerm_kubernetes_cluster_node_pool.cpu_workers`](../../terraform/aks.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/aks.tf)
 - Verify the default outbound load balancer and managed IP in the node resource group. Add processed GB and any extra rules above five, addresses or ingress resources. [`azurerm_kubernetes_cluster.main`](../../terraform/aks.tf)

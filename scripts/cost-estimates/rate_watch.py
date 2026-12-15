@@ -20,6 +20,7 @@ SOURCES = (
     "web/signalr-realtime/examples/cost-estimate/retail.csv",
     "scripts/cost-estimates/usage-rates.csv",
     "scripts/cost-estimates/optional-rates.csv",
+    "scripts/cost-estimates/example-rates.csv",
     "scripts/cost-estimates/pilots/fixtures/replication-rates.csv",
     "scripts/cost-estimates/pilots/fixtures/retention-rates.csv",
 )

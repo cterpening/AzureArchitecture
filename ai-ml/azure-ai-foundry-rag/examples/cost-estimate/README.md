@@ -68,7 +68,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 ## What to confirm
 
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf), [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.main`](../../terraform/ai-services.tf)
 - Supply function execution count, duration, memory and applicable grants. [`azurerm_service_plan.func`](../../terraform/function-app.tf)
 - Measure executions, memory duration, scaling and storage for each function. [`azurerm_linux_function_app.rag`](../../terraform/function-app.tf)

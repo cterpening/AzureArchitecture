@@ -4,6 +4,8 @@ Browse the [Terraform](terraform/) and [Bicep](bicep/) folders. Azure Verified M
 
 ## Overview
 
+> The [Assistants API sunset was August 26, 2026](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic). Treat this as a historical infrastructure example. Review the migration to Foundry Agents and reprice the replacement workload before deployment.
+
 Deploys an **Azure OpenAI** account with GPT-4o and text-embedding-3-large model deployments, a storage account for file/vector stores used by the Assistants API, and comprehensive diagnostic logging. The OpenAI managed identity receives blob contributor access for file operations.
 
 ## Resources Deployed

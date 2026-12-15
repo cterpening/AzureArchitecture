@@ -207,7 +207,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [integration/apim-developer-portal](../integration/apim-developer-portal/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $1.97 | $59.82 | $717.86 |
 | [integration/apim-event-grid-fanout](../integration/apim-event-grid-fanout/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.05 | $62.37 | $748.49 |
 | [integration/azure-communication-services](../integration/azure-communication-services/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [integration/azure-event-grid](../integration/azure-event-grid/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.48 | $14.57 | $174.89 |
+| [integration/azure-event-grid](../integration/azure-event-grid/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.48 | $14.54 | $174.48 |
 | [integration/azure-logic-apps-consumption](../integration/azure-logic-apps-consumption/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [integration/azure-notification-hubs](../integration/azure-notification-hubs/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [integration/azure-service-bus-geo-dr](../integration/azure-service-bus-geo-dr/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $44.97 | $1,367.95 | $16,415.40 |

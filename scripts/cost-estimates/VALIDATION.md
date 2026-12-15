@@ -3,19 +3,19 @@
 On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) record **247 matches from 105 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 64 also have an observed annual amount.
+The [observations](calculator-checks.csv) record **304 matches from 115 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 123 also have an observed annual amount.
 
-Across all sizes, **398 distinct billing configurations** include 247 matches, 14 [differences](calculator-differences.csv) and 137 [retail-only configurations](BACKLOG.md).
+Across all sizes, **402 distinct billing configurations** include 304 matches, 14 [differences](calculator-differences.csv) and 84 [retail-only configurations](BACKLOG.md).
 
-Every priced row matches at all four sizes for **177 of 313 deployments**. This includes 114 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
+Every priced row matches at all four sizes for **190 of 313 deployments**. This includes 127 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 27 | 941 | 89 | 134 | 313 of 313 | 177 of 313 |
-| M | 190 | 883 | 19 | 99 | 313 of 313 | 225 of 313 |
-| L | 36 | 1,005 | 19 | 131 | 313 of 313 | 214 of 313 |
-| XL | 37 | 1,008 | 19 | 127 | 313 of 313 | 214 of 313 |
-| All sizes | 290 | 3,837 | 146 | 491 | 1,252 of 1,252 | 830 of 1,252 |
+| S | 46 | 975 | 89 | 81 | 313 of 313 | 190 of 313 |
+| M | 204 | 891 | 19 | 77 | 313 of 313 | 235 of 313 |
+| L | 55 | 1,039 | 19 | 78 | 313 of 313 | 234 of 313 |
+| XL | 55 | 1,039 | 19 | 78 | 313 of 313 | 234 of 313 |
+| All sizes | 360 | 3,944 | 146 | 314 | 1,252 of 1,252 | 893 of 1,252 |
 <!-- end calculator coverage -->
 
 Every priced deployment has at least one direct or identical-input match **in each size**. The public tests check this on every change. A comparison can cover a product, one meter or equivalent billable usage. The same calculator product can supply several comparisons when its itemized charges or billing zone apply to multiple configurations.
@@ -30,6 +30,40 @@ The [calculator uses the Azure Retail Prices API](https://learn.microsoft.com/en
 All estimates are incomplete. In particular, [67 deployments cover only logs or secrets](../../catalog/cost-blockers.md#logs-or-secrets-only). A match on those lines says nothing about the cost of running the application. Never add deployments or sizes together. They can share resources, dependencies and allowances.
 
 The [input limitations](calculator-limits.csv) explain why some retail-only configurations could not be compared. For example, the [Traffic Manager](https://azure.microsoft.com/en-us/pricing/details/traffic-manager/) calculator quoted two basic Azure health checks at $0.72 a month and $8.64 annually. It offered a fast-interval add-on but no HTTPS control. Both add-ons would cost $2.00 for two endpoints. The [multi-region web app](../../web/multi-region-web-app/examples/cost-estimate/README.md) uses HTTPS with a 30-second interval. Only the $0.72 basic charge counts as a match.
+
+The [Terraform example comparison](EXAMPLES.md) covers 115 input files across 108 deployments. Its 460 scenarios and six additional calculator observations are counted separately.
+
+## Usage and capacity checks
+
+### Event delivery and storage
+
+The [Event Grid starter](../../integration/azure-event-grid/examples/cost-estimate/README.md) sends messages to a queue. Its storage account has no linked blob container. Replacing the generic Hot blob example with queue writes changes M from $14.57 to **$14.54**.
+
+- In [Event Grid Basic](https://azure.microsoft.com/en-us/pricing/details/event-grid/), enter one million gross operations for M. One publish and one successful delivery per event represent 500,000 events. The first 100,000 operations are free once, leaving nine blocks at $0.06. Multiple topics or domains in the same estimate share the grant.
+- In [Queue Storage](https://azure.microsoft.com/en-us/pricing/details/storage/queues/), enter 50 units of 10,000 Class 1 operations at $0.004 per unit for GPv2 LRS. The $0.20 covers small [Put Message](https://learn.microsoft.com/en-us/rest/api/storageservices/put-message) requests that fit the 64 KiB encoded limit. Filtering, retries, reads, deletes and downstream processing require separate usage.
+- Adding $13.80 of log ingestion gives $0.54 + $0.20 + $13.80. S, L and XL total $0.14, $99.74 and $270.14. Recheck the grant if other workloads share it.
+
+For [Azure Files](https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing), use HDD Standard, LRS, pay-as-you-go, Transaction Optimized. At $0.06 per GiB plus $0.015 per 10,000 writes, 10 GiB and 10,000 writes cost $0.615 per month. The calculator shows $0.62 monthly and $7.38 annually. Round after summing the unrounded charges.
+
+The [File Sync share](../../storage/azure-file-sync/examples/cost-estimate/README.md) has a [50 GiB quota](https://learn.microsoft.com/en-us/azure/storage/files/modify-file-share). XL costs $3.15 for 50 GiB and 100,000 writes. The previous 100 GiB estimate of $6.15 exceeds the quota, reducing the corrected XL subtotal from $363.35 to **$360.35**. A full share can [stop synchronization](https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-scale-targets). The price at that limit assumes writes over the month. Allow headroom for growth. For 1, 2, 8 and 20 registered servers, use 0, 1, 7 and 19 additional servers under one sync service, at $5 each per month. File operations generated by sync depend on actual changes.
+
+### Data Factory
+
+Select [Data Factory V2 Data Pipeline](https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/) and public Azure Integration Runtime. M can represent 100 six-minute copies using four data integration units (DIUs) plus 900 other billable orchestration events. Round each copy up to whole minutes before calculating DIU-hours. Enter 1 thousand runs and 40 DIU-hours. The calculator charges $1 + $10. With logs, M totals $24.80. The equivalent S, L and XL totals are $2.75, $140.60 and $372.20. The S field retains 0.25 thousand runs after entry and prices them at $0.25 even when its label rounds to zero. Supply execution hours, managed network, self-hosted runtime, Data Flow and extra operation charges when applicable.
+
+### Model eligibility and tokens
+
+Use [Azure OpenAI regional Standard prices](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) and the [actual model and version](../../ai-ml/MODEL_INVENTORY.md) in Terraform. M uses 1,000,000 uncached input tokens and 250,000 output tokens for chat, or 1,000,000 input tokens for embeddings. The calculator matches the scaled quantities at all four sizes.
+
+| Model version | Input USD per 1,000 | Output USD per 1,000 | Unrounded M USD |
+|---|---:|---:|---:|
+| GPT-4o 2024-11-20 | 0.00275 | 0.011 | 5.50 |
+| GPT-4o mini 2024-07-18 | 0.000165 | 0.00066 | 0.33 |
+| text-embedding-3-large v1 | 0.000143 | — | 0.143 |
+
+Review the [retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) before budgeting. April 14, 2027 applies to the remaining active chat offers above. The [deprecated mini version](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements#lifecycle-stages) requires prior subscription eligibility. The embedding version currently lists February 9, 2028. Annual figures extrapolate today's prices. They cannot guarantee 12 months of model access. The [Assistants API sunset](https://learn.microsoft.com/en-us/azure/foundry/how-to/navigate-from-classic) also affects the Assistants starter.
+
+Two deployments select GPT-5.1 2025-11-13 with regional Standard. Retail checks found Global and Data Zone pay-as-you-go meters but no matching regional rate in East US or East US 2. Leave those tokens unpriced even if the deployment name mentions GPT-4o.
 
 ## Calculator differences
 
@@ -177,7 +211,7 @@ The [95-case follow-up](EVIDENCE.md) added one Spring Apps base group for each o
 
 ### Alternative assumptions and deployment checks
 
-- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 44 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 292 published rate records.
+- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 44 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 293 published rate records.
 - The SQL failover group has no [standby designation](https://learn.microsoft.com/en-us/azure/azure-sql/database/standby-replica-how-to-configure?view=azuresql). With verified standby relief, only the secondary license drops out and the partial subtotal becomes $613.79. Verify the assumed data limits and add replication traffic and backup overages.
 - The [OpenShift example](../../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) includes VM compute, three [1,024 GiB Premium SSD LRS control disks](https://learn.microsoft.com/en-us/azure/openshift/openshift-service-definitions#block-storage-rwo) and logs at $1,643.88. The [worker license](https://azure.microsoft.com/en-us/pricing/details/openshift/) adds three four-core units × $0.171 × 730 = $374.49, giving **$2,018.37** before the three 128 GiB worker disks, application volumes and networking. Confirm the worker disk tier. Its retail meter has an empty region field, so the license is shown separately from the region-specific catalog.
 - The [SAP landscape](../../industry/sap-on-azure/landscape/examples/cost-estimate/README.md) prices a single site at $1,205.00. A six-site deployment requires five more Premium pools, bringing pool capacity to $7,230.01. Price compute, peering and replication separately.
@@ -263,7 +297,7 @@ python scripts/cost-estimates/run_tests.py
 
 The tests use saved observations and local retail schedules. Repeat the manual comparisons when changing pricing inputs or rates. Record the exact sized pricing fields in `Inputs` and, for repeated resources, the chosen address in `Resource`. A change within a free tier must trigger review even if the displayed amount stays the same. The coverage generator refreshes the CSV and the summary table above.
 
-- All 287 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC (December 14 Eastern).
+- All 288 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC (December 14 Eastern).
 - Repricing each of 313 partial deployments at S, M, L and XL reconciled 4,764 inventory rows and 3,756 daily, monthly and yearly amounts. All 23 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
 - The inventory reader still reports 54 unresolved iteration or count expressions across 36 deployments. Confirm test inputs in 37 deployments before relying on their counts or regions.
 - Three East US 2 Linux VM rates end on January 31, 2027 at 23:59 UTC. Refresh the [F8s v2 gaming](../../industry/gaming-backend/examples/cost-estimate/README.md), [D11 v2 Data Explorer](../../data/azure-data-explorer/examples/cost-estimate/README.md) and [B2s cross-tenant](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) rates for later usage. Annual figures extrapolate the snapshot.

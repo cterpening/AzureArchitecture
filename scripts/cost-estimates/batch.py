@@ -120,11 +120,11 @@ def mapping(r, resources):
     ]
 
 
-def build(parsed=None):
+def build(parsed=None, *, only=None):
     roots, starters = cases()
     batch = {}
     for case, folder in roots.items():
-        if case == PILOT:
+        if case == PILOT or (only is not None and case not in only):
             continue
         resources, unresolved, places, used = (
             parsed[case] if parsed else extract(case, folder, parse(folder))

@@ -18,6 +18,33 @@ def find(rows, kind):
 
 
 class RegionalTests(unittest.TestCase):
+    def test_event_grid_queue_charge_requires_the_declared_delivery_path(self):
+        rows, _ = extract("integration/azure-event-grid")
+        queue = find(rows, "storage_queue")
+        self.assertFalse(batch.mapping(find(rows, "storage_account"), rows)[0])
+        (charge,), _ = batch.mapping(queue, rows)
+        self.assertEqual(charge[:3], ("Starter_QueuePuts", {"Quantity": 500_000}, "example"))
+        for kind, key, value in (
+            ("storage_account", "account_tier", "Premium"),
+            ("storage_account", "account_replication_type", "GRS"),
+            ("storage_account", "account_kind", "Storage"),
+            ("storage_queue", "account_address", None),
+            ("eventgrid_event_subscription", "queue_ref", "azurerm_storage_queue.other"),
+            ("eventgrid_event_subscription", "account_ref", None),
+            ("eventgrid_event_subscription", "topic_ref", None),
+            ("eventgrid_event_subscription", "advanced_filter", [{}]),
+        ):
+            with self.subTest(kind=kind, key=key):
+                changed = deepcopy(rows)
+                find(changed, kind)["attrs"][key] = value
+                self.assertFalse(batch.mapping(find(changed, "storage_queue"), changed)[0])
+        for kind in ("eventgrid_event_subscription", "eventgrid_topic", "storage_queue"):
+            self.assertFalse(batch.mapping(queue, [*rows, find(rows, kind)])[0])
+        mixed, _ = extract("compute/container-apps-jobs")
+        self.assertFalse(batch.mapping(find(mixed, "storage_queue"), mixed)[0])
+        (blob,), _ = batch.mapping(find(mixed, "storage_account"), mixed)
+        self.assertEqual(blob[0], "Storage_Accounts")
+
     def test_failover_group_creates_one_licensed_copy_in_partner_region(self):
         rows, _ = extract("disaster-recovery/sql-auto-failover")
         group = find(rows, "mssql_failover_group")

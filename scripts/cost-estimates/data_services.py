@@ -528,6 +528,11 @@ def _deployment(attrs, n):
         "GlobalStandard": "Global",
         "DataZoneStandard": "DataZone",
     }.get(_first(attrs, "sku").get("name"))
+    if (name, version, scope) == ("gpt-5.1", "2025-11-13", "Regional"):
+        return _gap(
+            "Obtain the regional Standard GPT-5.1 2025-11-13 rates for uncached input, cached "
+            "input and output tokens. Global and Data Zone rates have different billing scopes."
+        )
     if name == "gpt-4o" and version == "2024-08-06" and scope:
         return _row(
             "AI_Models",
