@@ -1,0 +1,227 @@
+"""Compare published inputs to Terraform and independently check key capacity charges."""
+
+import os
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import batch
+import calculator_coverage as checks
+import inventory
+import publish
+import sizing
+
+
+def inventory_roots():
+    """Find orphan imports too, without descending into provider caches or archives."""
+    for parent, dirs, files in os.walk(inventory.ROOT):
+        dirs[:] = [name for name in dirs if not name.startswith((".", "_"))]
+        folder = Path(parent)
+        if folder.parts[-2:] == ("examples", "cost-estimate") and "inventory.csv" in files:
+            yield folder.parents[1].relative_to(inventory.ROOT).as_posix()
+
+
+def pricing_inputs(row):
+    # Ignore empty CSV columns and compare Notes by their effect on sizing.
+    fields = {k: str(v) for k, v in row.items() if v not in (None, "")}
+    fields["Notes"] = sizing.usage_fields(fields)
+    return fields
+
+
+def pilot_inputs(row):
+    """The retained pilot uses local IDs, its own labels and 2M messages per day."""
+    fields = pricing_inputs(row)
+    fields["ResourceId"] = fields["ResourceId"].removeprefix(batch.PILOT + "/")
+    del fields["ScenarioName"]
+    if fields["ServiceId"] == "Mgmt_LogAnalytics":
+        fields["ResourceId"] += "[0]"
+    if fields["ServiceId"] == "Web_SignalR":
+        fields["MessagesMillions"] = str(2 * 730 / 24)
+        fields["Notes"] = ("MessagesMillions",)
+    return fields
+
+
+def hourly_meter(resource):
+    """Only assert fees for the supported networking configurations."""
+    kind, attrs = resource["type"], resource["attrs"]
+    if kind == "azurerm_network_ddos_protection_plan":
+        return "Starter_DDoSPlan"
+    if kind == "azurerm_private_endpoint" and attrs.get("sku", "Standard") == "Standard":
+        return "Starter_PrivateEndpoint"
+    if (
+        kind == "azurerm_nat_gateway"
+        and attrs.get("sku_name") == "Standard"
+        and resource["region"] in ("eastus", "eastus2", "westus2", "centralus")
+    ):
+        return "Starter_NatGateway"
+    if (
+        kind == "azurerm_public_ip"
+        and attrs.get("sku") == "Standard"
+        and attrs.get("allocation_method") == "Static"
+        and attrs.get("sku_tier", "Regional") == "Regional"
+        and attrs.get("ip_version", "IPv4") == "IPv4"
+        and "public_ip_prefix_id" not in attrs
+    ):
+        return "Starter_PublicIPv4"
+    return None
+
+
+def fixed(service, quantity=730, region="eastus2"):
+    return {"ServiceId": "Starter_" + service, "Region": region, "Quantity": quantity}
+
+
+def linux(sku, count=1, region="eastus2", service="Compute_VM"):
+    return {
+        "ServiceId": service,
+        "Region": region,
+        "SkuOrTier": sku,
+        "OperatingSystem": "Linux",
+        "InstanceCount": count,
+        "HoursPerMonth": 730,
+    }
+
+
+LOGS = {
+    "ServiceId": "Mgmt_LogAnalytics",
+    "Region": "eastus2",
+    "SkuOrTier": "Pay-As-You-Go",
+    "IngestedGB": 10,
+}
+
+
+class ChargeGuardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        roots, _ = inventory.cases()
+        cls.parsed = {
+            case: inventory.extract(case, folder, inventory.parse(folder))
+            for case, folder in roots.items()
+        }
+        # Apply the same Terraform mapping to the pilot without republishing it.
+        with patch.object(batch, "PILOT", None):
+            cls.generated = batch.build(cls.parsed)
+
+    def test_every_root_and_charge_matches_the_current_terraform(self):
+        catalog = checks.read_csv(publish.CAT / "cost-estimates.csv")
+        self.assertEqual(self.parsed.keys(), self.generated.keys())
+        self.assertCountEqual(self.generated.keys(), [row["Path"] for row in catalog])
+        priced = {case for case, item in self.generated.items() if item["records"]}
+        self.assertSetEqual(priced, set(inventory_roots()))
+        for summary in catalog:
+            case = summary["Path"]
+            with self.subTest(case=case):
+                item = self.generated[case]
+                rows = [rec["data"] for rec in item["records"]]
+                self.assertEqual(summary["Kind"], item["group"])
+                self.assertEqual(summary["Status"], "Partial" if rows else "Blocked")
+                self.assertEqual(summary["PricedRows"], str(len(rows)))
+                services = sorted({row["ServiceId"] for row in rows})
+                self.assertEqual(summary["Services"], " / ".join(services))
+                self.assertEqual(len({row["ResourceId"] for row in rows}), len(rows))
+                normalize = pilot_inputs if case == batch.PILOT else pricing_inputs
+                expected = [normalize(row) for row in rows]
+                actual = [pricing_inputs(row) for row in checks.inventory(case)]
+                if case == batch.PILOT:
+                    for row in actual:
+                        del row["ScenarioName"]
+                self.assertCountEqual(actual, expected)
+
+    def test_resolved_network_capacity_in_every_root(self):
+        # These fixed fees are owed per instance even with no example traffic.
+        for case, (resources, *_) in self.parsed.items():
+            rows = [r["data"] for r in self.generated[case]["records"]]
+            for resource in resources:
+                service = hourly_meter(resource)
+                if not service or not resource["region"]:
+                    continue
+                address = case + "/" + resource["address"]
+                with self.subTest(address=address):
+                    hours = [
+                        (row["Region"], row["Quantity"])
+                        for row in rows
+                        if checks.resource(row) == address and row["ServiceId"] == service
+                    ]
+                    self.assertEqual(hours, [(resource["region"], 730 * resource["count"])])
+
+    def assert_components(self, case, expected):
+        """Independent expectations survive a regeneration with a broken mapping."""
+        actual = {}
+        for record in self.generated[case]["records"]:
+            row = record["data"].copy()
+            address = row.pop("ResourceId").removeprefix(case + "/azurerm_")
+            self.assertNotIn(address, actual)
+            self.assertEqual(row.pop("ScenarioName"), case)
+            self.assertEqual(row.pop("Currency"), "USD")
+            row.pop("Notes")
+            self.assertEqual(record["basis"], "example" if row == LOGS else "capacity")
+            actual[address] = row
+        self.assertCountEqual(actual.keys(), expected.keys())
+        for address, fields in expected.items():
+            self.assertEqual(actual[address], fields, address)
+
+    def test_three_vmware_hosts(self):
+        self.assert_components(
+            "hybrid/azure-vmware-solution",
+            {
+                "vmware_private_cloud.main": fixed("AV36", 3 * 730),
+                "log_analytics_workspace.main": LOGS,
+            },
+        )
+
+    def test_signalr_pilot_capacity(self):
+        self.assert_components(
+            batch.PILOT,
+            {
+                "signalr_service.main": {
+                    "ServiceId": "Web_SignalR",
+                    "Region": "eastus2",
+                    "SkuOrTier": "Standard",
+                    "UnitDays": 730 / 24,
+                },
+                "service_plan.main": linux("B1", service="Web_AppServiceLinux"),
+                "log_analytics_workspace.main": LOGS,
+            },
+        )
+
+    def test_one_ddos_network_plan_per_deployment(self):
+        shared = {
+            "network_ddos_protection_plan.main": fixed("DDoSPlan"),
+            "log_analytics_workspace.main": LOGS,
+        }
+        self.assert_components("security/azure-ddos-ip-protection", shared)
+        self.assert_components(
+            "networking/ddos-protection", {**shared, "public_ip.web": fixed("PublicIPv4")}
+        )
+
+    def test_sap_oracle_two_zones_and_four_disks_per_database(self):
+        expected = {}
+        disks = {"data": "P30", "redo_a": "P10", "redo_b": "P10", "recovery": "P40"}
+        for zone in (1, 2):
+            for role in ("dispatcher", "application", "central", "database", "observer"):
+                sku = "Standard_E32ds_v5" if role == "database" else "Standard_D8s_v5"
+                expected[f'linux_virtual_machine.host["{role}-{zone}"]'] = linux(sku)
+            for disk, tier in disks.items():
+                expected[f'managed_disk.oracle["{zone}-{disk}"]'] = fixed(f"Disk{tier}LRS", 1)
+        self.assert_components("industry/sap-on-azure/oracle-production", expected)
+
+    def test_wan_inspection_and_dual_circuits_per_hub(self):
+        expected = {"log_analytics_workspace.network": LOGS}
+        for hub in range(1, 5):
+            region = "eastus2" if hub <= 2 else "westus2"
+            for address, service in (
+                ("public_ip.nat", "PublicIPv4"),
+                ("nat_gateway.security", "NatGateway"),
+                ("lb.inspection", "RegionalLoadBalancer"),
+                ("virtual_hub.hubs", "WanHub"),
+            ):
+                expected[f'{address}["hub{hub}"]'] = fixed(service, region=region)
+            expected[f'linux_virtual_machine_scale_set.inspection["hub{hub}"]'] = linux(
+                "Standard_D4s_v5", 2, region
+            )
+            expected[f'express_route_gateway.hubs["hub{hub}"]'] = fixed(
+                "WanExpressRouteScale", 2 * 730, region
+            )
+            for circuit in ("primary", "backup"):
+                address = f'express_route_connection.circuits["hub{hub}-{circuit}"]'
+                expected[address] = fixed("WanExpressRouteConnection", region=region)
+        self.assert_components("networking/virtual-wan/massive-scale", expected)

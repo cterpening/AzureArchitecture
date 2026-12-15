@@ -16,6 +16,8 @@ The [pre-deployment guide](EVIDENCE.md) and [evidence plan](evidence-plan.csv) i
 
 The [input review](../../catalog/cost-input-review.csv) tracks the original 104 blocked or limited deployments. The [scope review](scope-checks.csv) identifies corrected rows, alternate assumptions and deployment issues. Use [calculator coverage by size](../../catalog/cost-validation.csv) to distinguish observed configurations from retail-only checks.
 
+[Automated regression checks](AUTOMATION.md) compare the inventories with Terraform and verify saved calculator inputs on pull requests and pushes to main. The [rate audit](RATE_WATCH.md) also checks live Azure prices weekly or on demand. Run the full local suite before publishing refreshed estimates.
+
 ## How to read a result
 
 **Partial** means at least one charge is priced. The priced capacity column covers only mapped provisioned resources with declared or disclosed scale. The subtotal includes capacity and any illustrative consumption. A row that prices logs alone provides no evidence of the application's compute or data cost. **Blocked** means there is no supported subtotal. Confirm the inputs in the case's review list. Missing charges remain blank throughout. No deployment reached the standard for a complete workload estimate.

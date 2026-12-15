@@ -11,12 +11,6 @@ from decimal import ROUND_HALF_UP
 from decimal import Decimal as D
 from pathlib import Path
 
-from azure_cost_est.pricing.catalog import catalog_item
-from azure_cost_est.pricing.client import (
-    effective_prices,
-    pricing_instant,
-    unique_price_object,
-)
 from batch import PILOT, PILOT_DATE, build, price, write_csv
 from inventory import ROOT, cases
 
@@ -84,6 +78,8 @@ def readme(path, section):
 
 def rates(path):
     if path.suffix.lower() == ".json":
+        from azure_cost_est.pricing.client import unique_price_object
+
         records = json.loads(
             path.read_text(encoding="utf-8-sig"),
             parse_float=D,
@@ -115,6 +111,9 @@ def rate_key(r):
 
 
 def snapshot_rates(rate_source, as_of):
+    from azure_cost_est.pricing.catalog import catalog_item
+    from azure_cost_est.pricing.client import effective_prices, pricing_instant
+
     catalog = rates(rate_source)
     if as_of is None:
         return catalog

@@ -2,21 +2,38 @@
 
 On December 14, 2026, the [published scenarios](../../catalog/cost-scenarios.csv) reconciled to the cent across **311 partial estimates at four sizes**. All 25 blocked cases kept blank amounts. The [coverage report](../../catalog/cost-validation.csv) lists each deployment and size. Start with the M rows and read the [scope findings](scope-checks.csv) before using a subtotal.
 
-The [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/) matched **64 comparisons across 43 deployments** after isolating the charges specified in the [observations](calculator-checks.csv). These include monthly product charges, individual meters and one equivalent usage calculation for Container Apps. Each of the other 268 priced deployments at M shares at least one identical set of billing inputs with a recorded comparison.
+The [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/) matched **82 comparisons across 47 deployments** after isolating the charges specified in the [observations](calculator-checks.csv). These include monthly product charges, individual meters and one equivalent usage calculation for Container Apps. Each of the other 264 priced deployments at M shares at least one identical set of billing inputs with a recorded comparison.
 
 | Size | Direct rows | Same inputs | Retail only | Deployments with all priced rows covered by calculator comparisons |
 |---|---:|---:|---:|---:|
-| S | 3 | 433 | 670 | 89 |
-| M | 66 | 652 | 388 | 136 |
-| L | 4 | 434 | 668 | 90 |
-| XL | 4 | 436 | 666 | 89 |
-| **All sizes** | **77** | **1,955** | **2,392** | **404 of 1,244 priced combinations** |
+| S | 3 | 486 | 617 | 98 |
+| M | 84 | 687 | 335 | 145 |
+| L | 4 | 487 | 615 | 99 |
+| XL | 4 | 489 | 613 | 98 |
+| **All sizes** | **95** | **2,149** | **2,180** | **440 of 1,244 priced combinations** |
 
 - **Direct** identifies the inventory rows used in a recorded comparison. A product can combine several rows, such as a SQL license and compute or an endpoint and its data processing.
 - **Same inputs** reuses a comparison only for an identical set of nonempty pricing fields on one resource. This includes the service, region or billing zone, tier, quantities and units. Only addresses, scenario names and notes are ignored. A reused result is not a separate calculator entry.
 - **Retail only** covers rows checked by replay and Azure retail rates without a matching calculator observation. A blank amount means the estimate is blocked. Zero means a priced example really costs zero under its assumptions.
 
 All estimates are incomplete. In particular, [68 deployments cover only logs or secrets](../../catalog/cost-blockers.md#logs-or-secrets-only). A match on those lines says nothing about the cost of running the application. Never add deployments or sizes together. They can share resources, dependencies and allowances.
+
+## High-cost calculator comparisons
+
+On December 14, 2026, 18 additional observations covered 53 more M rows through direct checks and exact input matches. The [subtotal test](test_calculator.py) reconstructs these five examples at all four sizes from the comparable amounts. It counts each Terraform resource once and checks the result against the published monthly subtotal. The table uses East US 2, public USD pay-as-you-go pricing and 730 hours per month unless stated otherwise.
+
+| Medium example | Matched charges in USD | Calculated USD | Published USD |
+|---|---|---:|---:|
+| [Azure VMware Solution](../../hybrid/azure-vmware-solution/examples/cost-estimate/README.md) | 3 AV36 VCF BYOL nodes together at 16,093.46 + 13.80 logs | 16,107.26 | 16,107.26 |
+| [SAP Oracle production](../../industry/sap-on-azure/oracle-production/examples/cost-estimate/README.md) | 8 × 280.32 D8s v5 + 2 × 1,681.92 E32ds v5 + 2 × 122.88 P30 + 4 × 17.92 P10 + 2 × 235.52 P40 | 6,394.88 | 6,394.88 |
+| [Massive-scale Virtual WAN](../../networking/virtual-wan/massive-scale/examples/cost-estimate/README.md) | 4 × 1,203.77 per hub including inspection + 13.80 logs | 4,828.88 | 4,828.88 |
+| [DDoS protection](../../networking/ddos-protection/examples/cost-estimate/README.md) | 2,943.55 network plan + 3.65 static public IPv4 + 13.80 logs | 2,961.00 | 2,961.00 |
+| [DDoS security example](../../security/azure-ddos-ip-protection/examples/cost-estimate/README.md) | Same network plan + 13.80 logs, no public IP allocation in this inventory | 2,957.35 | 2,957.35 |
+
+- For VMware, select **AV36**. The East US 2 default AV36P showed $17,942.91 for three nodes. Use the monthly figure for the selected SKU because the displayed hourly rate is rounded. [Portable VCF subscriptions](https://learn.microsoft.com/en-us/azure/azure-vmware/portable-vcf-licensing-reference) are extra.
+- For SAP, use Linux Ubuntu compute and Premium SSD LRS data disks. The P10 match reuses an earlier observation. SAP and WAN both omit OS disks whose sizes are unspecified. Software licenses and traffic require separate inputs.
+- For [Virtual WAN](https://azure.microsoft.com/en-us/pricing/details/virtual-wan/), repeat the same test in East US 2 and West US 2. The $832.20 product with one connection includes a $182.50 hub, two ExpressRoute scale units at $613.20 together and one $36.50 connection. Use the three separate lines in the CSV. Each deployed hub has a second connection, bringing it to $868.70. Add $280.32 for two D4s v5 VMs, $18.25 for one Standard load balancer rule, $32.85 for NAT and $3.65 for IPv4. Zero the default 1,000 GB of load balancer processing to remove $5 of example traffic. Provider circuits remain separate.
+- Both DDoS roots declare a [Network Protection plan](https://azure.microsoft.com/en-us/pricing/details/ddos-protection/) with no overage in this comparison. The name of the security example can be misleading. Check for an existing shared tenant plan before pricing another one.
 
 ## Changes from the all-scenario review
 
@@ -114,7 +131,7 @@ For the two explicit [license-included](https://azure.microsoft.com/en-us/pricin
 
 ## Reproduce the offline checks
 
-Follow the [environment setup](README.md#reproduce-one-inventory). From the repository root, run the tests before regenerating the report.
+See [automated regression checks](AUTOMATION.md) for the public suite and weekly [live rate audit](RATE_WATCH.md). For full replay, follow the [environment setup](README.md#reproduce-one-inventory). From the repository root, run the tests before regenerating the report.
 
 ```sh
 python -m unittest discover -s scripts/cost-estimates -p "test*.py"

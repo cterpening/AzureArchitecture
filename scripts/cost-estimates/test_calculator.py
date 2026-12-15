@@ -1,6 +1,7 @@
 """Replay the charges observed in the public Azure Pricing Calculator offline."""
 
 import unittest
+from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,6 +10,7 @@ import batch
 import calculator_coverage as checks
 import publish
 import replay
+import sizing
 
 
 class CalculatorTests(unittest.TestCase):
@@ -16,8 +18,6 @@ class CalculatorTests(unittest.TestCase):
         samples = checks.read_csv(checks.CHECKS)
         catalog = publish.CAT / "cost-rates.csv"
         date = replay.snapshot_date(catalog)
-        self.assertEqual(len(samples), 64)
-        self.assertEqual(len({sample["Path"] for sample in samples}), 43)
         job = {}
         for sample in samples:
             case, size = sample["Path"], sample["Size"]
@@ -26,7 +26,7 @@ class CalculatorTests(unittest.TestCase):
             for row in selected:
                 row["ResourceId"] = size + "/" + row["ResourceId"]
                 records.append({"data": row})
-            key = f"{case}/{size}/{sample['Region']}/{sample['Service']}"
+            key = checks.resource(selected[0])
             self.assertNotIn(key, job)
             job[key] = {"records": records, "sample": sample}
 
@@ -39,11 +39,49 @@ class CalculatorTests(unittest.TestCase):
                 sample = item["sample"]
                 total = sum(r["result"]["totalMonthlyCost"] for r in item["records"])
                 self.assertEqual(publish.display(total, False), sample["ComparableUSD"])
-                product = Decimal(sample["CalculatorProductUSD"])
-                expected = Decimal(sample["ComparableUSD"])
-                self.assertGreaterEqual(product, expected)
-                if product != expected:
-                    self.assertIn("Excluded", sample["Notes"])
+
+    def test_priority_subtotals_from_calculator_without_estimator(self):
+        # These charges have cent-exact subtotals. Other cases can require the
+        # estimator's unrounded meter amounts, e.g. two Service Bus namespaces.
+        samples = checks.read_csv(checks.CHECKS)
+        self.assertEqual(len(samples), 82)
+        self.assertEqual(len({sample["Path"] for sample in samples}), 47)
+        observations = {}
+        for sample in samples:
+            selected = checks.selected_rows(sample, checks.inventory(sample["Path"]))
+            inputs = checks.signature(selected)
+            amount = Decimal(sample["ComparableUSD"])
+            product = Decimal(sample["CalculatorProductUSD"])
+            self.assertTrue(product.is_finite() and amount.is_finite(), sample)
+            self.assertGreaterEqual(product, amount, sample)
+            self.assertGreaterEqual(amount, 0, sample)
+            if product != amount:
+                self.assertIn("Excluded", sample["Notes"], sample)
+            self.assertEqual(observations.setdefault(inputs, amount), amount, sample)
+
+        priority = {
+            "hybrid/azure-vmware-solution",
+            "industry/sap-on-azure/oracle-production",
+            "networking/ddos-protection",
+            "networking/virtual-wan/massive-scale",
+            "security/azure-ddos-ip-protection",
+        }
+        published = {
+            row["Path"]: row for row in checks.read_csv(publish.CAT / "cost-scenarios.csv")
+        }
+        for case in sorted(priority):
+            rows = checks.inventory(case)
+            for size in sizing.FACTORS:
+                with self.subTest(case=case, size=size):
+                    resources = defaultdict(list)
+                    for row in rows:
+                        resources[checks.resource(row)].append(sizing.resized(row, size))
+                    total = Decimal(0)
+                    for address, group in resources.items():
+                        inputs = checks.signature(group)
+                        self.assertIn(inputs, observations, address)
+                        total += observations[inputs]
+                    self.assertEqual(total, Decimal(published[case][f"{size}_Month"]))
 
     def test_coverage_for_every_published_size(self):
         report = checks.read_csv(checks.REPORT)

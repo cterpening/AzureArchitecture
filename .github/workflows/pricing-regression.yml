@@ -1,0 +1,83 @@
+name: Pricing regression
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  inventories:
+    name: Offline inventory and calculator coverage (public suite)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check sources, charges and recorded calculator inputs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pricing"
+          python="$RUNNER_TEMP/pricing/bin/python"
+          "$python" -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3
+          "$python" scripts/cost-estimates/run_tests.py --public
+
+  rates:
+    name: Rate expiry and retail price checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check saved rates and compare with Azure on scheduled or manual runs
+        id: audit
+        run: |
+          options=(--offline)
+          case "$GITHUB_EVENT_NAME" in
+            schedule|workflow_dispatch) options=() ;;
+          esac
+          python3 scripts/cost-estimates/rate_watch.py "${options[@]}" --json "$RUNNER_TEMP/rates.json"
+
+      - name: Summarize findings and flag upcoming expiry
+        if: "!cancelled() && steps.audit.outcome != 'skipped'"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "rates.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"## Retail rates ({report['mode']}, {report['as_of']} UTC)", file=summary)
+              print(f"{report['records']} rows across {report['schedules']} schedules. "
+                    f"{report['requests']} API requests.", file=summary)
+              if "error" in report:
+                  print("**Incomplete audit.** See the log and rates.json for details.", file=summary)
+              for kind, count in sorted(report["counts"].items()):
+                  print(f"- {kind} — {count}", file=summary)
+              for finding in report["findings"]:
+                  if finding["kind"] == "expiring":
+                      path, line = finding["source"], finding["line"]
+                      print(f"::warning file={path},line={line}::Retail rate {finding['detail']}")
+          PY
+
+      - name: Retain row-level findings even on failure
+        if: "!cancelled() && steps.audit.outcome != 'skipped'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pricing-rates
+          path: ${{ runner.temp }}/rates.json
+          if-no-files-found: error
+          retention-days: 14

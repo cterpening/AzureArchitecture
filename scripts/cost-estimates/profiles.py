@@ -9,7 +9,6 @@ import infrastructure
 import narrow_charges
 import wan_charges
 import workloads
-from azure_cost_est.paths import data_directory
 
 H = 730
 PROFILES = (
@@ -138,6 +137,8 @@ PROFILES = (
 
 
 def definitions(target):
+    from azure_cost_est.paths import data_directory
+
     target = Path(target)
     target.mkdir(parents=True, exist_ok=True)
     for f in data_directory("service-definitions").glob("*.json"):
