@@ -2,6 +2,8 @@
 
 **Replace the $13.80 ingestion example when this evidence is available.** The [Monitor Logs starter](../../../devops/azure-monitor-logs/examples/cost-estimate/README.md) models 10 GB in East US 2 with all 5 GB of the billing account allowance available. The [native configuration](../../../devops/azure-monitor-logs/terraform/azure-monitor-logs.tf) selects Container Insights and VM Insights. It contains no workload rate or measured log volume. The workspace uses [PerGB2018 and 90 days of retention](../../../devops/azure-monitor-logs/terraform/monitoring.tf). The 30-day variable in the same directory does not control that resource.
 
+With `--region eastus2` (the default), `--region eastus` or `--region westus2`, the pilot selects the regional ingestion tiers. The latter two regions share a meter ID. The lookup also checks the region. The [workload review](../WORKLOADS.md) selects the region from the inventory and prices retention and any listed vault alongside the export.
+
 ## Offline test
 
 Run [ingestion.py](ingestion.py) with Python 3.11 or later from the repository root. Neither mode connects to Azure. These synthetic schedules test the price sensitivity to bursts and shared usage.

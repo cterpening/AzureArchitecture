@@ -41,11 +41,15 @@ Azure IoT Central (ST1 SKU) — fully managed IoT SaaS application with built-in
 
 ## IoT Central SKUs
 
-| SKU | Devices | Messages/month | Cost |
-|---|---|---|---|
-| ST0 | 2 | 400 | Free |
-| ST1 | Unlimited | 5,000 included | ~\$25/month |
-| ST2 | Unlimited | 30,000 included | ~\$50/month |
+For an existing application, [Azure IoT Central pricing](https://azure.microsoft.com/en-us/pricing/details/iot-central/) depends on active device time and message overages. Each application includes two free devices.
+
+| SKU | Messages per full device-month | Included messages for two free devices |
+|---|---:|---:|
+| ST0 | 400 | 800 |
+| ST1 (default) | 5,000 | 10,000 |
+| ST2 | 30,000 | 60,000 |
+
+Use each hour's peak active-device count. A registered device counts after its first connection and continues to count until removed. The application earns its shared message allowance hourly, including the free devices' allocation. Count messages in 4 KB increments, so a 4.5 KB message counts twice. Price usage above the earned allowance and reset the balance each billing period.
 
 ## Prerequisites
 

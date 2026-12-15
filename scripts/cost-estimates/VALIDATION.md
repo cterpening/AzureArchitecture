@@ -1,29 +1,29 @@
 # Azure pricing validation for all 336 deployments
 
-On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
+On December 15, 2026, all **314 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 22 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) record **382 matches from 146 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 212 also have an observed annual amount.
+The [observations](calculator-checks.csv) record **383 matches from 147 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 213 also have an observed annual amount.
 
-Across all sizes, **401 distinct billing configurations** include 382 matches, 14 [differences](calculator-differences.csv) and 5 [retail-only configurations](BACKLOG.md).
+Across all sizes, **402 distinct billing configurations** include 383 matches, 14 [differences](calculator-differences.csv) and 5 [retail-only configurations](BACKLOG.md).
 
 The largest absolute monthly difference per configuration is $0.04. Checking annual quotes revealed 4 discrepancies hidden by monthly rounding. The largest annual difference is $0.48.
 
 Of the retail-only configurations, 5 have [documented calculator limitations](calculator-limits.csv). All have been reviewed.
 
-Adding the displayed monthly charges reproduces the published subtotal exactly in 1,046 of 1,094 fully compared cases. The largest rounding difference is $0.04.
+Adding the displayed monthly charges reproduces the published subtotal exactly in 1,050 of 1,098 fully compared cases. The largest rounding difference is $0.04.
 
-Adding the displayed annual charges reproduces the published subtotal exactly in 393 of 393 fully compared cases. The largest rounding difference is $0.00.
+Adding the displayed annual charges reproduces the published subtotal exactly in 397 of 397 fully compared cases. The largest rounding difference is $0.00.
 
-Every priced row matches at all four sizes for **230 of 313 deployments**. This includes 167 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
+Every priced row matches at all four sizes for **231 of 314 deployments**. This includes 168 of 247 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 58 | 1,038 | 89 | 10 | 313 of 313 | 230 of 313 |
-| M | 257 | 912 | 19 | 7 | 313 of 313 | 288 of 313 |
-| L | 67 | 1,102 | 19 | 7 | 313 of 313 | 288 of 313 |
-| XL | 67 | 1,102 | 19 | 7 | 313 of 313 | 288 of 313 |
-| All sizes | 449 | 4,154 | 146 | 31 | 1,252 of 1,252 | 1,094 of 1,252 |
+| S | 58 | 1,039 | 89 | 10 | 314 of 314 | 231 of 314 |
+| M | 258 | 912 | 19 | 7 | 314 of 314 | 289 of 314 |
+| L | 67 | 1,103 | 19 | 7 | 314 of 314 | 289 of 314 |
+| XL | 67 | 1,103 | 19 | 7 | 314 of 314 | 289 of 314 |
+| All sizes | 450 | 4,157 | 146 | 31 | 1,256 of 1,256 | 1,098 of 1,256 |
 <!-- end calculator coverage -->
 
 In [coverage by size](../../catalog/cost-validation.csv), `QuotedComponentsMonthUSD` sums the separately displayed calculator charges once per occurrence. `MonthRoundingDeltaUSD` subtracts the published subtotal, which rounds after adding unrounded charges. The corresponding year columns use observed annual amounts only. A blank means at least one comparable quote is missing or differs, or the case is blocked. These sums reconstruct recorded charges, so they can differ from a combined calculator export.
@@ -46,6 +46,8 @@ The [input limitations](calculator-limits.csv) explain why some retail-only conf
 The [Terraform example comparison](EXAMPLES.md) covers 115 input files across 108 deployments. Its 460 scenarios and six additional calculator observations are counted separately.
 
 ## Usage and capacity checks
+
+The [ExpressRoute private peering example](EXPRESSROUTE.md) now contributes one fixed circuit charge at every size. The 200 Mbps Standard metered circuit has the same fixed fee in all four commercial zones. Eight calculator observations check that fee and the four outbound rates. Only the Zone 1 fixed charge enters the published configuration count. The [workload review](WORKLOADS.md) keeps alternate scenarios separate.
 
 ### Event delivery and storage
 
@@ -252,7 +254,7 @@ The [change log](scope-checks.csv) compares selected medium subtotals against [t
 | [Cosmos DB multi-region](../../data/cosmos-db-multi-region/examples/cost-estimate/README.md) | 11.53 | 198.41 | Two dedicated 400 RU/s containers in two writable regions at $0.016 per 100 RU/s-hour. Add storage and transfer. |
 | [SQL automatic failover](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) | 381.99 | 759.74 | The West US 2 partner mirrors two General Purpose vCores, with licensing and default data and log storage on both readable copies. |
 
-The [input review](../../catalog/cost-input-review.csv) records the source and next input for each of the 25 previously blocked deployments and the 79 previously limited to logs or secrets. Fourteen now have capacity charges. The remaining 90 still need usage, a supported configuration or other inputs. In particular, East US 2 is outside the [published Payment HSM region list](https://learn.microsoft.com/en-us/azure/payment-hsm/support-guide), and two vCores per node fall below the [Cosmos DB for PostgreSQL multi-node minimum](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/resources-compute).
+The [input review](../../catalog/cost-input-review.csv) records the source and next input for each of the 25 previously blocked deployments and the 79 previously limited to logs or secrets. Fifteen now have capacity charges. The remaining 89 still need usage, a supported configuration or other inputs. In particular, East US 2 is outside the [published Payment HSM region list](https://learn.microsoft.com/en-us/azure/payment-hsm/support-guide), and two vCores per node fall below the [Cosmos DB for PostgreSQL multi-node minimum](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/resources-compute).
 
 Nine WAF v2 gateways declare two instances manually or as an autoscale minimum. Both East US and East US 2 showed $262.80 fixed plus 20 × 730 × $0.0144 = $210.24 in [reserved capacity](https://learn.microsoft.com/en-us/azure/application-gateway/understanding-pricing). The subtotal includes **$473.04 per gateway**. For higher usage, add only the capacity above the minimum in each hour.
 
@@ -260,7 +262,7 @@ The [95-case follow-up](EVIDENCE.md) added one Spring Apps base group for each o
 
 ### Alternative assumptions and deployment checks
 
-- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 49 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 292 published rate records.
+- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 60 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 293 published rate records.
 - The SQL failover group has no [standby designation](https://learn.microsoft.com/en-us/azure/azure-sql/database/standby-replica-how-to-configure?view=azuresql). With verified standby relief, only the secondary license drops out and the partial subtotal becomes $613.79. Verify the assumed data limits and add replication traffic and backup overages.
 - The [OpenShift example](../../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) includes VM compute, three [1,024 GiB Premium SSD LRS control disks](https://learn.microsoft.com/en-us/azure/openshift/openshift-service-definitions#block-storage-rwo) and logs at $1,643.88. The [worker license](https://azure.microsoft.com/en-us/pricing/details/openshift/) adds three four-core units × $0.171 × 730 = $374.49, giving **$2,018.37** before the three 128 GiB worker disks, application volumes and networking. Confirm the worker disk tier. Its retail meter has an empty region field, so the license is shown separately from the region-specific catalog.
 - The [SAP landscape](../../industry/sap-on-azure/landscape/examples/cost-estimate/README.md) prices a single site at $1,205.00. A six-site deployment requires five more Premium pools, bringing pool capacity to $7,230.01. Price compute, peering and replication separately.
@@ -347,7 +349,7 @@ python scripts/cost-estimates/run_tests.py
 
 The tests use saved observations and local retail schedules. Repeat the manual comparisons when changing pricing inputs or rates. Record the exact sized pricing fields in `Inputs` and, for repeated resources, the chosen address in `Resource`. A change within a free tier must trigger review even if the displayed amount stays the same. The coverage generator refreshes the CSV and the summary table above.
 
-- All 287 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC (December 14 Eastern).
-- Repricing each of 313 partial deployments at S, M, L and XL reconciled 4,780 inventory rows and 3,756 daily, monthly and yearly amounts. All 23 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
+- All 288 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC.
+- Repricing each of 314 partial deployments at S, M, L and XL reconciled 4,784 inventory rows and 3,768 daily, monthly and yearly amounts. All 22 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
 - The inventory reader still reports 54 unresolved iteration or count expressions across 36 deployments. Confirm test inputs in 37 deployments before relying on their counts or regions.
 - Three published East US 2 Linux VM rates and the [optional DS3 v2 rate](EXAMPLES.md) end on January 31, 2027 at 23:59 UTC. Refresh the [F8s v2 gaming](../../industry/gaming-backend/examples/cost-estimate/README.md), [D11 v2 Data Explorer](../../data/azure-data-explorer/examples/cost-estimate/README.md) and [B2s cross-tenant](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) rates for later usage. Annual figures extrapolate the snapshot.

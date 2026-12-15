@@ -24,7 +24,7 @@ Implements the [Azure Cosmos DB for PostgreSQL (Citus)](https://learn.microsoft.
 
 ## Architecture Overview
 
-- **Citus Cluster** — coordinator node (GeneralPurpose, 2 vCores, 128 GB) + 2 worker nodes (MemoryOptimized, 2 vCores, 128 GB each)
+- **Citus cluster** — the [Terraform defaults](terraform/variables.tf) request one coordinator and two workers, each with 2 vCores and 128 GiB. These settings fall below the [multi-node limits](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/resources-compute). Confirm the existing cluster's actual sizes before planning changes.
 - **Shard distribution** — shards on worker nodes only (coordinator acts as query router)
 - **HA** — optional HA enabled flag (standby on coordinator and each worker)
 - **Firewall** — Azure Services allowed; client IP rules configurable separately
@@ -82,9 +82,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 <!-- starter-cost:end -->
 
 
-- Coordinator (2 vCores): ~$100/month
-- 2 Worker nodes (2 vCores each): ~$200/month
-- Enable HA doubles the node cost
+For an eligible existing cluster in East US 2, the [reviewed alternative](../../scripts/cost-estimates/EVIDENCE.md#alternatives-to-the-published-medium-subtotal) uses 4 vCores per node, 128 GiB on the coordinator and 512 GiB on each of two workers. At December 13, 2026 USD retail rates, **$1,329.04 per month** covers 730 hours of compute, 1,152 GiB of provisioned storage and the $13.80 log example above. Add any standby nodes, backups and networking separately.
 
 ## Known Gaps
 

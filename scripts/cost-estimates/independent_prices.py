@@ -314,6 +314,17 @@ class Catalog:
             else:
                 require("StorageRedundancy", "LRS")
                 require("IOBillingModel", "Provisioned IOPS")
+        elif service == "Networking_ExpressRouteCircuits" and not sku:
+            require("CircuitTier", "Standard")
+            require("DataPlan", "Metered Data")
+            require("Bandwidth", "200 Mbps")
+            bill(
+                "CircuitMonths",
+                "Standard Metered Data 200 Mbps Circuit",
+                "1/Month",
+                productName="ExpressRoute",
+                skuName="200 Mbps Metered Data",
+            )
         elif service == "Networking_ExpressRouteGateways":
             if qty("ScaleUnitHours"):
                 raise ValueError("Unexpected gateway scale units")

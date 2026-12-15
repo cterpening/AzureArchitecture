@@ -50,7 +50,7 @@ terraform -chdir=terraform init
 terraform -chdir=terraform apply -var="project_name=myproj" -var="environment=prod"
 ```
 
-With Managed HSM:
+**Review the [Managed HSM costs](#optional-managed-hsm) before enabling the pool.** This configuration prevents early purge and keeps the deleted pool billable during the 90-day retention period.
 
 ```bash
 terraform -chdir=terraform apply -var="project_name=myproj" -var="deploy_managed_hsm=true"
@@ -96,14 +96,23 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 <!-- starter-cost:end -->
 
 
-- Key Vault Standard: ~$0.03/10,000 operations
-- Managed HSM Standard_B1: ~$1.60/hour (only deploy when required)
+### Optional Managed HSM
+
+The [Terraform default](terraform/variables.tf) leaves `deploy_managed_hsm` off. The medium estimate above covers $0.03 for 10,000 Standard vault secret operations and $13.80 for log ingestion. Enabling [one Standard_B1 pool](terraform/key-vault-managed-hsm.tf) adds [an hourly fee per pool](https://azure.microsoft.com/en-us/pricing/details/key-vault/) regardless of the number of key operations.
+
+At the [December 13, 2026 East US 2 USD retail rate](../../scripts/cost-estimates/optional-rates.csv), one pool costs **$3.20/hour** or **$2,336.00 for 730 hours**. Each alternative below already includes the corresponding [log and secret example](examples/cost-estimate/README.md). Select one subtotal. Backup storage, additional telemetry and networking are excluded.
+
+| Monthly USD | S | M | L | XL |
+|---|---:|---:|---:|---:|
+| With one Standard_B1 pool | $2,336.01 | $2,349.83 | $2,432.72 | $2,598.50 |
+
+**Deletion can cost another $6,912.00.** The template enables purge protection with 90 days of retention. [Microsoft continues billing a soft-deleted pool until purge](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/soft-delete-overview). At the same rate, 90 days in the deleted state cost 90 × 24 × $3.20. Count those hours once in the months they occur.
 
 ## Security Considerations
 
 - DataClassification: Confidential — stores encryption keys and secrets
 - Purge protection prevents destruction of keys even by admins
-- Audit logs stream to Log Analytics — 90-day retention
+- Audit logs stream to Log Analytics with [30 days of retention by default](terraform/variables.tf).
 - Use private endpoints to prevent internet exposure in production
 
 ## Known Gaps

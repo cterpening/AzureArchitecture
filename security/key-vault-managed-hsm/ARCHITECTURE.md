@@ -14,7 +14,7 @@
 |---|---|---|
 | Key storage | Software | FIPS 140-2 Level 3 Hardware |
 | Multi-tenancy | Shared | Single-tenant |
-| Cost | Low | ~$1.60/hour |
+| [East US 2 USD retail](README.md#optional-managed-hsm) | $0.03 per 10,000 secret operations | $3.20 per Standard_B1 pool-hour, including soft-deleted time until purge |
 | Use case | Secrets, certs, RSA keys | CMK, HSM-backed keys |
 
 ## RBAC Roles Used

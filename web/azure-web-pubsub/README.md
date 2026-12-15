@@ -46,7 +46,7 @@ Azure Web PubSub service providing real-time bidirectional WebSocket messaging a
 | Feature | Free_F1 | Standard_S1 |
 |---|---|---|
 | Connections | 20 concurrent | 1,000 per unit |
-| Messages/day | 20,000 | Unlimited |
+| Included outbound messages per unit per day | 20,000 | 1,000,000, then paid overage |
 | SLA | None | 99.9% |
 | Private Endpoint | ❌ | ✅ |
 
@@ -122,9 +122,9 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 <!-- starter-cost:end -->
 
 
-- Free_F1: Free (20 connections, 20,000 messages/day, dev/test only)
-- Standard_S1: ~\$49/unit/month (1,000 connections, unlimited messages)
-- Scale units up for high-concurrency scenarios
+The default Free_F1 unit permits 20 concurrent connections and 20,000 messages per day. [Standard_S1 pricing](https://azure.microsoft.com/en-us/pricing/details/web-pubsub/) covers up to 1,000 concurrent connections per unit and includes one million outbound messages per full unit-day. Budget for allocated unit time and any daily message overage.
+
+[Azure meters outbound traffic](https://learn.microsoft.com/en-us/azure/azure-web-pubsub/concept-billing-model) in 2 KB increments. Count each copy sent to a recipient and any traffic sent to an upstream service. For example, a 4 KB broadcast to ten clients counts as 20 messages for the client deliveries alone.
 
 ## Security Considerations
 

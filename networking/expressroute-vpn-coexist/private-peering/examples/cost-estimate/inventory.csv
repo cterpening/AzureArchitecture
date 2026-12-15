@@ -1,0 +1,2 @@
+ServiceId,ResourceId,ScenarioName,Currency,BillingZone,CircuitTier,DataPlan,Bandwidth,CircuitMonths,Notes
+Networking_ExpressRouteCircuits,networking/expressroute-vpn-coexist/private-peering/azurerm_express_route_circuit.main,networking/expressroute-vpn-coexist/private-peering,USD,Zone 1,Standard,Metered Data,200 Mbps,1,Capacity. One full circuit-month at the test bandwidth. Zone 1 represents the equal fixed charge in all four commercial zones. The actual peering site is unknown.

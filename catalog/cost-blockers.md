@@ -4,9 +4,9 @@ The [comparison](cost-estimates.md) lists 336 deployment scenarios. This index h
 
 | Review group | Cases |
 |---|---:|
-| [Blocked estimates](#blocked-estimates) | 23 |
+| [Blocked estimates](#blocked-estimates) | 22 |
 | [Logs or secrets only](#logs-or-secrets-only) | 67 |
-| [Broader coverage](#broader-coverage) | 53 |
+| [Broader coverage](#broader-coverage) | 56 |
 
 **Partial** means the subtotal covers only the listed charges. Missing amounts remain unknown. Test inputs are examples. Confirm the deployment region and count shared resources and allowances once.
 
@@ -34,7 +34,6 @@ These deployments have no priced rows. Start with the inputs below before buildi
 | [hybrid/azure-migrate/skytap-power](../hybrid/azure-migrate/skytap-power/examples/cost-estimate/README.md) | Unresolved | Measure backup GB, Blob staging days, restore reads and transfer to the target region. Obtain a separate quote for Power compute, storage and AIX or IBM i entitlements. |
 | [industry/sap-on-azure/suse-automation](../industry/sap-on-azure/suse-automation/examples/cost-estimate/README.md) | Unresolved | Start with the SAP deployment's SLES host sizes, uptime and subscription terms. Add the Azure Files installation media capacity, read operations and extra VM time for automation rehearsals. |
 | [integration/logic-apps-standard/ibm-mq](../integration/logic-apps-standard/ibm-mq/examples/cost-estimate/README.md) | Unresolved | Measure polling frequency, messages, retries and receipt size. Check the existing Logic Apps Standard plan and add Blob writes, verification reads, retention, queue operations and IBM MQ connectivity. |
-| [networking/expressroute-vpn-coexist/private-peering](../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md) | eastus2 (test input) | Confirm provider, peering location, billing zone and circuit bandwidth. Price Standard metered service with monthly outbound GB, provider fees and the applicable share of the ExpressRoute gateway. |
 | [networking/network-security-module](../networking/network-security-module/examples/cost-estimate/README.md) | eastus | Identify which of the four subnets send diagnostics or existing flow logs. Estimate log GB and retention by destination, then check any shared DDoS protection plan and billable network paths. |
 | [security/azure-sentinel-siem/incident-response](../security/azure-sentinel-siem/incident-response/examples/cost-estimate/README.md) | eastus2 (test input) | Estimate monthly incidents and retries, then count Consumption Logic App actions and Automation job minutes per incident. Add storage operations, evidence retention and incremental Sentinel ingestion. |
 | [security/defender-for-cloud/workload-benchmark](../security/defender-for-cloud/workload-benchmark/examples/cost-estimate/README.md) | Unresolved | Inventory the target Linux VMs and storage accounts covered by the seven checks. Confirm enabled Defender plans, protected resource counts and billable scans in the parent subscription. |
@@ -151,6 +150,8 @@ These previously blocked or limited cases now include other charges. They remain
 | [data/synapse-link-cosmos](../data/synapse-link-cosmos/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [database/azure-cosmosdb-cassandra](../database/azure-cosmosdb-cassandra/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [database/azure-sql-managed-instance-auto](../database/azure-sql-managed-instance-auto/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [database/mysql-flexible-ha](../database/mysql-flexible-ha/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [database/mysql-flexible-server](../database/mysql-flexible-server/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [database/sql-managed-instance/hsm-tde](../database/sql-managed-instance/hsm-tde/examples/cost-estimate/README.md) | Blocked | Capacity + examples |
 | [devops/azure-monitor-baseline](../devops/azure-monitor-baseline/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [devops/monitor-alerts-action-groups](../devops/monitor-alerts-action-groups/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
@@ -165,6 +166,7 @@ These previously blocked or limited cases now include other charges. They remain
 | [networking/azure-private-dns-resolver](../networking/azure-private-dns-resolver/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [networking/azure-route-server/routed-appliances](../networking/azure-route-server/routed-appliances/examples/cost-estimate/README.md) | Blocked | Capacity only |
 | [networking/dns-private-resolver](../networking/dns-private-resolver/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [networking/expressroute-vpn-coexist/private-peering](../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md) | Blocked | Capacity only |
 | [networking/ipv6-dual-stack](../networking/ipv6-dual-stack/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [networking/load-balancer-internal](../networking/load-balancer-internal/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [networking/virtual-wan](../networking/virtual-wan/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |

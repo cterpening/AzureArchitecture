@@ -63,9 +63,9 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 <!-- starter-cost:end -->
 
 
-- Azure Stack HCI: billed per physical core per month (~$0.0138/core-hour with Azure Hybrid Benefit)
-- Host hardware: purchased/leased separately
-- Azure Arc management: ~$46/server/month for Arc-enabled servers
+- Count the physical cores on every Azure Local host. Confirm license coverage and whether [Azure Hybrid Benefit](https://learn.microsoft.com/en-us/azure/azure-local/concepts/azure-hybrid-benefit) is active. For eligible systems it waives the Azure Local host service fee and Windows Server guest subscription fee.
+- Budget separately for purchased or leased hardware, workloads and other Azure services.
+- [Azure Arc core inventory and management](https://azure.microsoft.com/en-us/pricing/details/azure-arc/core-control-plane/) are free. Price each enabled management, monitoring or security service using its plan and any included benefits. Check for overlap with the log ingestion above.
 
 ## Known Gaps
 
