@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import avm_ci
 import caf_check as caf
 
 
@@ -37,6 +38,18 @@ class CafTests(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", "fixture")
         return self.git("rev-parse", "HEAD")
+
+    def test_caf_terraform_pin_supports_all_validated_roots(self):
+        workflow = caf.ROOT / ".github/workflows/caf-compliance.yml"
+        pin, = re.findall(r'^\s*terraform_version:\s*"([\d.]+)"\s*$',
+                          workflow.read_text(encoding="utf-8"), re.M)
+        self.assertIn(pin, avm_ci.TERRAFORM_PINS)
+        roots = caf.starter_roots(caf.ROOT)
+        self.assertTrue(roots)
+        with patch.object(avm_ci, "TERRAFORM_PINS", (pin,)):
+            for path in sorted(roots):
+                with self.subTest(root=path):
+                    self.assertEqual(avm_ci.terraform_version(caf.ROOT / path), pin)
 
     def test_nested_starters_and_real_source_gaps(self):
         starter = "custom/group/one"
