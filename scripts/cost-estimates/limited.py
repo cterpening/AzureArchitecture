@@ -53,9 +53,10 @@ GUIDANCE = {
         "existing customers are eligible. Plan migration before March 31, 2028."
     ),
     "compute/service-fabric-managed": (
-        "The Basic cluster requests three D2s_v3 Windows Server 2022 nodes. Multiply three by "
-        "monthly uptime for VM hours, add one 128 GB data disk per node plus OS disks, and size "
-        "load balancer rules and processed GB."
+        "The Basic cluster includes three D2s_v3 Windows Server 2022 nodes, three 128 GiB S10 "
+        "data disks and one managed load balancer with a public IPv4 address. Confirm the "
+        "data disk type and network configuration. Add OS disks, disk transactions and "
+        "processed GB separately."
     ),
     "data/azure-data-explorer": (
         "One Dev D11 v2 node is priced at 730 hours with no development tier service "

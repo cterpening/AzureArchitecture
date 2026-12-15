@@ -56,8 +56,8 @@ Inject `TF_VAR_admin_password` from your secret store before planning. For an ex
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $13.54 | $411.72 | $4,940.64 |
-| Including example usage | $13.99 | $425.52 | $5,106.24 |
+| Priced capacity | $14.84 | $451.28 | $5,415.41 |
+| Including example usage | $15.29 | $465.08 | $5,581.01 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

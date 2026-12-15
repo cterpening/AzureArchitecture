@@ -28,14 +28,14 @@ The second compares against the public API. Both print a summary and accept
 
 | File | Records in the December 2026 snapshot |
 | --- | ---: |
-| [Catalog](../../catalog/cost-rates.csv) | 283 |
+| [Catalog](../../catalog/cost-rates.csv) | 287 |
 | [SignalR](../../web/signalr-realtime/examples/cost-estimate/retail.csv) | 5 |
 | [Usage](usage-rates.csv) | 34 |
 | [Optional charges](optional-rates.csv) | 10 |
 | [Replication](pilots/fixtures/replication-rates.csv) | 4 |
 | [Retention](pilots/fixtures/retention-rates.csv) | 3 |
 
-On December 14, 2026 the live check matched all 339 records across 276
+On December 15, 2026 UTC the live check matched all 343 records across 280
 schedules, with three expiry warnings. Each schedule is specific to one file,
 region, meter ID, SKU ID and meter name. Multiple names can share an ID and SKU.
 The same tier stored in two files is checked in both. All pinned tiers in one

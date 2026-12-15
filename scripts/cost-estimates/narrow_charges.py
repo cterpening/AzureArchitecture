@@ -5,6 +5,22 @@ from compute import HOURS
 SPRING_PLANS = {"B0": "Basic", "S0": "Standard"}
 
 PROFILES = [
+    (
+        "Starter_SqlGPStorage",
+        "SQL Database",
+        "SQL Database Single/Elastic Pool General Purpose - Storage",
+        "General Purpose",
+        "General Purpose Data Stored",
+        "1 GB/Month",
+    ),
+    (
+        "Starter_SqlHyperscaleStorage",
+        "SQL Database",
+        "SQL Database Hyperscale - Storage",
+        "Hyperscale",
+        "Hyperscale Data Stored",
+        "1 GB/Month",
+    ),
     *[
         (
             f"Starter_Spring{tier}",

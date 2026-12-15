@@ -91,8 +91,8 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py disaste
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $24.21 | $736.37 | $8,836.49 |
-| Including example usage | $24.66 | $750.17 | $9,002.09 |
+| Priced capacity | $24.52 | $745.94 | $8,951.31 |
+| Including example usage | $24.98 | $759.74 | $9,116.91 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

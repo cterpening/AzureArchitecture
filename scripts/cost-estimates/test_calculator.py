@@ -40,10 +40,15 @@ class CalculatorTests(unittest.TestCase):
                 with self.subTest(sample=key):
                     sample = item["sample"]
                     total = sum(r["result"]["totalMonthlyCost"] for r in item["records"])
-                    cents = total.quantize(Decimal("1e-9")).quantize(
-                        Decimal("0.01"), rounding=ROUND_HALF_UP
-                    )
-                    self.assertEqual(str(cents), sample["ComparableUSD"])
+                    for field, months in (("ComparableUSD", 1), ("ComparableAnnualUSD", 12)):
+                        if months == 12 and not sample[field]:
+                            continue
+                        cents = (
+                            (total * months)
+                            .quantize(Decimal("1e-9"))
+                            .quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                        )
+                        self.assertEqual(str(cents), sample[field], field)
 
     def test_priority_subtotals_from_calculator_without_estimator(self):
         # These charges have cent-exact subtotals. Other cases can require the
@@ -69,6 +74,8 @@ class CalculatorTests(unittest.TestCase):
             "compute/aks-fleet-manager",
             "compute/azure-container-apps-jobs/atlas-private-link",
             "compute/azure-red-hat-openshift",
+            "compute/service-fabric-managed",
+            "database/sql-hyperscale",
             "hybrid/azure-vmware-solution",
             "industry/sap-on-azure",
             "industry/sap-on-azure/netweaver-windows",
@@ -116,7 +123,11 @@ class CalculatorTests(unittest.TestCase):
         for _, group in groups:
             quote = observations[checks.signature(group)]
             self.assertEqual(quote["ComparableUSD"], "7.31")
-        annual = Decimal("87.66") * len(groups)
+            self.assertEqual(quote["ComparableAnnualUSD"], "87.66")
+        annual = sum(
+            Decimal(observations[checks.signature(group)]["ComparableAnnualUSD"])
+            for _, group in groups
+        )
         self.assertEqual(annual, Decimal(example["S_Year"]))
         self.assertEqual(annual / 12, Decimal(example["S_Month"]))
 
@@ -147,6 +158,23 @@ class CalculatorTests(unittest.TestCase):
             partial = dict(sample, Service=sample["Service"].split(" + ")[0])
             with self.assertRaisesRegex(ValueError, "Missing or ambiguous|Recheck"):
                 checks.selected_rows(partial, rows)
+
+    def test_sql_storage_is_independent_of_the_compute_and_license_bundle(self):
+        case = "disaster-recovery/sql-auto-failover"
+        groups = list(checks.billing_groups(checks.inventory(case), "M"))
+        for region in ("eastus2", "westus2"):
+            items = [
+                rows
+                for _, rows in groups
+                if checks.pricing_region(rows) == region
+                and rows[0]["ServiceId"] in {"DB_SqlDatabase", "Starter_SqlGPStorage"}
+            ]
+            self.assertCountEqual(
+                [sorted(r["ServiceId"] for r in rows) for rows in items],
+                [["DB_SqlDatabase", "Starter_SqlGPLicense"], ["Starter_SqlGPStorage"]],
+            )
+            storage = next(rows[0] for rows in items if len(rows) == 1)
+            self.assertEqual(Decimal(storage["Quantity"]), Decimal("41.6"))
 
     def test_region_and_address_disambiguate_billing_groups(self):
         case = "industry/sap-on-azure"

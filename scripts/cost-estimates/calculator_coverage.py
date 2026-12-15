@@ -16,6 +16,7 @@ DIFFERENCES = CHECKS.with_name("calculator-differences.csv")
 GUIDE = CHECKS.with_name("VALIDATION.md")
 REPORT = publish.CAT / "cost-validation.csv"
 LABELS = {"ResourceId", "ScenarioName", "Notes"}
+SQL_STORAGE = {"Starter_SqlGPStorage", "Starter_SqlHyperscaleStorage"}
 COMPUTE_COMPONENTS = {
     "Compute_VM",
     "Containers_AKS",
@@ -74,6 +75,13 @@ def billing_groups(rows, size):
         groups[resource(row)].append(sizing.resized(row, size))
     for address, group in groups.items():
         services = {r["ServiceId"] for r in group}
+        if "DB_SqlDatabase" in services and services & SQL_STORAGE:
+            # Storage is itemized separately. Keep any SQL license with its compute.
+            yield address, [r for r in group if r["ServiceId"] not in SQL_STORAGE]
+            for row in group:
+                if row["ServiceId"] in SQL_STORAGE:
+                    yield row["ResourceId"], [row]
+            continue
         independent = (
             services == {"Containers_ACR"}
             or (
@@ -188,6 +196,7 @@ def coverage():
 def summary(report, samples):
     """Summarize priced rows only. Keep unpriced deployments out of the denominator."""
     paths = {sample["Path"] for sample in samples}
+    annual = sum(bool(sample["ComparableAnnualUSD"]) for sample in samples)
     # Direct and reused matches cover one configuration, however many times it occurs.
     inputs = defaultdict(set)
     for _, _, entries in classified():
@@ -205,7 +214,8 @@ def summary(report, samples):
         (
             f"The [observations](calculator-checks.csv) record **{len(samples):,} matches "
             f"from {len(paths):,} deployments** in the "
-            "[Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/)."
+            "[Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). "
+            f"All matches cover monthly charges. {annual:,} also have an observed annual amount."
         ),
         "",
         (

@@ -30,7 +30,10 @@ class SqlPricingTests(unittest.TestCase):
                 with self.subTest(case=case, count=count):
                     item["count"] = count
                     rows, _ = batch.mapping(item, [item])
-                    compute, license_row = rows
+                    compute, license_row = rows[:2]
+                    if kind == "database":
+                        self.assertEqual(rows[2][0], "Starter_SqlGPStorage")
+                        self.assertEqual(rows[2][1]["Quantity"], 416 * count / 10)
                     self.assertEqual(
                         license_row[:3], (meter, {"Quantity": expected * count}, "capacity")
                     )
@@ -83,13 +86,36 @@ class SqlPricingTests(unittest.TestCase):
     def test_unverified_license_preserves_only_known_database_charges(self):
         item = resource("database/sql-ledger", "database")
         rows, gaps = batch.mapping(item, [item])
-        self.assertEqual([row[0] for row in rows], ["DB_SqlDatabase"])
+        self.assertEqual([row[0] for row in rows], ["DB_SqlDatabase", "Starter_SqlGPStorage"])
+        self.assertEqual(rows[1][1]["Quantity"], 41.6)
         self.assertTrue(any("license type is unspecified" in gap for gap in gaps))
         for license_type in ("BasePrice", "unknown"):
             item["attrs"]["license_type"] = license_type
             rows, gaps = batch.mapping(item, [item])
             self.assertFalse(rows)
             self.assertTrue(gaps)
+
+    def test_data_and_log_storage_are_charged_once(self):
+        item = resource("database/sql-ledger", "database")
+        for size in (1, 32, 64, 128):
+            item["attrs"]["max_size_gb"] = size
+            rows, _ = batch.mapping(item, [item])
+            self.assertNotIn("StorageGB", rows[0][1])
+            self.assertEqual(rows[1][1]["Quantity"], size * 13 / 10)
+        item["attrs"]["zone_redundant"] = True
+        rows, _ = batch.mapping(item, [item])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][1]["StorageGB"], 166.4)
+        self.assertEqual(rows[0][1]["ZoneRedundant"], "Yes")
+
+    def test_unresolved_storage_settings_do_not_trigger_a_default(self):
+        item = resource("database/sql-ledger", "database")
+        for change in ({"max_size_gb": None}, {"zone_redundant": None}, {"create_mode": "Copy"}):
+            changed = dict(item, attrs={**item["attrs"], **change})
+            rows, gaps = batch.mapping(changed, [changed])
+            self.assertEqual([row[0] for row in rows], ["DB_SqlDatabase"])
+            self.assertNotIn("StorageGB", rows[0][1])
+            self.assertTrue(any("storage" in gap for gap in gaps))
 
     def test_explicit_base_price_assumes_eligible_licenses(self):
         item = resource("database/azure-sql-managed-instance-auto", "managed_instance")
@@ -117,8 +143,11 @@ class SqlPricingTests(unittest.TestCase):
     def test_other_tiers_never_pick_the_general_purpose_license(self):
         item = resource("database/sql-hyperscale", "database")
         rows, _ = batch.mapping(item, [item])
-        self.assertEqual([row[0] for row in rows], ["DB_SqlDatabase"])
+        self.assertEqual(
+            [row[0] for row in rows], ["DB_SqlDatabase", "Starter_SqlHyperscaleStorage"]
+        )
         self.assertEqual(rows[0][1]["SkuOrTier"], "Hyperscale")
+        self.assertEqual(rows[1][1]["Quantity"], 10)
         mi = resource("database/sql-managed-instance", "managed_instance")
         for template, sku in ((item, "BC_Gen5_4"), (mi, "BC_Gen5")):
             template["attrs"]["sku_name"] = sku

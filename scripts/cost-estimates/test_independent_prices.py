@@ -165,6 +165,12 @@ class IndependentPriceTests(unittest.TestCase):
                             self.assertCountEqual(invoice, list(details(path)))
         self.assertFalse(baseline)
 
+    def assert_observed_amounts(self, rates, rows, observation):
+        monthly = sum(rates.monthly(row) for row in rows)
+        self.assertEqual(comparable_usd([monthly]), observation["ComparableUSD"])
+        if observation["ComparableAnnualUSD"]:
+            self.assertEqual(comparable_usd([monthly * 12]), observation["ComparableAnnualUSD"])
+
     def test_every_recorded_calculator_comparison(self):
         observed = {}
         for sample in checks.read_csv(checks.CHECKS):
@@ -177,9 +183,10 @@ class IndependentPriceTests(unittest.TestCase):
             ):
                 rows = checks.selected_rows(sample, checks.inventory(path))
                 rates = self.pilot if path == batch.PILOT else self.catalog
-                amount = sample["ComparableUSD"]
-                self.assertEqual(observed.setdefault(checks.signature(rows), amount), amount)
-                self.assertEqual(comparable_usd(rates.monthly(r) for r in rows), amount)
+                inputs = checks.signature(rows)
+                self.assertNotIn(inputs, observed, "Use one observation per distinct input group")
+                observed[inputs] = sample
+                self.assert_observed_amounts(rates, rows, sample)
 
         # Identical inputs can draw rates from different snapshots, notably the SignalR pilot.
         for case, size, groups in checks.classified():
@@ -189,8 +196,21 @@ class IndependentPriceTests(unittest.TestCase):
                 if column != "SameInputs":
                     continue
                 with self.subTest(path=path, size=size, resource=address):
-                    expected = observed[checks.signature(rows)]
-                    self.assertEqual(comparable_usd(rates.monthly(r) for r in rows), expected)
+                    self.assert_observed_amounts(rates, rows, observed[checks.signature(rows)])
+
+    def test_annual_checks_detect_hidden_rate_changes(self):
+        row = {
+            "ServiceId": "Starter_LakeHotLRS",
+            "Quantity": "10",
+            "Region": "eastus2",
+            "Currency": "USD",
+        }
+        sample = {"ComparableUSD": "0.18", "ComparableAnnualUSD": "2.21"}
+        self.assert_observed_amounts(self.catalog, [row], sample)
+        with self.assertRaises(AssertionError):
+            self.assert_observed_amounts(
+                self.catalog, [row], dict(sample, ComparableAnnualUSD="2.16")
+            )
 
     def test_observed_differences_are_explicit_and_current(self):
         differences = checks.differences()
@@ -228,6 +248,59 @@ class IndependentPriceTests(unittest.TestCase):
         self.assertEqual(comparable_usd([D("0.005")]), "0.01")
         self.assertEqual(comparable_usd([D("0.00015")]), "0.00")
         self.assertEqual(display(D("0.00015")), "0.000150")
+
+    def test_sql_license_and_standby_alternatives_keep_storage(self):
+        """Only the license changes, even when storage or log usage has fractional costs."""
+        alternatives = {
+            "database/sql-ledger": (
+                "Starter_SqlGPLicense",
+                1460,
+                ["373.09", "387.24", "471.44", "639.85"],
+            ),
+            "database/azure-sql-managed-instance-auto": (
+                "Starter_SqlMIGPLicense",
+                2920,
+                ["736.38", "750.18", "832.98", "998.58"],
+            ),
+            "disaster-recovery/sql-auto-failover": (
+                "Starter_SqlGPLicense",
+                -1460,
+                ["599.99", "613.79", "696.59", "862.19"],
+            ),
+        }
+        review = {
+            r["Path"]: r for r in checks.read_csv(checks.CHECKS.with_name("scope-checks.csv"))
+        }
+        for path, (license_id, hours, expected) in alternatives.items():
+            inputs = {
+                "ServiceId": license_id,
+                "Quantity": str(abs(hours)),
+                "Region": "eastus2",
+                "Currency": "USD",
+            }
+            adjustment = self.catalog.monthly(inputs) * (1 if hours > 0 else -1)
+            rows = checks.inventory(path)
+            self.assertEqual(review[path]["AlternativeMUSD"], expected[1])
+            for size, replacement in zip(("S", "M", "L", "XL"), expected, strict=True):
+                with self.subTest(path=path, size=size):
+                    subtotal = sum(self.catalog.monthly(sizing.resized(r, size)) for r in rows)
+                    self.assertEqual(comparable_usd([subtotal, adjustment]), replacement)
+
+    def test_regional_sql_quotes_with_default_storage(self):
+        rows = checks.inventory("disaster-recovery/sql-auto-failover")
+        for region in ("eastus2", "westus2"):
+            database = [
+                r
+                for r in rows
+                if r["Region"] == region
+                and r["ServiceId"]
+                in {"DB_SqlDatabase", "Starter_SqlGPLicense", "Starter_SqlGPStorage"}
+            ]
+            charges = [self.catalog.monthly(r) for r in database]
+            self.assertCountEqual(charges, [D("222.23682"), D("145.95036"), D("4.784")])
+            # Calculator total for 32 GB plus 9.6 GB logs, with no excess backups.
+            self.assertEqual(comparable_usd(charges), "372.97")
+            self.assertEqual(comparable_usd([sum(charges) * 12]), "4475.65")
 
     def test_free_band_and_fractional_prices(self):
         rates = {D(5): D("2.76"), D(0): D(0), D(9): D("0.00015")}

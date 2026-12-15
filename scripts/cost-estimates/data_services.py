@@ -64,23 +64,49 @@ def _sql(attrs, n):
         )
     elif tier == "Business Critical":
         gaps.append("Add the separate Business Critical SQL license rate for all vCore-hours.")
-    size = attrs.get("max_size_gb")
+    # New provisioned GP databases use a 32 GB default plus 30% for log storage.
+    # Hyperscale charges allocated data starting at 10 GB with no separate log fee.
+    # https://learn.microsoft.com/azure/azure-sql/database/service-tiers-vcore#data-and-log-storage
+    fresh = attrs.get("create_mode", "Default") == "Default"
+    size = attrs.get("max_size_gb", 32 if fresh else None)
     zone = attrs.get("zone_redundant", False)
-    if tier != "Hyperscale" and _positive(size) and isinstance(zone, bool):
-        inputs.update(StorageGB=size * n, ZoneRedundant="Yes" if zone else "No")
-        storage = " Uses the configured storage limit as provisioned GB."
+    storage = None
+    if tier == "Hyperscale" and fresh and "max_size_gb" not in attrs and zone is False:
+        storage = (
+            "Starter_SqlHyperscaleStorage",
+            {"Quantity": 10 * n},
+            "capacity",
+            "Minimum of 10 GB of allocated data per new Hyperscale database. No log storage fee.",
+        )
+        gaps.append(
+            "Replace the Hyperscale minimum with actual allocated GB as the database grows."
+        )
+    elif tier == "General Purpose" and zone is False and type(size) is int and size > 0:
+        basis = "configured" if "max_size_gb" in attrs else "default"
+        storage = (
+            "Starter_SqlGPStorage",
+            {"Quantity": size * n * 13 / 10},
+            "capacity",
+            f"Assume non-zone-redundant storage at the {basis} {size} GB data limit "
+            f"plus {size * 3 / 10:g} GB of log storage per database.",
+        )
+        gaps.append("Verify the maximum data size, 30% log allocation and zone redundancy.")
+    elif tier != "Hyperscale" and type(size) is int and size > 0 and isinstance(zone, bool):
+        inputs.update(StorageGB=size * n * 13 / 10, ZoneRedundant="Yes" if zone else "No")
+        gaps.append("Storage includes 30% for logs. Verify the data limit and zone redundancy.")
     else:
         gaps.append("Add billable SQL storage with the applicable redundancy.")
-        storage = ""
     rows, gaps = _row(
         "DB_SqlDatabase",
         inputs,
-        f"{sku} with {int(cores) * n} vCores for 730 hours.{storage}",
+        f"{sku} with {int(cores) * n} vCores for 730 hours.",
         *gaps,
     )
     # The reviewed Hyperscale Gen5 PAYG price already matches its compute meter.
     if tier == "General Purpose" and license_type == "LicenseIncluded":
         rows.append(_gp_license("Starter_SqlGPLicense", inputs["ComputeVcores"] * HOURS))
+    if storage:
+        rows.append(storage)
     return rows, gaps
 
 
@@ -123,16 +149,20 @@ def _failover_group(group, resources):
         or "secondary_type" in config
     ):
         return unresolved
-    # The group creates a matching secondary. Storage and standby entitlement
-    # cannot be inferred from the primary's provisioned size or failover policy.
-    charges, _ = _sql({"sku_name": config["sku_name"], "license_type": "LicenseIncluded"}, 1)
+    # Model a newly created secondary at the default size only when the primary
+    # uses that default too. Verify any custom limit separately on the partner.
+    secondary = {"sku_name": config["sku_name"], "license_type": "LicenseIncluded"}
+    if "max_size_gb" in config:
+        secondary["max_size_gb"] = None
+    charges, _ = _sql(secondary, 1)
     return [
         (name, dict(fields, Region=partner), basis, f"Automatic secondary in {partner}. {note}")
         for name, fields, basis, note in charges
     ], [
         (
             "Assumes a readable secondary. Remove only its SQL license after verifying a designated standby. "
-            "Add secondary storage, backup and replication transfer. Use distinct regional resource group names."
+            "Verify secondary data and log allocation. Add backup and replication transfer. "
+            "Use distinct regional resource group names."
         )
     ]
 
@@ -300,6 +330,78 @@ def _multi_write(attrs, n, resources):
         )
         for place in regions
     ], ["Add storage, indexes, backup overages and replication traffic for each region."]
+
+
+def _game_autoscale(account, resources):
+    """Price only the reviewed single-region shared autoscale database."""
+    gap = _gap("Confirm the Cosmos autoscale maximum, shared containers and hourly peaks.")
+    attrs = account["attrs"]
+    cosmos = [r for r in resources if r["type"].startswith("azurerm_cosmosdb_")]
+    databases = [r for r in cosmos if r["type"] == "azurerm_cosmosdb_sql_database"]
+    containers = [r for r in cosmos if r["type"] == "azurerm_cosmosdb_sql_container"]
+    if (
+        len(cosmos) != 6
+        or len(databases) != 1
+        or len(containers) != 4
+        or len({r["address"] for r in containers}) != 4
+        or account not in cosmos
+        or account["address"] != "azurerm_cosmosdb_account.main"
+        or attrs.get("kind") != "GlobalDocumentDB"
+        or attrs.get("offer_type") != "Standard"
+        or attrs.get("multiple_write_locations_enabled", False) is not False
+        or attrs.get("free_tier_enabled", False) is not False
+        or "capabilities" in attrs
+        or "capacity" in attrs
+        or region(attrs.get("location")) != "eastus2"
+        or attrs.get("geo_location") != [{"location": "eastus2", "failover_priority": 0}]
+        or type(attrs["geo_location"][0]["failover_priority"]) is not int
+        or any(
+            r.get("region") != "eastus2"
+            or type(r["count"]) is not int
+            or r["count"] != 1
+            or "provider" in r["attrs"]
+            for r in cosmos
+        )
+    ):
+        return gap
+    dynamic = attrs.get("dynamic", [])
+    if not isinstance(dynamic, list) or any(
+        not isinstance(block, dict)
+        or set(block) != {"geo_location"}
+        or not isinstance(block["geo_location"], dict)
+        or block["geo_location"].get("for_each") not in ({}, [])
+        for block in dynamic
+    ):
+        return gap
+    db = databases[0]
+    settings = db["attrs"].get("autoscale_settings")
+    children = databases + containers
+    if (
+        db["address"] != "azurerm_cosmosdb_sql_database.game"
+        or settings != [{"max_throughput": 4000}]
+        or type(settings[0]["max_throughput"]) is not int
+        or any("dynamic" in r["attrs"] or "throughput" in r["attrs"] for r in children)
+        or any(r["attrs"].get("account_name") is not None for r in children)
+        or any(
+            "autoscale_settings" in r["attrs"] or r["attrs"].get("database_name") is not None
+            for r in containers
+        )
+        or any(r["attrs"].get("account_name_ref") != account["address"] for r in children)
+        or any(r["attrs"].get("database_name_ref") != db["address"] for r in containers)
+    ):
+        return gap
+    # https://learn.microsoft.com/azure/cosmos-db/autoscale-faq
+    # Single-write autoscale bills 1.5 times the standard throughput meter quantity.
+    minimum = settings[0]["max_throughput"] // 10
+    return _row(
+        "Starter_CosmosAutoscale",
+        {"Quantity": int(minimum / 100 * HOURS * 1.5)},
+        "Four containers share a 4,000 RU/s maximum. The 400 RU/s minimum for 730 hours "
+        "uses 1.5 times the standard 100 RU/s meter quantity for single-write autoscale. "
+        "Hourly peaks can raise monthly throughput costs to $350.40 before storage and backup.",
+        "Replace the floor with actual hourly peaks. Count shared throughput once and add "
+        "storage, indexes and periodic backup copies above the included allowance.",
+    )
 
 
 def _cosmos(attrs, n, resources):
@@ -471,7 +573,10 @@ def _event_hubs(attrs, n, resources):
             )
         elif any(capture):
             charge_capture = True
-            gaps.append("Add the Capture destination storage volume and write operations.")
+            gaps.append(
+                "Measure Capture destination storage and write operations, including empty "
+                "archives. Replace any existing examples instead of counting the same usage twice."
+            )
     label = "processing" if tier == "Premium" else "throughput"
     unit = "unit" if n * units == 1 else "units"
     note = f"{tier} with {n * units} {label} {unit} for 730 hours."
@@ -562,6 +667,8 @@ def map_resource(r, resources):
     if kind in {"postgresql_flexible_server", "mysql_flexible_server"}:
         return _flexible(attrs, n, kind == "postgresql_flexible_server")
     if kind == "cosmosdb_account":
+        if r.get("case") == "industry/gaming-backend":
+            return _game_autoscale(r, resources)
         return _cosmos(attrs, n, resources)
     if kind == "search_service":
         return _search(attrs, n)

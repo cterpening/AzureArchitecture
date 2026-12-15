@@ -674,6 +674,17 @@ def _cosmos_locations(attrs, detail):
             block["geo_location"]["for_each"] = []
 
 
+def _cosmos_links(attrs, detail):
+    """Retain the ownership of a shared database even when its name is computed."""
+    for field in ("account_name", "database_name"):
+        match = re.fullmatch(
+            r"\$\{(azurerm_cosmosdb_(?:account|sql_database)\.[\w-]+)\.name\}",
+            str(attrs.get(field)),
+        )
+        if match:
+            detail[field + "_ref"] = match[1]
+
+
 def _sql_links(kind, attrs, detail):
     """A computed ID cannot prove that a second database copy will be provisioned."""
 
@@ -835,6 +846,8 @@ def extract(case, folder, files):
             detail = resolve(attrs, scope)
             if kind == "azurerm_cosmosdb_account":
                 _cosmos_locations(attrs, detail)
+            if kind in ("azurerm_cosmosdb_sql_database", "azurerm_cosmosdb_sql_container"):
+                _cosmos_links(attrs, detail)
             if kind in ("azurerm_mssql_database", "azurerm_mssql_failover_group"):
                 _sql_links(kind, attrs, detail)
             if kind == "azurerm_container_registry":

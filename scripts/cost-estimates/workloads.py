@@ -198,6 +198,81 @@ def manual_job(r):
     ]
 
 
+def _fabric_components(r, resources, node):
+    """Incremental charges only for the reviewed Basic cluster in East US 2."""
+    attrs = r["attrs"]
+    if (
+        r.get("case") != "compute/service-fabric-managed"
+        or r.get("region") != "eastus2"
+        or not positive_int(r["count"])
+        or r["count"] != 1
+        or attrs.get("sku") != "Basic"
+        or node.get("primary") is not True
+        or node.get("stateless") is not False
+        or node.get("vm_size") != "Standard_D2s_v3"
+        or node["vm_instance_count"] != 3
+        or "dynamic" in attrs
+        or "dynamic" in node
+    ):
+        return [], [
+            "Add each boot and data disk by tier, load balancers, endpoints, IPs and outbound transfer."
+        ]
+
+    rows, gaps = [], []
+    kinds = {item["type"] for item in resources}
+    # https://learn.microsoft.com/azure/service-fabric/how-to-managed-cluster-networking
+    rule = one(attrs.get("lb_rule"))
+    if (
+        attrs.get("client_connection_port") == 19000
+        and attrs.get("http_gateway_port") == 19080
+        and rule.get("protocol") == "tcp"
+        and rule.get("frontend_port") == rule.get("backend_port") == 443
+        and not {"azurerm_lb", "azurerm_public_ip", "azurerm_nat_gateway"}.intersection(kinds)
+    ):
+        rows.extend(
+            [
+                line(
+                    "RegionalLoadBalancer",
+                    730,
+                    "One default Standard regional load balancer for 730 hours. Assume the "
+                    "gateway ports, TCP 443 and any outbound rule fit the first five rules.",
+                ),
+                line(
+                    "PublicIPv4",
+                    730,
+                    "One Standard static public IPv4 address on the managed cluster load "
+                    "balancer for 730 hours, shared by all nodes.",
+                ),
+            ]
+        )
+        gaps.append("Verify the managed frontend and add processed GB and any rules above five.")
+    else:
+        gaps.append("Review load balancers, rules, processed GB and public IPs separately.")
+
+    # AzureRM ~> 3.0. The v3.117.1 node_type schema defaults data_disk_type to Standard_LRS.
+    # https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/internal/services/servicefabricmanaged/service_fabric_managed_cluster_resource.go#L993-L1000
+    if (
+        node.get("data_disk_size_gb") == 128
+        and node.get("data_disk_type", "Standard_LRS") == "Standard_LRS"
+        and "azurerm_managed_disk" not in kinds
+    ):
+        rows.append(
+            line(
+                "DiskS10LRS",
+                node["vm_instance_count"],
+                "One 128 GiB Standard HDD LRS (S10) data disk per node for one month. "
+                "Assume the AzureRM 3.x Standard_LRS default when the type is omitted.",
+            )
+        )
+    else:
+        gaps.append("Price each data disk by its deployed tier and capacity.")
+    gaps.append(
+        "Confirm deployed disk tiers. Add OS disks by actual size and tier, disk transactions, "
+        "backup and outbound transfer separately."
+    )
+    return rows, gaps
+
+
 def map_resource(r, resources):
     t, a, n = r["type"].removeprefix("azurerm_"), r["attrs"], r["count"]
     if t == "cosmosdb_account":
@@ -324,6 +399,7 @@ def map_resource(r, resources):
             and positive_int(node.get("vm_instance_count"))
             and re.fullmatch(r"Standard_[A-Za-z0-9_]+", str(node.get("vm_size")))
         ):
+            extras, gaps = _fabric_components(r, resources, node)
             return [
                 (
                     "Compute_VM",
@@ -335,8 +411,7 @@ def map_resource(r, resources):
                     ),
                     "capacity",
                     "Windows Server PAYG based on the declared Service Fabric nodes for 730 hours per node.",
-                )
-            ], [
-                "Add each boot and data disk by tier, load balancers, endpoints, IPs and outbound transfer."
-            ]
+                ),
+                *extras,
+            ], gaps
     return None

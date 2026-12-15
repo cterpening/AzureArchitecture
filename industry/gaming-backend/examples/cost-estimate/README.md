@@ -4,12 +4,14 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $39.57 | $1,203.64 | $14,443.74 |
-| Including example usage | $40.07 | $1,218.64 | $14,623.73 |
+| Priced capacity | $40.72 | $1,238.68 | $14,864.22 |
+| Including example usage | $41.22 | $1,253.68 | $15,044.21 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
+
+**Deployment check.** Use the highest throughput reached in each hour. The four containers share one autoscale database. Do not multiply database throughput by the number of containers. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
 
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
@@ -22,6 +24,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
 | [`azurerm_api_management.main`](../../terraform/api-management.tf) | eastus2 | Capacity · Developer Unit (1 Hour) · 730 × $0.0658 | $1.58 | $48.03 | $576.41 |
+| [`azurerm_cosmosdb_account.main`](../../terraform/cosmos-db.tf) | eastus2 | Capacity · 100 RU/s (1/Hour) · 4,380 × $0.008 | $1.15 | $35.04 | $420.48 |
 | [`azurerm_eventhub_namespace.main`](../../terraform/event-hubs.tf) | eastus2 | Capacity · Standard Throughput Unit (1 Hour) · 1,460 × $0.03 | $1.44 | $43.80 | $525.60 |
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf) | Zone 1 | Capacity · Standard Base Fees (1/Month) · 1 × $35.0 | $1.15 | $35.00 | $420.00 |
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf) | Zone 1 | Example · Standard Requests (10K) · 10 × $0.009 | $0.002959 | $0.09 | $1.08 |
@@ -41,6 +44,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 ## Quantity assumptions
 
 - `azurerm_api_management.main` — Primary API Management capacity at 730 hours per unit.
+- `azurerm_cosmosdb_account.main` — Four containers share a 4,000 RU/s maximum. The 400 RU/s minimum for 730 hours uses 1.5 times the standard 100 RU/s meter quantity for single-write autoscale. Hourly peaks can raise monthly throughput costs to $350.40 before storage and backup.
 - `azurerm_eventhub_namespace.main` — Standard with 2 throughput units for 730 hours.
 - `azurerm_cdn_frontdoor_profile.main` — One monthly Standard fee per profile using Zone 1, counted once.
 - `azurerm_cdn_frontdoor_profile.main` — Example per profile in Zone 1 assumes 100,000 requests monthly, 1 GB from edge to origin and 10 GB to clients.
@@ -71,18 +75,17 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $39.58 | $1,203.94 | $14,447.34 |
-| M (1×) | $40.07 | $1,218.64 | $14,623.73 |
-| L (4×) | $42.91 | $1,305.04 | $15,660.49 |
-| XL (10×) | $48.59 | $1,477.83 | $17,734.02 |
+| S (0.25×) | $40.73 | $1,238.98 | $14,867.82 |
+| M (1×) | $41.22 | $1,253.68 | $15,044.21 |
+| L (4×) | $44.06 | $1,340.08 | $16,080.97 |
+| XL (10×) | $49.74 | $1,512.87 | $18,154.50 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 
 - Check regional replicas, workspace and self-hosted gateways, and data transfer. [`azurerm_api_management.main`](../../terraform/api-management.tf)
-- Add Cosmos transactional and analytical storage, backup and any zone surcharge. [`azurerm_cosmosdb_account.main`](../../terraform/cosmos-db.tf)
-- Price Cosmos autoscale separately using observed hourly maxima. [`azurerm_cosmosdb_account.main`](../../terraform/cosmos-db.tf)
+- Replace the floor with actual hourly peaks. Count shared throughput once and add storage, indexes and periodic backup copies above the included allowance. [`azurerm_cosmosdb_account.main`](../../terraform/cosmos-db.tf)
 - Measure Event Hubs ingress events, retention overages and any extra scale hours. [`azurerm_eventhub_namespace.main`](../../terraform/event-hubs.tf)
 - Check edge zones, cache hits, origin egress and any unbundled WAF or domain fees. [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf), [`azurerm_kubernetes_cluster_node_pool.game_servers`](../../terraform/game-servers.tf)

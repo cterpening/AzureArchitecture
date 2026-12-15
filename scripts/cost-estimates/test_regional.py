@@ -22,10 +22,14 @@ class RegionalTests(unittest.TestCase):
         rows, _ = extract("disaster-recovery/sql-auto-failover")
         group = find(rows, "mssql_failover_group")
         charges, gaps = batch.mapping(group, rows)
-        self.assertEqual([row[0] for row in charges], ["DB_SqlDatabase", "Starter_SqlGPLicense"])
-        self.assertEqual([row[1]["Region"] for row in charges], ["westus2", "westus2"])
+        self.assertEqual(
+            [row[0] for row in charges],
+            ["DB_SqlDatabase", "Starter_SqlGPLicense", "Starter_SqlGPStorage"],
+        )
+        self.assertEqual([row[1]["Region"] for row in charges], ["westus2"] * 3)
         self.assertEqual(charges[0][1]["ComputeVcores"], 2)
         self.assertEqual(charges[1][1]["Quantity"], 1460)
+        self.assertEqual(charges[2][1]["Quantity"], 41.6)
         self.assertTrue(any("standby" in gap for gap in gaps))
         for key, value in (
             ("partners", ["azurerm_mssql_server.primary"]),
@@ -39,6 +43,9 @@ class RegionalTests(unittest.TestCase):
             self.assertFalse(batch.mapping(g, changed)[0])
         db = find(rows, "mssql_database")
         self.assertFalse(batch.mapping(group, [*rows, db])[0])
+        db["attrs"]["max_size_gb"] = 128
+        custom, _ = batch.mapping(group, rows)
+        self.assertEqual([row[0] for row in custom], ["DB_SqlDatabase", "Starter_SqlGPLicense"])
         db["attrs"]["license_type"] = "BasePrice"
         self.assertFalse(batch.mapping(group, rows)[0])
 

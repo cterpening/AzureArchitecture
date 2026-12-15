@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** Confirm Azure Hybrid Benefit eligibility. Without it the medium example costs $750.18 per month before excess backup storage. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items

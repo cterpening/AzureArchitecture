@@ -3,19 +3,19 @@
 On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) record **194 matches from 84 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
+The [observations](calculator-checks.csv) record **226 matches from 99 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 51 also have an observed annual amount.
 
-Across all sizes, **392 distinct billing configurations** include 194 matches, 14 [differences](calculator-differences.csv) and 184 [retail-only configurations](BACKLOG.md).
+Across all sizes, **397 distinct billing configurations** include 226 matches, 14 [differences](calculator-differences.csv) and 157 [retail-only configurations](BACKLOG.md).
 
-Every priced row matches at all four sizes for **154 of 313 deployments**. This includes 91 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
+Every priced row matches at all four sizes for **167 of 313 deployments**. This includes 104 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 24 | 864 | 89 | 206 | 313 of 313 | 154 of 313 |
-| M | 148 | 844 | 19 | 172 | 313 of 313 | 193 of 313 |
-| L | 32 | 928 | 19 | 204 | 313 of 313 | 184 of 313 |
-| XL | 32 | 930 | 19 | 202 | 313 of 313 | 182 of 313 |
-| All sizes | 236 | 3,566 | 146 | 784 | 1,252 of 1,252 | 713 of 1,252 |
+| S | 24 | 922 | 89 | 156 | 313 of 313 | 167 of 313 |
+| M | 178 | 873 | 19 | 121 | 313 of 313 | 212 of 313 |
+| L | 33 | 986 | 19 | 153 | 313 of 313 | 201 of 313 |
+| XL | 34 | 989 | 19 | 149 | 313 of 313 | 201 of 313 |
+| All sizes | 269 | 3,770 | 146 | 579 | 1,252 of 1,252 | 781 of 1,252 |
 <!-- end calculator coverage -->
 
 Every priced deployment has at least one direct or identical-input match **in each size**. The public tests check this on every change. A comparison can cover a product, one meter or equivalent billable usage. The same calculator product can supply several comparisons when its itemized charges or billing zone apply to multiple configurations.
@@ -79,7 +79,36 @@ The [subtotal test](test_calculator.py) rebuilds selected examples from comparab
 
 ## New partial estimates and exclusions
 
+### SQL storage and licensing
+
+For [General Purpose databases](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-vcore?view=azuresql#data-and-log-storage), 32 GB of data plus 30% for logs gives 41.6 billable GB when the data limit is omitted. At $0.115 per GB-month, each database adds **$4.784**. The [failover group](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) assumes two new, [locally redundant](https://learn.microsoft.com/en-us/azure/azure-sql/database/high-availability-sla?view=azuresql-db) databases with that default. Verify each regional allocation. Its two storage charges add $9.568 before rounding.
+
+Selecting the 32 GB limit, 730 hours, two Gen5 vCores, license included and no backup overage in East US 2 and West US 2 gave **$372.97 monthly and $4,475.65 annually per copy**. Each showed $222.24 compute, $145.95 licensing, $3.68 data and $1.10 log storage. The [tests](test_independent_prices.py) reproduce both product amounts before combining the two regions with monitoring. The product observations separate storage from compute and licensing.
+
+[SQL Ledger](../../database/sql-ledger/examples/cost-estimate/README.md) does not declare a licensing choice. Its partial subtotal includes the compute line from the two-vCore East US 2 comparison and separate storage. Confirm eligible licenses or use the license-included amounts below. [Managed Instance](../../database/azure-sql-managed-instance-auto/examples/cost-estimate/README.md) declares BasePrice, which assumes [Azure Hybrid Benefit](https://learn.microsoft.com/en-us/azure/azure-sql/azure-hybrid-benefit?view=azuresql). Its first 32 GB remain included. These are replacement monthly subtotals in USD.
+
+| Billing assumption | S | M | L | XL |
+|---|---:|---:|---:|---:|
+| SQL Ledger with SQL licensing | 373.09 | 387.24 | 471.44 | 639.85 |
+| Managed Instance with SQL licensing | 736.38 | 750.18 | 832.98 | 998.58 |
+| Failover with verified secondary standby relief | 599.99 | 613.79 | 696.59 | 862.19 |
+
+[Hyperscale](../../database/sql-hyperscale/examples/cost-estimate/README.md) includes the 10 GB minimum at $0.25 per allocated GB for a new deployment. With 730 hours of compute, the product is $266.68 + $2.50 = $269.18 before monitoring. [Hyperscale pricing](https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tier-hyperscale) excludes separate SQL licensing and log storage fees. Replace the minimum with actual allocated GB as the data grows.
+
+### Shared capacity and usage
+
+The [gaming backend](../../industry/gaming-backend/examples/cost-estimate/README.md) shares one database across four containers. Its maximum is 4,000 RU/s. The [single-write autoscale rule](https://learn.microsoft.com/en-us/azure/cosmos-db/autoscale-faq) bills 1.5 times the standard meter quantity. At the 400 RU/s minimum, 400 ÷ 100 × 1.5 × 730 × $0.008 = **$35.04**. The medium example rises from $1,218.64 after the AKS egress correction to $1,253.68 with the database minimum. If every hour reaches 4,000 RU/s, replace $35.04 with $350.40 for a $1,569.04 subtotal. The calculator confirmed both amounts at constant 10% and 100% utilization respectively. Measure the highest throughput in each hour and add storage and backup separately.
+
+For [serverless Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/serverless) in East US and East US 2, the small example uses 250,000 RUs and 0.25 GB. The calculator reset the request field to 1 million RUs on leaving the field. Its $0.31 quote at that higher quantity cannot validate the $0.125 retail charge. Both small configurations stay on the worklist. At 10 million RUs and 10 GB, both regions showed $5.00 per month and $60.00 per year.
+
+In East US and East US 2, the Standard Event Hubs calculator showed $21.90 for one throughput unit and $43.80 for two, without ingress or Capture. [Capture](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview) adds $73 per throughput unit in East US 2. Both the [Kafka](../../data/event-hubs-kafka/examples/cost-estimate/README.md) and [ADLS](../../data/event-hubs-capture/examples/cost-estimate/README.md) examples capture one four-partition hub at 300-second intervals. After the first event, 730 full hours give 4 × 730 × 12 = **35,040 archive windows**. Empty intervals may write files and a size limit can trigger earlier writes. Measure billable storage operations instead of equating files with transactions.
+
+For [Premium Container Registry](https://learn.microsoft.com/en-us/azure/reliability/reliability-container-registry), enter 730/24 days for each registry or replica. The calculator showed $50.69 for a primary and $101.38 with one additional region. Its replica field accepts a count. Selecting each product region checks the extra unit charge only. Confirm the replication route, synchronization transfer and excess storage separately. At $1.6666 per day, three regions cost $152.08 together before logs.
+
+### Private endpoints and managed clusters
+
 - The [Foundry landing zone](../../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md) uses two East US endpoints under the supplied mock plan. The [Atlas link](../../compute/azure-container-apps-jobs/atlas-private-link/examples/cost-estimate/README.md) uses one East US 2 endpoint. At M each endpoint has $7.30 of capacity and $0.02 for 1 GB in each direction. The respective $14.64 and $7.32 subtotals exclude model usage and the Atlas subscription. Confirm endpoint reuse and region before budgeting.
+- [Service Fabric managed](../../compute/service-fabric-managed/examples/cost-estimate/README.md) adds the [default load balancer and public IP](https://learn.microsoft.com/en-us/azure/service-fabric/how-to-managed-cluster-networking#bring-your-own-azure-load-balancer) at $18.25 and $3.65 per month. The [AzureRM 3.117.1 provider](https://github.com/hashicorp/terraform-provider-azurerm/blob/v3.117.1/internal/services/servicefabricmanaged/service_fabric_managed_cluster_resource.go#L993-L1000) defaults each 128 GiB data disk to Standard_LRS. The example allows AzureRM 3.x, so verify the actual disk type. Three S10 disks at $5.888 each add $17.664. With $411.72 for three Windows nodes and $13.80 for monitoring, M rises from $425.52 to **$465.08**. Add OS disks, disk transactions, network processing and outbound transfer separately.
 - The [Fleet Manager hub](../../compute/aks-fleet-manager/examples/cost-estimate/README.md) requires a [Standard AKS cluster](https://learn.microsoft.com/en-us/azure/kubernetes-fleet/concepts-choosing-fleet). Its management fee adds $73.00 to $13.80 for logs at M. Confirm the managed node size, disks and network usage separately. A fleet without a hub has no such management fee.
 
 Across [14 deployments](test_aks_egress.py), 17 clusters use the [AKS Standard load balancer egress path](https://learn.microsoft.com/en-us/azure/aks/egress-outboundtype). Each assumes one outbound rule and one [managed public IPv4](https://learn.microsoft.com/en-us/azure/aks/configure-load-balancer-standard), adding $18.25 + $3.65 = **$21.90 per cluster per month** before traffic. Two user-defined routing examples and one NAT gateway example exclude these default charges. Verify the actual node resource group before adding further addresses or load balancers.
@@ -111,7 +140,7 @@ The [change log](scope-checks.csv) compares selected medium subtotals against [t
 | [SAP internet connectivity](../../industry/sap-on-azure/internet-connectivity/examples/cost-estimate/README.md) | 266.45 | 476.69 | Two WAF v2 instances reserve 20 capacity units. The public IP was already included. |
 | [AKS cross-region recovery](../../disaster-recovery/aks-cross-region/examples/cost-estimate/README.md) | 905.45 | 999.94 | Two AKS egress paths and one West US 2 [Premium registry replica](https://azure.microsoft.com/en-us/pricing/details/container-registry/) at $1.6666 per day. Sync traffic is extra. |
 | [Cosmos DB multi-region](../../data/cosmos-db-multi-region/examples/cost-estimate/README.md) | 11.53 | 198.41 | Two dedicated 400 RU/s containers in two writable regions at $0.016 per 100 RU/s-hour. Add storage and transfer. |
-| [SQL automatic failover](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) | 381.99 | 750.17 | The West US 2 partner mirrors two General Purpose vCores, with licensing on both readable copies. |
+| [SQL automatic failover](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) | 381.99 | 759.74 | The West US 2 partner mirrors two General Purpose vCores, with licensing and default data and log storage on both readable copies. |
 
 The [input review](../../catalog/cost-input-review.csv) records the source and next input for each of the 25 previously blocked deployments and the 79 previously limited to logs or secrets. Fourteen now have capacity charges. The remaining 90 still need usage, a supported configuration or other inputs. In particular, East US 2 is outside the [published Payment HSM region list](https://learn.microsoft.com/en-us/azure/payment-hsm/support-guide), and two vCores per node fall below the [Cosmos DB for PostgreSQL multi-node minimum](https://learn.microsoft.com/en-us/azure/cosmos-db/postgresql/resources-compute).
 
@@ -121,8 +150,8 @@ The [95-case follow-up](EVIDENCE.md) added one Spring Apps base group for each o
 
 ### Alternative assumptions and deployment checks
 
-- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 44 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 288 published rate records.
-- The SQL failover group has no [standby designation](https://learn.microsoft.com/en-us/azure/azure-sql/database/standby-replica-how-to-configure?view=azuresql). With verified standby relief, only the secondary license drops out and the partial subtotal becomes $604.22. Use unrounded quantities for every period. Storage, replication traffic and backups still need inputs.
+- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 44 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 292 published rate records.
+- The SQL failover group has no [standby designation](https://learn.microsoft.com/en-us/azure/azure-sql/database/standby-replica-how-to-configure?view=azuresql). With verified standby relief, only the secondary license drops out and the partial subtotal becomes $613.79. Verify the assumed data limits and add replication traffic and backup overages.
 - The [OpenShift example](../../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) includes VM compute, three [1,024 GiB Premium SSD LRS control disks](https://learn.microsoft.com/en-us/azure/openshift/openshift-service-definitions#block-storage-rwo) and logs at $1,643.88. The [worker license](https://azure.microsoft.com/en-us/pricing/details/openshift/) adds three four-core units × $0.171 × 730 = $374.49, giving **$2,018.37** before the three 128 GiB worker disks, application volumes and networking. Confirm the worker disk tier. Its retail meter has an empty region field, so the license is shown separately from the region-specific catalog.
 - The [SAP landscape](../../industry/sap-on-azure/landscape/examples/cost-estimate/README.md) prices a single site at $1,205.00. A six-site deployment requires five more Premium pools, bringing pool capacity to $7,230.01. Price compute, peering and replication separately.
 - [Traffic Manager](../../networking/traffic-manager/README.md) cannot register the selected B1 plans as native Web App endpoints. The Linux S1 alternative with HTTPS monitoring costs $144.27 including logs, before DNS. [Deployment stamps](../../reliability/deployment-stamps/examples/cost-estimate/README.md) places both sites in East US 2. [Each profile supports one native Web App per region](https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-endpoint-types#web-apps-as-endpoints). These examples exclude monitoring until eligible endpoints are specified.
@@ -135,7 +164,7 @@ These monthly medium subtotals show the cumulative revisions from the original c
 | Deployment | Previous USD | Revised USD | What changed |
 |---|---:|---:|---|
 | [SQL Managed Instance](../../database/sql-managed-instance/examples/cost-estimate/README.md) | 461.99 | 750.21 | Added SQL licensing for four vCores and removed the charge for the included 32 GB. |
-| [SQL automatic failover](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) | 236.04 | 750.17 | Included primary licensing and both compute and licensing for the matching secondary. |
+| [SQL automatic failover](../../disaster-recovery/sql-auto-failover/examples/cost-estimate/README.md) | 236.04 | 759.74 | Included primary licensing, matching secondary compute and licensing, and data and log storage on both copies. |
 | [Windows 365](../../compute/azure-virtual-desktop/windows-365/examples/cost-estimate/README.md) | 3.65 | 36.50 | One NAT gateway. |
 | [Private AKS gateway cluster](../../networking/front-door-private-link/aks-gateway/cluster/examples/cost-estimate/README.md) | 578.09 | 610.94 | One NAT gateway. |
 | [Secure egress](../../networking/nat-gateway-secure-egress/examples/cost-estimate/README.md) | 21.33 | 54.18 | One NAT gateway. |
@@ -182,7 +211,7 @@ Select public Microsoft Customer Agreement pricing in USD with no discounts. Use
 | Hot flat namespace block blobs, LRS, 10 GB and 10,000 writes, East US and East US 2 | 0.26 / 0.23 | 0.26 / 0.23 |
 | Container Apps active usage in East US with shared grants exhausted | 1.80 | 1.80 |
 
-The calculator displayed $736.48 for Managed Instance including $0.10 in restore storage. The [first 32 GB of instance storage are included](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/frequently-asked-questions-faq?view=azuresql). The failover primary displayed $368.49 including $0.23 of data storage and $0.07 of log storage. Hyperscale displayed $269.18 including $2.50 of storage. Confirm the actual storage and backup inputs before using these amounts in a budget.
+The calculator displayed $736.48 for Managed Instance including $0.10 in restore storage. The [first 32 GB of instance storage are included](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/frequently-asked-questions-faq?view=azuresql). The earlier 2 GB failover quote of $368.49 isolates compute and licensing by excluding $0.23 of data storage and $0.07 of log storage. The published estimate uses the [32 GB comparison](#sql-storage-and-licensing). Hyperscale displayed $269.18 including $2.50 of storage. Confirm actual storage and backup inputs before budgeting.
 
 For the two explicit [license-included](https://azure.microsoft.com/en-us/pricing/details/azure-sql-database/single/) General Purpose configurations, the license adds $0.099966 per vCore-hour to regional compute. [SQL Ledger](../../database/sql-ledger/examples/cost-estimate/README.md) leaves its license choice open. Confirm that choice before adding a charge. The [NAT Gateway](https://azure.microsoft.com/en-us/pricing/details/azure-nat-gateway/) comparison covers provisioned hours only. Processing, bandwidth and IP addresses require separate checks.
 
@@ -207,7 +236,7 @@ python scripts/cost-estimates/run_tests.py
 
 The tests use saved observations and local retail schedules. Repeat the manual comparisons when changing pricing inputs or rates. Record the exact sized pricing fields in `Inputs` and, for repeated resources, the chosen address in `Resource`. A change within a free tier must trigger review even if the displayed amount stays the same. The coverage generator refreshes the CSV and the summary table above.
 
-- All 283 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 14.
-- Repricing each of 313 partial deployments at S, M, L and XL reconciled 4,732 inventory rows and 3,756 daily, monthly and yearly amounts. All 23 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
+- All 287 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC (December 14 Eastern).
+- Repricing each of 313 partial deployments at S, M, L and XL reconciled 4,764 inventory rows and 3,756 daily, monthly and yearly amounts. All 23 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
 - The inventory reader still reports 54 unresolved iteration or count expressions across 36 deployments. Confirm test inputs in 37 deployments before relying on their counts or regions.
 - Three East US 2 Linux VM rates end on January 31, 2027 at 23:59 UTC. Refresh the [F8s v2 gaming](../../industry/gaming-backend/examples/cost-estimate/README.md), [D11 v2 Data Explorer](../../data/azure-data-explorer/examples/cost-estimate/README.md) and [B2s cross-tenant](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) rates for later usage. Annual figures extrapolate the snapshot.

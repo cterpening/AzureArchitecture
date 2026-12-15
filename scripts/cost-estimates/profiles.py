@@ -19,6 +19,14 @@ PROFILES = (
     + workloads.PROFILES
     + [
         (
+            "Starter_CosmosAutoscale",
+            "Azure Cosmos DB",
+            "Azure Cosmos DB",
+            "RUs",
+            "100 RU/s",
+            "1/Hour",
+        ),
+        (
             "Starter_TrafficMonitor",
             "Traffic Manager",
             "Traffic Manager",
