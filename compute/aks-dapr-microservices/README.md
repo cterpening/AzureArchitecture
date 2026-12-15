@@ -81,8 +81,8 @@ az k8s-extension create \
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $14.81 | $450.57 | $5,406.81 |
-| Including example usage | $15.28 | $464.90 | $5,578.77 |
+| Priced capacity | $15.53 | $472.47 | $5,669.61 |
+| Including example usage | $16.00 | $486.80 | $5,841.57 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

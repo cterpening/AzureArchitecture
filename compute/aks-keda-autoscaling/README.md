@@ -151,8 +151,8 @@ spec:
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $19.42 | $590.73 | $7,088.73 |
-| Including example usage | $19.88 | $604.79 | $7,257.50 |
+| Priced capacity | $20.14 | $612.63 | $7,351.53 |
+| Including example usage | $20.60 | $626.69 | $7,520.30 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

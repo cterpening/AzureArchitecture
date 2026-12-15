@@ -2,7 +2,7 @@
 
 Start with the [evidence plan](evidence-plan.csv). Filter by the exact deployment path. Each row identifies the first source to check, the measurement and its unit. Use [the input review](../../catalog/cost-input-review.csv) for the current subtotal, source configuration and remaining exclusions. A budget needs more than one measurement if several inputs are missing.
 
-We reviewed the [95 cases that lacked workload pricing](https://github.com/cterpening/AzureArchitecture/blob/1dd4cc224e7f3cfe90587c23ef5160441bc2deee/catalog/cost-blockers.md). Two Spring Apps cases now include the running service. For the remaining 93, 25 have no priced amount and 68 cover only logs or secrets. **None requires a new deployment as a first step.** Live functional acceptance has [separate requirements](../../catalog/live-validation-requirements.md).
+We reviewed the [95 cases that lacked workload pricing](https://github.com/cterpening/AzureArchitecture/blob/1dd4cc224e7f3cfe90587c23ef5160441bc2deee/catalog/cost-blockers.md). Two Spring Apps cases now include the running service. Two more include private endpoints and one includes Fleet hub management. See [updated estimates and exclusions](VALIDATION.md#new-partial-estimates-and-exclusions). Of the remaining 90, 23 have no priced amount and 67 cover only logs or secrets. **None requires a new deployment as a first step.** Live functional acceptance has [separate requirements](../../catalog/live-validation-requirements.md).
 
 | First source | Cases reviewed | What to collect |
 |---|---:|---|
@@ -17,6 +17,12 @@ We reviewed the [95 cases that lacked workload pricing](https://github.com/cterp
 1. **Resolve eligibility and commercial terms.** Confirm the region and redundancy for [Payment HSM](../../security/azure-payment-hsm/examples/cost-estimate/README.md). Request the carrier and circuit terms for [ExpressRoute](../../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md), the equipment offer for [Operator Nexus](../../industry/azure-operator-nexus/examples/cost-estimate/README.md), and separate vendor offers for [Atlas](../../compute/azure-container-apps-jobs/atlas-private-link/examples/cost-estimate/README.md) and [Power](../../hybrid/azure-migrate/skytap-power/examples/cost-estimate/README.md). A workload test cannot establish contract prices.
 2. **Resolve fixed capacity and shared ownership.** Check supported database sizes, then use the actual node pools, protected servers and existing licenses. Compare the additional demand with spare capacity before adding new hosts or assigning a whole shared service to one starter.
 3. **Estimate variable consumption.** Use [monthly usage models](USAGE.md) for Logic Apps, Document Intelligence and Maps, and the protection models below. [Resize a private inventory](SIZING.md) for an existing row or [review a supplemental charge](SUPPLEMENTAL.md) for an omitted item. Keep private measurements and quotes outside the repository. Document the original period, any scaling factor and who owns shared allowances.
+
+## Check eligibility before using a rate
+
+Existing customers can still create [Azure AD B2C P1 tenants](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq). [Azure Lab Services](https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide) has closed to new customers and retires on June 28, 2027. Microsoft has also stopped accepting new [Purview data governance accounts](https://learn.microsoft.com/en-us/purview/data-governance-get-started). Confirm the subscription and service lifecycle before extrapolating existing usage.
+
+[Azure Attestation](https://azure.microsoft.com/en-us/pricing/details/azure-attestation/) has no service fee. Account for separately billed telemetry and host compute. [Defender for Resource Manager](https://azure.microsoft.com/en-us/pricing/details/defender-for-cloud/) lists a monthly subscription charge. Confirm the active billing model and existing plan coverage before counting an incremental charge.
 
 ## Alternatives to the published medium subtotal
 

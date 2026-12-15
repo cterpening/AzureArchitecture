@@ -138,8 +138,8 @@ az deployment sub create \
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $92.28 | $2,806.72 | $33,680.64 |
-| Including example usage | $92.73 | $2,820.55 | $33,846.60 |
+| Priced capacity | $93.48 | $2,843.22 | $34,118.64 |
+| Including example usage | $93.93 | $2,857.05 | $34,284.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

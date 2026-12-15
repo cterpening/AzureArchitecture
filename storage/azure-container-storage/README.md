@@ -57,8 +57,8 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py storage
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $50.26 | $1,528.62 | $18,343.44 |
-| Including example usage | $50.71 | $1,542.42 | $18,509.04 |
+| Priced capacity | $50.98 | $1,550.52 | $18,606.24 |
+| Including example usage | $51.43 | $1,564.32 | $18,771.84 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

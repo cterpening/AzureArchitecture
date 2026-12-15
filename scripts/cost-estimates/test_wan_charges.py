@@ -50,6 +50,34 @@ class WanTests(unittest.TestCase):
         initial[2][:] = [r for r in initial[2] if r["type"] != "azurerm_lb_rule"]
         self.assertFalse(capacity(wan.expand(*initial)[0]))
 
+    def test_sap_ha_and_listener_rules_charge_each_balancer_once(self):
+        for case, expected in (
+            (wan.SAP, {"azurerm_lb.hana": 1, "azurerm_lb.ascs": 1}),
+            (wan.NETWEAVER, {'azurerm_lb.tier["central"]': 2, 'azurerm_lb.tier["sql"]': 1}),
+        ):
+            with self.subTest(case=case):
+                rows, *_ = wan.expand(*inputs(case))
+                self.assertEqual(
+                    {
+                        r["address"]: r["configured_rules"]
+                        for r in rows
+                        if r["type"] == "azurerm_lb"
+                    },
+                    expected,
+                )
+                self.assertEqual(capacity(rows)["Starter_RegionalLoadBalancer", "eastus2"], 1460)
+
+    def test_sap_missing_rule_and_unresolved_tier(self):
+        args = inputs(wan.SAP)
+        args[2][:] = [r for r in args[2] if r["address"] != "azurerm_lb_rule.hana"]
+        rows, *_ = wan.expand(*args)
+        self.assertEqual(capacity(rows)["Starter_RegionalLoadBalancer", "eastus2"], 730)
+
+        args = inputs(wan.NETWEAVER)
+        rule = next(r for r in args[2] if r["type"] == "azurerm_lb_rule")
+        rule["attrs"]["for_each"]["ascs"]["tier"] = None
+        self.assertEqual(wan.expand(*args), args[2:])
+
     def test_massive_scale_primary_and_backup_connections_and_ha_rules(self):
         args = inputs(wan.MASSIVE)
         rows, gaps, places, used = wan.expand(*args)

@@ -1,6 +1,6 @@
 # Azure architecture cost comparison
 
-[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · [Coverage by size](cost-validation.csv) · [Input review](cost-input-review.csv) · [Estimating before deployment](../scripts/cost-estimates/EVIDENCE.md)
+[Azure Pricing Calculator checks](../scripts/cost-estimates/VALIDATION.md) · [Coverage by size](cost-validation.csv) · [Remaining comparisons](cost-calculator-backlog.csv) · [Input review](cost-input-review.csv) · [Estimating before deployment](../scripts/cost-estimates/EVIDENCE.md)
 
 USD retail · 2026-12-13 · [Download the comparison CSV](cost-estimates.csv) · [Retail rates](cost-rates.csv) · [Method and reproduction](../scripts/cost-estimates/README.md)
 
@@ -11,9 +11,9 @@ USD retail · 2026-12-13 · [Download the comparison CSV](cost-estimates.csv) ·
 | Deployment type | Partial | Blocked | Total |
 |---|---:|---:|---:|
 | Starter | 278 | 1 | 279 |
-| Companion | 33 | 24 | 57 |
+| Companion | 35 | 22 | 57 |
 
-**68 cases cover only log ingestion or secret operations.** A low subtotal for one of these cases says little about the cost of running the workload. The CSV separates priced capacity from the subtotal including examples. Both figures describe the same deployment.
+**67 cases cover only log ingestion or secret operations.** A low subtotal for one of these cases says little about the cost of running the workload. The CSV separates priced capacity from the subtotal including examples. Both figures describe the same deployment.
 
 ## Estimating usage
 
@@ -35,7 +35,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [ai-ml/ai-foundry-llm-fine-tuning](../ai-ml/ai-foundry-llm-fine-tuning/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.63 | $19.08 | $228.98 |
 | [ai-ml/ai-search-semantic](../ai-ml/ai-search-semantic/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $8.53 | $259.31 | $3,111.77 |
 | [ai-ml/ai-search-vector-rag](../ai-ml/ai-search-vector-rag/examples/cost-estimate/README.md) | eastus, eastus2 | Partial | Capacity + examples | $8.71 | $264.99 | $3,179.84 |
-| [ai-ml/aks-azure-ai-foundry](../ai-ml/aks-azure-ai-foundry/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.75 | $631.04 | $7,572.47 |
+| [ai-ml/aks-azure-ai-foundry](../ai-ml/aks-azure-ai-foundry/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $21.47 | $652.94 | $7,835.27 |
 | [ai-ml/aml-batch-inference](../ai-ml/aml-batch-inference/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.63 | $19.08 | $228.98 |
 | [ai-ml/azure-ai-foundry](../ai-ml/azure-ai-foundry/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.06 | $168.77 |
 | [ai-ml/azure-ai-foundry-agent-baseline](../ai-ml/azure-ai-foundry-agent-baseline/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $3.01 | $91.49 | $1,097.89 |
@@ -57,13 +57,13 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [ai-ml/openai-assistants](../ai-ml/openai-assistants/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.65 | $19.68 | $236.12 |
 | [ai-ml/openai-batch](../ai-ml/openai-batch/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [ai-ml/responsible-ai-dashboard](../ai-ml/responsible-ai-dashboard/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $1.13 | $34.34 | $412.08 |
-| [compute/aks-baseline](../compute/aks-baseline/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $31.17 | $948.04 | $11,376.43 |
-| [compute/aks-dapr-microservices](../compute/aks-dapr-microservices/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $15.28 | $464.90 | $5,578.77 |
-| [compute/aks-fleet-manager](../compute/aks-fleet-manager/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [compute/aks-keda-autoscaling](../compute/aks-keda-autoscaling/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $19.88 | $604.79 | $7,257.50 |
-| [compute/aks-microservices-service-mesh](../compute/aks-microservices-service-mesh/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $11.26 | $342.54 | $4,110.51 |
+| [compute/aks-baseline](../compute/aks-baseline/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $31.89 | $969.94 | $11,639.23 |
+| [compute/aks-dapr-microservices](../compute/aks-dapr-microservices/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $16.00 | $486.80 | $5,841.57 |
+| [compute/aks-fleet-manager](../compute/aks-fleet-manager/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.85 | $86.80 | $1,041.60 |
+| [compute/aks-keda-autoscaling](../compute/aks-keda-autoscaling/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.60 | $626.69 | $7,520.30 |
+| [compute/aks-microservices-service-mesh](../compute/aks-microservices-service-mesh/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $11.98 | $364.44 | $4,373.31 |
 | [compute/aks-secure-baseline-pci](../compute/aks-secure-baseline-pci/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $50.72 | $1,542.66 | $18,511.95 |
-| [compute/aks-workload-identity](../compute/aks-workload-identity/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.06 | $153.99 | $1,847.88 |
+| [compute/aks-workload-identity](../compute/aks-workload-identity/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.78 | $175.89 | $2,110.68 |
 | [compute/azure-batch](../compute/azure-batch/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [compute/azure-batch-rendering](../compute/azure-batch-rendering/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $9.68 | $294.38 | $3,532.61 |
 | [compute/azure-container-apps-jobs](../compute/azure-container-apps-jobs/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.48 | $14.70 | $176.40 |
@@ -72,7 +72,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [compute/azure-digital-twins](../compute/azure-digital-twins/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $1.17 | $35.70 | $428.40 |
 | [compute/azure-hpc-cache](../compute/azure-hpc-cache/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [compute/azure-kubernetes-fleet](../compute/azure-kubernetes-fleet/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [compute/azure-red-hat-openshift](../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $41.93 | $1,275.24 | $15,302.88 |
+| [compute/azure-red-hat-openshift](../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $54.05 | $1,643.88 | $19,726.56 |
 | [compute/azure-spring-apps](../compute/azure-spring-apps/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $6.07 | $184.62 | $2,215.44 |
 | [compute/azure-spring-apps-v2](../compute/azure-spring-apps-v2/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $14.37 | $437.23 | $5,246.76 |
 | [compute/azure-virtual-desktop](../compute/azure-virtual-desktop/examples/cost-estimate/README.md) | eastus | Partial | Example usage only | $0.40 | $12.15 | $145.74 |
@@ -157,7 +157,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [devops/monitor-workbooks](../devops/monitor-workbooks/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/service-health-alerts](../devops/service-health-alerts/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/site-recovery](../devops/site-recovery/examples/cost-estimate/README.md) | westus2 | Partial | Log ingestion only | $0.38 | $11.50 | $138.00 |
-| [disaster-recovery/aks-cross-region](../disaster-recovery/aks-cross-region/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $31.43 | $956.14 | $11,473.74 |
+| [disaster-recovery/aks-cross-region](../disaster-recovery/aks-cross-region/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $32.87 | $999.94 | $11,999.34 |
 | [disaster-recovery/backup-policy-vms](../disaster-recovery/backup-policy-vms/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [disaster-recovery/backup-vault](../disaster-recovery/backup-vault/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [disaster-recovery/backup-vms](../disaster-recovery/backup-vms/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
@@ -178,7 +178,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [governance/sovereign-landing-zone](../governance/sovereign-landing-zone/examples/cost-estimate/README.md) | eastus2 | Partial | Logs or secrets only | $0.45 | $13.83 | $165.96 |
 | [governance/waf-governance](../governance/waf-governance/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [hpc/cyclecloud-hpc](../hpc/cyclecloud-hpc/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.07 | $154.19 | $1,850.33 |
-| [hpc/cyclecloud-slurm](../hpc/cyclecloud-slurm/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.06 | $153.96 | $1,847.52 |
+| [hpc/cyclecloud-slurm](../hpc/cyclecloud-slurm/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.59 | $169.96 | $2,039.52 |
 | [hybrid/arc-data-services](../hybrid/arc-data-services/examples/cost-estimate/README.md) | eastus2\* | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [hybrid/arc-enabled-kubernetes](../hybrid/arc-enabled-kubernetes/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [hybrid/arc-enabled-sql](../hybrid/arc-enabled-sql/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.06 | $168.77 |
@@ -194,13 +194,13 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [industry/azure-orbital](../industry/azure-orbital/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [industry/connected-factory-iiot](../industry/connected-factory-iiot/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.00 | $60.93 | $731.21 |
 | [industry/finance-payment-fraud](../industry/finance-payment-fraud/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $17.74 | $539.66 | $6,475.97 |
-| [industry/gaming-backend](../industry/gaming-backend/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $39.35 | $1,196.74 | $14,360.93 |
+| [industry/gaming-backend](../industry/gaming-backend/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $40.07 | $1,218.64 | $14,623.73 |
 | [industry/healthcare-apis-fhir](../industry/healthcare-apis-fhir/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.06 | $168.77 |
 | [industry/iot-central](../industry/iot-central/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [industry/iot-hub-architecture](../industry/iot-hub-architecture/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $6.14 | $186.71 | $2,240.50 |
 | [industry/iot-hub-dps](../industry/iot-hub-dps/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $1.31 | $39.80 | $477.60 |
 | [industry/retail-personalization](../industry/retail-personalization/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $9.47 | $287.94 | $3,455.28 |
-| [industry/sap-on-azure](../industry/sap-on-azure/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $92.73 | $2,820.55 | $33,846.60 |
+| [industry/sap-on-azure](../industry/sap-on-azure/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $93.93 | $2,857.05 | $34,284.60 |
 | [industry/swift-on-azure](../industry/swift-on-azure/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $22.71 | $690.91 | $8,290.86 |
 | [integration/api-gateway-application-gateway](../integration/api-gateway-application-gateway/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $17.65 | $536.79 | $6,441.53 |
 | [integration/apim-consumption](../integration/apim-consumption/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.57 | $17.30 | $207.60 |
@@ -225,7 +225,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [integration/service-bus-dlq](../integration/service-bus-dlq/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.78 | $23.61 | $283.34 |
 | [integration/service-bus-messaging](../integration/service-bus-messaging/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.78 | $23.64 | $283.70 |
 | [integration/service-bus-premium](../integration/service-bus-premium/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $22.71 | $690.88 | $8,290.50 |
-| [networking/agic-aks](../networking/agic-aks/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.73 | $630.65 | $7,567.80 |
+| [networking/agic-aks](../networking/agic-aks/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $21.45 | $652.55 | $7,830.60 |
 | [networking/apim-internal-vnet](../networking/apim-internal-vnet/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.03 | $61.83 | $742.01 |
 | [networking/application-gateway-v2](../networking/application-gateway-v2/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $16.13 | $490.49 | $5,885.88 |
 | [networking/azure-bastion](../networking/azure-bastion/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.13 | $156.15 | $1,873.80 |
@@ -247,7 +247,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [networking/network-security-module](../networking/network-security-module/examples/cost-estimate/README.md) | eastus | Blocked | No priced rows | — | — | — |
 | [networking/network-watcher](../networking/network-watcher/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [networking/private-dns-zones](../networking/private-dns-zones/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.54 | $16.54 | $198.48 |
-| [networking/private-endpoint-hub](../networking/private-endpoint-hub/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $12.70 | $386.43 | $4,637.14 |
+| [networking/private-endpoint-hub](../networking/private-endpoint-hub/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $12.92 | $392.91 | $4,714.90 |
 | [networking/private-link-service](../networking/private-link-service/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [networking/secure-hybrid-network](../networking/secure-hybrid-network/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $40.34 | $1,226.95 | $14,723.40 |
 | [networking/traffic-manager](../networking/traffic-manager/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $1.27 | $38.62 | $463.44 |
@@ -257,8 +257,8 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [reliability/availability-zones](../reliability/availability-zones/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.81 | $632.84 | $7,594.08 |
 | [reliability/deployment-stamps](../reliability/deployment-stamps/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $7.89 | $240.10 | $2,881.20 |
 | [reliability/health-endpoint-monitoring](../reliability/health-endpoint-monitoring/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $3.17 | $96.29 | $1,155.48 |
-| [reliability/mission-critical-baseline](../reliability/mission-critical-baseline/examples/cost-estimate/README.md) | eastus, westus2 | Partial | Capacity + examples | $54.17 | $1,647.77 | $19,773.18 |
-| [reliability/mission-critical-web](../reliability/mission-critical-web/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $38.98 | $1,185.76 | $14,229.06 |
+| [reliability/mission-critical-baseline](../reliability/mission-critical-baseline/examples/cost-estimate/README.md) | eastus, westus2 | Partial | Capacity + examples | $55.61 | $1,691.57 | $20,298.78 |
+| [reliability/mission-critical-web](../reliability/mission-critical-web/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $40.42 | $1,229.56 | $14,754.66 |
 | [reliability/multi-region-active-active](../reliability/multi-region-active-active/examples/cost-estimate/README.md) | eastus, westus2 | Partial | Capacity + examples | $9.00 | $273.74 | $3,284.82 |
 | [security/azure-attestation](../security/azure-attestation/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [security/azure-confidential-computing](../security/azure-confidential-computing/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.06 | $153.96 | $1,847.52 |
@@ -269,7 +269,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [security/azure-sentinel-siem](../security/azure-sentinel-siem/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $1.60 | $48.60 | $583.20 |
 | [security/confidential-computing](../security/confidential-computing/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $9.67 | $294.15 | $3,529.80 |
 | [security/defender-for-cloud](../security/defender-for-cloud/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [security/defender-for-containers](../security/defender-for-containers/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.06 | $153.96 | $1,847.52 |
+| [security/defender-for-containers](../security/defender-for-containers/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.78 | $175.86 | $2,110.32 |
 | [security/defender-for-iot](../security/defender-for-iot/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $1.28 | $38.80 | $465.60 |
 | [security/entra-external-id](../security/entra-external-id/examples/cost-estimate/README.md) | eastus | Partial | Log ingestion only | $0.38 | $11.50 | $138.00 |
 | [security/entra-external-id-b2c](../security/entra-external-id-b2c/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.86 | $26.24 | $314.88 |
@@ -282,7 +282,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [security/zero-trust-access](../security/zero-trust-access/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $50.79 | $1,544.98 | $18,539.71 |
 | [security/zero-trust-network-firewall](../security/zero-trust-network-firewall/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $47.31 | $1,438.94 | $17,267.26 |
 | [storage/azure-backup-blobs](../storage/azure-backup-blobs/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
-| [storage/azure-container-storage](../storage/azure-container-storage/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $50.71 | $1,542.42 | $18,509.04 |
+| [storage/azure-container-storage](../storage/azure-container-storage/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $51.43 | $1,564.32 | $18,771.84 |
 | [storage/azure-elastic-san](../storage/azure-elastic-san/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $3.15 | $95.72 | $1,148.64 |
 | [storage/azure-file-sync](../storage/azure-file-sync/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.64 | $19.42 | $232.98 |
 | [storage/azure-netapp-files](../storage/azure-netapp-files/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.31 | $617.80 | $7,413.55 |
@@ -316,11 +316,11 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 |---|---|---|---|---:|---:|---:|
 | [ai-ml/azure-ai-foundry-agent-baseline/agent-pool](../ai-ml/azure-ai-foundry-agent-baseline/agent-pool/examples/cost-estimate/README.md) | eastus2\* | Blocked | No priced rows | — | — | — |
 | [ai-ml/azure-ai-foundry-agent-baseline/stock-requests](../ai-ml/azure-ai-foundry-agent-baseline/stock-requests/examples/cost-estimate/README.md) | eastus2\* | Blocked | No priced rows | — | — | — |
-| [ai-ml/basic-foundry-chat/landing-zone](../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md) | Unresolved | Blocked | No priced rows | — | — | — |
+| [ai-ml/basic-foundry-chat/landing-zone](../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $0.48 | $14.64 | $175.68 |
 | [compute/aks-baseline/examples/gitops](../compute/aks-baseline/examples/gitops/examples/cost-estimate/README.md) | Unresolved | Blocked | No priced rows | — | — | — |
 | [compute/aks-baseline/firewall-egress](../compute/aks-baseline/firewall-egress/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $39.79 | $1,210.31 | $14,523.72 |
 | [compute/aks-secure-baseline-pci/supply-chain](../compute/aks-secure-baseline-pci/supply-chain/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $3.81 | $116.02 | $1,392.30 |
-| [compute/azure-container-apps-jobs/atlas-private-link](../compute/azure-container-apps-jobs/atlas-private-link/examples/cost-estimate/README.md) | Unresolved | Blocked | No priced rows | — | — | — |
+| [compute/azure-container-apps-jobs/atlas-private-link](../compute/azure-container-apps-jobs/atlas-private-link/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $0.24 | $7.32 | $87.84 |
 | [compute/azure-container-apps-jobs/raincode-compiler](../compute/azure-container-apps-jobs/raincode-compiler/examples/cost-estimate/README.md) | eastus\* | Partial | Example usage only | $0.06 | $1.80 | $21.60 |
 | [compute/azure-virtual-desktop/azure-local](../compute/azure-virtual-desktop/azure-local/examples/cost-estimate/README.md) | eastus2\* | Blocked | No priced rows | — | — | — |
 | [compute/azure-virtual-desktop/bcdr](../compute/azure-virtual-desktop/bcdr/examples/cost-estimate/README.md) | centralus, eastus2\* | Partial | Capacity + examples | $1.60 | $48.74 | $584.88 |
@@ -340,19 +340,19 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [industry/sap-on-azure/internet-connectivity](../industry/sap-on-azure/internet-connectivity/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $15.67 | $476.69 | $5,720.28 |
 | [industry/sap-on-azure/internet-connectivity/workload-side](../industry/sap-on-azure/internet-connectivity/workload-side/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $18.43 | $560.66 | $6,727.92 |
 | [industry/sap-on-azure/landscape](../industry/sap-on-azure/landscape/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $39.62 | $1,205.00 | $14,460.03 |
-| [industry/sap-on-azure/netweaver-windows](../industry/sap-on-azure/netweaver-windows/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $5.55 | $168.96 | $2,027.52 |
+| [industry/sap-on-azure/netweaver-windows](../industry/sap-on-azure/netweaver-windows/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $6.75 | $205.46 | $2,465.52 |
 | [industry/sap-on-azure/oracle-production](../industry/sap-on-azure/oracle-production/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $210.24 | $6,394.88 | $76,738.56 |
 | [industry/sap-on-azure/suse-automation](../industry/sap-on-azure/suse-automation/examples/cost-estimate/README.md) | Unresolved | Blocked | No priced rows | — | — | — |
 | [integration/logic-apps-standard/ibm-mq](../integration/logic-apps-standard/ibm-mq/examples/cost-estimate/README.md) | Unresolved | Blocked | No priced rows | — | — | — |
-| [networking/agic-aks/multitenant-gateway](../networking/agic-aks/multitenant-gateway/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $16.37 | $497.79 | $5,973.48 |
+| [networking/agic-aks/multitenant-gateway](../networking/agic-aks/multitenant-gateway/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $17.09 | $519.69 | $6,236.28 |
 | [networking/apim-internal-vnet/protected-api](../networking/apim-internal-vnet/protected-api/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $21.70 | $660.07 | $7,920.89 |
 | [networking/azure-route-server/routed-appliances](../networking/azure-route-server/routed-appliances/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $4.85 | $147.46 | $1,769.52 |
 | [networking/expressroute-vpn-coexist/private-peering](../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md) | eastus2\* | Blocked | No priced rows | — | — | — |
 | [networking/front-door-private-link/aks-gateway/cluster](../networking/front-door-private-link/aks-gateway/cluster/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.09 | $610.94 | $7,331.28 |
-| [networking/front-door-private-link/aks-gateway/edge](../networking/front-door-private-link/aks-gateway/edge/examples/cost-estimate/README.md) | Zone 1 only | Partial | Capacity + examples | $10.88 | $331.00 | $3,971.94 |
-| [networking/front-door-private-link/mission-critical-http/global](../networking/front-door-private-link/mission-critical-http/global/examples/cost-estimate/README.md) | Zone 1 only | Partial | Capacity + examples | $10.88 | $331.00 | $3,971.94 |
+| [networking/front-door-private-link/aks-gateway/edge](../networking/front-door-private-link/aks-gateway/edge/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $11.34 | $344.80 | $4,137.54 |
+| [networking/front-door-private-link/mission-critical-http/global](../networking/front-door-private-link/mission-critical-http/global/examples/cost-estimate/README.md) | Global, eastus2\* | Partial | Capacity + examples | $11.44 | $347.88 | $4,174.50 |
 | [networking/front-door-private-link/mission-critical-http/regional](../networking/front-door-private-link/mission-critical-http/regional/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $20.10 | $611.50 | $7,338.00 |
-| [networking/front-door-waf/multi-cdn-content](../networking/front-door-waf/multi-cdn-content/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $18.78 | $571.10 | $6,853.14 |
+| [networking/front-door-waf/multi-cdn-content](../networking/front-door-waf/multi-cdn-content/examples/cost-estimate/README.md) | Global, eastus2, westus2 | Partial | Capacity + examples | $18.79 | $571.46 | $6,857.46 |
 | [networking/front-door-waf/regional-private-origins](../networking/front-door-waf/regional-private-origins/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $18.78 | $571.10 | $6,853.14 |
 | [networking/private-endpoint-hub/cross-tenant-app](../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $6.63 | $201.68 | $2,420.14 |
 | [networking/virtual-wan/department-routing](../networking/virtual-wan/department-routing/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $13.47 | $409.62 | $4,915.44 |

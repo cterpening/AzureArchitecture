@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $38.85 | $1,181.74 | $14,180.94 |
-| Including example usage | $39.35 | $1,196.74 | $14,360.93 |
+| Priced capacity | $39.57 | $1,203.64 | $14,443.74 |
+| Including example usage | $40.07 | $1,218.64 | $14,623.73 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -28,6 +28,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf) | Zone 1 | Example · Standard Data Transfer In (1 GB) · 1 × $0.02 | $0.000658 | $0.02 | $0.24 |
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf) | Zone 1 | Example · Standard Data Transfer Out (1 GB) · 10 × $0.0825 | $0.03 | $0.83 | $9.90 |
 | [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf) | eastus2 | Capacity · D2ds v5 (1 Hour) · 1,460 × $0.113 | $5.42 | $164.98 | $1,979.76 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_kubernetes_cluster_node_pool.game_servers`](../../terraform/game-servers.tf) | eastus2 | Capacity · F8s v2 (1 Hour) · 2,190 × $0.338 | $24.34 | $740.22 | $8,882.64 |
 | [`azurerm_key_vault.main`](../../terraform/key-vault.tf) | eastus2 | Example · Operations (10K) · 1 × $0.03 | $0.000986 | $0.03 | $0.36 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
@@ -43,6 +45,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_cdn_frontdoor_profile.main` — One monthly Standard fee per profile using Zone 1, counted once.
 - `azurerm_cdn_frontdoor_profile.main` — Example per profile in Zone 1 assumes 100,000 requests monthly, 1 GB from edge to origin and 10 GB to clients.
 - `azurerm_kubernetes_cluster.main` — Linux compute for 1,460 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard regional load balancer with one outbound rule per cluster for 730 egress hours.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard static public IPv4 address per cluster for 730 egress hours.
 - `azurerm_kubernetes_cluster_node_pool.game_servers` — Linux compute for 2,190 total instance-hours. AKS additional pool at configured capacity. Nodes are separate from cluster management.
 - `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
@@ -67,10 +71,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $38.86 | $1,182.04 | $14,184.54 |
-| M (1×) | $39.35 | $1,196.74 | $14,360.93 |
-| L (4×) | $42.19 | $1,283.14 | $15,397.69 |
-| XL (10×) | $47.87 | $1,455.93 | $17,471.22 |
+| S (0.25×) | $39.58 | $1,203.94 | $14,447.34 |
+| M (1×) | $40.07 | $1,218.64 | $14,623.73 |
+| L (4×) | $42.91 | $1,305.04 | $15,660.49 |
+| XL (10×) | $48.59 | $1,477.83 | $17,734.02 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -83,7 +87,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Check edge zones, cache hits, origin egress and any unbundled WAF or domain fees. [`azurerm_cdn_frontdoor_profile.main`](../../terraform/front-door.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf), [`azurerm_kubernetes_cluster_node_pool.game_servers`](../../terraform/game-servers.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf)
-- Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf)
+- Verify the default outbound load balancer and managed IP in the node resource group. Add processed GB and any extra rules above five, addresses or ingress resources. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf)
+- Check AKS ingress, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/game-servers.tf)
 - Replace the AKS additional pool baseline with actual autoscaled node-hours. [`azurerm_kubernetes_cluster_node_pool.game_servers`](../../terraform/game-servers.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/key-vault.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

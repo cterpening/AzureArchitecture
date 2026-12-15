@@ -1,8 +1,7 @@
 """Replay the charges observed in the public Azure Pricing Calculator offline."""
 
 import unittest
-from collections import defaultdict
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -16,36 +15,40 @@ import sizing
 class CalculatorTests(unittest.TestCase):
     def test_comparable_charges_from_published_inventories(self):
         samples = checks.read_csv(checks.CHECKS)
-        catalog = publish.CAT / "cost-rates.csv"
-        date = replay.snapshot_date(catalog)
-        job = {}
+        pilot = publish.ROOT / batch.PILOT / publish.DETAIL.parent / "retail.csv"
+        jobs = {}
         for sample in samples:
             case, size = sample["Path"], sample["Size"]
-            selected = checks.selected_rows(sample, checks.inventory(case))
+            catalog = pilot if case == batch.PILOT else publish.CAT / "cost-rates.csv"
+            job = jobs.setdefault(catalog, {})
+            address, selected = checks.selection(sample, checks.inventory(case))
             records = []
             for row in selected:
                 row["ResourceId"] = size + "/" + row["ResourceId"]
                 records.append({"data": row})
-            key = checks.resource(selected[0])
+            key = f"{size}/{case}/{address}"
             self.assertNotIn(key, job)
             job[key] = {"records": records, "sample": sample}
 
-        with TemporaryDirectory() as temp:
-            batch.price(job, temp, catalog, as_of=date)
-            publish.check(Path(temp), job, catalog, as_of=date)
+        for catalog, job in jobs.items():
+            date = replay.snapshot_date(catalog)
+            with TemporaryDirectory() as temp:
+                batch.price(job, temp, catalog, as_of=date)
+                publish.check(Path(temp), job, catalog, as_of=date)
 
-        for key, item in job.items():
-            with self.subTest(sample=key):
-                sample = item["sample"]
-                total = sum(r["result"]["totalMonthlyCost"] for r in item["records"])
-                self.assertEqual(publish.display(total, False), sample["ComparableUSD"])
+            for key, item in job.items():
+                with self.subTest(sample=key):
+                    sample = item["sample"]
+                    total = sum(r["result"]["totalMonthlyCost"] for r in item["records"])
+                    cents = total.quantize(Decimal("1e-9")).quantize(
+                        Decimal("0.01"), rounding=ROUND_HALF_UP
+                    )
+                    self.assertEqual(str(cents), sample["ComparableUSD"])
 
     def test_priority_subtotals_from_calculator_without_estimator(self):
         # These charges have cent-exact subtotals. Other cases can require the
         # estimator's unrounded meter amounts, e.g. two Service Bus namespaces.
         samples = checks.read_csv(checks.CHECKS)
-        self.assertEqual(len(samples), 82)
-        self.assertEqual(len({sample["Path"] for sample in samples}), 47)
         observations = {}
         for sample in samples:
             selected = checks.selected_rows(sample, checks.inventory(sample["Path"]))
@@ -55,16 +58,26 @@ class CalculatorTests(unittest.TestCase):
             self.assertTrue(product.is_finite() and amount.is_finite(), sample)
             self.assertGreaterEqual(product, amount, sample)
             self.assertGreaterEqual(amount, 0, sample)
-            if product != amount:
+            exclusions = [Decimal(s) for s in sample["ExcludedUSD"].split(" + ") if s]
+            self.assertTrue(all(v.is_finite() and v > 0 for v in exclusions), sample)
+            self.assertEqual(amount + sum(exclusions), product, sample)
+            if exclusions:
                 self.assertIn("Excluded", sample["Notes"], sample)
             self.assertEqual(observations.setdefault(inputs, amount), amount, sample)
 
         priority = {
+            "compute/aks-fleet-manager",
+            "compute/azure-container-apps-jobs/atlas-private-link",
+            "compute/azure-red-hat-openshift",
             "hybrid/azure-vmware-solution",
+            "industry/sap-on-azure",
+            "industry/sap-on-azure/netweaver-windows",
             "industry/sap-on-azure/oracle-production",
             "networking/ddos-protection",
             "networking/virtual-wan/massive-scale",
+            "networking/virtual-wan/private-link-dns",
             "security/azure-ddos-ip-protection",
+            "storage/azure-container-storage",
         }
         published = {
             row["Path"]: row for row in checks.read_csv(publish.CAT / "cost-scenarios.csv")
@@ -72,20 +85,86 @@ class CalculatorTests(unittest.TestCase):
         for case in sorted(priority):
             rows = checks.inventory(case)
             for size in sizing.FACTORS:
+                if case == "industry/sap-on-azure" and size == "S":
+                    # The 2,500-operation Key Vault quote differs from retail.
+                    # test_observed_differences_are_explicit_and_current checks it.
+                    continue
                 with self.subTest(case=case, size=size):
-                    resources = defaultdict(list)
-                    for row in rows:
-                        resources[checks.resource(row)].append(sizing.resized(row, size))
                     total = Decimal(0)
-                    for address, group in resources.items():
+                    for address, group in checks.billing_groups(rows, size):
                         inputs = checks.signature(group)
                         self.assertIn(inputs, observations, address)
                         total += observations[inputs]
                     self.assertEqual(total, Decimal(published[case][f"{size}_Month"]))
 
+    def test_small_endpoint_totals_preserve_subcent_usage(self):
+        # The calculator displays $7.31/month and $87.66/year for one endpoint
+        # at 0.25 GB each way. Using $7.31 twice would overstate the monthly total.
+        case = "ai-ml/basic-foundry-chat/landing-zone"
+        example = next(
+            r for r in checks.read_csv(publish.CAT / "cost-scenarios.csv") if r["Path"] == case
+        )
+        observations = {
+            checks.signature(checks.selected_rows(s, checks.inventory(s["Path"]))): s
+            for s in checks.read_csv(checks.CHECKS)
+            if s["Size"] == "S" and "Starter_PrivateEndpoint" in s["Service"]
+        }
+        groups = list(checks.billing_groups(checks.inventory(case), "S"))
+        self.assertEqual(len(groups), 2)
+        for _, group in groups:
+            quote = observations[checks.signature(group)]
+            self.assertEqual(quote["ComparableUSD"], "7.31")
+        annual = Decimal("87.66") * len(groups)
+        self.assertEqual(annual, Decimal(example["S_Year"]))
+        self.assertEqual(annual / 12, Decimal(example["S_Month"]))
+
+    def test_independent_components_retain_their_exact_addresses(self):
+        case = "industry/sap-on-azure"
+        rows = checks.inventory(case)
+        groups = dict(checks.billing_groups(rows, "M"))
+        prefix = case + "/azurerm_linux_virtual_machine.hana"
+        compute = groups[prefix + "#1"]
+        disks = groups[prefix + "#2"]
+        self.assertEqual([r["ServiceId"] for r in compute], ["Compute_VM"])
+        self.assertEqual([r["ServiceId"] for r in disks], ["Starter_DiskP15LRS"])
+        sample = next(
+            s
+            for s in checks.read_csv(checks.CHECKS)
+            if s["Path"] == case and s["Resource"].endswith("hana#1")
+        )
+        for suffix in ("hana#2", "hana"):
+            with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+                address = sample["Resource"].removesuffix("hana#1") + suffix
+                checks.selected_rows(dict(sample, Resource=address), rows)
+
+    def test_partial_comparisons_cannot_claim_licensed_or_bundled_products(self):
+        for sample in checks.read_csv(checks.CHECKS):
+            if " + " not in sample["Service"]:
+                continue
+            rows = checks.inventory(sample["Path"])
+            partial = dict(sample, Service=sample["Service"].split(" + ")[0])
+            with self.assertRaisesRegex(ValueError, "Missing or ambiguous|Recheck"):
+                checks.selected_rows(partial, rows)
+
+    def test_region_and_address_disambiguate_billing_groups(self):
+        case = "industry/sap-on-azure"
+        rows = checks.inventory(case)
+        sample = next(
+            s
+            for s in checks.read_csv(checks.CHECKS)
+            if s["Path"] == case and s["Service"] == "Starter_DiskP15LRS"
+        )
+        # The same pair of P15 disks appears against three different addresses.
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+            checks.selection(dict(sample, Resource=""), rows)
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+            checks.selection(dict(sample, Region="westus2"), rows)
+
     def test_coverage_for_every_published_size(self):
         report = checks.read_csv(checks.REPORT)
         self.assertEqual(report, list(checks.coverage()))
+        guide = checks.GUIDE.read_text(encoding="utf-8")
+        self.assertEqual(guide, checks.refresh_summary(guide, report))
         totals = {
             r["Path"]: int(r["PricedRows"])
             for r in checks.read_csv(publish.CAT / "cost-estimates.csv")
@@ -95,11 +174,12 @@ class CalculatorTests(unittest.TestCase):
             [(case, size) for case in totals for size in ("S", "M", "L", "XL")],
         )
         for row in report:
-            count = sum(int(row[c]) for c in ("DirectRows", "SameInputsRows", "RetailOnlyRows"))
+            matches = int(row["DirectRows"]) + int(row["SameInputsRows"])
+            count = matches + int(row["RetailOnlyRows"]) + int(row["DifferentRows"])
             self.assertEqual(count, totals[row["Path"]], row)
             self.assertEqual(count == 0, row["MonthlyUSD"] == "", row)
-            if row["Size"] == "M" and count:
-                self.assertLess(int(row["RetailOnlyRows"]), count, row)
+            if count:
+                self.assertGreater(matches, 0, row)
 
     def test_changed_usage_in_the_free_band_requires_a_new_observation(self):
         sample = next(

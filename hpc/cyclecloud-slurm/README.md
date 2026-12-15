@@ -77,8 +77,8 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py hpc/cyc
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $4.61 | $140.16 | $1,681.92 |
-| Including example usage | $5.06 | $153.96 | $1,847.52 |
+| Priced capacity | $5.13 | $156.16 | $1,873.92 |
+| Including example usage | $5.59 | $169.96 | $2,039.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

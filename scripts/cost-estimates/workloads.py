@@ -5,6 +5,7 @@ import re
 
 from inventory import region
 
+PREMIUM_FILES = {"compute/azure-virtual-desktop/bcdr", "hpc/cyclecloud-slurm"}
 DNS = {
     "private_dns_resolver_inbound_endpoint": ("Inbound", "Inbound Endpoint"),
     "private_dns_resolver_outbound_endpoint": ("Outbound", "Outbound Endpoint"),
@@ -259,13 +260,16 @@ def map_resource(r, resources):
         ], [
             "Check the API and access tier. Measure average stored GB and add reads, writes, directory operations, SFTP time and transfer separately."
         ]
-    if t == "storage_share" and r["case"] == "compute/azure-virtual-desktop/bcdr":
+    if t == "storage_share" and r["case"] in PREMIUM_FILES:
         accounts = [
             v
             for v in resources
-            if v["type"] == "azurerm_storage_account" and v["region"] == r["region"]
+            if v["type"] == "azurerm_storage_account"
+            and v["region"] == r["region"]
+            and v["address"] == a.get("account_address")
+            and v["count"] == 1
         ]
-        if len(accounts) == 1 and positive_int(a.get("quota")):
+        if len(accounts) == 1 and positive_int(a.get("quota")) and a["quota"] >= 100:
             parent = accounts[0]["attrs"]
             if (
                 parent.get("account_kind"),
@@ -280,11 +284,20 @@ def map_resource(r, resources):
                     )
                 ], [
                     "Verify provisioning model, burst usage, snapshots, cross-region writes and recovery test duration."
+                    if r["case"] == "compute/azure-virtual-desktop/bcdr"
+                    else "Verify the provisioned v1 model, snapshots, bursting and transfer."
                 ]
     if (
         t == "storage_account"
-        and r["case"] == "compute/azure-virtual-desktop/bcdr"
+        and r["case"] in PREMIUM_FILES
         and a.get("account_kind") == "FileStorage"
+        and a.get("account_tier") == "Premium"
+        and a.get("account_replication_type") == "LRS"
+        and any(
+            share["type"] == "azurerm_storage_share"
+            and share["attrs"].get("account_address") == r["address"]
+            for share in resources
+        )
     ):
         return [], []
     if t == "data_factory" and a.get("managed_virtual_network_enabled", False) is False:

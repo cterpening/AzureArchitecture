@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The fleet declaration leaves hub and member sizing open. Inventory connected AKS clusters, their node pools and uptime. Keep existing cluster costs in a shared budget and add only incremental hub or workload hours here.
+The fleet has no hub profile and incurs no hub management charge. Count additional member node hours and disks only if joining the fleet requires more capacity.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

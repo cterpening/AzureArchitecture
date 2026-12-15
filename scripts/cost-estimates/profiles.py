@@ -186,7 +186,7 @@ def definitions(target):
 
 
 def _traffic_monitors(profile, resources):
-    """Bill standard interval HTTPS monitoring once per enabled Azure endpoint."""
+    """Always Serve retains basic billing while bypassing the HTTPS probes."""
     fallback = "Check DNS queries, monitored endpoints, probe protocol and interval."
     endpoints = [r for r in resources if r["type"] == "azurerm_traffic_manager_azure_endpoint"]
     plans = [r for r in resources if r["type"] == "azurerm_service_plan"]
@@ -205,15 +205,28 @@ def _traffic_monitors(profile, resources):
                 "Choose distinct regions or price external endpoints before adding monitoring charges."
             )
         ]
+    web_profile = (
+        len(plans) == len(endpoints)
+        and {p.get("region") for p in plans} == set(locations)
+        and all(p["attrs"].get("sku_name") in ("S1", "P1v3") for p in plans)
+        and sum(r["count"] for r in resources if r["type"] == profile["type"]) == 1
+    )
+    # The parent nested endpoint adds no health check. Only the regional
+    # profile monitors the two public IPs, even if the parent routes to the edge.
+    gateway_profile = (
+        not plans
+        and profile.get("address") == 'azurerm_traffic_manager_profile.dns["regional"]'
+        and profile["count"] == 1
+        and len(endpoints) == len(set(locations)) == 2
+        and all(r["attrs"].get("regional_gateway") is True for r in endpoints)
+    )
     probes = profile["attrs"].get("monitor_config") or []
     if (
         not endpoints
         or not all(locations)
         or any(r["count"] != 1 for r in endpoints)
-        or len(plans) != len(endpoints)
-        or {p.get("region") for p in plans} != set(locations)
-        or any(p["attrs"].get("sku_name") not in ("S1", "P1v3") for p in plans)
-        or sum(r["count"] for r in resources if r["type"] == profile["type"]) != 1
+        or not (web_profile or gateway_profile)
+        or profile["attrs"].get("profile_status", "Enabled") != "Enabled"
         or len(probes) != 1
         or not isinstance(probes[0], dict)
         or probes[0].get("protocol") != "HTTPS"
@@ -225,22 +238,46 @@ def _traffic_monitors(profile, resources):
         )
     ):
         return [], [fallback]
-    active = sum(
-        r["count"]
-        for r in endpoints
-        if r["attrs"].get("enabled", True) and not r["attrs"].get("always_serve_enabled", False)
-    )
+    active = [r for r in endpoints if r["attrs"].get("enabled", True)]
     if not active:
         return [], [fallback]
+    monitored = sum(not r["attrs"].get("always_serve_enabled", False) for r in active)
     return [
         (
             "Starter_TrafficMonitor" + suffix,
-            {"Region": "Global", "Quantity": active},
+            {"Region": "Global", "Quantity": quantity},
             "capacity",
-            f"{active} monitored Azure endpoints with 30-second probes. {label} for one month.",
+            f"{label} for {quantity} Azure endpoints for one month.",
         )
-        for suffix, label in (("", "Basic monitoring"), ("HTTPS", "HTTPS surcharge"))
+        for suffix, quantity, label in (
+            ("", len(active), "Basic health checks"),
+            ("HTTPS", monitored, "HTTPS surcharge with 30-second probes"),
+        )
+        if quantity
     ], ["Measure Traffic Manager DNS queries and check endpoint eligibility and monitoring status."]
+
+
+def _front_door_always_serve(attrs, resources):
+    # External endpoints referencing Azure services use the Azure rate.
+    # https://learn.microsoft.com/azure/traffic-manager/traffic-manager-endpoint-types#external-endpoints
+    # https://learn.microsoft.com/azure/traffic-manager/traffic-manager-monitoring#always-serve
+    profile = attrs.get("front_door_monitor_profile")
+    if (
+        not profile
+        or attrs.get("always_serve_enabled") is not True
+        or attrs.get("enabled", True) is not True
+    ):
+        return False
+    parents = [r for r in resources if r.get("address") == profile]
+    return (
+        len(parents) == 1
+        and parents[0]["count"] == 1
+        and parents[0]["attrs"].get("profile_status", "Enabled") == "Enabled"
+        and any(
+            r.get("address") == "azurerm_cdn_frontdoor_endpoint.main" and r["count"] == 1
+            for r in resources
+        )
+    )
 
 
 def map_resource(r, resources):
@@ -252,6 +289,21 @@ def map_resource(r, resources):
 
     if t == "traffic_manager_profile":
         return _traffic_monitors(r, resources)
+    if t == "traffic_manager_external_endpoint" and _front_door_always_serve(a, resources):
+        return [
+            (
+                "Starter_TrafficMonitor",
+                {"Region": "Global", "Quantity": n},
+                "capacity",
+                "Always Serve bills basic health checks at the Azure rate for the Front Door "
+                "target without an HTTPS surcharge.",
+            )
+        ], ["Confirm the Azure target and measure DNS queries separately."]
+    if t == "traffic_manager_nested_endpoint" and a.get("enabled") is False:
+        return [], [
+            "The nested endpoint is disabled by default. Confirm billing while disabled and "
+            "include the separate nested endpoint fee when enabling the alternate route."
+        ]
 
     if (
         t == "cognitive_deployment"

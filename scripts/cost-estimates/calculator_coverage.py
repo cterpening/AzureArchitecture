@@ -11,17 +11,34 @@ import publish
 import sizing
 
 CHECKS = Path(__file__).with_name("calculator-checks.csv")
+DIFFERENCES = CHECKS.with_name("calculator-differences.csv")
+GUIDE = CHECKS.with_name("VALIDATION.md")
 REPORT = publish.CAT / "cost-validation.csv"
 LABELS = {"ResourceId", "ScenarioName", "Notes"}
+COMPUTE_COMPONENTS = {
+    "Compute_VM",
+    "Containers_AKS",
+    "Starter_RegionalLoadBalancer",
+    "Starter_PublicIPv4",
+}
+WAN_COMPONENTS = {
+    "Starter_WanHub",
+    "Starter_WanFirewallStandard",
+    "Starter_DNSInbound",
+    "Starter_DNSOutbound",
+    "Starter_DNSRuleset",
+    "Starter_PrivateEndpoint",
+}
 
 
-def read_csv(path):
+def read_csv(path, *, allow_empty=False):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         headers = reader.fieldnames or []
         rows = list(reader)
     if (
-        not rows
+        not headers
+        or (not rows and not allow_empty)
         or len(headers) != len(set(headers))
         or any(None in row or None in row.values() for row in rows)
     ):
@@ -49,71 +66,165 @@ def signature(rows):
     )
 
 
-def selected_rows(sample, rows):
+def billing_groups(rows, size):
+    """Separate independently billed products on a shared Terraform address."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[resource(row)].append(sizing.resized(row, size))
+    for address, group in groups.items():
+        services = {r["ServiceId"] for r in group}
+        independent = (
+            services == {"Containers_ACR"}
+            or (
+                "Compute_VM" in services
+                and all(s in COMPUTE_COMPONENTS or s.startswith("Starter_Disk") for s in services)
+            )
+            or services == WAN_COMPONENTS
+        )
+        if independent and len(group) > 1:
+            for row in group:
+                yield row["ResourceId"], [row]
+        else:
+            yield address, group
+
+
+def pricing_region(group):
+    regions = {
+        row.get("Region") or row.get("TrafficZone") or row.get("BillingZone") for row in group
+    }
+    return " + ".join(sorted(regions))
+
+
+def selection(sample, rows):
     services = sample["Service"].split(" + ")
     address = sample["Resource"]
-    selected = [
-        sizing.resized(row, sample["Size"])
-        for row in rows
-        if row["ServiceId"] in services
-        and (row.get("Region") or row.get("TrafficZone") or row.get("BillingZone"))
-        == sample["Region"]
-        and (not address or resource(row) == f"{sample['Path']}/{address}")
+    pilot = sample["Path"] == batch.PILOT
+    prefix = "" if pilot else sample["Path"] + "/"
+    matches = [
+        (key, group)
+        for key, group in billing_groups(rows, sample["Size"])
+        if (not address or key == prefix + address)
+        and sorted(r["ServiceId"] for r in group) == sorted(services)
+        and pricing_region(group) == sample["Region"]
     ]
-    if (
-        sorted(r["ServiceId"] for r in selected) != sorted(services)
-        or len({resource(r) for r in selected}) != 1
-        or any(r["ScenarioName"] != sample["Path"] for r in selected)
+    if len(matches) != 1 or (
+        not pilot and any(r["ScenarioName"] != sample["Path"] for r in matches[0][1])
     ):
         raise ValueError(f"Missing or ambiguous calculator selection for {sample}")
+    key, selected = matches[0]
     # A free tier or rounding can hide changed usage in a price-only comparison.
     if [dict(fields) for fields in signature(selected)] != json.loads(sample["Inputs"]):
         raise ValueError(f"Recheck calculator inputs for {sample['Path']} {sample['Service']}")
-    return selected
+    return key, selected
 
 
-def coverage():
+def selected_rows(sample, rows):
+    return selection(sample, rows)[1]
+
+
+def differences():
+    by_inputs = {}
+    for sample in read_csv(DIFFERENCES, allow_empty=True):
+        inputs = signature(selected_rows(sample, inventory(sample["Path"])))
+        if inputs in by_inputs:
+            raise ValueError(f"Duplicate calculator discrepancy for {inputs}")
+        by_inputs[inputs] = sample
+    return by_inputs
+
+
+def classified():
     cases = read_csv(publish.CAT / "cost-scenarios.csv")
     sources = {case["Path"]: inventory(case["Path"]) for case in cases}
     direct = {}
     for sample in read_csv(CHECKS):
         path, size = sample["Path"], sample["Size"]
-        rows = selected_rows(sample, sources[path])
-        key = (path, size, resource(rows[0]))
+        address, rows = selection(sample, sources[path])
+        key = (path, size, address)
         if key in direct:
             raise ValueError(f"Duplicate calculator selection for {key}")
         direct[key] = signature(rows)
     observed = set(direct.values())
+    different = differences()
+    if observed.intersection(different):
+        raise ValueError("A calculator discrepancy cannot also be a match")
     for case in cases:
         path = case["Path"]
         for size in sizing.FACTORS:
-            groups = defaultdict(list)
-            for row in sources[path]:
-                groups[resource(row)].append(sizing.resized(row, size))
-            columns = {"Direct": [], "SameInputs": [], "RetailOnly": []}
-            for address, rows in groups.items():
+            entries = []
+            for address, rows in billing_groups(sources[path], size):
                 inputs = signature(rows)
                 key = (path, size, address)
                 if key in direct:
                     if direct.pop(key) != inputs:
                         raise ValueError(f"Calculator selection covers only part of {key}")
                     column = "Direct"
+                elif inputs in different:
+                    column = "Different"
                 else:
                     column = "SameInputs" if inputs in observed else "RetailOnly"
-                columns[column].extend(r["ServiceId"] for r in rows)
-            yield {
-                "Path": path,
-                "Size": size,
-                "Status": case["Status"],
-                "Scope": case["Scope"],
-                "MonthlyUSD": case[f"{size}_Month"],
-                **{name + "Rows": str(len(ids)) for name, ids in columns.items()},
-                **{name + "Services": " / ".join(sorted(ids)) for name, ids in columns.items()},
-            }
+                entries.append((column, address, rows))
+            yield case, size, entries
     if direct:
         raise ValueError(f"Unmatched calculator observations {list(direct)}")
+
+
+def coverage():
+    for case, size, entries in classified():
+        columns = {"Direct": [], "SameInputs": [], "Different": [], "RetailOnly": []}
+        for column, _, rows in entries:
+            columns[column].extend(r["ServiceId"] for r in rows)
+        yield {
+            "Path": case["Path"],
+            "Size": size,
+            "Status": case["Status"],
+            "Scope": case["Scope"],
+            "MonthlyUSD": case[f"{size}_Month"],
+            **{name + "Rows": str(len(ids)) for name, ids in columns.items()},
+            **{name + "Services": " / ".join(sorted(ids)) for name, ids in columns.items()},
+        }
+
+
+def summary(report, samples):
+    """Summarize priced rows only. Keep unpriced deployments out of the denominator."""
+    paths = {sample["Path"] for sample in samples}
+    lines = [
+        (
+            f"The [observations](calculator-checks.csv) cover **{len(samples):,} comparisons "
+            f"across {len(paths):,} deployments** in the "
+            "[Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/)."
+        ),
+        "",
+        "| Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for size in (*sizing.FACTORS, "All sizes"):
+        priced = [
+            r for r in report if r["MonthlyUSD"] and (r["Size"] == size or size == "All sizes")
+        ]
+        counts = [
+            sum(int(r[column]) for r in priced)
+            for column in ("DirectRows", "SameInputsRows", "DifferentRows", "RetailOnlyRows")
+        ]
+        any_match = sum(bool(int(r["DirectRows"]) + int(r["SameInputsRows"])) for r in priced)
+        all_match = sum(r["RetailOnlyRows"] == r["DifferentRows"] == "0" for r in priced)
+        cells = [
+            size,
+            *(f"{n:,}" for n in counts),
+            *(f"{n:,} of {len(priced):,}" for n in (any_match, all_match)),
+        ]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def refresh_summary(guide, report):
+    before, start, rest = guide.partition("<!-- calculator coverage -->")
+    _, end, after = rest.partition("<!-- end calculator coverage -->")
+    if not (start and end):
+        raise ValueError("Missing calculator coverage markers")
+    return before + start + "\n" + summary(report, read_csv(CHECKS)) + "\n" + end + after
 
 
 if __name__ == "__main__":
     report = list(coverage())
     batch.write_csv(REPORT, report, list(report[0]))
+    GUIDE.write_text(refresh_summary(GUIDE.read_text(encoding="utf-8"), report), encoding="utf-8")

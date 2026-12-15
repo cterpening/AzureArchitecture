@@ -195,6 +195,24 @@ class WorkloadTests(unittest.TestCase):
                 invalid = dict(share, attrs=dict(share["attrs"], quota=quota))
                 self.assertIsNone(workloads.map_resource(invalid, rows))
 
+    def test_cyclecloud_uses_only_the_linked_premium_share(self):
+        rows = resources("hpc/cyclecloud-slurm")
+        share = find(rows, "storage_share")
+        account = find(rows, "storage_account")
+        self.assertEqual(share["attrs"]["account_address"], account["address"])
+        self.assertEqual(share["region"], "eastus2")
+        self.assertEqual(
+            quantities(workloads.map_resource(share, rows)),
+            [("Starter_PremiumShareLRS", 100, "capacity")],
+        )
+        self.assertEqual(workloads.map_resource(account, rows), ([], []))
+        for field, value in (("quota", 99), ("account_address", "azurerm_storage_account.other")):
+            invalid = dict(share, attrs={**share["attrs"], field: value})
+            self.assertIsNone(workloads.map_resource(invalid, rows))
+        for tier in ("PremiumV2", "Standard"):
+            account["attrs"]["account_tier"] = tier
+            self.assertIsNone(workloads.map_resource(share, rows))
+
     def test_service_fabric_windows_node_count(self):
         rows = resources("compute/service-fabric-managed")
         cluster = find(rows, "service_fabric_managed_cluster")

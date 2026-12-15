@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The subscription enables six Defender plans. Export covered VM and SQL counts, container vCores, storage accounts, vaults and Resource Manager activity. Apply each plan's billing unit and incremental coverage after removing already protected resources.
+The subscription enables six Defender plans. Verify whether Resource Manager is billed per subscription or per transaction. Count newly covered VMs, SQL resources, container vCores, storage accounts and vaults by plan.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

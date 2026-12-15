@@ -62,12 +62,12 @@ python networking/front-door-waf/multi-cdn-content/tests/check_content.py
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Capacity + examples · eastus2, westus2**
+**Partial · Capacity + examples · Global, eastus2, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $18.29 | $556.30 | $6,675.60 |
-| Including example usage | $18.78 | $571.10 | $6,853.14 |
+| Priced capacity | $18.30 | $556.66 | $6,679.92 |
+| Including example usage | $18.79 | $571.46 | $6,857.46 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $14.81 | $450.57 | $5,406.81 |
-| Including example usage | $15.28 | $464.90 | $5,578.77 |
+| Priced capacity | $15.53 | $472.47 | $5,669.61 |
+| Including example usage | $16.00 | $486.80 | $5,841.57 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -21,6 +21,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 |---|---|---|---:|---:|---:|
 | [`azurerm_container_registry.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Capacity · Standard Registry Unit (1/Day) · 30.416667 × $0.6666 | $0.67 | $20.28 | $243.31 |
 | [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Capacity · D4s v3 (1 Hour) · 2,190 × $0.192 | $13.82 | $420.48 | $5,045.76 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_servicebus_namespace.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Capacity · Standard Base Unit (1/Hour) · 730 × $0.013441 | $0.32 | $9.81 | $117.74 |
 | [`azurerm_cosmosdb_account.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Example · 1M RUs (1M) · 1 × $0.25 | $0.01 | $0.25 | $3.00 |
 | [`azurerm_cosmosdb_account.main`](../../terraform/aks-dapr-microservices.tf) | eastus2 | Example · Data Stored (1 GB/Month) · 1 × $0.25 | $0.01 | $0.25 | $3.00 |
@@ -31,6 +33,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 - `azurerm_container_registry.main` — Registry count of 1 for a full month in the primary region.
 - `azurerm_kubernetes_cluster.main` — Linux compute for 2,190 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard regional load balancer with one outbound rule per cluster for 730 egress hours.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard static public IPv4 address per cluster for 730 egress hours.
 - `azurerm_servicebus_namespace.main` — One Standard subscription base charge over 730 hours.
 - `azurerm_cosmosdb_account.main` — Example of 200,000 operations at 5 RU and 1 GB stored per account per month.
 - `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
@@ -52,10 +56,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $14.82 | $450.70 | $5,408.40 |
-| M (1×) | $15.28 | $464.90 | $5,578.77 |
-| L (4×) | $18.06 | $549.29 | $6,591.45 |
-| XL (10×) | $23.61 | $718.07 | $8,616.81 |
+| S (0.25×) | $15.54 | $472.60 | $5,671.20 |
+| M (1×) | $16.00 | $486.80 | $5,841.57 |
+| L (4×) | $18.78 | $571.19 | $6,854.25 |
+| XL (10×) | $24.33 | $739.97 | $8,879.61 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -65,7 +69,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
 - Replace the AKS default pool baseline with actual autoscaled node-hours. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
-- Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
+- Verify the default outbound load balancer and managed IP in the node resource group. Add processed GB and any extra rules above five, addresses or ingress resources. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
+- Check AKS ingress, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-dapr-microservices.tf)
 - Check existing subscription base charges, brokered connections and messaging operations. [`azurerm_servicebus_namespace.main`](../../terraform/aks-dapr-microservices.tf)
 - Use measured RU and storage. Check analytical storage and backup. [`azurerm_cosmosdb_account.main`](../../terraform/aks-dapr-microservices.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/aks-dapr-microservices.tf)

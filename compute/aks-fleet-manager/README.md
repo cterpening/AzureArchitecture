@@ -76,11 +76,12 @@ This starter pins AzureRM 5.16.0. Diagnostic settings keep the metric categories
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Partial · Log ingestion only · eastus2**
+**Partial · Capacity + examples · eastus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Log ingestion only | $0.45 | $13.80 | $165.60 |
+| Priced capacity | $2.40 | $73.00 | $876.00 |
+| Including example usage | $2.85 | $86.80 | $1,041.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

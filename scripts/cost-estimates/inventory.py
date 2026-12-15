@@ -34,11 +34,42 @@ def cases():
     return roots, starters
 
 
+def _literal_dns_zones(source):
+    """Recover quoted zone names before toset loses the distinction from var.name."""
+    attrs = [
+        node
+        for node in hcl2.parses(source).find_data("attribute")
+        if node.children[0].children[0] == "private_dns_zones"
+    ]
+    if len(attrs) != 1:
+        return UNKNOWN
+    meta = attrs[0].children[-1].meta
+    raw = source[meta.start_pos : meta.end_pos]
+    match = re.fullmatch(r"toset\(\s*\[(.*)\]\s*\)", raw, re.DOTALL)
+    if not match:
+        return UNKNOWN
+    parts = match[1].strip().removesuffix(",").split(",")
+    if len(parts) > MAX_EXPANSION:
+        return UNKNOWN
+    zones = {}
+    for part in parts:
+        literal = re.fullmatch(r'"((?:[a-z0-9][a-z0-9-]{0,62}\.)+[a-z]{2,63})"', part.strip())
+        if not literal or len(literal[1]) > 253:
+            return UNKNOWN
+        zones[literal[1]] = literal[1]
+    return zones
+
+
 def parse(folder):
-    return {
-        p.name: hcl2.loads(p.read_text(encoding="utf-8-sig"))
-        for p in sorted((ROOT / folder).glob("*.tf"))
-    }
+    files = {}
+    for path in sorted((ROOT / folder).glob("*.tf")):
+        source = path.read_text(encoding="utf-8-sig")
+        doc = hcl2.loads(source)
+        for block in doc.get("locals", []):
+            if str(block.get("private_dns_zones", "")).startswith("${toset(["):
+                block["private_dns_zones"] = _literal_dns_zones(source)
+        files[path.name] = doc
+    return files
 
 
 def lookup(expr, env):
@@ -75,6 +106,13 @@ def lookup(expr, env):
         ):
             return {k: v for k, v in nodes.items() if v["underlayIpId"] is None}
         return UNKNOWN
+    # Inside a conditional, python-hcl2 renders the two literal lists with
+    # single quotes. An unknown create flag must not provision either branch.
+    if expr == "toset(var.create_foundry_endpoint ? ['sites', 'account'] : ['sites'])":
+        flag = lookup("var.create_foundry_endpoint", env)
+        if not isinstance(flag, bool):
+            return UNKNOWN
+        return {"sites": "sites", "account": "account"} if flag else {"sites": "sites"}
     # python-hcl2 serializes literal strings inside toset without their quotes.
     literals = re.fullmatch(r"toset\(\[([A-Za-z][\w-]*(?:, [A-Za-z][\w-]*)*)\]\)", expr)
     if literals:
@@ -285,6 +323,17 @@ def resolve(value, env):
         return {k: resolve(v, env) for k, v in value.items()}
     if not isinstance(value, str) or "${" not in value:
         return value
+    if (
+        value
+        == (
+            "${{for pair in flatten([for zone_key , zone in azurerm_private_dns_zone.zones : "
+            '[for i , spoke_id in var.spoke_vnet_ids : {"key": "${zone_key}-spoke-${i}", '
+            '"zone_key": "${zone_key}", "zone": "${zone}", "spoke_id": "${spoke_id}"}]]) '
+            ": pair.key => pair}}"
+        )
+        and lookup("var.spoke_vnet_ids", env) == []
+    ):
+        return {}
     if value == (
         "${{for pair in flatten([for db_key , db in var.databases : [for c_key , c in "
         'db.containers : {"key": "${db_key}/${c_key}", "db_key": "${db_key}", '
@@ -407,6 +456,24 @@ def _example_input(key, value, optional_underlay=False):
             return value
         return UNKNOWN
     if isinstance(value, dict):
+        if key == "stamps" and value.keys() == {"primary", "secondary"}:
+            # Keep only regions after confirming two distinct Azure public IP targets.
+            ips, stamps = set(), {}
+            for name, stamp in value.items():
+                if not isinstance(stamp, dict) or not region(stamp.get("region")):
+                    return UNKNOWN
+                target = stamp.get("gateway_public_ip_id")
+                if not isinstance(target, str) or not re.fullmatch(
+                    r"(?i)/subscriptions/[0-9a-f-]{36}/resourceGroups/[\w.-]+/"
+                    r"providers/Microsoft\.Network/publicIPAddresses/[\w.-]+",
+                    target,
+                ):
+                    return UNKNOWN
+                ips.add(target.lower())
+                stamps[name] = {"region": region(stamp["region"])}
+            if len(ips) == len({s["region"] for s in stamps.values()}) == 2:
+                return stamps
+            return UNKNOWN
         if key in ("regions", "settings"):
             sites = {k: value.get(k) for k in ("primary", "secondary")}
             if key == "regions" and set(value) != set(sites):
@@ -415,6 +482,14 @@ def _example_input(key, value, optional_underlay=False):
                 locations = {k: {"location": s["location"]} for k, s in sites.items()}
                 if len({region(s["location"]) for s in locations.values()}) == 2:
                     return locations
+            # Project only the Atlas fixture's supported Azure location. Never
+            # propagate the project, subnet, or other customer identifiers.
+            if (
+                key == "settings"
+                and not value.keys() & sites.keys()
+                and value.get("region") in ("eastus2", "westeurope")
+            ):
+                return {"region": value["region"]}
         if key in ("site", "edge", "profile", "region"):
             projected = {k: value[k] for k in ("region", "location") if region(value.get(k))}
             for field in ("size", "vmSize"):
@@ -682,7 +757,13 @@ def extract(case, folder, files):
                 ref = None
                 if isinstance(val, str) and "jsondecode" in val:
                     val, ref = _read_profile(ROOT / folder, key, val)
-                projected = _example_input(key, val, optional_underlay)
+                if (
+                    case == "networking/front-door-private-link/aks-gateway/edge"
+                    and key == "private_link_region"
+                ):
+                    projected = val if region(val) else UNKNOWN
+                else:
+                    projected = _example_input(key, val, optional_underlay)
                 if projected is not UNKNOWN:
                     variables[key] = projected
                     used.append(f"tests/{tests[0].name}#{key}")
@@ -690,21 +771,24 @@ def extract(case, folder, files):
                         used.append(f"{ref}#{key}")
         for provider in fixture.get("mock_provider", []):
             for mock in provider.get("azurerm", {}).get("mock_data", []):
-                rg = mock.get("azurerm_resource_group", {}).get("defaults", {})
-                if region(rg.get("location")):
+                for kind, source in (
+                    ("azurerm_resource_group", "resource group"),
+                    ("azurerm_service_plan", "service plan"),
+                ):
+                    location = mock.get(kind, {}).get("defaults", {}).get("location")
+                    if not region(location):
+                        continue
                     labels = [
                         label
                         for doc in files.values()
                         for block in doc.get("data", [])
-                        for label in block.get("azurerm_resource_group", {})
+                        for label in block.get(kind, {})
                     ]
                     if labels:
-                        env["data"] = {
-                            "azurerm_resource_group": {
-                                label: {"location": rg["location"]} for label in labels
-                            }
+                        env.setdefault("data", {})[kind] = {
+                            label: {"location": location} for label in labels
                         }
-                        used.append(f"tests/{tests[0].name}#mock resource group location")
+                        used.append(f"tests/{tests[0].name}#mock {source} location")
     if case == "networking/virtual-wan/department-routing":
         _department_locals(folder, local, used)
     if case == "networking/ipv6-dual-stack":
@@ -755,8 +839,36 @@ def extract(case, folder, files):
                 _sql_links(kind, attrs, detail)
             if kind == "azurerm_container_registry":
                 _registry_replicas(attrs, detail)
+            if (
+                kind == "azurerm_traffic_manager_external_endpoint"
+                and attrs.get("target") == "${azurerm_cdn_frontdoor_endpoint.main.host_name}"
+            ):
+                # Preserve proof of an Azure service target without retaining a hostname.
+                profile = re.fullmatch(
+                    r'\$\{(azurerm_traffic_manager_profile\.\w+(?:\["\w+"\])?)\.id\}',
+                    str(attrs.get("profile_id")),
+                )
+                if profile:
+                    detail["front_door_monitor_profile"] = profile[1]
             place = region(detail.get("location"))
+            if (
+                kind == "azurerm_traffic_manager_azure_endpoint"
+                and attrs.get("for_each") == "${var.stamps}"
+                and attrs.get("target_resource_id") == "${each.value.gateway_public_ip_id}"
+                and attrs.get("profile_id")
+                == '${azurerm_traffic_manager_profile.dns["regional"].id}'
+                and any(ref.endswith(".tftest.hcl#stamps") for ref in used)
+            ):
+                detail["regional_gateway"] = True
+                place = value["region"]
             keypart = "[" + json.dumps(key) + "]" if indexed else ""
+            if kind == "azurerm_storage_share":
+                parent = re.fullmatch(
+                    r"\$\{(azurerm_storage_account\.\w+)(\[each\.key\])?\.id\}",
+                    str(attrs.get("storage_account_id")),
+                )
+                if parent and (indexed or not parent[2]):
+                    detail["account_address"] = parent[1] + (keypart if parent[2] else "")
             resources.append(
                 dict(
                     case=case,

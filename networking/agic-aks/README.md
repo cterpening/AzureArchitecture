@@ -60,8 +60,8 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py network
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $20.28 | $616.85 | $7,402.20 |
-| Including example usage | $20.73 | $630.65 | $7,567.80 |
+| Priced capacity | $21.00 | $638.75 | $7,665.00 |
+| Including example usage | $21.45 | $652.55 | $7,830.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

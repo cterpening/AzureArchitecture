@@ -17,9 +17,9 @@ GUIDANCE = {
         "before applying each API's tiers."
     ),
     "compute/aks-fleet-manager": (
-        "The fleet requests a hub profile. Resolve the member map from the Terraform plan, list "
-        "hub and member clusters by region, then allocate each cluster's management hours, node "
-        "VM hours and disks once across consumers."
+        "The hub profile creates a single-node Standard AKS cluster. Its management fee is "
+        "included. Verify the platform-selected node size, disk and network usage. Resolve "
+        "member IDs and exclude existing cluster costs already allocated elsewhere."
     ),
     "compute/azure-container-apps-jobs": (
         "Each manual job replica requests 0.5 vCPU and 1 GiB. Sum actual replica seconds across "
@@ -32,15 +32,15 @@ GUIDANCE = {
         "hours, backing storage GB-months and data transfers."
     ),
     "compute/azure-kubernetes-fleet": (
-        "The fleet declaration leaves hub and member sizing open. Inventory connected AKS "
-        "clusters, their node pools and uptime. Keep existing cluster costs in a shared budget "
-        "and add only incremental hub or workload hours here."
+        "The fleet has no hub profile and incurs no hub management charge. Count additional "
+        "member node hours and disks only if joining the fleet requires more capacity."
     ),
     "compute/azure-red-hat-openshift": (
-        "The VM rows include three control nodes and three workers. Add the OpenShift worker "
-        "license separately. Three four-core workers at $0.171 per hour for 730 hours add "
-        "$374.49. The resulting $1,649.73 monthly example still excludes disks, ingress and "
-        "scaling."
+        "The estimate includes three control nodes with a 1,024 GiB P30 disk each and three "
+        "worker VMs. OpenShift licenses for three four-core workers at $0.171 per hour for "
+        "730 hours add $374.49. The resulting $2,018.37 monthly example still excludes the "
+        "three 128 GiB worker disks, application volumes, ingress and scaling. Confirm the "
+        "worker disk tier before adding those charges."
     ),
     "compute/azure-spring-apps": (
         "The Basic group includes two vCPUs and 4 GB per running service. The B0 app has no "
@@ -73,9 +73,9 @@ GUIDANCE = {
         "Replace the lake storage example with measured GB-months."
     ),
     "data/azure-purview": (
-        "Use the Purview account's governance and scan reports to count governed assets and scan "
-        "runs per source. Match the selected billing model to those assets and any metered "
-        "processing hours, keeping shared catalog charges in one budget."
+        "Microsoft no longer allows new Purview data governance accounts. For an existing "
+        "account, verify the billing model and measure Data Map capacity unit hours or governed "
+        "assets plus billable processing. Price a replacement separately for new deployments."
     ),
     "data/azure-synapse-analytics": (
         "The Synapse workspace uses an LRS hierarchical lake. Sum serverless SQL bytes processed "
@@ -190,9 +190,9 @@ GUIDANCE = {
         "replicas per region, then add replication traffic."
     ),
     "devops/lab-services": (
-        "The lab specifies five Classic Fsv2 Windows seats. Use class schedules and session logs "
-        "to sum running seat-hours including idle time before shutdown. Apply the matching lab "
-        "units or size an equivalent supported classroom environment."
+        "Lab Services is closed to new customers and retires on June 28, 2027. For an eligible "
+        "subscription, count scheduled and extra hours for five Classic Fsv2 Windows seats, "
+        "including idle time before shutdown. Size a replacement for longer-term classroom use."
     ),
     "devops/monitor-alerts-action-groups": (
         "The published subtotal includes one five-minute error log rule. Measure CPU time "
@@ -355,6 +355,12 @@ GUIDANCE = {
         "volume by device, including commands and telemetry. Apply the plan's message allowances "
         "and any overage rules before adding external data export costs."
     ),
+    "industry/sap-on-azure": (
+        "All six Linux VMs use the SUSE sles-sap-15-sp5 image. The compute rates exclude "
+        "SUSE software and SAP licenses. Check subscription eligibility and add any image "
+        "charges for two VMs each at 4, 8 and 16 vCPUs. The two Standard load balancers "
+        "include their configured rules. Add processed traffic separately."
+    ),
     "integration/azure-communication-services": (
         "The Communication Services resource selects US data residency. Group call records by "
         "destination and participant-minutes, SMS by destination and segments, and chat or email "
@@ -421,9 +427,8 @@ GUIDANCE = {
         "GB and check hub traffic and any enabled ExpressRoute capacity."
     ),
     "security/azure-attestation": (
-        "The attestation provider needs request volume by operation. Export monthly attestations "
-        "by workload and establish which operations have applicable meters. Price the "
-        "confidential compute hosts by VM size and hours with their owning applications."
+        "Microsoft Azure Attestation is free. Measure billable diagnostics and retention. "
+        "Price confidential compute hosts by VM size and hours with their owning applications."
     ),
     "security/azure-ddos-ip-protection": (
         "The template attaches a DDoS Network Protection plan to a virtual network. Count the "
@@ -441,15 +446,14 @@ GUIDANCE = {
         "redundancy and term before quoting."
     ),
     "security/defender-for-cloud": (
-        "The subscription enables six Defender plans. Export covered VM and SQL counts, container "
-        "vCores, storage accounts, vaults and Resource Manager activity. Apply each plan's "
-        "billing unit and incremental coverage after removing already protected resources."
+        "The subscription enables six Defender plans. Verify whether Resource Manager is billed "
+        "per subscription or per transaction. Count newly covered VMs, SQL resources, container "
+        "vCores, storage accounts and vaults by plan."
     ),
     "security/entra-external-id": (
-        "The directory selects B2C Premium P1. Use sign-in reports to count distinct monthly "
-        "active users and authentication events requiring separate charges. Establish whether the "
-        "deployment uses this existing tenant or needs an External ID migration before selecting "
-        "rates."
+        "Only existing Azure AD B2C customers can create this Premium P1 tenant. Verify "
+        "eligibility and count distinct monthly active users and separately billed authentication "
+        "events. For new customers, price an External ID migration separately."
     ),
     "security/key-vault-managed-hsm": (
         "The Standard vault and optional Standard_B1 Managed HSM have separate billing scopes. "
@@ -477,6 +481,11 @@ GUIDANCE = {
         "The resource group initiative combines tag and location policies. Use compliance results "
         "to count affected resources by assignment. Size any remediation deployments and exported "
         "compliance data in GB separately from existing governed workloads."
+    ),
+    "storage/azure-container-storage": (
+        "The three L8s v3 nodes include their local NVMe capacity. Confirm the extension version "
+        "and storage pool configuration. Azure Container Storage 2.x has no orchestration fee. "
+        "Include any Elastic SAN capacity and other backing storage separately."
     ),
     "storage/azure-elastic-san": (
         "The Premium LRS Elastic SAN provisions 1 TiB of base capacity. Apply its base capacity "

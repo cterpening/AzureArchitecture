@@ -22,8 +22,7 @@ RESOURCE_GUIDANCE = {
         "and telemetry beyond the shared cluster estimate."
     ),
     "azurerm_attestation_provider": (
-        "Count monthly attestation requests by operation and identify any applicable meters "
-        "separately from the host VM charges."
+        "Azure Attestation is free, so check only host VM hours and billable diagnostics."
     ),
     "azurerm_batch_account": (
         "Compare actual pool node-hours by VM size and priority against any listed Batch "

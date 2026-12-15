@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The attestation provider needs request volume by operation. Export monthly attestations by workload and establish which operations have applicable meters. Price the confidential compute hosts by VM size and hours with their owning applications.
+Microsoft Azure Attestation is free. Measure billable diagnostics and retention. Price confidential compute hosts by VM size and hours with their owning applications.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
@@ -49,7 +49,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 ## What to confirm
 
-- Count monthly attestation requests by operation and identify any applicable meters separately from the host VM charges. [`azurerm_attestation_provider.main`](../../terraform/azure-attestation.tf)
+- Azure Attestation is free, so check only host VM hours and billable diagnostics. [`azurerm_attestation_provider.main`](../../terraform/azure-attestation.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

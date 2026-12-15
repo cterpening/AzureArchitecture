@@ -137,8 +137,8 @@ This starter pins AzureRM 5.16.0. Diagnostic settings retain `AllMetrics` throug
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $20.10 | $611.33 | $7,335.99 |
-| Including example usage | $20.75 | $631.04 | $7,572.47 |
+| Priced capacity | $20.82 | $633.23 | $7,598.79 |
+| Including example usage | $21.47 | $652.94 | $7,835.27 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

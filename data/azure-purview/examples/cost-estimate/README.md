@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-Use the Purview account's governance and scan reports to count governed assets and scan runs per source. Match the selected billing model to those assets and any metered processing hours, keeping shared catalog charges in one budget.
+Microsoft no longer allows new Purview data governance accounts. For an existing account, verify the billing model and measure Data Map capacity unit hours or governed assets plus billable processing. Price a replacement separately for new deployments.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

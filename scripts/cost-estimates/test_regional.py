@@ -85,13 +85,22 @@ class RegionalTests(unittest.TestCase):
         rows, _ = extract("web/multi-region-web-app")
         profile = find(rows, "traffic_manager_profile")
         endpoint = find(rows, "traffic_manager_azure_endpoint")
-        for enabled, always, expected in ((True, False, 2), (False, False, 1), (True, True, 1)):
+        for enabled, always, expected in (
+            (True, False, [2, 2]),
+            (False, False, [1, 1]),
+            (True, True, [2, 1]),
+        ):
             endpoint["attrs"].update(enabled=enabled, always_serve_enabled=always)
             charges, _ = batch.mapping(profile, rows)
             self.assertEqual(
                 [r[0] for r in charges], ["Starter_TrafficMonitor", "Starter_TrafficMonitorHTTPS"]
             )
-            self.assertEqual([r[1]["Quantity"] for r in charges], [expected, expected])
+            self.assertEqual([r[1]["Quantity"] for r in charges], expected)
+        for r in rows:
+            if r["type"] == "azurerm_traffic_manager_azure_endpoint":
+                r["attrs"]["always_serve_enabled"] = True
+        (basic,) = batch.mapping(profile, rows)[0]
+        self.assertEqual((basic[0], basic[1]["Quantity"]), ("Starter_TrafficMonitor", 2))
         endpoint["attrs"]["enabled"] = None
         self.assertFalse(batch.mapping(profile, rows)[0])
         endpoint["attrs"]["enabled"] = True
@@ -105,3 +114,34 @@ class RegionalTests(unittest.TestCase):
         charges, gaps = batch.mapping(find(rows, "traffic_manager_profile"), rows)
         self.assertFalse(charges)
         self.assertIn("one native App Service endpoint per region", gaps[0])
+
+    def test_external_front_door_targets_pay_one_azure_basic_check_each(self):
+        for case in (
+            "networking/front-door-private-link/mission-critical-http/global",
+            "networking/front-door-waf/multi-cdn-content",
+        ):
+            with self.subTest(case=case):
+                rows, _ = extract(case)
+                (edge,) = [
+                    r for r in rows if r["type"] == "azurerm_traffic_manager_external_endpoint"
+                ]
+                (charge,) = batch.mapping(edge, rows)[0]
+                self.assertEqual(charge[0], "Starter_TrafficMonitor")
+                self.assertEqual(charge[1], {"Region": "Global", "Quantity": 1})
+                self.assertEqual(charge[2], "capacity")
+                self.assertIsNone(edge["attrs"]["target"])
+                for change in (
+                    {"enabled": False},
+                    {"enabled": None},
+                    {"always_serve_enabled": False},
+                    {"front_door_monitor_profile": "missing"},
+                ):
+                    candidate = dict(edge, attrs={**edge["attrs"], **change})
+                    self.assertFalse(batch.mapping(candidate, rows)[0])
+                for nested in (
+                    r for r in rows if r["type"] == "azurerm_traffic_manager_nested_endpoint"
+                ):
+                    self.assertFalse(nested["attrs"]["enabled"])
+                    charges, gaps = batch.mapping(nested, rows)
+                    self.assertFalse(charges)
+                    self.assertIn("disabled", gaps[0])

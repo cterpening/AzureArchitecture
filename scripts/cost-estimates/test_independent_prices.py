@@ -1,0 +1,236 @@
+"""Public arithmetic audit of the saved inventories, meter lines and scenario totals."""
+
+import unittest
+from decimal import ROUND_HALF_UP
+from decimal import Decimal as D
+
+import batch
+import calculator_coverage as checks
+import independent_prices as prices
+import publish
+import sizing
+
+PERIODS = ("Day", "Month", "Year")
+
+
+def display(value):
+    places = D("0.000001") if 0 < value < D("0.005") else D("0.01")
+    return format(value.quantize(places, rounding=ROUND_HALF_UP), "f")
+
+
+def comparable_usd(amounts):
+    """The calculator displays a product subtotal in cents, including sub-cent usage."""
+    total = sum(amounts, D(0))
+    return format(total.quantize(D("0.01"), rounding=ROUND_HALF_UP), "f")
+
+
+def periods(amounts):
+    if not amounts:
+        return ("", "", "")
+    month = sum(amounts)
+    year = month * 12
+    return tuple(display(n) for n in (year / 365, month, year))
+
+
+def labels(row, line, path):
+    if path == batch.PILOT:
+        name = {
+            "Standard Unit": "SignalR Standard S1",
+            "B1": "App Service Linux B1",
+            "Standard Message": "Example SignalR overage",
+            "Analytics Logs Data Ingestion": "Example Analytics Logs",
+        }[line.meter]
+        return (name,), not name.startswith("Example")
+    address = checks.resource(row).removeprefix(path + "/").replace("|", "\\|")
+    capacity = row["Notes"].startswith("Capacity. ")
+    basis = "Capacity" if capacity else "Example"
+    amounts = [
+        f"{qty:,.6f}".rstrip("0").rstrip(".") + f" × ${rate:f}" for qty, rate in line.reported_bands
+    ]
+    meter = line.meter
+    if row["ServiceId"] in {"Starter_SqlGPLicense", "Starter_SqlMIGPLicense"}:
+        meter = "SQL license " + meter
+    description = f"{basis} · {meter} ({line.unit}) · {' + '.join(amounts)}"
+    return (address, line.region, description), capacity
+
+
+def details(path):
+    """Read the published meter table, without depending on source link paths or row order."""
+    page = (publish.ROOT / path / publish.DETAIL).read_text(encoding="utf-8")
+    if path == batch.PILOT:
+        section = page.split("## Cost breakdown", 1)[1].split("## ", 1)[0]
+    else:
+        section = page.split("## Priced items", 1)[1].split("## ", 1)[0]
+    for line in section.splitlines():
+        if not line.startswith("| ") or " | $" not in line:
+            continue
+        columns = line.strip("| ").split(" | ")
+        if path == batch.PILOT:
+            key = (columns[0],)
+        else:
+            key = (columns[0].split("`")[1], *columns[1:3])
+        yield key, tuple(cell.removeprefix("$").replace(",", "") for cell in columns[-3:])
+
+
+class IndependentPriceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = prices.Catalog()
+        cls.pilot = prices.Catalog(pilot=True)
+
+    def test_inventory_charges_and_all_sizes(self):
+        baseline = {r["Path"]: r for r in checks.read_csv(publish.CAT / "cost-estimates.csv")}
+        for case in checks.read_csv(publish.CAT / "cost-scenarios.csv"):
+            path = case["Path"]
+            rates = self.pilot if path == batch.PILOT else self.catalog
+            rows = checks.inventory(path)
+            base = baseline.pop(path)
+            self.assertEqual(len(rows), int(base["PricedRows"]), path)
+            self.assertEqual("Partial" if rows else "Blocked", case["Status"], path)
+            for size in sizing.FACTORS:
+                with self.subTest(path=path, size=size):
+                    amounts, capacity, invoice = [], [], []
+                    for source in rows:
+                        row = sizing.resized(source, size)
+                        charges = rates.charges(row)
+                        amounts.append(sum((charge.monthly for charge in charges), D(0)))
+                        if size == "M":
+                            for charge in charges:
+                                key, fixed = labels(row, charge, path)
+                                invoice.append((key, periods([charge.monthly])))
+                                if fixed:
+                                    capacity.append(charge.monthly)
+                    self.assertEqual(periods(amounts), tuple(case[f"{size}_{p}"] for p in PERIODS))
+                    if size == "M":
+                        self.assertEqual(
+                            periods(amounts), tuple(base["PricedSubtotal" + p] for p in PERIODS)
+                        )
+                        self.assertEqual(
+                            periods(capacity), tuple(base["Capacity" + p] for p in PERIODS)
+                        )
+                        if rows:
+                            self.assertCountEqual(invoice, list(details(path)))
+        self.assertFalse(baseline)
+
+    def test_every_recorded_calculator_comparison(self):
+        observed = {}
+        for sample in checks.read_csv(checks.CHECKS):
+            path = sample["Path"]
+            with self.subTest(
+                path=path,
+                size=sample["Size"],
+                resource=sample["Resource"],
+                service=sample["Service"],
+            ):
+                rows = checks.selected_rows(sample, checks.inventory(path))
+                rates = self.pilot if path == batch.PILOT else self.catalog
+                amount = sample["ComparableUSD"]
+                self.assertEqual(observed.setdefault(checks.signature(rows), amount), amount)
+                self.assertEqual(comparable_usd(rates.monthly(r) for r in rows), amount)
+
+        # Identical inputs can draw rates from different snapshots, notably the SignalR pilot.
+        for case, size, groups in checks.classified():
+            path = case["Path"]
+            rates = self.pilot if path == batch.PILOT else self.catalog
+            for column, address, rows in groups:
+                if column != "SameInputs":
+                    continue
+                with self.subTest(path=path, size=size, resource=address):
+                    expected = observed[checks.signature(rows)]
+                    self.assertEqual(comparable_usd(rates.monthly(r) for r in rows), expected)
+
+    def test_observed_differences_are_explicit_and_current(self):
+        differences = checks.differences()
+        affected = set()
+        for case, size, groups in checks.classified():
+            path = case["Path"]
+            rates = self.pilot if path == batch.PILOT else self.catalog
+            for column, address, rows in groups:
+                inputs = checks.signature(rows)
+                self.assertEqual(column == "Different", inputs in differences)
+                if column != "Different":
+                    continue
+                with self.subTest(path=path, size=size, resource=address):
+                    affected.add(inputs)
+                    comparison = differences[inputs]
+                    retail = sum(rates.monthly(r) for r in rows)
+                    observed = D(comparison["CalculatorUSD"])
+                    self.assertTrue(observed.is_finite() and observed >= 0)
+                    self.assertEqual(retail, D(comparison["RetailUSD"]))
+                    self.assertNotEqual(observed, D(comparable_usd([retail])))
+                    self.assertTrue(comparison["Notes"].strip())
+        self.assertEqual(affected, set(differences))
+
+    def test_calculator_rounds_once_to_cents(self):
+        self.assertEqual(comparable_usd([D("0.165"), D("0.165")]), "0.33")
+        self.assertEqual(comparable_usd([D("0.005")]), "0.01")
+        self.assertEqual(comparable_usd([D("0.00015")]), "0.00")
+        self.assertEqual(display(D("0.00015")), "0.000150")
+
+    def test_free_band_and_fractional_prices(self):
+        rates = {D(5): D("2.76"), D(0): D(0), D(9): D("0.00015")}
+        self.assertEqual(prices.split_bands(D(5), rates), ((5, 0),))
+        bands = prices.split_bands(D("10.5"), rates)
+        self.assertEqual(bands, ((5, 0), (4, D("2.76")), (D("1.5"), D("0.00015"))))
+        self.assertEqual(periods([D("0.165"), D("0.165")])[1], "0.33")
+        with self.assertRaises(ValueError):
+            prices.split_bands(D(2), {D(1): D(1)})
+
+    def test_allowances_keep_a_priced_zero_distinct_from_missing_evidence(self):
+        sync = {
+            "ServiceId": "Storage_AzureFileSync",
+            "Currency": "USD",
+            "Region": "eastus2",
+            "StorageSyncServiceCount": "1",
+            "RegisteredServerCount": "1",
+        }
+        self.assertEqual(periods([self.catalog.monthly(sync)]), ("0.00", "0.00", "0.00"))
+        self.assertEqual(periods([]), ("", "", ""))
+        self.assertEqual(self.catalog.monthly(dict(sync, RegisteredServerCount="2")), D(5))
+
+    def test_vm_sku_is_insufficient_without_os(self):
+        vm = {
+            "ServiceId": "Compute_VM",
+            "Currency": "USD",
+            "Region": "eastus2",
+            "SkuOrTier": "Standard_D8s_v5",
+            "InstanceCount": "2",
+            "HoursPerMonth": "730",
+        }
+        for os_name, hourly in (("Linux", "0.384"), ("Windows", "0.752")):
+            monthly = self.catalog.monthly(dict(vm, OperatingSystem=os_name))
+            self.assertEqual(monthly, 1460 * D(hourly))
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous VM"):
+            self.catalog.monthly(dict(vm, OperatingSystem="Unknown"))
+
+    def test_wrong_units_missing_rates_and_unknown_inputs_fail(self):
+        row = {
+            "ServiceId": "Mgmt_LogAnalytics",
+            "SkuOrTier": "Pay-As-You-Go",
+            "Currency": "USD",
+            "Region": "eastus2",
+            "IngestedGB": "10",
+        }
+        rates = prices.Catalog()
+        self.assertEqual(rates.monthly(row), D("13.80"))
+        for changes in (
+            {"SkuOrTier": "Other"},
+            {"Region": "unknown"},
+            {"IngestedGB": "-1"},
+            {"BillingZone": "Zone 1"},
+            {"ExtraUnits": "10"},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                rates.monthly(dict(row, **changes))
+        key = ("eastus2", "Analytics Logs Data Ingestion", "1 GB")
+        rates.rates[key].append(dict(rates.rates[key][0], skuId="other"))
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+            rates.monthly(row)
+        rates.rates[key].pop()
+        rates.rates[(*key[:2], "1 TB")] = rates.rates.pop(key)
+        with self.assertRaisesRegex(ValueError, "Missing or ambiguous"):
+            rates.monthly(row)
+
+
+if __name__ == "__main__":
+    unittest.main()

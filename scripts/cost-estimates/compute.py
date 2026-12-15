@@ -115,24 +115,72 @@ def _pool(attrs, copies, default=False):
     return rows, gaps
 
 
+def _standard_management(count, description):
+    return (
+        "Containers_AKS",
+        {"SkuOrTier": "Standard", "UptimeSlaHours": count * HOURS},
+        "capacity",
+        f"{description} for {count * HOURS:,} cluster-hours.",
+    )
+
+
+def _default_egress(r):
+    """Only the reviewed AKS-managed IPv4 path with a single outbound rule and IP."""
+    # https://learn.microsoft.com/azure/aks/configure-load-balancer-standard
+    attrs = r["attrs"]
+    network = _one(attrs.get("network_profile"))
+    if "network_profile" in attrs and not network:
+        return False
+    dynamic = attrs.get("dynamic", [])
+    return (
+        r.get("region") in ("eastus", "eastus2", "westus2")
+        and type(r["count"]) is int
+        and r["count"] > 0
+        and isinstance(dynamic, list)
+        and all(isinstance(block, dict) and "network_profile" not in block for block in dynamic)
+        and network.get("outbound_type", "loadBalancer") == "loadBalancer"
+        and network.get("load_balancer_sku", "standard") == "standard"
+        and network.get("ip_versions", ["IPv4"]) == ["IPv4"]
+        and not {"load_balancer_profile", "nat_gateway_profile", "dynamic"}.intersection(network)
+    )
+
+
 def _cluster(r):
     attrs, count = r["attrs"], r["count"]
     rows, gaps = _pool(_one(attrs.get("default_node_pool")), count, default=True)
     tier = attrs.get("sku_tier", "Free")
     if tier == "Standard":
-        rows.append(
-            (
-                "Containers_AKS",
-                dict(SkuOrTier=tier, UptimeSlaHours=count * HOURS),
-                "capacity",
-                f"Standard AKS management for {count * HOURS:,} cluster-hours.",
-            )
-        )
+        rows.append(_standard_management(count, "Standard AKS management"))
     elif tier == "Free":
         gaps.append("Free AKS control plane assumed. Verify the tier and any paid support.")
     else:
         gaps.append("Verify the AKS control plane tier and long-term support charges separately.")
-    gaps.append("Check AKS ingress, load balancers, storage volumes and monitoring usage.")
+    if _default_egress(r):
+        for service, description in (
+            (
+                "Starter_RegionalLoadBalancer",
+                "Standard regional load balancer with one outbound rule",
+            ),
+            ("Starter_PublicIPv4", "Standard static public IPv4 address"),
+        ):
+            rows.append(
+                (
+                    service,
+                    {"Quantity": count * HOURS},
+                    "capacity",
+                    f"Assume one AKS-managed {description} per cluster for {HOURS} egress hours.",
+                )
+            )
+        gaps.append(
+            "Verify the default outbound load balancer and managed IP in the node resource group. "
+            "Add processed GB and any extra rules above five, addresses or ingress resources."
+        )
+    else:
+        gaps.append(
+            "Check the AKS outbound route, load balancer rules, processed GB and public IPs. "
+            "Include only charges outside any separately priced NAT gateway or firewall."
+        )
+    gaps.append("Check AKS ingress, storage volumes and monitoring usage.")
     return rows, gaps
 
 
@@ -308,6 +356,13 @@ def map_resource(r, resources):
         return _machine(r)
     if kind == "azurerm_kubernetes_cluster":
         return _cluster(r)
+    if kind == "azurerm_kubernetes_fleet_manager" and _one(r["attrs"].get("hub_profile")):
+        # A fleet with a hub creates its own Standard AKS cluster. The platform
+        # chooses the single node's VM size, independently of member clusters.
+        return [_standard_management(r["count"], "Fleet hub Standard AKS management")], [
+            "Confirm the hub node VM size, disks and network charges. Count only additional "
+            "member cluster capacity."
+        ]
     if kind == "azurerm_kubernetes_cluster_node_pool":
         return _pool(r["attrs"], r["count"])
     if kind == "azurerm_container_registry":

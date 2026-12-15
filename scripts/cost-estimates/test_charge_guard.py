@@ -143,6 +143,56 @@ class ChargeGuardTests(unittest.TestCase):
                     ]
                     self.assertEqual(hours, [(resource["region"], 730 * resource["count"])])
 
+    def test_limited_estimates_still_lack_reviewed_capacity_inputs(self):
+        # A refreshed CSV can agree with a mapper that ignored a newly enabled
+        # resource. Revisit exclusions even when the mapper emits no charge.
+        free_plans = {
+            "bot_channels_registration": ("sku", "F0"),
+            "notification_hub_namespace": ("sku_name", "Free"),
+            "static_web_app": ("sku_tier", "Free"),
+            "web_pubsub": ("sku", "Free_F1"),
+        }
+        review_if_enabled = {
+            "backup_protected_vm",
+            "eventhub_namespace",
+            "key_vault_managed_hardware_security_module",
+            "kubernetes_cluster",
+            "lb_rule",
+            "linux_virtual_machine",
+            "linux_virtual_machine_scale_set",
+            "managed_disk",
+            "netapp_pool",
+            "network_manager_deployment",
+            "private_endpoint",
+            "service_plan",
+            "site_recovery_replicated_vm",
+            "traffic_manager_external_endpoint",
+            "windows_virtual_machine",
+            "windows_virtual_machine_scale_set",
+        }
+        for row in checks.read_csv(publish.CAT / "cost-estimates.csv"):
+            if row["Scope"] not in {"No priced rows", "Logs or secrets only", "Log ingestion only"}:
+                continue
+            case = row["Path"]
+            for resource in self.parsed[case][0]:
+                kind = resource["type"].removeprefix("azurerm_")
+                attrs = resource["attrs"]
+                with self.subTest(case=case, address=resource["address"]):
+                    self.assertNotIn(kind, review_if_enabled, "Review newly enabled capacity")
+                    if kind in free_plans:
+                        field, expected = free_plans[kind]
+                        self.assertEqual(attrs.get(field), expected)
+                    if kind.startswith(("cosmosdb_sql_", "cosmosdb_mongo_")):
+                        self.assertIsNone(attrs.get("throughput"))
+                        self.assertFalse(attrs.get("autoscale_settings"))
+                    if kind == "cosmosdb_postgresql_cluster":
+                        self.assertEqual(attrs.get("node_vcores"), 2)
+                        self.assertEqual(attrs.get("node_storage_quota_in_mb"), 128 * 1024)
+                    if kind == "express_route_circuit":
+                        self.assertIsNone(attrs.get("peering_location"))
+                    if kind == "security_center_subscription_pricing":
+                        self.assertIsNone(attrs.get("subplan"))
+
     def assert_components(self, case, expected):
         """Independent expectations survive a regeneration with a broken mapping."""
         actual = {}
@@ -158,6 +208,23 @@ class ChargeGuardTests(unittest.TestCase):
         self.assertCountEqual(actual.keys(), expected.keys())
         for address, fields in expected.items():
             self.assertEqual(actual[address], fields, address)
+
+    def test_only_the_fleet_with_a_hub_pays_for_aks_management(self):
+        self.assert_components(
+            "compute/aks-fleet-manager",
+            {
+                "kubernetes_fleet_manager.main": {
+                    "ServiceId": "Containers_AKS",
+                    "Region": "eastus2",
+                    "SkuOrTier": "Standard",
+                    "UptimeSlaHours": 730,
+                },
+                "log_analytics_workspace.main": LOGS,
+            },
+        )
+        self.assert_components(
+            "compute/azure-kubernetes-fleet", {"log_analytics_workspace.main": LOGS}
+        )
 
     def test_three_vmware_hosts(self):
         self.assert_components(

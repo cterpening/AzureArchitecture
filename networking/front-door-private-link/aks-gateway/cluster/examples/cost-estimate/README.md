@@ -60,7 +60,8 @@ Use the [sizing and traffic guide](../../../../../../scripts/cost-estimates/SIZI
 - Measure outbound and return GB processed. Check bandwidth and public IP costs separately, counting each address only once. [`azurerm_nat_gateway.nodes`](../../terraform/main.tf)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf), [`azurerm_kubernetes_cluster_node_pool.apps`](../../terraform/main.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
-- Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
+- Check the AKS outbound route, load balancer rules, processed GB and public IPs. Include only charges outside any separately priced NAT gateway or firewall. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
+- Check AKS ingress, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
