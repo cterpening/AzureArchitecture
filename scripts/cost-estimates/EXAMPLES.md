@@ -18,6 +18,8 @@ Of the 115 profiles, 17 change pricing inputs, including four named variants. Th
 
 [Check the storage design](VALIDATION.md#workspace-and-data-lake-compatibility) for MLOps before deployment. Then collect the running hours of the Standard_DS3_v2 instance and a matching regional price. Include the [P10 disk even when stopped](https://learn.microsoft.com/en-us/azure/machine-learning/concept-plan-manage-cost) and review managed networking before comparing the two budgets. For SQL security, placeholder network identifiers can enable endpoint charges without proving the network exists.
 
+For a separate MLOps planning example, assume one Linux DS3 v2 instance in East US 2 and a P10 LRS disk for the month. The [optional DS3 v2 meter](optional-rates.csv) is $0.229 per hour, with the same price on its primary D3 v2/DS3 v2 alias. The [disk](../../catalog/cost-rates.csv) adds $17.92 even if stopped. At 160 running hours the combined uplift is $54.56. At 730 hours it is $185.09. Refresh the VM rate after January 31, 2027 and check disk redundancy. These amounts exclude load balancing, workspace storage changes and training cluster hours.
+
 ## How to reproduce it
 
 Run from a Git checkout with the [public test dependencies](AUTOMATION.md#reproduce-a-run).
@@ -33,7 +35,7 @@ python scripts/cost-estimates/run_tests.py --public
 4. Reuse a [calculator comparison](VALIDATION.md) only when all populated billing fields and the full product grouping match. The [six extra checks](example-checks.csv) cover fixed charges in AKS baseline, real-time analytics and IoT Hub. They apply at all sizes because the inputs stay constant. They do not raise the published catalog's coverage count.
 
 <!-- example coverage -->
-Across the examples, **1,791 rows match** the calculator, 78 have known differences and 119 have only retail checks. Of 452 priced combinations, 312 have calculator matches for every priced row. The remaining 8 combinations are blocked.
+Across the examples, **1,899 rows match** the calculator, 78 have known differences and 11 have only retail checks. Of 452 priced combinations, 377 have calculator matches for every priced row. The remaining 8 combinations are blocked.
 <!-- end example coverage -->
 
 `DeploymentRegions` lists locations from the template. A service can bill in another region or globally. `TestInputs` flags three profiles using public test inputs for missing location information. `MappingGaps` counts unresolved expressions and pricing caveats reported by the mapper. It cannot detect every missing deployment input. Credentials, placeholders, quota, regional availability, existing dependencies, grant eligibility and workload volumes still require review. Use each deployment's published cost page for its baseline exclusions and review changed resources separately.

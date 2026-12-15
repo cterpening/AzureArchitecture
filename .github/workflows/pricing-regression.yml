@@ -32,6 +32,31 @@ jobs:
           "$python" -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3
           "$python" scripts/cost-estimates/run_tests.py --public
 
+      - name: Summarize verified comparisons and pending reviews
+        run: |
+          python3 - <<'PY'
+          import csv
+          import os
+          import re
+          from pathlib import Path
+
+          base = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/blob/{os.environ['GITHUB_SHA']}"
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as report:
+              for title, guide, marker in (
+                  ("Published configurations", "VALIDATION.md", "calculator"),
+                  ("Terraform variable examples", "EXAMPLES.md", "example"),
+              ):
+                  path = Path("scripts/cost-estimates") / guide
+                  text = path.read_text(encoding="utf-8")
+                  block = text.split(f"<!-- {marker} coverage -->")[1].split(f"<!-- end {marker} coverage -->")[0]
+                  links = re.sub(r"\]\(([\w.-]+)\)", rf"]({base}/{path.parent.as_posix()}/\1)", block)
+                  report.write(f"## [{title}]({base}/{path.as_posix()})\n{links}\n")
+          with Path("catalog/cost-calculator-backlog.csv").open(encoding="utf-8-sig", newline="") as stream:
+              pending = sum(not row["CalculatorLimit"] for row in csv.DictReader(stream))
+          if pending:
+              print(f"::warning file=catalog/cost-calculator-backlog.csv::Review {pending} pending calculator comparisons.")
+          PY
+
   rates:
     name: Rate expiry and retail price checks
     runs-on: ubuntu-24.04

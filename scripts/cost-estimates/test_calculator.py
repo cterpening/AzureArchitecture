@@ -13,6 +13,30 @@ import sizing
 
 
 class CalculatorTests(unittest.TestCase):
+    def test_sums_preserve_instances_missing_periods_and_rounding_bounds(self):
+        item = {"ComparableUSD": "0.01", "ComparableAnnualUSD": ""}
+        self.assertEqual(checks.component_sum([], "ComparableUSD", ""), ("", ""))
+        self.assertEqual(
+            checks.component_sum([item, item], "ComparableUSD", "0.01"), ("0.02", "0.01")
+        )
+        self.assertEqual(
+            checks.component_sum(
+                [item, {"ComparableAnnualUSD": "1.00"}], "ComparableAnnualUSD", "1.12"
+            ),
+            ("", ""),
+        )
+        with self.assertRaisesRegex(ValueError, "rounding tolerance"):
+            checks.component_sum([item, item], "ComparableUSD", "0.00")
+
+    def test_summary_compares_each_observed_period_before_aggregation(self):
+        self.assertEqual(checks.difference_summary([]), "")
+        annual_only = dict(CalculatorUSD="0.18", RetailUSD="0.184", CalculatorAnnualUSD="2.16")
+        monthly_only = dict(CalculatorUSD="0.22", RetailUSD="0.225", CalculatorAnnualUSD="")
+        text = checks.difference_summary([annual_only, annual_only, monthly_only, monthly_only])
+        self.assertIn("monthly difference per configuration is $0.01", text)
+        self.assertIn("annual difference is $0.05", text)
+        self.assertIn("revealed 2 discrepancies", text)
+
     def test_comparable_charges_from_published_inventories(self):
         samples = checks.read_csv(checks.CHECKS)
         pilot = publish.ROOT / batch.PILOT / publish.DETAIL.parent / "retail.csv"
@@ -236,6 +260,16 @@ class CalculatorTests(unittest.TestCase):
             self.assertEqual(count == 0, row["MonthlyUSD"] == "", row)
             if count:
                 self.assertGreater(matches, 0, row)
+            complete = count > 0 and count == matches
+            self.assertEqual(bool(row["QuotedComponentsMonthUSD"]), complete, row)
+            if complete:
+                difference = Decimal(row["QuotedComponentsMonthUSD"]) - Decimal(row["MonthlyUSD"])
+                self.assertEqual(difference, Decimal(row["MonthRoundingDeltaUSD"]))
+            else:
+                self.assertFalse(row["MonthRoundingDeltaUSD"] or row["QuotedComponentsYearUSD"])
+            self.assertEqual(
+                bool(row["QuotedComponentsYearUSD"]), bool(row["YearRoundingDeltaUSD"])
+            )
 
     def test_changed_usage_in_the_free_band_requires_a_new_observation(self):
         sample = next(

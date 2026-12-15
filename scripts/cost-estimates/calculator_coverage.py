@@ -4,6 +4,7 @@ import csv
 import json
 import re
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import batch
@@ -178,11 +179,29 @@ def classified():
         raise ValueError(f"Unmatched calculator observations {list(direct)}")
 
 
+def component_sum(quotes, field, subtotal):
+    """Sum the observed charge once per instance, only with complete period evidence."""
+    if not quotes or not all(r[field] for r in quotes):
+        return "", ""
+    total = sum(Decimal(r[field]) for r in quotes)
+    difference = total - Decimal(subtotal)
+    # Each independent quote, plus the published subtotal, can round by half a cent.
+    if abs(difference) > (len(quotes) + 1) * Decimal("0.005"):
+        raise ValueError(f"Calculator charges exceed rounding tolerance for {field}: {difference}")
+    return format(total, ".2f"), str(difference)
+
+
 def coverage():
+    observed = {signature(json.loads(r["Inputs"])): r for r in read_csv(CHECKS)}
     for case, size, entries in classified():
         columns = {"Direct": [], "SameInputs": [], "Different": [], "RetailOnly": []}
         for column, _, rows in entries:
             columns[column].extend(r["ServiceId"] for r in rows)
+        quotes = []
+        if not columns["Different"] and not columns["RetailOnly"]:
+            quotes = [observed[signature(rows)] for _, _, rows in entries]
+        month, month_gap = component_sum(quotes, "ComparableUSD", case[f"{size}_Month"])
+        year, year_gap = component_sum(quotes, "ComparableAnnualUSD", case[f"{size}_Year"])
         yield {
             "Path": case["Path"],
             "Size": size,
@@ -191,7 +210,38 @@ def coverage():
             "MonthlyUSD": case[f"{size}_Month"],
             **{name + "Rows": str(len(ids)) for name, ids in columns.items()},
             **{name + "Services": " / ".join(sorted(ids)) for name, ids in columns.items()},
+            "QuotedComponentsMonthUSD": month,
+            "MonthRoundingDeltaUSD": month_gap,
+            "QuotedComponentsYearUSD": year,
+            "YearRoundingDeltaUSD": year_gap,
         }
+
+
+def difference_summary(samples):
+    """Compare individual quoted amounts, never totals across separate workloads."""
+    monthly, annual = [], []
+    annual_only = 0
+    for sample in samples:
+        retail = Decimal(sample["RetailUSD"])
+
+        def gap(field, months):
+            rounded = (retail * months).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            return abs(Decimal(sample[field]) - rounded)
+
+        monthly.append(gap("CalculatorUSD", 1))
+        if sample["CalculatorAnnualUSD"]:
+            annual.append(gap("CalculatorAnnualUSD", 12))
+            if not monthly[-1] and annual[-1]:
+                annual_only += 1
+    if not monthly:
+        return ""
+    line = f"The largest absolute monthly difference per configuration is ${max(monthly):.2f}."
+    if annual:
+        line += (
+            f" Checking annual quotes revealed {annual_only} discrepancies hidden by monthly "
+            f"rounding. The largest annual difference is ${max(annual):.2f}."
+        )
+    return line
 
 
 def summary(report, samples):
@@ -205,7 +255,33 @@ def summary(report, samples):
             key = "Matched" if column in ("Direct", "SameInputs") else column
             inputs[key].add(signature(rows))
     total = sum(len(group) for group in inputs.values())
+    notes = []
+    if inputs["Different"]:
+        notes.extend([difference_summary(differences().values()), ""])
+    if inputs["RetailOnly"]:
+        limits = read_csv(CHECKS.with_name("calculator-limits.csv"), allow_empty=True)
+        restricted = {signature(json.loads(row["Inputs"])) for row in limits}
+        pending = inputs["RetailOnly"] - restricted
+        remaining = f"{len(pending)} still need review." if pending else "All have been reviewed."
+        notes.append(
+            f"Of the retail-only configurations, {len(inputs['RetailOnly'] & restricted)} have "
+            f"[documented calculator limitations](calculator-limits.csv). {remaining}"
+        )
+        notes.append("")
     priced_paths = {row["Path"] for row in report if row["MonthlyUSD"]}
+    for period, label in (("Month", "monthly"), ("Year", "annual")):
+        deltas = [
+            Decimal(r[f"{period}RoundingDeltaUSD"])
+            for r in report
+            if r[f"QuotedComponents{period}USD"]
+        ]
+        if deltas:
+            notes.append(
+                f"Adding the displayed {label} charges reproduces the published subtotal "
+                f"exactly in {deltas.count(0):,} of {len(deltas):,} fully compared cases. "
+                f"The largest rounding difference is {publish.display(max(map(abs, deltas)))}."
+            )
+            notes.append("")
     incomplete = {
         row["Path"] for row in report if int(row["RetailOnlyRows"]) or int(row["DifferentRows"])
     }
@@ -226,6 +302,7 @@ def summary(report, samples):
             f"{len(inputs['RetailOnly']):,} [retail-only configurations](BACKLOG.md)."
         ),
         "",
+        *notes,
         (
             f"Every priced row matches at all four sizes for **{len(matched):,} of "
             f"{len(priced_paths):,} deployments**. This includes {len(matched - limited):,} "

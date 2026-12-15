@@ -31,13 +31,13 @@ The second compares against the public API. Both print a summary and accept
 | [Catalog](../../catalog/cost-rates.csv) | 287 |
 | [SignalR](../../web/signalr-realtime/examples/cost-estimate/retail.csv) | 5 |
 | [Usage](usage-rates.csv) | 34 |
-| [Optional charges](optional-rates.csv) | 12 |
+| [Optional charges](optional-rates.csv) | 15 |
 | [Terraform example inputs](example-rates.csv) | 3 |
 | [Replication](pilots/fixtures/replication-rates.csv) | 4 |
 | [Retention](pilots/fixtures/retention-rates.csv) | 3 |
 
-On December 15, 2026 UTC the live check matched all 348 records across 285
-schedules, with three expiry warnings. Each schedule is specific to one file,
+On December 15, 2026 UTC the live check matched all 351 records across 288
+schedules, with four expiry warnings. Each schedule is specific to one file,
 region, meter ID, SKU ID and meter name. Multiple names can share an ID and SKU.
 The same tier stored in two files is checked in both. All pinned tiers in one
 schedule must start together. The check uses only the latest active revision
@@ -94,9 +94,10 @@ exit code, counts by finding kind and each affected file, line and meter.
 Schedule-wide findings point to the zero tier. One record can have multiple
 findings. A failed lookup adds an `error` field.
 
-Three East US 2 VM rates expire on January 31, 2027 at 23:59 UTC. Review
+Four East US 2 VM rates expire on January 31, 2027 at 23:59 UTC. Review
 [B2s](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md),
-[D11 v2/DS11 v2](../../data/azure-data-explorer/examples/cost-estimate/README.md) and
+[D11 v2/DS11 v2](../../data/azure-data-explorer/examples/cost-estimate/README.md),
+the [optional DS3 v2 instance](EXAMPLES.md) and
 [F8s v2](../../industry/gaming-backend/examples/cost-estimate/README.md)
 before projecting beyond that date. Rehearse the failure locally with
 `--offline --as-of 2027-02-01`.

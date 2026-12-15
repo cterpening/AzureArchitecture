@@ -31,6 +31,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
+The B1ms subtotal excludes storage. A 20 GiB LRS example adds $2.30 monthly. Confirm provisioned capacity and review paid MySQL 8.0 Extended Support from February 1, 2027.
+
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
 - `Mgmt_LogAnalytics` — `IngestedGB`

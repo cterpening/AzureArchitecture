@@ -9,6 +9,8 @@ The [workflow](../../.github/workflows/pricing-regression.yml) checks the publis
 
 The [first manual run on main](https://github.com/cterpening/AzureArchitecture/actions/runs/49434711251) passed both jobs, including all 339 live rate checks. For an on-demand comparison, open **Actions → Pricing regression → Run workflow** and select the branch to check. The two jobs run independently so a failed inventory check still leaves a rate report.
 
+After the public suite passes, the Actions summary shows the verified calculator coverage for the catalog and the separate Terraform examples. A warning flags configurations with neither a comparison nor a documented calculator limitation. Review the [worklist](BACKLOG.md) for the exact inputs. Known differences stay visible in the summary.
+
 ## What a passing run covers
 
 - The [charge tests](test_charge_guard.py) rebuild mapped inputs from Terraform and compare them with published inventories. They also count specific network, VMware, SignalR, DDoS, SAP and WAN charges independently. An unmapped resource can still have a cost.

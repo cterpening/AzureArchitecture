@@ -150,6 +150,15 @@ GUIDANCE = {
         "Verify eligible license coverage. Without it, add the license-included charge of "
         "$291.90 for 2,920 vCore-hours. The first 32 GB are included."
     ),
+    "database/mysql-flexible-server": (
+        "The B1ms subtotal excludes storage. A 20 GiB LRS example adds $2.30 monthly. Confirm "
+        "provisioned capacity and review paid MySQL 8.0 Extended Support from February 1, 2027."
+    ),
+    "database/mysql-flexible-ha": (
+        "The two-server compute subtotal excludes storage. A 20 GiB zone-redundant storage "
+        "example adds $4.60 monthly. Confirm the size and review paid MySQL 8.0 Extended Support "
+        "from February 1, 2027."
+    ),
     "database/cosmos-db-postgresql": (
         "The example sets two vCores per node and 128 GiB per worker. The multi-node limits "
         "start at four vCores per node and 512 GiB per worker. Check service eligibility and "

@@ -22,7 +22,8 @@ Use the [public test environment](AUTOMATION.md#reproduce-a-run) and run from th
 ```sh
 python scripts/cost-estimates/calculator_coverage.py
 python scripts/cost-estimates/calculator_backlog.py
+python scripts/cost-estimates/example_prices.py
 python scripts/cost-estimates/run_tests.py --public
 ```
 
-These commands need no Azure account. They regenerate the two reports and the summary in [the validation guide](VALIDATION.md), then verify the matched and remaining rows against the source inventories. A header-only worklist means every priced group has a recorded comparison. Check the [discrepancy log](calculator-differences.csv) for differences. Unpriced services and actual usage still need review.
+These commands need no Azure account. They regenerate the coverage report, worklist and [Terraform example comparison](EXAMPLES.md), update the [validation guide](VALIDATION.md), then verify the matched and remaining rows against the source inventories. A header-only worklist means every priced group has a recorded comparison. Check the [discrepancy log](calculator-differences.csv) for differences. Unpriced services and actual usage still need review.

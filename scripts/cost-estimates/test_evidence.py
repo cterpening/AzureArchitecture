@@ -33,6 +33,23 @@ def rate(meter, region, unit, tier="0"):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_optional_storage_and_ml_runtime_are_separate_from_baseline(self):
+        examples = {r["Path"]: r for r in read(CATALOG / "cost-estimates.csv")}
+        for suffix, meter, low, high in (
+            ("server", "cab2a5d6-bf7c-5327-a56f-f8d27e55a518", "28.51", "29.89"),
+            ("ha", "06ce5ff6-dd33-5a36-b8e4-5f3b9453f867", "268.06", "270.82"),
+        ):
+            case = examples["database/mysql-flexible-" + suffix]
+            storage = rate(meter, "eastus2", "1 GB/Month")
+            base = Decimal(case["PricedSubtotalMonth"])
+            self.assertEqual(base + 20 * storage, Decimal(low))
+            self.assertEqual(base + 32 * storage, Decimal(high))
+
+        instance = rate("51b394a1-a487-4d04-883b-a38c04b1d9eb", "eastus2", "1 Hour")
+        disk = rate("37f4764d-a5d4-4e3f-adc4-5da17d28498d", "eastus2", "1/Month")
+        self.assertEqual(160 * instance + disk, Decimal("54.56"))
+        self.assertEqual(730 * instance + disk, Decimal("185.09"))
+
     def test_plan_covers_every_blocked_and_limited_case(self):
         plan = read(HERE / "evidence-plan.csv")
         paths = [row["Path"] for row in plan]

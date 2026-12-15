@@ -3,20 +3,32 @@
 On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) record **344 matches from 123 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 163 also have an observed annual amount.
+The [observations](calculator-checks.csv) record **382 matches from 146 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 212 also have an observed annual amount.
 
-Across all sizes, **401 distinct billing configurations** include 344 matches, 14 [differences](calculator-differences.csv) and 43 [retail-only configurations](BACKLOG.md).
+Across all sizes, **401 distinct billing configurations** include 382 matches, 14 [differences](calculator-differences.csv) and 5 [retail-only configurations](BACKLOG.md).
 
-Every priced row matches at all four sizes for **202 of 313 deployments**. This includes 139 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
+The largest absolute monthly difference per configuration is $0.04. Checking annual quotes revealed 4 discrepancies hidden by monthly rounding. The largest annual difference is $0.48.
+
+Of the retail-only configurations, 5 have [documented calculator limitations](calculator-limits.csv). All have been reviewed.
+
+Adding the displayed monthly charges reproduces the published subtotal exactly in 1,046 of 1,094 fully compared cases. The largest rounding difference is $0.04.
+
+Adding the displayed annual charges reproduces the published subtotal exactly in 393 of 393 fully compared cases. The largest rounding difference is $0.00.
+
+Every priced row matches at all four sizes for **230 of 313 deployments**. This includes 167 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 57 | 983 | 89 | 66 | 313 of 313 | 202 of 313 |
-| M | 215 | 898 | 19 | 63 | 313 of 313 | 249 of 313 |
-| L | 66 | 1,047 | 19 | 63 | 313 of 313 | 249 of 313 |
-| XL | 66 | 1,047 | 19 | 63 | 313 of 313 | 249 of 313 |
-| All sizes | 404 | 3,975 | 146 | 255 | 1,252 of 1,252 | 949 of 1,252 |
+| S | 58 | 1,038 | 89 | 10 | 313 of 313 | 230 of 313 |
+| M | 257 | 912 | 19 | 7 | 313 of 313 | 288 of 313 |
+| L | 67 | 1,102 | 19 | 7 | 313 of 313 | 288 of 313 |
+| XL | 67 | 1,102 | 19 | 7 | 313 of 313 | 288 of 313 |
+| All sizes | 449 | 4,154 | 146 | 31 | 1,252 of 1,252 | 1,094 of 1,252 |
 <!-- end calculator coverage -->
+
+In [coverage by size](../../catalog/cost-validation.csv), `QuotedComponentsMonthUSD` sums the separately displayed calculator charges once per occurrence. `MonthRoundingDeltaUSD` subtracts the published subtotal, which rounds after adding unrounded charges. The corresponding year columns use observed annual amounts only. A blank means at least one comparable quote is missing or differs, or the case is blocked. These sums reconstruct recorded charges, so they can differ from a combined calculator export.
+
+For example, at S the [container starter](../../compute/container-instances/examples/cost-estimate/README.md) has a $20.28 registry, a $34.44 continuous group, a $0.01 job and $0 of logs. The displayed amounts sum to $54.73. The unrounded charges yield $54.72. The tests bound the difference by half a cent per displayed component plus half a cent for the subtotal.
 
 Every priced deployment has at least one direct or identical-input match **in each size**. The public tests check this on every change. A comparison can cover a product, one meter or equivalent billable usage. The same calculator product can supply several comparisons when its itemized charges or billing zone apply to multiple configurations.
 
@@ -68,6 +80,23 @@ Two deployments select GPT-5.1 2025-11-13 with regional Standard. Retail checks 
 ### Flexible database storage
 
 Include storage only when the provisioned amount and rate match. The three [Moodle](../../web/moodle-netapp-files/examples/cost-estimate/README.md), [WordPress AKS](../../web/wordpress-aks/examples/cost-estimate/README.md) and [WordPress App Service](../../web/wordpress-app-service/examples/cost-estimate/README.md) deployments each specify 32 GiB of [MySQL storage](https://azure.microsoft.com/en-us/pricing/details/mysql/flexible-server/) in East US. Each adds $3.68 per month. For [PostgreSQL](https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/) in East US 2, 32,768 MiB is 32 GiB. The [geo-backup starter](../../database/azure-postgresql-geo-redundant/examples/cost-estimate/README.md) has one primary, adding $3.68. The [cache-aside starter](../../database/cache-aside-redis-postgresql/examples/cost-estimate/README.md) also provisions a standby, adding $7.36 for 64 GiB in total. Growth, backup overage and paid I/O still need inputs.
+
+### MySQL without a declared storage size
+
+The [single-server](../../database/mysql-flexible-server/examples/cost-estimate/README.md) and [HA](../../database/mysql-flexible-ha/examples/cost-estimate/README.md) examples omit the storage block. The [provider](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/internal/services/mysql/resources/mysql_flexible_server/r_expand.go) passes no size, and the [ARM schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformysql/2023-12-30/flexibleservers) does not specify a numeric default. For calculator comparisons, zero out storage to isolate compute. B1ms uses one instance at $0.017 per hour. The [pricing table](https://azure.microsoft.com/en-us/pricing/details/mysql/flexible-server/) lists one vCore and 2 GiB despite the calculator label showing two vCores.
+
+The [20 GiB minimum](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/concepts-storage) and 32 GiB are separate planning choices. The [optional East US 2 rates](optional-rates.csv) model LRS at $0.115 or ZRS at $0.23 per GiB-month. Apply the ZRS rate once to the configured size. Check the invoice meter and growth before using these alternatives.
+
+| Configuration | M excluding storage | M with 20 GiB | M with 32 GiB |
+|---|---:|---:|---:|
+| B1ms with LRS | $26.21 | $28.51 | $29.89 |
+| D2ds v4 HA with ZRS | $263.46 | $268.06 | $270.82 |
+
+Both templates select MySQL 8.0.21. The [version policy](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) starts automatic paid Extended Support on February 1, 2027 for servers still running 8.0. Reprice or upgrade before then. The yearly extrapolation excludes that future charge.
+
+### Log alerts without dimension splits
+
+The [monitoring baseline](../../devops/azure-monitor-baseline/terraform/azure-monitor-baseline.tf) and [alert groups](../../devops/monitor-alerts-action-groups/terraform/alerts.tf) each evaluate one log signal every five minutes without splitting the result by dimension. [Azure Monitor pricing](https://azure.microsoft.com/en-us/pricing/details/monitor/) includes the first time series in the rule charge. In East US 2 the calculator shows a $1.50 base charge and restores one extra $0.15 series after the field loses focus. The comparison uses the itemized $1.50. The recorded product total is $1.65. Its $19.80 annual quote includes the extra series, so the comparable annual field stays blank.
 
 ### Probe status and load testing
 
@@ -231,7 +260,7 @@ The [95-case follow-up](EVIDENCE.md) added one Spring Apps base group for each o
 
 ### Alternative assumptions and deployment checks
 
-- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 46 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 292 published rate records.
+- Review the [grant, region and capacity alternatives](EVIDENCE.md#alternatives-to-the-published-medium-subtotal) for Spring Apps, Payment HSM and both Cosmos DB configurations. The 49 [optional](optional-rates.csv) and [usage](usage-rates.csv) rate records matched separate retail meter and SKU lookups. These records are outside the 292 published rate records.
 - The SQL failover group has no [standby designation](https://learn.microsoft.com/en-us/azure/azure-sql/database/standby-replica-how-to-configure?view=azuresql). With verified standby relief, only the secondary license drops out and the partial subtotal becomes $613.79. Verify the assumed data limits and add replication traffic and backup overages.
 - The [OpenShift example](../../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) includes VM compute, three [1,024 GiB Premium SSD LRS control disks](https://learn.microsoft.com/en-us/azure/openshift/openshift-service-definitions#block-storage-rwo) and logs at $1,643.88. The [worker license](https://azure.microsoft.com/en-us/pricing/details/openshift/) adds three four-core units × $0.171 × 730 = $374.49, giving **$2,018.37** before the three 128 GiB worker disks, application volumes and networking. Confirm the worker disk tier. Its retail meter has an empty region field, so the license is shown separately from the region-specific catalog.
 - The [SAP landscape](../../industry/sap-on-azure/landscape/examples/cost-estimate/README.md) prices a single site at $1,205.00. A six-site deployment requires five more Premium pools, bringing pool capacity to $7,230.01. Price compute, peering and replication separately.
@@ -307,11 +336,12 @@ For the two explicit [license-included](https://azure.microsoft.com/en-us/pricin
 
 ## Reproduce the offline checks
 
-See [automated regression checks](AUTOMATION.md) for the public suite and weekly [live rate audit](RATE_WATCH.md). For full replay, follow the [environment setup](README.md#reproduce-one-inventory). From the repository root, refresh both reports after editing observations, then run the tests.
+See [automated regression checks](AUTOMATION.md) for the public suite and weekly [live rate audit](RATE_WATCH.md). For full replay, follow the [environment setup](README.md#reproduce-one-inventory). From the repository root, refresh the reports after editing observations, then run the tests.
 
 ```sh
 python scripts/cost-estimates/calculator_coverage.py
 python scripts/cost-estimates/calculator_backlog.py
+python scripts/cost-estimates/example_prices.py
 python scripts/cost-estimates/run_tests.py
 ```
 
@@ -320,4 +350,4 @@ The tests use saved observations and local retail schedules. Repeat the manual c
 - All 287 [catalog rates](../../catalog/cost-rates.csv) and five [pilot rates](../../web/signalr-realtime/examples/cost-estimate/retail.csv) matched the [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) by meter and SKU on December 15 UTC (December 14 Eastern).
 - Repricing each of 313 partial deployments at S, M, L and XL reconciled 4,780 inventory rows and 3,756 daily, monthly and yearly amounts. All 23 blocked deployments retained blank amounts. Of the partial deployments, 67 cover only logging or secrets.
 - The inventory reader still reports 54 unresolved iteration or count expressions across 36 deployments. Confirm test inputs in 37 deployments before relying on their counts or regions.
-- Three East US 2 Linux VM rates end on January 31, 2027 at 23:59 UTC. Refresh the [F8s v2 gaming](../../industry/gaming-backend/examples/cost-estimate/README.md), [D11 v2 Data Explorer](../../data/azure-data-explorer/examples/cost-estimate/README.md) and [B2s cross-tenant](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) rates for later usage. Annual figures extrapolate the snapshot.
+- Three published East US 2 Linux VM rates and the [optional DS3 v2 rate](EXAMPLES.md) end on January 31, 2027 at 23:59 UTC. Refresh the [F8s v2 gaming](../../industry/gaming-backend/examples/cost-estimate/README.md), [D11 v2 Data Explorer](../../data/azure-data-explorer/examples/cost-estimate/README.md) and [B2s cross-tenant](../../networking/private-endpoint-hub/cross-tenant-app/examples/cost-estimate/README.md) rates for later usage. Annual figures extrapolate the snapshot.

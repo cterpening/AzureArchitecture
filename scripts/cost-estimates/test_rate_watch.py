@@ -47,7 +47,7 @@ PINNED_SHA256 = {
         "ffd16c2fb880118609a678c0a0e06006e7d754da1288d2f1ac80fea7f6ae2950"
     ),
     "scripts/cost-estimates/optional-rates.csv": (
-        "4d8b3864fec30bd0f8b6c133c0325f51704bf419017ff80a34846234836fa425"
+        "04b857645831c9a8453ce880aeab5b8704931ab1ad8e49667d8454b12a03cea8"
     ),
     "scripts/cost-estimates/pilots/fixtures/replication-rates.csv": (
         "4b6e44ff797318742de56f634d27436d2b8157d4bc5fa1d9a9ed07fad08286a2"
