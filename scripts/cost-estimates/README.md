@@ -16,6 +16,8 @@ Use the [Excel comparison](../../catalog/cost-estimates.xlsx) to filter by cover
 
 Start with the [current workload review](WORKLOADS.md) to find the first missing measurement, compare allowance scenarios or replace example log and secret usage offline.
 
+Use the [workload ranges](RANGES.md) to compare demand levels, deployment settings and isolated charges for all 89 incomplete cases in that review. Each [CSV row](../../catalog/cost-workload-ranges.csv) names the source, assumptions, unit and exclusions.
+
 The [pre-deployment guide](EVIDENCE.md) and [evidence plan](evidence-plan.csv) identify which existing measurements, inventories, contracts and settings to use first. Run the [usage](USAGE.md) and [protection](EVIDENCE.md#vm-backup-and-recovery) tools offline for unpriced meters. Their results stay separate from published subtotals.
 
 The [input review](../../catalog/cost-input-review.csv) tracks the original 104 blocked or limited deployments. The [scope review](scope-checks.csv) identifies corrected rows, alternate assumptions and deployment issues. See the [independent calculation](INDEPENDENT.md) for every priced quantity and the [remaining calculator comparisons](BACKLOG.md) for exact inputs. Use [calculator coverage by size](../../catalog/cost-validation.csv) to distinguish observed configurations from retail-only checks.

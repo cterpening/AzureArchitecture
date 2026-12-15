@@ -111,6 +111,12 @@ def measured(path, usage, prior_gb, days, included_days, secret_ops=None):
     if not vault and secret_ops is not None:
         raise ValueError("This inventory has no priced vault. Do not add secret operations.")
     logs = ingestion.estimate(prior_gb, usage=usage, region=case["Region"])
+    return replacement(case, vault, logs, days, included_days, secret_ops)
+
+
+def replacement(case, vault, logs, days, included_days, secret_ops):
+    """Apply the same retention and vault assumptions to measured and modeled usage."""
+    path = case["Path"]
     retained = retention.estimate(case["Region"], logs["billableGB"], days, included_days)
     total = Decimal(logs["monthlyUSD"]) + Decimal(retained["unroundedMonthlyUSD"])
     secrets = None
