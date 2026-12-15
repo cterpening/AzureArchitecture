@@ -26,7 +26,7 @@ The public runner cannot access the private estimator. It logs the exact integra
 From the repository root, use Python 3.11 or newer in a disposable virtual environment. These commands install public packages and then run without querying Azure.
 
 ```sh
-python -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3
+python -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3 openpyxl==3.1.5
 python scripts/cost-estimates/run_tests.py --public
 python scripts/cost-estimates/rate_watch.py --offline --json ../rates-offline.json
 ```

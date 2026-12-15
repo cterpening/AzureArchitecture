@@ -1,5 +1,9 @@
 # Reproducing the starter estimates
 
+If you have a service list, [create guided Excel input sheets](QUOTES.md#start-with-a-list-of-services) for the matching workloads. The estimator reports missing values by worksheet and cell.
+
+To price a specific workload and get feedback on missing inputs, start with the [workload quote guide](QUOTES.md). Run the [sample request](quote-example.json) offline or verify the selected meters against Azure. The [128 comparisons](../../catalog/cost-workload-quotes.csv) keep existing capacity separate from standalone costs.
+
 The [comparison](../../catalog/cost-estimates.md) contains **independent scenarios**. Select one root and review its cost page, including missing inputs, before using its import. Summing different starters can duplicate deployments, dependencies or allowances.
 
 For the effects of applying checked-in Terraform variable files, see the [example comparisons](EXAMPLES.md) and [all four sizes](../../catalog/cost-terraform-examples.csv).
@@ -15,6 +19,8 @@ Use the [Excel comparison](../../catalog/cost-estimates.xlsx) to filter by cover
 - All 1,193 rows in the expansion passed preflight and matched rates across 115 service profiles. The pilot brings the total to 1,196 rows in 314 partial estimates. The remaining 22 have no priced rows. The import combines Event Grid topics and domains before applying the [monthly free band](https://azure.microsoft.com/en-us/pricing/details/event-grid/). The estimator's raw workbook sums all rows mechanically. Its grand total has no portfolio interpretation.
 
 Start with the [current workload review](WORKLOADS.md) to find the first missing measurement, compare allowance scenarios or replace example log and secret usage offline.
+
+Use the [workload ranges](RANGES.md) to compare demand levels, deployment settings and isolated charges for all 89 incomplete cases in that review. Each [CSV row](../../catalog/cost-workload-ranges.csv) names the source, assumptions, unit and exclusions.
 
 The [pre-deployment guide](EVIDENCE.md) and [evidence plan](evidence-plan.csv) identify which existing measurements, inventories, contracts and settings to use first. Run the [usage](USAGE.md) and [protection](EVIDENCE.md#vm-backup-and-recovery) tools offline for unpriced meters. Their results stay separate from published subtotals.
 

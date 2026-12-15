@@ -8,40 +8,10 @@ import re
 from collections import Counter
 from datetime import date
 from decimal import ROUND_CEILING, ROUND_HALF_UP, Decimal
-from pathlib import Path
 
-SNAPSHOT = "2026-12-13"
-RATES = Path(__file__).with_name("optional-rates.csv")
+from optional_rates import SNAPSHOT, flat_rate
+
 REDUNDANCY = ("LRS", "ZRS", "GRS", "RA-GRS")
-
-
-def _rate(service, region, name, unit):
-    with RATES.open(encoding="utf-8-sig", newline="") as stream:
-        matches = [
-            row
-            for row in csv.DictReader(stream, strict=True)
-            if row["serviceName"] == service
-            and row["armRegionName"] == region
-            and row["meterName"] == name
-        ]
-    if len(matches) != 1:
-        raise ValueError(f"Expected a single price for {name}.")
-    row = matches[0]
-    price = Decimal(row["unitPrice"])
-    if (
-        row["unitOfMeasure"] != unit
-        or row["currencyCode"] != "USD"
-        or row["type"] != "Consumption"
-        or not row["meterId"]
-        or not row["effectiveStartDate"]
-        or row["effectiveStartDate"][:10] > SNAPSHOT
-        or (row["effectiveEndDate"] and row["effectiveEndDate"][:10] < SNAPSHOT)
-        or Decimal(row["tierMinimumUnits"]) != 0
-        or not price.is_finite()
-        or price <= 0
-    ):
-        raise ValueError(f"Invalid rate for {name}.")
-    return price, row["meterId"]
 
 
 def _gb(value):
@@ -71,8 +41,8 @@ def backup(sizes, redundancy, stored):
             bands["over50Through500GB" if gb <= 500 else "above500GB"] += 1
             units += (gb / 500).to_integral_value(rounding=ROUND_CEILING)
     volume = _gb(stored)
-    fee, vm_id = _rate("Backup", "eastus2", "Azure VM Protected Instance", "1/Month")
-    price, storage_id = _rate(
+    fee, vm_id = flat_rate("Backup", "eastus2", "Azure VM Protected Instance", "1/Month")
+    price, storage_id = flat_rate(
         "Backup", "eastus2", f"Standard {redundancy} Data Stored", "1 GB/Month"
     )
     return {
@@ -112,7 +82,7 @@ def recovery(month, intervals):
         free_left = max(0, 31 - (start_in_month - start).days)
         protected_days += length
         eligible_days += max(0, length - free_left)
-    price, meter = _rate("Azure Site Recovery", "Global", "VM Replicated to Azure", "1/Month")
+    price, meter = flat_rate("Azure Site Recovery", "Global", "VM Replicated to Azure", "1/Month")
     return {
         "scope": "Site Recovery replication to Azure only. Excludes storage, transfer and failover.",
         "snapshot": SNAPSHOT,

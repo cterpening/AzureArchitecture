@@ -1,0 +1,12 @@
+{
+  "case": "data/event-hubs-kafka/mainframe-cdc",
+  "basis": "incremental",
+  "region": "eastus2",
+  "inputs": {
+    "throughputUnitHours": {"quantity": 0, "unit": "TU-hours"},
+    "ingressEvents": {"quantity": 259200000, "unit": "billable events"},
+    "captureUnitHours": {"quantity": 0, "unit": "TU-hours"},
+    "replication": {"quantity": null, "unit": "monthly allocation", "unitUSD": null, "source": null},
+    "transfer": {"quantity": null, "unit": "monthly allocation", "unitUSD": null, "source": null}
+  }
+}
