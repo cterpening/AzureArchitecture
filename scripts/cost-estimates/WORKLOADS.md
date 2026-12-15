@@ -1,5 +1,7 @@
 # Workload evidence for incomplete estimates
 
+For the 16 paths with only quantities in the ranges report, [enter usage and request a quote](QUOTES.md). Each missing input has a field name, unit and next step.
+
 Explore the [modeled comparisons](RANGES.md) for each of these 89 paths. The examples keep service quantities, isolated charges and alternatives to the current subtotal separate.
 
 The [current review](../../catalog/cost-workload-review.csv) lists 22 deployments without a subtotal, then 67 limited to log ingestion or secret operations. Filter by `Path` or `PrimarySource`. The first measurement is only a starting point. Open `Details` for the full list of unpriced items. The [original evidence plan](evidence-plan.csv) retains the history of cases that have gained coverage.

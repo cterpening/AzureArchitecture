@@ -1,5 +1,7 @@
 # Reproducing the starter estimates
 
+To price a specific workload and get feedback on missing inputs, start with the [workload quote guide](QUOTES.md). Run the [sample request](quote-example.json) offline or verify the selected meters against Azure. The [128 comparisons](../../catalog/cost-workload-quotes.csv) keep existing capacity separate from standalone costs.
+
 The [comparison](../../catalog/cost-estimates.md) contains **independent scenarios**. Select one root and review its cost page, including missing inputs, before using its import. Summing different starters can duplicate deployments, dependencies or allowances.
 
 For the effects of applying checked-in Terraform variable files, see the [example comparisons](EXAMPLES.md) and [all four sizes](../../catalog/cost-terraform-examples.csv).
