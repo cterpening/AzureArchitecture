@@ -126,6 +126,12 @@ def _line(item, fields, profile, basis, book, issues):
 
     qty = read("quantity", item.hint, item.whole)
     row["quantity"] = qty
+    if item.unit == "monthly allocation" and qty not in (None, 0, 1):
+        issue(
+            "quantity",
+            "invalid",
+            "Enter 1 and put the full monthly amount in the price field, or 0 if covered.",
+        )
     if (
         basis == "standalone"
         and qty == 0

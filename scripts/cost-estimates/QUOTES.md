@@ -2,7 +2,31 @@
 
 Start with the [16 workloads](quote_profiles.py) that only had quantities in the [ranges report](RANGES.md). Choose a case, enter a month of usage, then query the saved USD prices or require a live Azure check. The output gives a known monthly subtotal, itemized calculations and a list of fields to complete. It never changes a published estimate or deploys resources.
 
-Run from the repository root with Python 3.11 or later. No additional packages or Azure sign-in are required. Keep completed forms and reports with confidential terms outside the checkout. Use a new output filename each time.
+Run from the repository root with Python 3.11 or later. The JSON commands use the standard library. Excel forms require openpyxl. Neither workflow needs an Azure sign-in. Keep completed forms and reports with confidential terms outside the checkout. Use a new output filename each time.
+
+## Start with a list of services
+
+Use the [Excel tool](workload_sheets.py) when you know the services but need help identifying the inputs. Each tab represents one of the 16 workload designs, including its other components, region and pricing assumptions. Check the scope before entering usage.
+
+```sh
+python -m pip install openpyxl==3.1.5
+python scripts/cost-estimates/workload_sheets.py list
+python scripts/cost-estimates/workload_sheets.py create --service "Event Hubs + Azure Firewall" --service "IBM MQ" --output ../team.xlsx
+```
+
+This creates two forms, **TIC export** and **IBM MQ**. Event Hubs alone matches two designs. Join services in the same workload with `+` to narrow the choice, or use a workload name directly. Repeat `--service` for separate forms. Unclear names produce feedback before a file is created. Duplicates produce one form.
+
+You can replace the `--service` arguments with `--services-file ../services.txt` for one selection per line in a UTF-8 text file, or `--all` for all 16. Add `--basis incremental` or `--basis standalone` only if that choice applies to every form.
+
+1. On **Workloads**, use the yellow **Cost basis** dropdown. Choose **Standalone** for new capacity or **Incremental** for the extra cost of using existing services. Leave unused forms and their cost basis blank.
+2. Click a workload name. In the yellow **Your entry** column, type values in the stated units. Leave unknowns blank. Use 0 only for a confirmed zero. For a monthly allocation, enter 1 and put the full dollar amount in the price row, or enter 0 if covered. Give a source in either case.
+3. Check **Input check**, save the workbook and run the estimate. Keep the original labels, tabs and row order. Paste values only. Use JSON for inputs that exceed Excel's numeric precision.
+
+```sh
+python scripts/cost-estimates/workload_sheets.py estimate ../team.xlsx --output ../estimate.json
+```
+
+Add `--live` to verify retail prices against Azure. The estimator reads the entries directly and rechecks them. In the JSON report, look for `issues` at the top level and inside each workload. Each issue gives the cell and the action to take. For example, `'IBM MQ'!D9` needs the WS1 worker-hours. An incomplete form can return a known subtotal. Its full total stays empty until all issues are resolved. The exit codes are 0 for complete, 1 for incomplete and 2 for file or command errors. Results stay separate because workloads can share capacity and allowances.
 
 ## Try an incomplete estimate
 

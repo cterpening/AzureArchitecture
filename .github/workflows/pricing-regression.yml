@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/pricing"
           python="$RUNNER_TEMP/pricing/bin/python"
-          "$python" -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3
+          "$python" -m pip install --only-binary=:all: python-hcl2==7.3.1 PyYAML==6.0.3 openpyxl==3.1.5
           "$python" scripts/cost-estimates/run_tests.py --public
 
       - name: Summarize verified comparisons and pending reviews

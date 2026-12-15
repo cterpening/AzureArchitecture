@@ -1,5 +1,7 @@
 # Reproducing the starter estimates
 
+If you have a service list, [create guided Excel input sheets](QUOTES.md#start-with-a-list-of-services) for the matching workloads. The estimator reports missing values by worksheet and cell.
+
 To price a specific workload and get feedback on missing inputs, start with the [workload quote guide](QUOTES.md). Run the [sample request](quote-example.json) offline or verify the selected meters against Azure. The [128 comparisons](../../catalog/cost-workload-quotes.csv) keep existing capacity separate from standalone costs.
 
 The [comparison](../../catalog/cost-estimates.md) contains **independent scenarios**. Select one root and review its cost page, including missing inputs, before using its import. Summing different starters can duplicate deployments, dependencies or allowances.
