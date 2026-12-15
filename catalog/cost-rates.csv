@@ -286,3 +286,4 @@ Azure Front Door Service,Zone 1,USD,Consumption,Azure Front Door,Standard,,Stand
 Azure Front Door Service,Zone 1,USD,Consumption,Azure Front Door,Standard,,Standard Requests,10K,25000.0,0.0081,10455c17-0774-5e4c-be93-0f3c32b1beda,DZH318Z0DV7B,DZH318Z0DV7B/0007,2022-03-29T00:00:00Z,
 Azure Front Door Service,Zone 1,USD,Consumption,Azure Front Door,Standard,,Standard Requests,10K,100000.0,0.00729,10455c17-0774-5e4c-be93-0f3c32b1beda,DZH318Z0DV7B,DZH318Z0DV7B/0007,2022-03-29T00:00:00Z,
 Azure Front Door Service,Zone 1,USD,Consumption,Azure Front Door,Standard,,Standard Requests,10K,500000.0,0.006561,10455c17-0774-5e4c-be93-0f3c32b1beda,DZH318Z0DV7B,DZH318Z0DV7B/0007,2022-03-29T00:00:00Z,
+ExpressRoute,Zone 1,USD,Consumption,ExpressRoute,200 Mbps Metered Data,,Standard Metered Data 200 Mbps Circuit,1/Month,0.0,145.0,f3ffc04c-ba8d-45d0-aaf1-6baab8669279,DZH318Z0BP53,DZH318Z0BP53/01QS,2015-11-01T00:00:00Z,

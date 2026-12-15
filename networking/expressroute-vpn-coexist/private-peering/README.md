@@ -70,9 +70,13 @@ The Terraform plans mock the carrier readiness state and the existing gateway. B
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · eastus2 (test example)**
+**Partial · Capacity only · Zone 1 only (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $4.77 | $145.00 | $1,740.00 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

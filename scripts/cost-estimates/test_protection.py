@@ -1,11 +1,29 @@
 """Check backup sizing bands and per-machine Site Recovery allowances."""
 
 import unittest
+from pathlib import Path
 
+import hcl2
 from protection import backup, recovery
 
 
 class ProtectionTests(unittest.TestCase):
+    def test_four_existing_multitier_items_have_separate_eligibility_windows(self):
+        source = (
+            Path(__file__).resolve().parents[2]
+            / "devops/site-recovery/terraform/tests/multitier.tftest.hcl"
+        )
+        fixture = hcl2.loads(source.read_text(encoding="utf-8"))["variables"][0][
+            "multitier_recovery"
+        ]
+        machines = [
+            item for key in ("data_items", "business_items", "web_items") for item in fixture[key]
+        ]
+        self.assertCountEqual(machines, ["database", "api-a", "api-b", "web"])
+        for start, expected in (("2026-10-01", "100.00"), ("2026-12-01", "0.00")):
+            result = recovery("2026-12", [(start, "2026-12-31") for _ in machines])
+            self.assertEqual(result["incrementalMonthlyUSD"], expected)
+
     def test_vms_are_sized_separately_including_fractional_sizes(self):
         result = backup(["50", "50.01", "500", "500.001", "1200"], "GRS", "125.5")
         self.assertEqual(result["protectedInstanceUnits"], "7.5")

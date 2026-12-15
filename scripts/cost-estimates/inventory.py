@@ -798,6 +798,13 @@ def extract(case, folder, files, *, example_override=None):
                     and key == "private_link_region"
                 ):
                     projected = val if region(val) else UNKNOWN
+                elif (
+                    case == "networking/expressroute-vpn-coexist/private-peering"
+                    and key == "bandwidth_mbps"
+                    and type(val) is int
+                    and val == 200
+                ):
+                    projected = val
                 else:
                     projected = _example_input(key, val, optional_underlay)
                 if projected is not UNKNOWN:

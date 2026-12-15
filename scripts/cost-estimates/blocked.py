@@ -118,9 +118,9 @@ GUIDANCE = {
         "and allocate the shared Route Server cost once."
     ),
     "networking/expressroute-vpn-coexist/private-peering": (
-        "Confirm provider, peering location, billing zone and circuit bandwidth. Price Standard "
-        "metered service with monthly outbound GB, provider fees and the applicable share of "
-        "the ExpressRoute gateway."
+        "The 200 Mbps Standard metered test circuit costs $145 per full month in each "
+        "commercial zone. Confirm bandwidth and peering site. Price outbound GB in the actual "
+        "zone, then add provider fees and the applicable share of the ExpressRoute gateway."
     ),
     "networking/network-security-module": (
         "Identify which of the four subnets send diagnostics or existing flow logs. Estimate "

@@ -402,6 +402,36 @@ def map_resource(r, resources):
     t = t.removeprefix("azurerm_")
     if t == "storage_queue" and r.get("case") == "integration/azure-event-grid":
         return _event_queue(r, resources)
+    if (
+        t == "express_route_circuit"
+        and r["case"] == "networking/expressroute-vpn-coexist/private-peering"
+        and type(r["count"]) is int
+        and r["count"] == 1
+        and type(a.get("bandwidth_in_mbps")) is int
+        and a.get("bandwidth_in_mbps") == 200
+        and a.get("sku") == [{"tier": "Standard", "family": "MeteredData"}]
+        and "express_route_port_id" not in a
+        and "bandwidth_in_gbps" not in a
+        and not a.get("dynamic")
+    ):
+        return [
+            (
+                "Networking_ExpressRouteCircuits",
+                dict(
+                    BillingZone="Zone 1",
+                    CircuitTier="Standard",
+                    DataPlan="Metered Data",
+                    Bandwidth="200 Mbps",
+                    CircuitMonths=1,
+                ),
+                "capacity",
+                "One full circuit-month at the test bandwidth. Zone 1 represents the equal "
+                "fixed charge in all four commercial zones. The actual peering site is unknown.",
+            )
+        ], [
+            "Confirm the peering site and billing zone before pricing outbound GB. Add carrier "
+            "fees and any incremental gateway, monitoring and connectivity charges."
+        ]
     if t in _GAPS:
         return _gap(_GAPS[t])
     if t == "storage_account":

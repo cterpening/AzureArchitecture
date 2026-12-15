@@ -39,7 +39,7 @@ PINNED_SHA256 = {
     "scripts/cost-estimates/example-rates.csv": (
         "25814a41dc14b5e67a6bca9b74b1f8302b1790d193a7e215e769bc8c75510f13"
     ),
-    "catalog/cost-rates.csv": "23c6719554d507caf65f0044e8f7e1781fdc6fec8758a14f2f3f0ab54fd916cd",
+    "catalog/cost-rates.csv": "84efe4764699ecbf64259afab204760bb0213ca23b9dbff4d09569b9ecf245e1",
     "web/signalr-realtime/examples/cost-estimate/retail.csv": (
         "e00a54cc50bb89fa450c32ffd6562c26bac8d69997371054cc8a378dce9075b5"
     ),
@@ -47,7 +47,7 @@ PINNED_SHA256 = {
         "ffd16c2fb880118609a678c0a0e06006e7d754da1288d2f1ac80fea7f6ae2950"
     ),
     "scripts/cost-estimates/optional-rates.csv": (
-        "04b857645831c9a8453ce880aeab5b8704931ab1ad8e49667d8454b12a03cea8"
+        "b3d7c61d85f8c441984e618f39b3edf21ee6f3bc0ac7d149ff6812524c7e713c"
     ),
     "scripts/cost-estimates/pilots/fixtures/replication-rates.csv": (
         "4b6e44ff797318742de56f634d27436d2b8157d4bc5fa1d9a9ed07fad08286a2"

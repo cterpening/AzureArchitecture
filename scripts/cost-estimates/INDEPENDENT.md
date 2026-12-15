@@ -10,7 +10,7 @@ python -m unittest discover -s scripts/cost-estimates -p "test_independent_price
 
 ## What the test compares
 
-The December 14, 2026 review covers 336 deployments. The 313 partial estimates contain 1,195 inventory rows across 115 service IDs. Across four sizes that gives 4,780 row calculations, 5,420 meter lines and 3,756 daily, monthly and annual amounts. The 23 blocked deployments keep all 276 amount fields blank.
+The December 15, 2026 review covers 336 deployments. The 314 partial estimates contain 1,196 inventory rows across 116 service IDs. Across four sizes that gives 4,784 row calculations, 5,424 meter lines and 3,768 daily, monthly and annual amounts. The 22 blocked deployments keep all 264 amount fields blank.
 
 - **All sizes.** [Inventory quantities](SIZING.md) drive the charges for S, M, L and XL. The test compares the resulting daily, monthly and annual amounts with [all scenarios](../../catalog/cost-scenarios.csv). Blocked examples must keep blank amounts. A priced example inside a free tier can legitimately have zero cost.
 - **Published details.** At M, the test compares each meter line with the deployment's cost estimate, including repeated resources. It checks the address, capacity or example classification, rate region, meter, units, billed bands and three displayed amounts. API Management Consumption shows only the paid band after its allowance. The [SignalR pilot](../../web/signalr-realtime/examples/cost-estimate/README.md) uses its own rates and a four-line table. Its service labels and displayed amounts are checked separately.

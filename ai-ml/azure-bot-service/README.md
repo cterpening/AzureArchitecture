@@ -81,7 +81,7 @@ terraform apply -var-file=terraform.tfvars.example -var="microsoft_app_id=<your-
 
 - Add `azurerm_bot_channel_ms_teams` for Microsoft Teams channel
 - Add `azurerm_bot_channel_slack` for Slack integration
-- Upgrade to `S1` SKU for unlimited messages and SLA
+- Consider `S1` if monthly Premium channel traffic will exceed the F0 allowance.
 - Connect to Azure OpenAI via bot backend for conversational AI
 
 ## Cost Considerations
@@ -99,8 +99,7 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 <!-- starter-cost:end -->
 
 
-- F0: Free (10,000 messages/month, Teams only)
-- S1: ~\$0.50/1,000 messages (all channels)
+[Azure AI Bot Service pricing](https://azure.microsoft.com/en-us/pricing/details/bot-services/) includes unlimited Standard channel messages on both F0 and S1. The default F0 plan also includes 10,000 Premium channel messages per month. S1 bills Premium channel traffic per 1,000 messages. Estimate Direct Line and Web Chat traffic separately from Standard channels such as Teams. Budget for bot hosting and any AI calls separately from the log example above.
 
 ## Security Considerations
 

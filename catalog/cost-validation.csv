@@ -955,10 +955,10 @@ networking/expressroute-vpn-coexist,S,Partial,Capacity + examples,397.85,0,3,0,0
 networking/expressroute-vpn-coexist,M,Partial,Capacity + examples,411.65,1,2,0,0,Starter_VpnGw2AZ,Mgmt_LogAnalytics / Starter_PublicIPv4,,,411.65,0.00,,
 networking/expressroute-vpn-coexist,L,Partial,Capacity + examples,494.45,0,3,0,0,,Mgmt_LogAnalytics / Starter_PublicIPv4 / Starter_VpnGw2AZ,,,494.45,0.00,,
 networking/expressroute-vpn-coexist,XL,Partial,Capacity + examples,660.05,0,3,0,0,,Mgmt_LogAnalytics / Starter_PublicIPv4 / Starter_VpnGw2AZ,,,660.05,0.00,,
-networking/expressroute-vpn-coexist/private-peering,S,Blocked,No priced rows,,0,0,0,0,,,,,,,,
-networking/expressroute-vpn-coexist/private-peering,M,Blocked,No priced rows,,0,0,0,0,,,,,,,,
-networking/expressroute-vpn-coexist/private-peering,L,Blocked,No priced rows,,0,0,0,0,,,,,,,,
-networking/expressroute-vpn-coexist/private-peering,XL,Blocked,No priced rows,,0,0,0,0,,,,,,,,
+networking/expressroute-vpn-coexist/private-peering,S,Partial,Capacity only,145.00,0,1,0,0,,Networking_ExpressRouteCircuits,,,145.00,0.00,1740.00,0.00
+networking/expressroute-vpn-coexist/private-peering,M,Partial,Capacity only,145.00,1,0,0,0,Networking_ExpressRouteCircuits,,,,145.00,0.00,1740.00,0.00
+networking/expressroute-vpn-coexist/private-peering,L,Partial,Capacity only,145.00,0,1,0,0,,Networking_ExpressRouteCircuits,,,145.00,0.00,1740.00,0.00
+networking/expressroute-vpn-coexist/private-peering,XL,Partial,Capacity only,145.00,0,1,0,0,,Networking_ExpressRouteCircuits,,,145.00,0.00,1740.00,0.00
 networking/expressroute-vpn-failover,S,Partial,Capacity + examples,427.78,0,6,0,0,,Mgmt_LogAnalytics / Networking_ExpressRouteGateways / Starter_PublicIPv4 / Starter_PublicIPv4 / Starter_PublicIPv4 / Starter_VpnGw1AZ,,,427.78,0.00,,
 networking/expressroute-vpn-failover,M,Partial,Capacity + examples,441.58,2,4,0,0,Networking_ExpressRouteGateways / Starter_VpnGw1AZ,Mgmt_LogAnalytics / Starter_PublicIPv4 / Starter_PublicIPv4 / Starter_PublicIPv4,,,441.58,0.00,,
 networking/expressroute-vpn-failover,L,Partial,Capacity + examples,524.38,0,6,0,0,,Mgmt_LogAnalytics / Networking_ExpressRouteGateways / Starter_PublicIPv4 / Starter_PublicIPv4 / Starter_PublicIPv4 / Starter_VpnGw1AZ,,,524.38,0.00,,

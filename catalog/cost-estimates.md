@@ -11,7 +11,7 @@ USD retail · 2026-12-13 · [Download the comparison CSV](cost-estimates.csv) ·
 | Deployment type | Partial | Blocked | Total |
 |---|---:|---:|---:|
 | Starter | 278 | 1 | 279 |
-| Companion | 35 | 22 | 57 |
+| Companion | 36 | 21 | 57 |
 
 **67 cases cover only log ingestion or secret operations.** A low subtotal for one of these cases says little about the cost of running the workload. The CSV separates priced capacity from the subtotal including examples. Both figures describe the same deployment.
 
@@ -347,7 +347,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [networking/agic-aks/multitenant-gateway](../networking/agic-aks/multitenant-gateway/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $17.09 | $519.69 | $6,236.28 |
 | [networking/apim-internal-vnet/protected-api](../networking/apim-internal-vnet/protected-api/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $21.70 | $660.07 | $7,920.89 |
 | [networking/azure-route-server/routed-appliances](../networking/azure-route-server/routed-appliances/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity only | $4.85 | $147.46 | $1,769.52 |
-| [networking/expressroute-vpn-coexist/private-peering](../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md) | eastus2\* | Blocked | No priced rows | — | — | — |
+| [networking/expressroute-vpn-coexist/private-peering](../networking/expressroute-vpn-coexist/private-peering/examples/cost-estimate/README.md) | Zone 1 only\* | Partial | Capacity only | $4.77 | $145.00 | $1,740.00 |
 | [networking/front-door-private-link/aks-gateway/cluster](../networking/front-door-private-link/aks-gateway/cluster/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.09 | $610.94 | $7,331.28 |
 | [networking/front-door-private-link/aks-gateway/edge](../networking/front-door-private-link/aks-gateway/edge/examples/cost-estimate/README.md) | eastus2\* | Partial | Capacity + examples | $11.34 | $344.80 | $4,137.54 |
 | [networking/front-door-private-link/mission-critical-http/global](../networking/front-door-private-link/mission-critical-http/global/examples/cost-estimate/README.md) | Global, eastus2\* | Partial | Capacity + examples | $11.44 | $347.88 | $4,174.50 |

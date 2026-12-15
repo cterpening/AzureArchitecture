@@ -59,6 +59,7 @@ def estimate(region, monthly_gb, days, included_days):
         "averageExtraGB": format(extra, ".9f"),
         "meterId": meter,
         "usdPerGBMonth": str(price),
+        "unroundedMonthlyUSD": format(extra * price, "f"),
         "monthlyUSD": str((extra * price).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)),
     }
 

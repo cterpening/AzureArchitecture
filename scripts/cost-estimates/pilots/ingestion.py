@@ -1,4 +1,4 @@
-"""Estimate only Analytics Logs ingestion for the East US 2 Monitor Logs starter."""
+"""Reprice Analytics Logs ingestion for one workspace and billing month."""
 
 import argparse
 import calendar
@@ -11,21 +11,32 @@ from decimal import Decimal
 from pathlib import Path
 
 RATES = Path(__file__).resolve().parents[3] / "catalog/cost-rates.csv"
-METER = "ec00a25a-ab14-4b7b-a94f-66581f123295"
+METERS = {
+    "eastus2": "ec00a25a-ab14-4b7b-a94f-66581f123295",
+    "eastus": "ffbd06c0-e72e-42b6-b612-f03144b476df",
+    "westus2": "ffbd06c0-e72e-42b6-b612-f03144b476df",
+}
 SNAPSHOT = "2026-12-13"
 HEADER = ["Month", "Table", "Plan", "IsBillable", "QuantityUnit", "Quantity"]
 TABLES = {"ContainerLogV2", "InsightsMetrics", "Perf", "Heartbeat", "KubePodInventory"}
 PLANS = {"Analytics", "Basic", "Auxiliary"}
 
 
-def _price():
+def price(region):
+    if region not in METERS:
+        raise ValueError("Use a region in the saved Analytics Logs rate snapshot.")
     with RATES.open(encoding="utf-8-sig", newline="") as source:
-        rows = [r for r in csv.DictReader(source, strict=True) if r["meterId"] == METER]
+        rows = [
+            r
+            for r in csv.DictReader(source, strict=True)
+            if r["meterId"] == METERS[region] and r["armRegionName"] == region
+        ]
     if len(rows) != 2:
         raise ValueError("Expected two tiers for the saved Analytics Logs ingestion meter.")
     for row in rows:
         if (
-            row["armRegionName"] != "eastus2"
+            row["serviceName"] != "Log Analytics"
+            or row["productName"] != "Log Analytics"
             or row["meterName"] != "Analytics Logs Data Ingestion"
             or row["skuName"] != "Analytics Logs"
             or row["unitOfMeasure"] != "1 GB"
@@ -78,7 +89,7 @@ def _export(path):
         yield from reader
 
 
-def estimate(prior_gb, *, usage=None, demo=None):
+def estimate(prior_gb, *, usage=None, demo=None, region="eastus2"):
     if (usage is None) == (demo is None) or demo not in (None, "normal", "burst"):
         raise ValueError("Choose one Usage CSV or a supported demo.")
     prior = _number(prior_gb)
@@ -116,7 +127,7 @@ def estimate(prior_gb, *, usage=None, demo=None):
             totals[table] += gb
     if not totals:
         raise ValueError("No billable Analytics groups. An absent quantity is unknown.")
-    allowance, price = _price()
+    allowance, rate = price(region)
     gross = sum(totals.values())
     applied = min(gross, max(Decimal(0), allowance - prior))
     charged = gross - applied
@@ -127,16 +138,16 @@ def estimate(prior_gb, *, usage=None, demo=None):
         "month": month,
         "daysInMonth": calendar.monthrange(start.year, start.month)[1],
         "snapshot": SNAPSHOT,
-        "region": "eastus2",
-        "meterId": METER,
-        "usdPerGB": _exact(price),
+        "region": region,
+        "meterId": METERS[region],
+        "usdPerGB": _exact(rate),
         "byTableGB": {k: _exact(v) for k, v in sorted(totals.items())},
         "excludedGB": {k: _exact(v) for k, v in sorted(excluded.items())},
         "billableGB": _exact(gross),
         "priorSharedGB": _exact(prior),
         "allowanceUsedGB": _exact(applied),
         "chargeableGB": _exact(charged),
-        "monthlyUSD": _exact(charged * price),
+        "monthlyUSD": _exact(charged * rate),
     }
 
 
@@ -146,9 +157,10 @@ def main():
     source.add_argument("--demo", choices=("normal", "burst"), help="Synthetic 30-day schedule")
     source.add_argument("--usage", type=Path, help="Sanitized monthly CSV from INGESTION.md")
     parser.add_argument("--prior-gb", required=True, help="Other eligible GB already allocated")
+    parser.add_argument("--region", choices=tuple(METERS), default="eastus2")
     args = parser.parse_args()
     try:
-        result = estimate(args.prior_gb, usage=args.usage, demo=args.demo)
+        result = estimate(args.prior_gb, usage=args.usage, demo=args.demo, region=args.region)
     except (OSError, csv.Error, UnicodeError, KeyError, ArithmeticError):
         parser.error("Check the sanitized input and local pricing catalog.")
     except ValueError as exc:
