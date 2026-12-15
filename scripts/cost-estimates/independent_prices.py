@@ -66,6 +66,7 @@ class Charge:
     meter: str
     unit: str
     bands: tuple[tuple[D, D], ...]
+    meter_id: str
 
     @property
     def monthly(self):
@@ -154,7 +155,8 @@ class Catalog:
             prices = {r["tierMinimumUnits"]: r["unitPrice"] for r in rows}
             if len(ids) != 1 or len(prices) != len(rows):
                 raise ValueError(f"Missing or ambiguous {service} meter: {key} {filters}")
-            lines.append(Charge(location, meter, unit, split_bands(quantity / divisor, prices)))
+            bands = split_bands(quantity / divisor, prices)
+            lines.append(Charge(location, meter, unit, bands, rows[0]["meterId"]))
 
         def require(field, expected):
             if attrs.pop(field, None) != expected:

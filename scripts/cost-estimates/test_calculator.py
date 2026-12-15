@@ -74,10 +74,12 @@ class CalculatorTests(unittest.TestCase):
             "industry/sap-on-azure/netweaver-windows",
             "industry/sap-on-azure/oracle-production",
             "networking/ddos-protection",
+            "networking/front-door-waf/multi-cdn-content",
             "networking/virtual-wan/massive-scale",
             "networking/virtual-wan/private-link-dns",
             "security/azure-ddos-ip-protection",
             "storage/azure-container-storage",
+            "web/azure-app-service-environment",
         }
         published = {
             row["Path"]: row for row in checks.read_csv(publish.CAT / "cost-scenarios.csv")

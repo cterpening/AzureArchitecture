@@ -3,18 +3,24 @@
 On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) cover **173 comparisons across 75 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
+The [observations](calculator-checks.csv) record **194 matches from 84 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
+
+Across all sizes, **392 distinct billing configurations** include 194 matches, 14 [differences](calculator-differences.csv) and 184 [retail-only configurations](BACKLOG.md).
+
+Every priced row matches at all four sizes for **154 of 313 deployments**. This includes 91 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 22 | 812 | 70 | 279 | 313 of 313 | 137 of 313 |
-| M | 133 | 805 | 0 | 245 | 313 of 313 | 175 of 313 |
-| L | 30 | 876 | 0 | 277 | 313 of 313 | 166 of 313 |
-| XL | 30 | 878 | 0 | 275 | 313 of 313 | 164 of 313 |
-| All sizes | 215 | 3,371 | 70 | 1,076 | 1,252 of 1,252 | 642 of 1,252 |
+| S | 24 | 864 | 89 | 206 | 313 of 313 | 154 of 313 |
+| M | 148 | 844 | 19 | 172 | 313 of 313 | 193 of 313 |
+| L | 32 | 928 | 19 | 204 | 313 of 313 | 184 of 313 |
+| XL | 32 | 930 | 19 | 202 | 313 of 313 | 182 of 313 |
+| All sizes | 236 | 3,566 | 146 | 784 | 1,252 of 1,252 | 713 of 1,252 |
 <!-- end calculator coverage -->
 
 Every priced deployment has at least one direct or identical-input match **in each size**. The public tests check this on every change. A comparison can cover a product, one meter or equivalent billable usage. The same calculator product can supply several comparisons when its itemized charges or billing zone apply to multiple configurations.
+
+The [calculator uses the Azure Retail Prices API](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/pricing-calculator) for unit prices. A calculator match checks how the selected units, tiers, quantities and allowances combine. It cannot independently confirm the underlying Microsoft rate. Compare a usage export or invoice with the assumed meters and quantities before budgeting.
 
 - **Direct** identifies the inventory rows used in a recorded comparison. A product can combine several rows, such as a SQL license and compute or an endpoint and its data processing.
 - **Same inputs** reuses a comparison only for an identical set of nonempty pricing fields in one billing group. This includes the service, region or billing zone, tier, quantities and units. Only addresses, scenario names and notes are ignored. A reused result requires no additional calculator entry.
@@ -25,9 +31,24 @@ All estimates are incomplete. In particular, [67 deployments cover only logs or 
 
 ## Calculator differences
 
+### Hierarchical storage rates
+
+For [Data Lake Storage Gen2](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction), choose Standard GPv2 block blobs, **hierarchical namespace**, Hot LRS and pay as you go. Set all billable operations and retrieval to zero and disable SFTP. Use the capacity line only. These prices exclude transactions and index charges.
+
+| Region | Retail USD per GB-month | Calculator at 1,000 GB | Retail at 1,000 GB | Calculator at 10 GB per year | Retail at 10 GB per year |
+|---|---:|---:|---:|---:|---:|
+| [East US 2](https://prices.azure.com/api/retail/prices?$filter=meterId%20eq%20%279b124d0c-f047-4d17-9540-d825e5560b19%27) | 0.0184 | $18.00 | $18.40 | $2.16 | $2.21 |
+| [East US](https://prices.azure.com/api/retail/prices?$filter=meterId%20eq%20%276ed87501-e3eb-415f-9db6-b55aeb803db1%27) | 0.0208 | $21.00 | $20.80 | $2.52 | $2.50 |
+
+The live retail meters confirmed both first-band rates on December 14. The calculator amounts are consistent with using three decimal places per GB. At 2.5 and 10 GB the monthly display agrees to the cent, but the annual amounts differ. At 40 and 100 GB both periods differ. All eight configurations remain flagged. Keep the full retail rates, check the applicable price sheet and treat flat namespace storage separately.
+
+### Key Vault operation counts
+
 At 2,500 Key Vault secret operations, the calculator showed $0.03 monthly and $0.36 annually in East US, East US 2 and West US 2. The calculator has a common field for Standard and Premium. In East US 2, 10,000 operations showed $0.03 and 10,001 showed $0.06. These results are consistent with rounding up to whole units of 10,000.
 
 The [Key Vault billing FAQ](https://azure.microsoft.com/en-us/pricing/details/key-vault/) uses actual operation counts even for partial units. The published small example therefore uses 2,500 ÷ 10,000 × $0.03 = **$0.0075 per vault**, displayed as $0.01, or $0.09 annually. Verify the quantity on a usage export before budgeting. Each of the five affected region and tier combinations remains separate in the discrepancy log. The tests fail if the retail arithmetic changes or if a discrepancy is also recorded as a match.
+
+### Container Apps rounding
 
 For [Container Apps jobs](../../compute/azure-container-apps-jobs/examples/cost-estimate/README.md) in East US 2, 7,500 billable vCPU-seconds and 15,000 billable GiB-seconds cost $0.225. The small example rounds to $0.23. The calculator displayed **$0.22 a month and $2.70 a year**. The annual amount agrees with the unrounded calculation. The CPU and memory rows remain flagged together. The other three sizes matched at $0.90, $3.60 and $9.00 monthly.
 
@@ -46,8 +67,11 @@ The [subtotal test](test_calculator.py) rebuilds selected examples from comparab
 | [Azure Container Storage](../../storage/azure-container-storage/examples/cost-estimate/README.md) | 3 L8s v3 at 1,528.62 together + 21.90 egress capacity + 13.80 logs | 1,564.32 | 1,564.32 |
 | [Red Hat OpenShift](../../compute/azure-red-hat-openshift/examples/cost-estimate/README.md) | 3 D8s v3 at 840.96 together + 3 D4s v3 at 420.48 together + 368.64 control disks + 13.80 logs, before worker licensing | 1,643.88 | 1,643.88 |
 | [Virtual WAN private DNS](../../networking/virtual-wan/private-link-dns/examples/cost-estimate/README.md) | 2 × (1,095.00 secured hub + 362.50 resolver pair and ruleset + 7.30 private endpoint) + 0.54 shared zone and queries | 2,930.14 | 2,930.14 |
+| [Multi-CDN content](../../networking/front-door-waf/multi-cdn-content/examples/cost-estimate/README.md) | 113.15 each for P1v3 in East US 2 and West US 2 + 331.00 Front Door + 0.36 Traffic Manager + 13.80 logs | 571.46 | 571.46 |
+| [App Service Environment](../../web/azure-app-service-environment/examples/cost-estimate/README.md) | 281.78 Linux I1v2 + 13.80 logs | 295.58 | 295.58 |
 
 - For VMware, select **AV36**. The East US 2 default AV36P showed $17,942.91 for three nodes. Use the monthly figure for the selected SKU because the displayed hourly rate is rounded. [Portable VCF subscriptions](https://learn.microsoft.com/en-us/azure/azure-vmware/portable-vcf-licensing-reference) are extra.
+- For Linux App Service in an App Service Environment v3, select **Isolated v2, I1v2**. East US 2 showed $281.78 monthly per instance at 730 hours. Multiplying the rounded $0.39 hourly label by 730 would overstate this charge by $2.92. Standard S1 also varies by region. A single Linux instance showed $69.35 in East US and East US 2 and $58.40 in West US 2.
 - For SAP Oracle, use Linux Ubuntu compute and Premium SSD LRS data disks. The P10 match reuses an earlier observation. SAP Oracle and the massive-scale WAN omit OS disks whose sizes are unspecified. SAP HANA includes OS disks and two Standard HDD S30 backup disks. The Linux VM comparison excludes the [SUSE for SAP image fees](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/azure-hybrid-benefit-linux/), SAP licenses and traffic.
 - For [Virtual WAN](https://azure.microsoft.com/en-us/pricing/details/virtual-wan/), repeat the same test in East US 2 and West US 2. The $832.20 product with one connection includes a $182.50 hub, two ExpressRoute scale units at $613.20 together and one $36.50 connection. Use the three separate lines in the CSV. Each deployed hub has a second connection, bringing it to $868.70. Add $280.32 for two D4s v5 VMs, $18.25 for one Standard load balancer rule, $32.85 for NAT and $3.65 for IPv4. Zero the default 1,000 GB of load balancer processing to remove $5 of example traffic. Provider circuits remain separate.
 - Both DDoS roots declare a [Network Protection plan](https://azure.microsoft.com/en-us/pricing/details/ddos-protection/) with no overage in this comparison. The name of the security example can be misleading. Check for an existing shared tenant plan before pricing another one.
@@ -164,6 +188,7 @@ For the two explicit [license-included](https://azure.microsoft.com/en-us/pricin
 
 ### Combining charges
 
+- For [AKS firewall egress](../../compute/aks-baseline/firewall-egress/examples/cost-estimate/README.md), both ends of the peering are present. In the calculator, one 10 GB transfer within either East US region bills 10 GB outbound and 10 GB inbound, costing $0.20. That gives the same quantities as one inventory end with equal bidirectional traffic. Entering 10 GB in each outbound field represents both transfers, $0.40 together. At S, a 0.25 GB transfer shows $0.01 monthly and $0.06 annually. Two such transfers cost $0.01 monthly together, using the unrounded $0.005 per transfer.
 - For the [small Foundry landing zone](../../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md), the calculator shows $7.31 a month and $87.66 a year per endpoint with 0.25 GB processed each way. Two endpoints cost $175.32 a year or $14.61 a month. Adding two rounded monthly prices would overstate the subtotal by a cent.
 - The [basic web application](../../web/basic-web-application/examples/cost-estimate/README.md) totals $38.66 for its four M rows. Linux B1 costs $12.41, SQL S0 $14.72, logs $11.50 and Key Vault $0.03. The S0 observation comes from the identical database example.
 - Two [Service Bus namespaces](../../integration/azure-service-bus-geo-dr/examples/cost-estimate/README.md) cost $1,354.15 together before logs. Each rounds to $677.08 separately. Similarly, two GPT-4o mini charges of $0.165 total $0.33. The model selectors for mini and embeddings cannot confirm version availability. Do not infer GPT-5.1 rates from another deployment type.

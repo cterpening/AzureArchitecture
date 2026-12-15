@@ -1,6 +1,7 @@
 """Public arithmetic audit of the saved inventories, meter lines and scenario totals."""
 
 import unittest
+from dataclasses import replace
 from decimal import ROUND_HALF_UP
 from decimal import Decimal as D
 
@@ -78,6 +79,56 @@ class IndependentPriceTests(unittest.TestCase):
         cls.catalog = prices.Catalog()
         cls.pilot = prices.Catalog(pilot=True)
 
+    def assert_tier_pooling(self, rates, items):
+        """Flag rows whose separate billing changes the cost under a shared schedule."""
+        used = {}
+        for service, line in items:
+            # Blob and hierarchical storage share the Hot LRS meter label.
+            rows = [
+                r
+                for r in rates.rates[line.region, line.meter, line.unit]
+                if r["meterId"] == line.meter_id
+            ]
+            if not line.bands or len(rows) < 2:
+                continue
+            schedule = {r["tierMinimumUnits"]: r["unitPrice"] for r in rows}
+            # Test free grants across regions. Keep paid volume bands within a meter.
+            scope = (rows[0]["productId"], rows[0]["skuName"], line.meter, line.unit)
+            if schedule[0]:
+                scope += (line.region, rows[0]["meterId"])
+            before = used.get(scope, D(0))
+            used[scope] = before + sum(qty for qty, _ in line.bands)
+            if before:
+                low, high = (
+                    replace(line, bands=prices.split_bands(qty, schedule)).monthly
+                    for qty in (before, used[scope])
+                )
+                self.assertEqual(
+                    line.monthly,
+                    high - low,
+                    f"Review billing scope for {service} {line.meter} in {line.region}. "
+                    "Pooling changes the cost. Verify shared allowances and volume tiers.",
+                )
+
+    def test_pooling_detects_repeated_grants_and_volume_discounts(self):
+        for service, fields in (
+            (
+                "Mgmt_LogAnalytics",
+                {"Region": "eastus2", "SkuOrTier": "Pay-As-You-Go", "IngestedGB": 3},
+            ),
+            (
+                "Networking_AzureDnsPrivateZones",
+                {"BillingZone": "Zone 1", "PrivateZoneCount": 13, "MonthlyQueries": 0},
+            ),
+        ):
+            row = {"ServiceId": service, "Currency": "USD", **fields}
+            (line,) = self.catalog.charges(row)
+            with (
+                self.subTest(service=service),
+                self.assertRaisesRegex(AssertionError, "Review billing scope"),
+            ):
+                self.assert_tier_pooling(self.catalog, [(service, line)] * 2)
+
     def test_inventory_charges_and_all_sizes(self):
         baseline = {r["Path"]: r for r in checks.read_csv(publish.CAT / "cost-estimates.csv")}
         for case in checks.read_csv(publish.CAT / "cost-scenarios.csv"):
@@ -89,10 +140,11 @@ class IndependentPriceTests(unittest.TestCase):
             self.assertEqual("Partial" if rows else "Blocked", case["Status"], path)
             for size in sizing.FACTORS:
                 with self.subTest(path=path, size=size):
-                    amounts, capacity, invoice = [], [], []
+                    amounts, capacity, invoice, items = [], [], [], []
                     for source in rows:
                         row = sizing.resized(source, size)
                         charges = rates.charges(row)
+                        items.extend((row["ServiceId"], charge) for charge in charges)
                         amounts.append(sum((charge.monthly for charge in charges), D(0)))
                         if size == "M":
                             for charge in charges:
@@ -100,6 +152,7 @@ class IndependentPriceTests(unittest.TestCase):
                                 invoice.append((key, periods([charge.monthly])))
                                 if fixed:
                                     capacity.append(charge.monthly)
+                    self.assert_tier_pooling(rates, items)
                     self.assertEqual(periods(amounts), tuple(case[f"{size}_{p}"] for p in PERIODS))
                     if size == "M":
                         self.assertEqual(
@@ -157,8 +210,17 @@ class IndependentPriceTests(unittest.TestCase):
                     observed = D(comparison["CalculatorUSD"])
                     self.assertTrue(observed.is_finite() and observed >= 0)
                     self.assertEqual(retail, D(comparison["RetailUSD"]))
-                    self.assertNotEqual(observed, D(comparable_usd([retail])))
+                    # Compare each observed period independently. For example, 10 GB
+                    # of Hot LRS storage rounds to the same monthly amount in both
+                    # tools, even when their annual totals differ.
+                    deltas = [observed - D(comparable_usd([retail]))]
+                    if comparison["CalculatorAnnualUSD"]:
+                        annual = D(comparison["CalculatorAnnualUSD"])
+                        self.assertTrue(annual.is_finite() and annual >= 0)
+                        deltas.append(annual - D(comparable_usd([retail * 12])))
+                    self.assertTrue(any(deltas), "No difference remains. Recheck the quote.")
                     self.assertTrue(comparison["Notes"].strip())
+                    self.assertTrue(comparison["Reference"].startswith("https://"))
         self.assertEqual(affected, set(differences))
 
     def test_calculator_rounds_once_to_cents(self):

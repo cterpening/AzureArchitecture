@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import batch
+import gap_report
 import publish
 import sizing
 
@@ -187,11 +188,38 @@ def coverage():
 def summary(report, samples):
     """Summarize priced rows only. Keep unpriced deployments out of the denominator."""
     paths = {sample["Path"] for sample in samples}
+    # Direct and reused matches cover one configuration, however many times it occurs.
+    inputs = defaultdict(set)
+    for _, _, entries in classified():
+        for column, _, rows in entries:
+            key = "Matched" if column in ("Direct", "SameInputs") else column
+            inputs[key].add(signature(rows))
+    total = sum(len(group) for group in inputs.values())
+    priced_paths = {row["Path"] for row in report if row["MonthlyUSD"]}
+    incomplete = {
+        row["Path"] for row in report if int(row["RetailOnlyRows"]) or int(row["DifferentRows"])
+    }
+    matched = priced_paths - incomplete
+    limited = {row["Path"] for row in report if row["Scope"] in gap_report.LIMITED}
     lines = [
         (
-            f"The [observations](calculator-checks.csv) cover **{len(samples):,} comparisons "
-            f"across {len(paths):,} deployments** in the "
+            f"The [observations](calculator-checks.csv) record **{len(samples):,} matches "
+            f"from {len(paths):,} deployments** in the "
             "[Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/)."
+        ),
+        "",
+        (
+            f"Across all sizes, **{total:,} distinct billing configurations** include "
+            f"{len(inputs['Matched']):,} matches, "
+            f"{len(inputs['Different']):,} [differences](calculator-differences.csv) and "
+            f"{len(inputs['RetailOnly']):,} [retail-only configurations](BACKLOG.md)."
+        ),
+        "",
+        (
+            f"Every priced row matches at all four sizes for **{len(matched):,} of "
+            f"{len(priced_paths):,} deployments**. This includes {len(matched - limited):,} "
+            f"of {len(priced_paths - limited):,} broader estimates and {len(matched & limited):,} "
+            f"of {len(limited):,} estimates limited to logs or secrets."
         ),
         "",
         "| Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |",
