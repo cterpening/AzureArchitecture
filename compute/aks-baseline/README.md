@@ -246,8 +246,8 @@ kubectl apply -f examples/ingress.yaml
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $30.71 | $934.24 | $11,210.83 |
-| Including example usage | $31.17 | $948.04 | $11,376.43 |
+| Priced capacity | $31.43 | $956.14 | $11,473.63 |
+| Including example usage | $31.89 | $969.94 | $11,639.23 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

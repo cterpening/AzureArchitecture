@@ -1,5 +1,6 @@
 ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,BillingZone,PrivateZoneCount,MonthlyQueries,PeeringScope,IngressGB,EgressGB,PrivateLinkProcessedIngressGB,PrivateLinkProcessedEgressGB,Notes
-Starter_MysqlDds4,web/wordpress-aks/azurerm_mysql_flexible_server.site,web/wordpress-aks,USD,eastus,1460,,,,,,,,,Capacity. GP_Standard_D2ds_v4 compute. Servers × vCores per deployment = 1 × 2.
+Starter_MysqlDds4,web/wordpress-aks/azurerm_mysql_flexible_server.site#1,web/wordpress-aks,USD,eastus,1460,,,,,,,,,Capacity. GP_Standard_D2ds_v4 compute. Servers × vCores per deployment = 1 × 2.
+Starter_MysqlStorage,web/wordpress-aks/azurerm_mysql_flexible_server.site#2,web/wordpress-aks,USD,eastus,32,,,,,,,,,Capacity. Assume 32 GiB of standard provisioned storage per server for one month. No standby configured.
 Networking_AzureDnsPrivateZones,web/wordpress-aks/azurerm_private_dns_zone.site#1,web/wordpress-aks,USD,,,Zone 1,1,0,,,,,,"Capacity. Hosted private zones for one month, assuming commercial billing Zone 1."
 Networking_AzureDnsPrivateZones,web/wordpress-aks/azurerm_private_dns_zone.site#2,web/wordpress-aks,USD,,,Zone 1,0,100000,,,,,,"Example. Example assumes 100,000 monthly queries per private zone in Zone 1."
 Starter_PrivateEndpoint,web/wordpress-aks/azurerm_private_endpoint.site#1,web/wordpress-aks,USD,eastus,730,,,,,,,,,Capacity. Assume 730 total provisioned hours. Assume the Standard private endpoint hourly meter in the Global catalog.

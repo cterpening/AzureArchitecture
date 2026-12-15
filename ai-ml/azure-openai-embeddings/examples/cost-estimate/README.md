@@ -54,7 +54,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 ## What to confirm
 
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.embeddings`](../../terraform/azure-openai-embeddings.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.embeddings`](../../terraform/azure-openai-embeddings.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.main`](../../terraform/azure-openai-embeddings.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

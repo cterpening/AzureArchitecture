@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $19.42 | $590.73 | $7,088.73 |
-| Including example usage | $19.88 | $604.79 | $7,257.50 |
+| Priced capacity | $20.14 | $612.63 | $7,351.53 |
+| Including example usage | $20.60 | $626.69 | $7,520.30 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -21,6 +21,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 |---|---|---|---:|---:|---:|
 | [`azurerm_container_registry.main`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Capacity · Standard Registry Unit (1/Day) · 30.416667 × $0.6666 | $0.67 | $20.28 | $243.31 |
 | [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Capacity · D4s v3 (1 Hour) · 2,190 × $0.192 | $13.82 | $420.48 | $5,045.76 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_kubernetes_cluster_node_pool.workload`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Capacity · D4s v3 (1 Hour) · 730 × $0.192 | $4.61 | $140.16 | $1,681.92 |
 | [`azurerm_servicebus_namespace.main`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Capacity · Standard Base Unit (1/Hour) · 730 × $0.013441 | $0.32 | $9.81 | $117.74 |
 | [`azurerm_storage_account.main`](../../terraform/aks-keda-autoscaling.tf) | eastus2 | Example · Hot LRS Data Stored (1 GB/Month) · 10 × $0.0184 | $0.01 | $0.18 | $2.21 |
@@ -32,6 +34,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 - `azurerm_container_registry.main` — Registry count of 1 for a full month in the primary region.
 - `azurerm_kubernetes_cluster.main` — Linux compute for 2,190 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard regional load balancer with one outbound rule per cluster for 730 egress hours.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard static public IPv4 address per cluster for 730 egress hours.
 - `azurerm_kubernetes_cluster_node_pool.workload` — Linux compute for 730 total instance-hours. AKS additional pool at configured capacity. Nodes are separate from cluster management.
 - `azurerm_servicebus_namespace.main` — One Standard subscription base charge over 730 hours.
 - `azurerm_storage_account.main` — Example assumes StorageV2 Hot flat namespace blobs with 10 GB and 10,000 writes per account monthly.
@@ -54,10 +58,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $19.42 | $590.79 | $7,089.52 |
-| M (1×) | $19.88 | $604.79 | $7,257.50 |
-| L (4×) | $22.63 | $688.38 | $8,260.60 |
-| XL (10×) | $28.13 | $855.57 | $10,266.81 |
+| S (0.25×) | $20.14 | $612.69 | $7,352.32 |
+| M (1×) | $20.60 | $626.69 | $7,520.30 |
+| L (4×) | $23.35 | $710.28 | $8,523.40 |
+| XL (10×) | $28.85 | $877.47 | $10,529.61 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -67,7 +71,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf), [`azurerm_kubernetes_cluster_node_pool.workload`](../../terraform/aks-keda-autoscaling.tf)
 - Replace the AKS default pool baseline with actual autoscaled node-hours. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf)
-- Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf)
+- Verify the default outbound load balancer and managed IP in the node resource group. Add processed GB and any extra rules above five, addresses or ingress resources. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf)
+- Check AKS ingress, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/aks-keda-autoscaling.tf)
 - Replace the AKS additional pool baseline with actual autoscaled node-hours. [`azurerm_kubernetes_cluster_node_pool.workload`](../../terraform/aks-keda-autoscaling.tf)
 - Check existing subscription base charges, brokered connections and messaging operations. [`azurerm_servicebus_namespace.main`](../../terraform/aks-keda-autoscaling.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.main`](../../terraform/aks-keda-autoscaling.tf)

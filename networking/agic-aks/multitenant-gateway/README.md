@@ -54,8 +54,8 @@ The suite compiles and evaluates Bicep, renders the pinned Microsoft controller 
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $15.58 | $473.77 | $5,685.24 |
-| Including example usage | $16.37 | $497.79 | $5,973.48 |
+| Priced capacity | $16.30 | $495.67 | $5,948.04 |
+| Including example usage | $17.09 | $519.69 | $6,236.28 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

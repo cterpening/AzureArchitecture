@@ -12,6 +12,9 @@ from workloads import line
 MASSIVE = "networking/virtual-wan/massive-scale"
 DNS = "networking/virtual-wan/private-link-dns"
 INTERNAL = "networking/load-balancer-internal"
+SAP = "industry/sap-on-azure"
+NETWEAVER = SAP + "/netweaver-windows"
+BALANCERS = (INTERNAL, MASSIVE, SAP, NETWEAVER)
 CIRCUITS = "azurerm_express_route_connection.circuits"
 DEPLOYMENT = "azurerm_resource_group_template_deployment.region"
 REGIONS = {"eastus2", "westus2"}
@@ -57,7 +60,8 @@ def _unique(pairs):
 
 
 def _rules(resources, docs):
-    """Bind only direct LB references, preserving a per-hub index when present."""
+    """Resolve active rules to their exact balancer, including SAP tiers and WAN hubs."""
+    balancers = {r["address"]: r for r in resources if r["type"] == "azurerm_lb"}
     counts = Counter()
     for r in resources:
         if r["type"] not in ("azurerm_lb_rule", "azurerm_lb_outbound_rule"):
@@ -68,11 +72,26 @@ def _rules(resources, docs):
             b[r["type"]][name] for b in docs[r["file"]]["resource"] if name in b.get(r["type"], {})
         ]
         match = re.fullmatch(
-            r"\$\{(azurerm_lb\.\w+)(\[each\.key\])?\.id\}", rule["loadbalancer_id"]
+            r"\$\{(azurerm_lb\.\w+)(?:\[(0|each\.key|each\.value\.tier)\])?\.id\}",
+            rule["loadbalancer_id"],
         )
-        if not match or (match[2] and not index):
+        if not match:
             raise ValueError
-        address = match[1] + ("[" + index if match[2] else "")
+        address, selector = match.groups()
+        if selector == "0":
+            # Counted resources have one inventory address, even for count = 1.
+            if balancers[address]["attrs"].get("count") != 1:
+                raise ValueError
+        elif selector == "each.key":
+            address += "[" + index
+        elif selector == "each.value.tier":
+            key = json.loads(index.removesuffix("]"))
+            tier = r["attrs"]["for_each"][key]["tier"]
+            if not isinstance(tier, str):
+                raise ValueError
+            address += "[" + json.dumps(tier) + "]"
+        if address not in balancers:
+            raise ValueError
         counts[address] += r["count"]
     return [
         dict(r, configured_rules=counts[r["address"]]) if r["type"] == "azurerm_lb" else r
@@ -230,20 +249,20 @@ def _dns(module, main, resources):
 def expand(case, folder, resources, unresolved, places, used):
     """Preserve the original review items wherever the bounded expansion is uncertain."""
     original = resources, unresolved, places, used
-    if case not in (INTERNAL, MASSIVE, DNS):
+    if case not in (*BALANCERS, DNS):
         return original
     module = inventory.ROOT / case / "terraform"
     if (inventory.ROOT / folder) != module or module.resolve() != module:
         return original
     try:
         docs = inventory.parse(folder)
-        if case in (INTERNAL, MASSIVE):
+        if case in BALANCERS:
             resources = _rules(resources, docs)
+            if case != MASSIVE:
+                return resources, unresolved, places, used
         parent = CIRCUITS if case == MASSIVE else DEPLOYMENT
-        if (
-            case == INTERNAL
-            or not any(g[0] == parent for g in unresolved)
-            or any(r["address"].split("[")[0] == parent for r in resources)
+        if not any(g[0] == parent for g in unresolved) or any(
+            r["address"].split("[")[0] == parent for r in resources
         ):
             return resources, unresolved, places, used
         if case == MASSIVE:
@@ -265,7 +284,7 @@ def expand(case, folder, resources, unresolved, places, used):
 def map_resource(r):
     case = r.get("case")
     if (
-        case not in (MASSIVE, INTERNAL, DNS)
+        case not in (*BALANCERS, DNS)
         or r.get("region") not in REGIONS
         or type(r.get("count")) is not int
         or r["count"] != 1
@@ -274,7 +293,7 @@ def map_resource(r):
     kind, attrs = r["type"], r["attrs"]
     if (
         kind == "azurerm_lb"
-        and case in (MASSIVE, INTERNAL)
+        and case in BALANCERS
         and attrs.get("sku") == "Standard"
         and attrs.get("sku_tier", "Regional") == "Regional"
         and 1 <= r.get("configured_rules", 0) <= 5

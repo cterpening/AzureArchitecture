@@ -19,14 +19,14 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
-| [`azurerm_redis_cache.main`](../../terraform/azure-cache-redis.tf) | eastus2 | Capacity · C1 Cache (1 Hour) · 730 × $0.138 | $3.31 | $100.74 | $1,208.88 |
+| [`azurerm_redis_cache.main`](../../terraform/azure-cache-redis.tf) | eastus2 | Capacity · C1 Cache Instance (1 Hour) · 1,460 × $0.069 | $3.31 | $100.74 | $1,208.88 |
 | [`azurerm_service_plan.main`](../../terraform/azure-cache-redis.tf) | eastus2 | Capacity · B2 (1 Hour) · 730 × $0.034 | $0.82 | $24.82 | $297.84 |
 | [`azurerm_key_vault.main`](../../terraform/azure-cache-redis.tf) | eastus2 | Example · Operations (10K) · 1 × $0.03 | $0.000986 | $0.03 | $0.36 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 
 ## Quantity assumptions
 
-- `azurerm_redis_cache.main` — One complete C1 cache per resource including its standard replica.
+- `azurerm_redis_cache.main` — One C1 cache with a primary and one replica per resource. Each node bills 730 hours on the Cache Instance meter.
 - `azurerm_service_plan.main` — Assume 730 Linux B2 worker-hours per plan. Apps share the plan.
 - `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.

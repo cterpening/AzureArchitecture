@@ -20,6 +20,7 @@ SOURCES = (
     "web/signalr-realtime/examples/cost-estimate/retail.csv",
     "scripts/cost-estimates/usage-rates.csv",
     "scripts/cost-estimates/optional-rates.csv",
+    "scripts/cost-estimates/example-rates.csv",
     "scripts/cost-estimates/pilots/fixtures/replication-rates.csv",
     "scripts/cost-estimates/pilots/fixtures/retention-rates.csv",
 )
@@ -47,6 +48,7 @@ def normalize(row, *, live=False):
     numbers = ("tierMinimumUnits", "unitPrice")
     if live:
         numbers += ("retailPrice",)
+        rate["isPrimaryMeterRegion"] = row.get("isPrimaryMeterRegion")
     for key in numbers:
         try:
             number = Decimal(str(row.get(key)))
@@ -229,6 +231,13 @@ def compare(bands, candidates):
         if any(r != live for r in rows):
             yield finding(pinned, "ambiguous", f"conflicting rates effective {latest}")
             continue
+        # These Azure Cache SKUs also list older whole-cache meters. Regional
+        # aliases for other products can legitimately use a shared meter ID.
+        if (
+            pinned["productName"] in {"Azure Redis Cache Standard", "Azure Redis Cache Premium"}
+            and live.get("isPrimaryMeterRegion") is not True
+        ):
+            yield finding(pinned, "nonprimary", "verify the primary Redis Cache Instance meter")
         if live["unitPrice"] != pinned["unitPrice"] or live["retailPrice"] != pinned["unitPrice"]:
             yield finding(
                 pinned,

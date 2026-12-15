@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import batch
 import calculator_coverage
+import independent_prices
 import inventory
 import publish
 import replay
@@ -82,6 +83,42 @@ def _periods(monthly):
 
 
 class ScenarioReplayTests(unittest.TestCase):
+    def assert_row_charges(self, record, rates):
+        # The serialized quantities and totals can carry floating-point noise.
+        tolerance = D("1e-9")
+        row = record["data"]
+        result = record["result"]
+        key = row["ResourceId"]
+        expected = sorted(
+            (line.region, line.meter, line.unit, line.monthly, line.reported_bands)
+            for line in rates.charges(row)
+        )
+        actual = sorted(
+            (
+                line["pricingRegion"],
+                line["meterName"],
+                line["unitOfMeasure"],
+                line["monthlyCost"],
+                tuple(
+                    (band["billedQuantity"], band["unitPrice"])
+                    for band in line["rateBands"]
+                    if band["billedQuantity"]
+                ),
+            )
+            for line in result["components"]
+        )
+        self.assertEqual(len(actual), len(expected), key)
+        for found, wanted in zip(actual, expected, strict=True):
+            self.assertEqual(found[:3], wanted[:3], key)
+            meter = key, found[:3]
+            self.assertAlmostEqual(found[3], wanted[3], delta=tolerance, msg=meter)
+            self.assertEqual(len(found[4]), len(wanted[4]), meter)
+            for (qty, price), (units, rate) in zip(found[4], wanted[4], strict=True):
+                self.assertEqual(price, rate, meter)
+                self.assertAlmostEqual(qty, units, delta=tolerance, msg=meter)
+        subtotal = sum(line[3] for line in expected)
+        self.assertAlmostEqual(result["totalMonthlyCost"], subtotal, delta=tolerance, msg=key)
+
     def test_review_amounts_and_open_inputs_match_the_current_catalog(self):
         baseline = _catalog("cost-estimates.csv")
         inputs = _catalog("cost-input-review.csv")
@@ -109,6 +146,7 @@ class ScenarioReplayTests(unittest.TestCase):
     def test_all_published_sizes_and_capacity(self):
         baseline = _catalog("cost-estimates.csv")
         scenarios = _catalog("cost-scenarios.csv")
+        rates = {pilot: independent_prices.Catalog(pilot=pilot) for pilot in (False, True)}
         roots, _ = inventory.cases()
         self.assertEqual(roots.keys(), baseline.keys())
         self.assertEqual(roots.keys(), scenarios.keys())
@@ -122,6 +160,8 @@ class ScenarioReplayTests(unittest.TestCase):
                     self.assertEqual(base["Status"], status)
                     self.assertEqual(scenario["Status"], status)
                     self.assertEqual(int(base["PricedRows"]), len(records))
+                    for record in records:
+                        self.assert_row_charges(record, rates[case == batch.PILOT])
                     amount, capacity = _amounts(case, records)
                     for period, expected in _periods(amount).items():
                         self.assertEqual(scenario[f"{size}_{period}"], expected, period)

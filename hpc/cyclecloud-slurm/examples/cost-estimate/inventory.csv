@@ -1,3 +1,4 @@
-ServiceId,ResourceId,ScenarioName,Currency,Region,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
-Compute_VM,hpc/cyclecloud-slurm/azurerm_linux_virtual_machine.cyclecloud,hpc/cyclecloud-slurm,USD,eastus2,Standard_D4s_v3,Linux,1,730,,Capacity. Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
-Mgmt_LogAnalytics,hpc/cyclecloud-slurm/azurerm_log_analytics_workspace.main,hpc/cyclecloud-slurm,USD,eastus2,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."
+ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,IngestedGB,Notes
+Starter_PremiumShareLRS,hpc/cyclecloud-slurm/azurerm_storage_share.slurm,hpc/cyclecloud-slurm,USD,eastus2,100,,,,,,Capacity. Premium Files LRS provisioned v1 share at its configured quota for one month.
+Compute_VM,hpc/cyclecloud-slurm/azurerm_linux_virtual_machine.cyclecloud,hpc/cyclecloud-slurm,USD,eastus2,,Standard_D4s_v3,Linux,1,730,,Capacity. Linux compute for 730 total instance-hours. PAYG compute only. Image and application licenses are excluded.
+Mgmt_LogAnalytics,hpc/cyclecloud-slurm/azurerm_log_analytics_workspace.main,hpc/cyclecloud-slurm,USD,eastus2,,Pay-As-You-Go,,,,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

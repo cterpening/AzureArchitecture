@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The directory selects B2C Premium P1. Use sign-in reports to count distinct monthly active users and authentication events requiring separate charges. Establish whether the deployment uses this existing tenant or needs an External ID migration before selecting rates.
+Only existing Azure AD B2C customers can create this Premium P1 tenant. Verify eligibility and count distinct monthly active users and separately billed authentication events. For new customers, price an External ID migration separately.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

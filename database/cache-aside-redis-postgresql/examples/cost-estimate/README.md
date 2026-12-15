@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $14.46 | $439.73 | $5,276.76 |
-| Including example usage | $14.91 | $453.65 | $5,443.80 |
+| Priced capacity | $14.70 | $447.09 | $5,365.08 |
+| Including example usage | $15.16 | $461.01 | $5,532.12 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -35,6 +35,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_private_endpoint.data["redis"]`](../../terraform/network.tf) | Global | Example · Standard Data Processed - Ingress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_private_endpoint.data["redis"]`](../../terraform/network.tf) | Global | Example · Standard Data Processed - Egress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_postgresql_flexible_server.source`](../../terraform/postgres.tf) | eastus2 | Capacity · vCore (1 Hour) · 1,460 × $0.178 | $8.54 | $259.88 | $3,118.56 |
+| [`azurerm_postgresql_flexible_server.source`](../../terraform/postgres.tf) | eastus2 | Capacity · Storage Data Stored (1 GB/Month) · 64 × $0.115 | $0.24 | $7.36 | $88.32 |
 
 ## Quantity assumptions
 
@@ -50,6 +51,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_private_endpoint.data["redis"]` — Assume 730 total provisioned hours. Assume the Standard private endpoint hourly meter in the Global catalog.
 - `azurerm_private_endpoint.data["redis"]` — Example uses 1 GB per direction per private endpoint monthly, no peering.
 - `azurerm_postgresql_flexible_server.source` — GP_Standard_D2ds_v5 compute. Servers × vCores per deployment = 2 × 2.
+- `azurerm_postgresql_flexible_server.source` — Assume 32 GiB of standard provisioned storage per server for one month. Includes the matching HA standby.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 
@@ -67,10 +69,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $14.46 | $439.76 | $5,277.12 |
-| M (1×) | $14.91 | $453.65 | $5,443.80 |
-| L (4×) | $17.65 | $536.81 | $6,441.72 |
-| XL (10×) | $23.12 | $703.13 | $8,437.56 |
+| S (0.25×) | $14.70 | $447.12 | $5,365.44 |
+| M (1×) | $15.16 | $461.01 | $5,532.12 |
+| L (4×) | $17.89 | $544.17 | $6,530.04 |
+| XL (10×) | $23.36 | $710.49 | $8,525.88 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -82,7 +84,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Confirm B3 node count, persistence, replication and bandwidth. [`azurerm_managed_redis.cache`](../../terraform/main.tf)
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.data["postgres"]`](../../terraform/network.tf), [`azurerm_private_dns_zone.data["redis"]`](../../terraform/network.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.data["postgres"]`](../../terraform/network.tf), [`azurerm_private_endpoint.data["redis"]`](../../terraform/network.tf)
-- Add provisioned storage, backup, throughput, replication and paid I/O. [`azurerm_postgresql_flexible_server.source`](../../terraform/postgres.tf)
+- Verify the storage tier and growth. Add backup overages, extra IOPS, throughput and replication traffic separately. [`azurerm_postgresql_flexible_server.source`](../../terraform/postgres.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

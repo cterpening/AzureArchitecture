@@ -5,6 +5,22 @@ from compute import HOURS
 SPRING_PLANS = {"B0": "Basic", "S0": "Standard"}
 
 PROFILES = [
+    (
+        "Starter_SqlGPStorage",
+        "SQL Database",
+        "SQL Database Single/Elastic Pool General Purpose - Storage",
+        "General Purpose",
+        "General Purpose Data Stored",
+        "1 GB/Month",
+    ),
+    (
+        "Starter_SqlHyperscaleStorage",
+        "SQL Database",
+        "SQL Database Hyperscale - Storage",
+        "Hyperscale",
+        "Hyperscale Data Stored",
+        "1 GB/Month",
+    ),
     *[
         (
             f"Starter_Spring{tier}",
@@ -168,18 +184,26 @@ def map_resource(r, resources):
             and type(nodes) is int
             and 3 <= nodes <= 50
         ):
-            # The standard ARO architecture provisions three control plane VMs per cluster.
+            # Standard ARO attaches one Premium SSD LRS disk to each control-plane node.
+            # https://learn.microsoft.com/azure/openshift/openshift-service-definitions#block-storage-rwo
+            control_nodes = 3 * count
             return [
                 _vm(
                     main["vm_size"],
-                    3 * count,
+                    control_nodes,
                     "Three OpenShift control nodes per cluster.",
                 ),
                 _vm(workers["vm_size"], nodes * count, "Configured OpenShift workers."),
+                (
+                    "Starter_DiskP30LRS",
+                    {"Quantity": control_nodes},
+                    "capacity",
+                    "One 1,024 GiB Premium SSD LRS disk per OpenShift control node.",
+                ),
             ], [
                 (
-                    "Add OpenShift worker licenses, disks, networking and ingress. Check actual "
-                    "worker hours after scaling."
+                    "Add OpenShift worker licenses, worker disks, application volumes and "
+                    "networking. Check ingress and actual worker hours after scaling."
                 )
             ]
     return None

@@ -1,11 +1,11 @@
 # Cost estimate for `networking/front-door-waf/multi-cdn-content`
 
-**Partial · Capacity + examples · eastus2, westus2**
+**Partial · Capacity + examples · Global, eastus2, westus2**
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $18.29 | $556.30 | $6,675.60 |
-| Including example usage | $18.78 | $571.10 | $6,853.14 |
+| Priced capacity | $18.30 | $556.66 | $6,679.92 |
+| Including example usage | $18.79 | $571.46 | $6,857.46 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -26,6 +26,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/main.tf) | Zone 1 | Example · Premium Data Transfer In (1 GB) · 1 × $0.02 | $0.000658 | $0.02 | $0.24 |
 | [`azurerm_cdn_frontdoor_profile.main`](../../terraform/main.tf) | Zone 1 | Example · Premium Data Transfer Out (1 GB) · 10 × $0.0825 | $0.03 | $0.83 | $9.90 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
+| [`azurerm_traffic_manager_external_endpoint.front_door`](../../terraform/main.tf) | Global | Capacity · Azure Endpoint Health Checks (1) · 1 × $0.36 | $0.01 | $0.36 | $4.32 |
 
 ## Quantity assumptions
 
@@ -34,6 +35,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_cdn_frontdoor_profile.main` — One monthly Premium fee per profile using Zone 1, counted once.
 - `azurerm_cdn_frontdoor_profile.main` — Example per profile in Zone 1 assumes 100,000 requests monthly, 1 GB from edge to origin and 10 GB to clients.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
+- `azurerm_traffic_manager_external_endpoint.front_door` — Always Serve bills basic health checks at the Azure rate for the Front Door target without an HTTPS surcharge.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../../scripts/cost-estimates/README.md)
 
@@ -50,10 +52,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $18.30 | $556.55 | $6,678.59 |
-| M (1×) | $18.78 | $571.10 | $6,853.14 |
-| L (4×) | $21.60 | $656.88 | $7,882.56 |
-| XL (10×) | $27.24 | $828.45 | $9,941.40 |
+| S (0.25×) | $18.31 | $556.91 | $6,682.91 |
+| M (1×) | $18.79 | $571.46 | $6,857.46 |
+| L (4×) | $21.61 | $657.24 | $7,886.88 |
+| XL (10×) | $27.25 | $828.81 | $9,945.72 |
 
 Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -63,6 +65,7 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 - Check edge zones, cache hits, origin egress and any unbundled WAF or domain fees. [`azurerm_cdn_frontdoor_profile.main`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf)
 - Check DNS queries, monitored endpoints, probe protocol and interval. [`azurerm_traffic_manager_profile.content`](../../terraform/main.tf)
+- Confirm the Azure target and measure DNS queries separately. [`azurerm_traffic_manager_external_endpoint.front_door`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 
 See the [measurement guide](../../../../../catalog/cost-estimates.md#estimating-usage) for sizing examples and shared allowances.

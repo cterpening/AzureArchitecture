@@ -36,7 +36,10 @@ ROW = {
 LIVE = {**ROW, "retailPrice": ROW["unitPrice"]}
 
 PINNED_SHA256 = {
-    "catalog/cost-rates.csv": "95fa0a77424c21fb121024ae55a8f810ab0cd9a4fc8af286faee58dda37468bb",
+    "scripts/cost-estimates/example-rates.csv": (
+        "25814a41dc14b5e67a6bca9b74b1f8302b1790d193a7e215e769bc8c75510f13"
+    ),
+    "catalog/cost-rates.csv": "23c6719554d507caf65f0044e8f7e1781fdc6fec8758a14f2f3f0ab54fd916cd",
     "web/signalr-realtime/examples/cost-estimate/retail.csv": (
         "e00a54cc50bb89fa450c32ffd6562c26bac8d69997371054cc8a378dce9075b5"
     ),
@@ -44,7 +47,7 @@ PINNED_SHA256 = {
         "ffd16c2fb880118609a678c0a0e06006e7d754da1288d2f1ac80fea7f6ae2950"
     ),
     "scripts/cost-estimates/optional-rates.csv": (
-        "9c4bb65038577f4b4da7b34369cc74d97fd46d3cbfebcbf771497db28d03c530"
+        "04b857645831c9a8453ce880aeab5b8704931ab1ad8e49667d8454b12a03cea8"
     ),
     "scripts/cost-estimates/pilots/fixtures/replication-rates.csv": (
         "4b6e44ff797318742de56f634d27436d2b8157d4bc5fa1d9a9ed07fad08286a2"
@@ -176,6 +179,22 @@ class TestRateWatch(unittest.TestCase):
         self.assertEqual(result["schedules"], 2)
         self.assertEqual(result["counts"], {"tiers_changed": 1})
         self.assertEqual(result["findings"][0]["source"], "rates.csv")
+
+    def test_redis_requires_the_primary_meter_even_if_the_price_did_not_change(self):
+        for product in ("Azure Redis Cache Standard", "Azure Redis Cache Premium"):
+            row = dict(ROW, productName=product)
+            self.write(row)
+            for flag in (True, False, None, "true"):
+                self.opener.open.return_value = payload(
+                    [dict(LIVE, productName=product, isPrimaryMeterRegion=flag)]
+                )
+                if flag is True:
+                    self.assertEqual(self.check()["counts"], {})
+                else:
+                    self.assertEqual(self.check(code=1)["counts"], {"nonprimary": 1})
+        self.write(ROW)
+        self.opener.open.return_value = payload([dict(LIVE, isPrimaryMeterRegion=False)])
+        self.assertEqual(self.check()["counts"], {})
 
     def test_query_retries_pagination_and_shared_ids(self):
         link = watch.ENDPOINT.replace(".com/", ".com:443/") + "?$skip=1000"

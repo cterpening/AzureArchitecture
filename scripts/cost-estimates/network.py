@@ -5,6 +5,7 @@ from __future__ import annotations
 from math import isfinite
 
 import wan_charges
+import workloads
 
 HOURS = 730
 
@@ -27,6 +28,9 @@ def _positive(value):
 
 def _storage(r, resources, attrs):
     """Keep illustrative usage separate from account creation and share quota."""
+    if r.get("case") == "integration/azure-event-grid":
+        # The sample delivers to a queue. No blob data is declared.
+        return _gap("Measure retained queue GB from actual message sizes and time in the backlog.")
     n = r["count"]
     if attrs.get("account_tier") != "Standard":
         return _gap(
@@ -56,7 +60,7 @@ def _storage(r, resources, attrs):
             )
         # The estimator labels the standard Files v2 meter family FileStorage.
         kind, tier = "FileStorage", "Standard"
-        usage = "standard Files v2 on the account, independent of the share quota"
+        usage = "pay-as-you-go HDD Azure Files, transaction optimized"
     elif kind in ("StorageV2", "BlobStorage"):
         tier = attrs.get("access_tier", "Hot")
         if tier not in ("Hot", "Cool", "Cold"):
@@ -76,9 +80,63 @@ def _storage(r, resources, attrs):
             "Storage_Accounts",
             fields,
             "example",
-            f"Example assumes {usage} with 10 GB and 10,000 writes per account monthly.",
+            (
+                f"Example assumes {usage} with 10 GiB and 10,000 writes monthly. "
+                "FileStorage selects the Files v2 meters on this Standard StorageV2 account. "
+                "Stored data is limited by the share quota."
+                if kind == "FileStorage"
+                else f"Example assumes {usage} with 10 GB and 10,000 writes per account monthly."
+            ),
         )
     ], ["Price reads, retrieval, retention, snapshots, replication traffic and egress separately."]
+
+
+def _event_queue(queue, resources):
+    """Count one message put per successful delivery to this single queue."""
+    gap = _gap("Confirm the queue destination, storage SKU and number of successful writes.")
+    peers = [
+        _peers(queue, resources, kind)
+        for kind in (
+            "storage_account",
+            "storage_queue",
+            "eventgrid_topic",
+            "eventgrid_event_subscription",
+        )
+    ]
+    if any(len(group) != 1 for group in peers) or _peers(queue, resources, "eventgrid_domain"):
+        return gap
+    account, target, topic, subscription = (group[0] for group in peers)
+    config = account["attrs"]
+    links = subscription["attrs"]
+    if (
+        target != queue
+        or any(
+            r["count"] != 1 or r["region"] != "eastus2"
+            for r in (account, queue, topic, subscription)
+        )
+        or config.get("account_kind", "StorageV2") != "StorageV2"
+        or config.get("account_tier") != "Standard"
+        or config.get("account_replication_type") != "LRS"
+        or queue["attrs"].get("account_address") != account["address"]
+        or links.get("topic_ref") != topic["address"]
+        or links.get("account_ref") != account["address"]
+        or links.get("queue_ref") != queue["address"]
+        or any(
+            key in links
+            for key in ("advanced_filter", "subject_filter", "included_event_types", "dynamic")
+        )
+    ):
+        return gap
+    return [
+        (
+            "Starter_QueuePuts",
+            {"Quantity": 500_000},
+            "example",
+            "500,000 small events published and delivered once each use one million Event Grid "
+            "operations. Enter 500,000 queue writes before conversion to 10,000-operation units. "
+            "No retries or filtering.",
+        )
+    ], ["Add queue reads, deletes, metadata operations and any other billable I/O."]
 
 
 def _netapp(r):
@@ -311,17 +369,27 @@ def map_resource(r, resources):
             sku = (body.get("sku") or {}).get("name") or ""
             tier, _, replication = sku.partition("_")
             props = body.get("properties") or {}
-            return _storage(
-                r,
-                resources,
-                {
-                    "account_kind": body.get("kind"),
-                    "account_tier": tier,
-                    "account_replication_type": replication,
-                    "is_hns_enabled": props.get("isHnsEnabled", False),
-                    "access_tier": props.get("accessTier", "Hot"),
-                },
-            )
+            attrs = {
+                "account_kind": body.get("kind"),
+                "account_tier": tier,
+                "account_replication_type": replication,
+                "is_hns_enabled": props.get("isHnsEnabled", False),
+                "access_tier": props.get("accessTier", "Hot"),
+                "nfsv3_enabled": props.get("isNfsV3Enabled", False),
+                "sftp_enabled": props.get("isSftpEnabled", False),
+            }
+            if (
+                attrs["is_hns_enabled"] is True
+                and attrs["nfsv3_enabled"] is False
+                and attrs["sftp_enabled"] is False
+            ):
+                # Reuse the same exact tier and redundancy selectors for ARM
+                # storage accounts. Child containers never add another account.
+                account = dict(r, type="azurerm_storage_account", attrs=attrs)
+                lake = workloads.map_resource(account, resources)
+                if lake is not None:
+                    return lake
+            return _storage(r, resources, attrs)
         if kind.startswith("microsoft.storage/storageaccounts/"):
             if kind.endswith("/tables"):
                 return _gap(_GAPS["storage_table"])
@@ -332,6 +400,8 @@ def map_resource(r, resources):
     if not t.startswith("azurerm_"):
         return None
     t = t.removeprefix("azurerm_")
+    if t == "storage_queue" and r.get("case") == "integration/azure-event-grid":
+        return _event_queue(r, resources)
     if t in _GAPS:
         return _gap(_GAPS[t])
     if t == "storage_account":

@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 ## Quantity assumptions
 
 - `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
-- `azurerm_storage_account.main` — Example assumes standard Files v2 on the account, independent of the share quota with 10 GB and 10,000 writes per account monthly.
+- `azurerm_storage_account.main` — Example assumes pay-as-you-go HDD Azure Files, transaction optimized with 10 GiB and 10,000 writes monthly. FileStorage selects the Files v2 meters on this Standard StorageV2 account. Stored data is limited by the share quota.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)

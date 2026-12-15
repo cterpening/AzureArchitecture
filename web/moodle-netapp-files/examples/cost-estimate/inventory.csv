@@ -1,4 +1,5 @@
 ServiceId,ResourceId,ScenarioName,Currency,Region,ServiceLevel,ProvisionedCapacityGiBHours,Quantity,SkuOrTier,OperatingSystem,InstanceCount,HoursPerMonth,Notes
 Storage_NetAppFiles,web/moodle-netapp-files/azurerm_netapp_pool.site,web/moodle-netapp-files,USD,eastus,Standard,2990080,,,,,,Capacity. 4 TiB per pool for 730 hours. Volumes share the pool charge.
-Starter_MysqlDds4,web/moodle-netapp-files/azurerm_mysql_flexible_server.site,web/moodle-netapp-files,USD,eastus,,,1460,,,,,Capacity. GP_Standard_D2ds_v4 compute. Servers × vCores per deployment = 1 × 2.
+Starter_MysqlDds4,web/moodle-netapp-files/azurerm_mysql_flexible_server.site#1,web/moodle-netapp-files,USD,eastus,,,1460,,,,,Capacity. GP_Standard_D2ds_v4 compute. Servers × vCores per deployment = 1 × 2.
+Starter_MysqlStorage,web/moodle-netapp-files/azurerm_mysql_flexible_server.site#2,web/moodle-netapp-files,USD,eastus,,,32,,,,,Capacity. Assume 32 GiB of standard provisioned storage per server for one month. No standby configured.
 Compute_VM,web/moodle-netapp-files/azurerm_linux_virtual_machine_scale_set.web,web/moodle-netapp-files,USD,eastus,,,,Standard_D2s_v5,Linux,2,730,"Capacity. Linux compute for 1,460 total instance-hours. PAYG compute only. Image and application licenses are excluded."

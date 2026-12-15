@@ -34,6 +34,21 @@ class SizingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sizing.resized(result, "XL")
 
+    def test_file_sync_export_caps_storage_and_preserves_write_demand(self):
+        path = ROOT / "storage/azure-file-sync/examples/cost-estimate/inventory.csv"
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "xl.csv"
+            sizing.create(path, output, "XL")
+            files, servers, logs = read(output)
+            self.assertEqual(files["CapacityGB"], "50")
+            self.assertEqual(files["Transactions10K"], "10")
+            self.assertIn("50 GiB share quota", files["Notes"])
+            self.assertEqual(servers["RegisteredServerCount"], "20")
+            self.assertEqual(logs["IngestedGB"], "100")
+        original = read(path)[0]
+        self.assertEqual(sizing.resized(original, "L")["CapacityGB"], "40")
+        self.assertEqual(sizing.resized(original, "M"), original)
+
     def test_pilot(self):
         path = ROOT / "web/signalr-realtime/examples/cost-estimate/inventory.csv"
         signal, plan, logs = read(path)

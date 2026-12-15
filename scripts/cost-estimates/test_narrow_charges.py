@@ -48,10 +48,14 @@ class NarrowChargeTests(unittest.TestCase):
         item = resource("compute/azure-red-hat-openshift", "redhat_openshift_cluster")
         profile = item["attrs"]["worker_profile"][0]
         self.assertEqual(profile["node_count"], 3)
+        self.assertEqual(profile["disk_size_gb"], 128)
+        baseline, _ = batch.mapping(item, [item])
+        self.assertEqual(baseline[2][:3], ("Starter_DiskP30LRS", {"Quantity": 3}, "capacity"))
         varied = changed(item, worker_profile=[dict(profile, node_count=5)])
         rows, gaps = batch.mapping(dict(varied, count=2), [varied])
-        self.assertEqual(len(rows), 2)
-        for row, size, count in zip(rows, ("Standard_D8s_v3", "Standard_D4s_v3"), (6, 10)):
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[2][:3], ("Starter_DiskP30LRS", {"Quantity": 6}, "capacity"))
+        for row, size, count in zip(rows[:2], ("Standard_D8s_v3", "Standard_D4s_v3"), (6, 10)):
             self.assertEqual(row[0], "Compute_VM")
             self.assertEqual(
                 row[1],
@@ -63,6 +67,7 @@ class NarrowChargeTests(unittest.TestCase):
                 },
             )
         self.assertIn("worker licenses", " ".join(gaps))
+        self.assertIn("worker disks", " ".join(gaps))
         self.assert_unpriced(changed(item, main_profile=[]))
         for n in (None, True, 2, 3.5, 51):
             self.assert_unpriced(changed(item, worker_profile=[dict(profile, node_count=n)]))

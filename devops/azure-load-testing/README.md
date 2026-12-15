@@ -109,7 +109,7 @@ python bicep/tests/validate.py --bicep bicep
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $1.28 | $39.03 | $468.41 |
+| Example usage only | $0.95 | $29.03 | $348.41 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

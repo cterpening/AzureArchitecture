@@ -11,17 +11,18 @@ GUIDANCE = {
         "at 0.5 vCPU and 1 GiB each."
     ),
     "ai-ml/basic-foundry-chat/landing-zone": (
-        "Identify the Linux App Service plan and any additional workers needed for chat. "
-        "Measure monthly agent calls and tokens by model, then add private endpoint hours, "
-        "processed traffic and diagnostic logs."
+        "The East US test plan supplies the region for two private endpoints. If the Foundry "
+        "endpoint is reused, remove both account rows and retain the sites endpoint. Measure "
+        "traffic by direction and add any extra App Service workers, agent tokens and logs."
     ),
     "compute/aks-baseline/examples/gitops": (
         "Compare resource requests for Flux and both staging and production overlays with spare "
         "AKS capacity. Add any extra node hours, registry transfers and log ingestion."
     ),
     "compute/azure-container-apps-jobs/atlas-private-link": (
-        "Request a regional Atlas quote for the three M10 members, storage and point-in-time "
-        "recovery. Add the Azure private endpoint hours and bytes processed by the mirror job."
+        "The East US 2 test fixture includes one Azure private endpoint. Replace the traffic "
+        "example with the mirror job's measured GB per direction. Request a regional Atlas quote "
+        "for the three M10 members, storage and point-in-time recovery."
     ),
     "compute/azure-container-apps-jobs/raincode-compiler": (
         "Multiply monthly compiler runs by measured seconds at 1 vCPU and 2 GiB per replica. "
@@ -93,8 +94,9 @@ GUIDANCE = {
     ),
     "industry/sap-on-azure/netweaver-windows": (
         "Choose Windows VM sizes for the central services, application and SQL pairs across two "
-        "zones. Add SQL Server licensing, six OS disks and internal load balancers. Check the four "
-        "priced data and log disks against the database layout."
+        "zones. Add SQL Server licensing and six OS disks. The two Standard internal load "
+        "balancers include the central services and SQL listener rules. Add processed GB and "
+        "check the four priced data and log disks against the database layout."
     ),
     "industry/sap-on-azure/oracle-production": (
         "Confirm VM sizes for each of the five roles in both zones and four Premium data, "

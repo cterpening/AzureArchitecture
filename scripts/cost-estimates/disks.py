@@ -30,7 +30,8 @@ PROFILES = [
         f"{sku} Disk",
         "1/Month",
     )
-    for sku in _DISK_SKUS.values()
+    # S10 is reviewed only for the managed Service Fabric data disk in workloads.py.
+    for sku in (*_DISK_SKUS.values(), "S10 LRS")
 ] + [(_B2, "Azure App Service", "Azure App Service Basic Plan - Linux", "B2", "B2", "1 Hour")]
 
 

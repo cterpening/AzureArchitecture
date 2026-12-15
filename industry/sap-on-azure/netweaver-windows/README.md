@@ -49,7 +49,7 @@ docker build -t $image -f ../../../compute/azure-virtual-desktop/bcdr/tests/Dock
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $5.55 | $168.96 | $2,027.52 |
+| Priced capacity | $6.75 | $205.46 | $2,465.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

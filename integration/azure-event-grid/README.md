@@ -40,7 +40,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py integra
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $0.48 | $14.57 | $174.89 |
+| Example usage only | $0.48 | $14.54 | $174.48 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

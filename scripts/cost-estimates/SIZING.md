@@ -21,11 +21,20 @@ The [scenario CSV](../../catalog/cost-scenarios.csv) gives average daily, monthl
 | Manual job runs/month at 60 seconds each | 250 | 1,000 | 4,000 | 10,000 |
 | Uncached model input tokens/month | 250,000 | 1,000,000 | 4,000,000 | 10,000,000 |
 | Typical example stored data, GB | 2.5 | 10 | 40 | 100 |
+| [File Sync](../../storage/azure-file-sync/examples/cost-estimate/README.md) stored GiB, capped at share quota | 2.5 | 10 | 40 | 50 |
+| Event Grid Basic operations per topic or domain | 250,000 | 1,000,000 | 4,000,000 | 10,000,000 |
+| [Queue destination](../../integration/azure-event-grid/examples/cost-estimate/README.md) successful puts | 125,000 | 500,000 | 2,000,000 | 5,000,000 |
+| Azure Data Factory activity runs | 250 | 1,000 | 4,000 | 10,000 |
+| Azure Data Factory copy DIU-hours | 10 | 40 | 160 | 400 |
 | Example [basic web application](../../web/basic-web-application/examples/cost-estimate/README.md) subtotal/month | $27.14 | $38.66 | $107.75 | $245.93 |
 
 The basic web application keeps its Linux plan and SQL database. Only logs and secret operations vary. Charges follow each meter's pricing tiers, so multiplying the medium dollar amount gives the wrong result. An example below its free allowance can show $0 while the rest of the application remains unpriced.
 
 `UsageRowsScaled` counts rows with variable example inputs. The script changes only [listed fields](sizing.py) with recognized example notes. It rounds active users and registered servers up to whole counts. It keeps provisioned resources, 730-hour continuous container groups, SKU, region and allowance thresholds fixed. Size changes do not add missing meters. A capacity-only case repeats the same subtotal. A blocked case stays blank. Check that proposed volume fits provisioned capacity, especially at peak load. Model a different topology separately if scaling would require extra instances, licenses or a new tier.
+
+For a queue destination, `Starter_QueuePuts` uses individual puts. The model assumes one publish and one successful delivery per event. Review retries, filtering, message size and any reads or deletes separately. For File Sync, XL illustrates the price at the full share limit. Leave room for growth. [See the calculator settings](VALIDATION.md#usage-and-capacity-checks).
+
+For other deployment inputs, compare each [tracked Terraform example](EXAMPLES.md) separately. All annual and daily figures use the unrounded monthly subtotal, multiplied by 12 or by 12/365 respectively.
 
 ### Create a sized import
 
@@ -71,7 +80,7 @@ These are **payload examples only**. The scenario CSV never inserts this interne
 | Shared AKS or database | Compare peak demand with usable spare resources including redundancy and rollout headroom. For example, 6 extra vCPUs against 2 spare requires 4 more usable vCPUs. Confirm memory and placement before selecting nodes. Estimate the incremental node-hours or document how a shared allocation was assigned. |
 | Logs and secrets | Sum [billable workspace ingestion](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/analyze-usage) once across connected resources in `IngestedGB`. Check [remaining allowance and retention](https://azure.microsoft.com/en-us/pricing/details/monitor/). Use vault audit counts by operation for `SecretOperations`. Price managed HSMs, keys and certificates separately. |
 | Storage and replication | Record average stored GB, changes per day, retained copies, snapshots, reads, writes and restore tests. `Transactions10K` takes 10,000-operation units. `Starter_LakeHotLRS` takes GB. [Elastic SAN](https://azure.microsoft.com/en-us/pricing/details/elastic-san/) base capacity uses GiB, with 1,024 GiB per TiB. A volume carved from that allocation does not create a second base charge. |
-| Data pipelines and jobs | From [Data Factory](https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/) history enter raw activity runs and separately sum billed copy hours × data integration units. For [Container Apps](https://azure.microsoft.com/en-us/pricing/details/container-apps/) sum active replica-seconds including retries and multiply by allocated vCPU and GiB separately. Job examples assume subscription grants are exhausted. Verify the plan and grants. |
+| Data pipelines and jobs | From [Data Factory](https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/) history enter raw activity runs and round each copy duration up to whole minutes before summing hours × data integration units. For [Container Apps](https://azure.microsoft.com/en-us/pricing/details/container-apps/) sum active replica-seconds including retries and multiply by allocated vCPU and GiB separately. Job examples assume subscription grants are exhausted. Verify the plan and grants. |
 | Databases and AI | Check [Cosmos DB throughput](https://learn.microsoft.com/en-us/azure/cosmos-db/understand-your-bill) by region, write mode and sharing scope. Enter 400 RU/s as four 100 RU/s blocks per region. For model usage, sum input and output tokens separately by model, version and deployment type. Use raw token counts and review cached tokens separately. |
 | Shared networking | Count [DNS resolver](https://azure.microsoft.com/en-us/pricing/details/dns/) endpoints and rulesets by zone. Check [Virtual WAN](https://azure.microsoft.com/en-us/pricing/details/virtual-wan/) hub hours, routing units, gateways, connections and processed GB. For [DDoS protection](https://azure.microsoft.com/en-us/pricing/details/ddos-protection/), confirm whether an existing plan covers the addresses before budgeting another one. |
 | Licenses and vendors | Ask the contract owner for edition, billable cores or users, effective dates, inclusions and currency. Record the matching quote reference privately. Confirm that an existing subscription or VM license does not already cover the item. |

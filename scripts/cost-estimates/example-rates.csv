@@ -1,0 +1,4 @@
+serviceName,armRegionName,currencyCode,type,productName,skuName,armSkuName,meterName,unitOfMeasure,tierMinimumUnits,unitPrice,meterId,productId,skuId,effectiveStartDate,effectiveEndDate
+Azure Kubernetes Service,eastus,USD,Consumption,Azure Kubernetes Service,Standard,,Standard Uptime SLA,1 Hour,0.0,0.1,251a08e1-40d6-48e6-8368-4c3e5ee3bbff,DZH318Z0CQSH,DZH318Z0CQSH/0006,2020-03-01T00:00:00Z,
+Container Registry,eastus,USD,Consumption,Container Registry,Standard,,Standard Registry Unit,1/Day,0.0,0.6666,984c39d8-2499-4233-8a97-fb002a809f8f,DZH318Z0BQV5,DZH318Z0BQV5/0029,2018-01-01T00:00:00Z,
+SQL Database,eastus,USD,Consumption,SQL Database Single Standard,S1,,S1 DTUs,1/Day,0.0,0.9677,54c6bbf3-322b-406d-8411-101bc4b9443a,DZH318Z0BQHF,DZH318Z0BQHF/00G5,2014-11-01T00:00:00Z,

@@ -75,7 +75,9 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Measure ML training, inference, storage and registry use. [`azurerm_machine_learning_workspace.hub`](../../terraform/ai-hub.tf), [`azurerm_machine_learning_workspace.project`](../../terraform/ai-hub.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf), [`azurerm_cognitive_deployment.models["gpt-4o-mini"]`](../../terraform/ai-services.tf), [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["gpt-4o"]`](../../terraform/ai-services.tf)
+- GPT-4o mini 2024-07-18 is deprecated. This subscription must have deployed that version before. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["gpt-4o-mini"]`](../../terraform/ai-services.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.models["text-embedding-3-large"]`](../../terraform/ai-services.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.main`](../../terraform/ai-services.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/key-vault.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)

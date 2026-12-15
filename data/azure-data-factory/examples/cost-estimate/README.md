@@ -55,7 +55,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 ## What to confirm
 
-- Use run history to replace activity counts and billed DIU-hours. Price any managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/azure-data-factory.tf)
+- Count activity, trigger and debug runs. For each copy, round billed time up to the minute before multiplying by data integration units. Add other execution time, managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/azure-data-factory.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

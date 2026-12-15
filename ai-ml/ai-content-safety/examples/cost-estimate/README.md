@@ -62,7 +62,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 - Add Content Safety text and image moderation calls by category. [`azurerm_cognitive_account.content_safety`](../../terraform/ai-content-safety.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.cs_pe`](../../terraform/ai-content-safety.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/ai-content-safety.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/ai-content-safety.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.law`](../../terraform/monitoring.tf)
 - Check table-specific included retention and add chargeable retained GB-months. [`azurerm_log_analytics_workspace.law`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

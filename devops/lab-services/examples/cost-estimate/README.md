@@ -28,7 +28,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-The lab specifies five Classic Fsv2 Windows seats. Use class schedules and session logs to sum running seat-hours including idle time before shutdown. Apply the matching lab units or size an equivalent supported classroom environment.
+Lab Services is closed to new customers and retires on June 28, 2027. For an eligible subscription, count scheduled and extra hours for five Classic Fsv2 Windows seats, including idle time before shutdown. Size a replacement for longer-term classroom use.
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 

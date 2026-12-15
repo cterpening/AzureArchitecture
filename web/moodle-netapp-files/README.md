@@ -90,7 +90,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py web/moo
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $28.57 | $868.99 | $10,427.83 |
+| Priced capacity | $28.69 | $872.67 | $10,471.99 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

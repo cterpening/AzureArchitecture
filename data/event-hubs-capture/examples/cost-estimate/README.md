@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** Check archive counts after Capture starts. Empty intervals can write files. Replace any example storage volume and operation counts with measured usage. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus2. The headline identifies only priced regions for partial estimates.
 
 ## Priced items
@@ -56,7 +58,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 
 - Check the API and access tier. Measure average stored GB and add reads, writes, directory operations, SFTP time and transfer separately. [`azurerm_storage_account.adls`](../../terraform/eventhubs.tf)
 - Measure Event Hubs ingress events, retention overages and any extra scale hours. [`azurerm_eventhub_namespace.main`](../../terraform/eventhubs.tf)
-- Add the Capture destination storage volume and write operations. [`azurerm_eventhub_namespace.main`](../../terraform/eventhubs.tf)
+- Measure Capture destination storage and write operations, including empty archives. Replace any existing examples instead of counting the same usage twice. [`azurerm_eventhub_namespace.main`](../../terraform/eventhubs.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

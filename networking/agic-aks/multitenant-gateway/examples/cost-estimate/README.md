@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $15.58 | $473.77 | $5,685.24 |
-| Including example usage | $16.37 | $497.79 | $5,973.48 |
+| Priced capacity | $16.30 | $495.67 | $5,948.04 |
+| Including example usage | $17.09 | $519.69 | $6,236.28 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -20,6 +20,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
 | [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf) | eastus2 | Capacity · D4s v5 (1 Hour) · 1,460 × $0.192 | $9.22 | $280.32 | $3,363.84 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
+| [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_application_load_balancer.main`](../../terraform/main.tf) | eastus2 | Capacity · Standard AGC (1 Hour) · 730 × $0.031 | $0.74 | $22.63 | $271.56 |
 | [`azurerm_application_load_balancer.main`](../../terraform/main.tf) | eastus2 | Capacity · Standard Frontend (1 Hour) · 730 × $0.018 | $0.43 | $13.14 | $157.68 |
 | [`azurerm_application_load_balancer.main`](../../terraform/main.tf) | eastus2 | Capacity · Standard Association (1 Hour) · 730 × $0.216 | $5.18 | $157.68 | $1,892.16 |
@@ -29,6 +31,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 ## Quantity assumptions
 
 - `azurerm_kubernetes_cluster.main` — Linux compute for 1,460 total instance-hours. AKS default pool at configured capacity. Nodes are separate from cluster management.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard regional load balancer with one outbound rule per cluster for 730 egress hours.
+- `azurerm_kubernetes_cluster.main` — Assume one AKS-managed Standard static public IPv4 address per cluster for 730 egress hours.
 - `azurerm_application_load_balancer.main` — 730 hours per container gateway and each declared frontend and subnet association.
 - `azurerm_application_load_balancer.main` — Example assumes one capacity unit per container gateway for 730 hours.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
@@ -48,10 +52,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $15.66 | $476.33 | $5,715.90 |
-| M (1×) | $16.37 | $497.79 | $5,973.48 |
-| L (4×) | $20.10 | $611.25 | $7,335.00 |
-| XL (10×) | $27.56 | $838.17 | $10,058.04 |
+| S (0.25×) | $16.38 | $498.23 | $5,978.70 |
+| M (1×) | $17.09 | $519.69 | $6,236.28 |
+| L (4×) | $20.82 | $633.15 | $7,597.80 |
+| XL (10×) | $28.28 | $860.07 | $10,320.84 |
 
 Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
@@ -59,7 +63,8 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 
 - Check for missing disk, snapshot, backup, network transfer and IP charges. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
 - Free AKS control plane assumed. Verify the tier and any paid support. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
-- Check AKS ingress, load balancers, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
+- Verify the default outbound load balancer and managed IP in the node resource group. Add processed GB and any extra rules above five, addresses or ingress resources. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
+- Check AKS ingress, storage volumes and monitoring usage. [`azurerm_kubernetes_cluster.main`](../../terraform/main.tf)
 - Check capacity units, controller-managed frontends, WAF and cluster charges. [`azurerm_application_load_balancer.main`](../../terraform/main.tf)
 - Check WAF policy, rule and request charges by gateway SKU. [`azurerm_web_application_firewall_policy.main`](../../terraform/main.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/main.tf)

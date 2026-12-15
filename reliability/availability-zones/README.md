@@ -83,8 +83,8 @@ The [SharePoint Server companion](sharepoint/README.md) places four private Wind
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $20.35 | $619.04 | $7,428.48 |
-| Including example usage | $20.81 | $632.84 | $7,594.08 |
+| Priced capacity | $20.33 | $618.31 | $7,419.72 |
+| Including example usage | $20.78 | $632.11 | $7,585.32 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

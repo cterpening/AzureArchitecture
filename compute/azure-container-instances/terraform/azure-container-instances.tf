@@ -19,7 +19,7 @@ resource "azurerm_container_group" "main" {
   container {
     name   = "app"
     image  = "mcr.microsoft.com/azuredocs/aci-helloworld:latest"
-    cpu    = "0.5"
+    cpu    = "1"
     memory = "1.5"
 
     ports {

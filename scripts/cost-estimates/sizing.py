@@ -7,6 +7,12 @@ from decimal import Decimal as D
 from pathlib import Path
 
 FACTORS = {"S": D("0.25"), "M": D("1"), "L": D("4"), "XL": D("10")}
+# The import has no quota field. test_charge_guard checks each of these
+# single-share accounts against the parent reference and quota in Terraform.
+FILE_SHARE_QUOTAS_GIB = {
+    "storage/azure-file-sync/azurerm_storage_account.main": 50,
+    "compute/azure-virtual-desktop/azurerm_storage_account.main": 100,
+}
 USAGE = {
     "Networking_VirtualNetwork": (
         "IngressGB",
@@ -23,7 +29,6 @@ USAGE = {
     "AI_Vision": ("ImageTransactions",),
     "Analytics_Databricks": ("HoursPerMonth",),
     "Networking_AzureDnsPrivateZones": ("MonthlyQueries",),
-    "DevOps_LoadTesting": ("VirtualUserHours",),
     "Mgmt_Grafana": ("GrafanaUsers",),
     "Mgmt_Prometheus": ("MetricSamplesIngestedMillions",),
     "Mgmt_Automation": ("JobRuntimeMinutes",),
@@ -46,6 +51,8 @@ USAGE = {
             "Embedding",
             "AzureActivities",
             "AzureCopy",
+            "QueuePuts",
+            "LoadTestVUH",
             "JobCPU",
             "JobMemory",
             "LakeHotLRS",
@@ -100,15 +107,21 @@ def resized(row, size):
     copy = dict(row)
     if not fields or size == "M":
         return copy
+    cap = ""
     for name in fields:
         amount = D(str(row[name])) * factor
         if name in {"RegisteredServerCount", "GrafanaUsers"}:
             amount = amount.to_integral_value(rounding=ROUND_CEILING)
+        if name == "CapacityGB" and row.get("AccountKind") == "FileStorage":
+            quota = FILE_SHARE_QUOTAS_GIB.get(row.get("ResourceId"))
+            if quota is not None and amount > quota:
+                amount = D(quota)
+                cap = f" Stored data is capped at the {quota} GiB share quota. Writes still scale."
         copy[name] = format(amount.normalize(), "f")
     copy["Notes"] = (
         f"Scenario {size}. Example usage at {factor}x the original monthly basis for "
         + ", ".join(fields)
-        + ". Verify quantities, capacity and shared allowances before budgeting."
+        + f".{cap} Verify quantities, capacity and shared allowances before budgeting."
     )
     return copy
 

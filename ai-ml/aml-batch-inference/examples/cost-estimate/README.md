@@ -37,6 +37,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
+The batch inference workspace references a hierarchical account for default storage. Confirm a supported flat default account and include its cost alongside the data lake. Measure batch node-hours and output retention separately.
+
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
 - `Mgmt_LogAnalytics` — `IngestedGB`

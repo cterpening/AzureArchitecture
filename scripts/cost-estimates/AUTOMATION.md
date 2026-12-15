@@ -7,15 +7,19 @@ The [workflow](../../.github/workflows/pricing-regression.yml) checks the publis
 | Pull request or push to `main` | Public test suite | Saved files only |
 | Tuesday at 07:23 UTC or manual run | Public test suite | Saved files and the live Azure Retail Prices API |
 
-For an on-demand comparison, open **Actions → Pricing regression → Run workflow** and select the branch to check. The two jobs run independently so a failed inventory check still leaves a rate report.
+The [first manual run on main](https://github.com/cterpening/AzureArchitecture/actions/runs/49434711251) passed both jobs, including all 339 live rate checks. For an on-demand comparison, open **Actions → Pricing regression → Run workflow** and select the branch to check. The two jobs run independently so a failed inventory check still leaves a rate report.
+
+After the public suite passes, the Actions summary shows the verified calculator coverage for the catalog and the separate Terraform examples. A warning flags configurations with neither a comparison nor a documented calculator limitation. Review the [worklist](BACKLOG.md) for the exact inputs. Known differences stay visible in the summary.
 
 ## What a passing run covers
 
 - The [charge tests](test_charge_guard.py) rebuild mapped inputs from Terraform and compare them with published inventories. They also count specific network, VMware, SignalR, DDoS, SAP and WAN charges independently. An unmapped resource can still have a cost.
-- The public suite verifies recorded [calculator inputs](calculator-checks.csv) against their resource, region and size, and rebuilds [coverage](../../catalog/cost-validation.csv) in memory. It also reconstructs [five example subtotals](VALIDATION.md#high-cost-calculator-comparisons) at all four sizes from the saved comparisons. Changes to a sampled configuration require a fresh manual observation.
-- The [rate check](RATE_WATCH.md) reads the catalog, the SignalR pilot, usage and optional rates, and the replication and retention fixtures. It checks each schedule at midnight UTC on the audit date. Live runs also compare USD Consumption meters, product identities, tier boundaries, units, prices and effective dates against the API.
+- The [workbook check](test_comparison_workbook.py) compares all 17 fields in every Excel table row with the CSV, including dates, numeric amounts and blanks. Refresh both files when the medium estimates change.
+- The public suite verifies recorded [calculator inputs](calculator-checks.csv) against their resource, region and size, and rebuilds [coverage](../../catalog/cost-validation.csv) in memory. The [independent calculation](INDEPENDENT.md) checks every published amount and each observed comparable price. The suite also verifies the [worklist](BACKLOG.md) and reconstructs [selected example subtotals](VALIDATION.md#high-cost-calculator-comparisons) at all four sizes from the saved comparisons. Changes to a sampled configuration require a fresh manual observation.
+- The [Terraform example tests](test_example_prices.py) apply each tracked native example on its own. They rebuild the [comparison](../../catalog/cost-terraform-examples.csv) for all four sizes and verify the [additional calculator observations](example-checks.csv).
+- The [rate check](RATE_WATCH.md) reads the catalog, the SignalR pilot, usage, optional and Terraform example rates, and the replication and retention fixtures. It checks each schedule at midnight UTC on the audit date. Live runs also compare USD Consumption meters, product identities, tier boundaries, units, prices and effective dates against the API.
 
-The public runner cannot access the private estimator. It logs the exact integration tests omitted by [`--public`](run_tests.py). All other discovered tests run, including new ones. **Before publishing estimates, run the full local suite** to reprice every size and compare recorded calculator charges. Public CI alone does not verify those amounts.
+The public runner cannot access the private estimator. It logs the exact integration tests omitted by [`--public`](run_tests.py). All other discovered tests run, including new ones. **Before publishing estimates, run the full local suite** to compare every meter, billed quantity, rate band and amount against the estimator used to publish the examples.
 
 ## Reproduce a run
 

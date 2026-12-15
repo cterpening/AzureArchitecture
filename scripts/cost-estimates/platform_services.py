@@ -59,13 +59,18 @@ def map_resource(r, resources):
     if t == "application_insights_standard_web_test":
         seconds = a.get("frequency", 300)
         sites = a.get("geo_locations")
-        if a.get("enabled", True) and seconds and sites:
+        # AzureRM 5.16.0 sends false when enabled is omitted. An unknown
+        # expression also cannot establish a recurring charge.
+        if a.get("enabled", False) is False:
+            return [], ["Web test disabled by default. Price probe executions if enabled."]
+        if a["enabled"] is True and seconds and sites:
             return row(
                 "Mgmt_AppInsights",
                 dict(AvailabilityTests=3600 * HOURS * len(sites) * n / seconds),
                 f"Assume enabled checks every {seconds} seconds in {len(sites)} locations.",
                 "Verify actual probe frequency, retries and test locations.",
             )
+        return [], ["Confirm test enablement, frequency and probe locations before pricing."]
     if t == "key_vault" and a.get("sku_name") in ("standard", "premium"):
         return example(
             "Security_KeyVault",
@@ -181,10 +186,12 @@ def map_resource(r, resources):
         )
     if t == "load_test":
         return example(
-            "DevOps_LoadTesting",
-            dict(LoadTestingResources=n, VirtualUserHours=100 * n),
-            "100 virtual users for one hour per resource each month.",
-            "Confirm concurrent users, test time and billing tiers.",
+            "Starter_LoadTestVUH",
+            dict(Quantity=100 * n),
+            "One JMeter engine with 100 virtual users for one hour per resource each month. "
+            "Usage only, as shown by the current Azure App Testing calculator.",
+            "Apply the minimum per test run. Check the invoice before adding the separate "
+            "USD 10 resource meter still listed in retail prices.",
         )
     if t == "batch_pool" and "ubuntu" in str(a.get("node_agent_sku_id")):
         pool = (a.get("fixed_scale") or [{}])[0]

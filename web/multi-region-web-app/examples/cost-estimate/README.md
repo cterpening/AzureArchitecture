@@ -40,8 +40,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 - `azurerm_mssql_database.regional["primary"]` — S0 standalone database billed in database-days.
 - `azurerm_mssql_database.regional["secondary"]` — S0 standalone database billed in database-days.
-- `azurerm_traffic_manager_profile.main` — 2 monitored Azure endpoints with 30-second probes. Basic monitoring for one month.
-- `azurerm_traffic_manager_profile.main` — 2 monitored Azure endpoints with 30-second probes. HTTPS surcharge for one month.
+- `azurerm_traffic_manager_profile.main` — Basic health checks for 2 Azure endpoints for one month.
+- `azurerm_traffic_manager_profile.main` — HTTPS surcharge with 30-second probes for 2 Azure endpoints for one month.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
 

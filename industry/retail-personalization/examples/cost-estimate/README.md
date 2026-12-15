@@ -59,7 +59,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/retail-personalization.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.gpt4o`](../../terraform/retail-personalization.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.main`](../../terraform/retail-personalization.tf)
 - Add Cosmos transactional and analytical storage, backup and any zone surcharge. [`azurerm_cosmosdb_account.main`](../../terraform/retail-personalization.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

@@ -69,9 +69,14 @@ The Terraform provider mocks and Bicep deployment snapshots cover the agent vers
 ## Cost estimate
 
 <!-- starter-cost:start -->
-**Blocked · No priced rows · Unresolved**
+**Partial · Capacity + examples · eastus (test example)**
 
-No defensible subtotal is available. Missing prices are unknown.
+| USD retail | Average day | Average month | Year |
+|---|---:|---:|---:|
+| Priced capacity | $0.48 | $14.60 | $175.20 |
+| Including example usage | $0.48 | $14.64 | $175.68 |
+
+The subtotal covers only the priced items. Unresolved costs are excluded.
 
 [2026-12-13 · Cost details and missing inputs](examples/cost-estimate/README.md)
 <!-- starter-cost:end -->

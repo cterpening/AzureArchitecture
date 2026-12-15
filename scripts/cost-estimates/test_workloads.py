@@ -195,11 +195,29 @@ class WorkloadTests(unittest.TestCase):
                 invalid = dict(share, attrs=dict(share["attrs"], quota=quota))
                 self.assertIsNone(workloads.map_resource(invalid, rows))
 
+    def test_cyclecloud_uses_only_the_linked_premium_share(self):
+        rows = resources("hpc/cyclecloud-slurm")
+        share = find(rows, "storage_share")
+        account = find(rows, "storage_account")
+        self.assertEqual(share["attrs"]["account_address"], account["address"])
+        self.assertEqual(share["region"], "eastus2")
+        self.assertEqual(
+            quantities(workloads.map_resource(share, rows)),
+            [("Starter_PremiumShareLRS", 100, "capacity")],
+        )
+        self.assertEqual(workloads.map_resource(account, rows), ([], []))
+        for field, value in (("quota", 99), ("account_address", "azurerm_storage_account.other")):
+            invalid = dict(share, attrs={**share["attrs"], field: value})
+            self.assertIsNone(workloads.map_resource(invalid, rows))
+        for tier in ("PremiumV2", "Standard"):
+            account["attrs"]["account_tier"] = tier
+            self.assertIsNone(workloads.map_resource(share, rows))
+
     def test_service_fabric_windows_node_count(self):
         rows = resources("compute/service-fabric-managed")
         cluster = find(rows, "service_fabric_managed_cluster")
-        mapped, _ = workloads.map_resource(cluster, rows)
-        (vm,) = mapped
+        mapped, gaps = workloads.map_resource(cluster, rows)
+        vm, *extras = mapped
         self.assertEqual(vm[0], "Compute_VM")
         self.assertEqual(
             vm[1],
@@ -210,8 +228,75 @@ class WorkloadTests(unittest.TestCase):
                 HoursPerMonth=730,
             ),
         )
-        cluster["attrs"]["node_type"][0]["vm_instance_count"] = -1
+        self.assertEqual(
+            quantities((extras, gaps)),
+            [
+                ("Starter_DiskS10LRS", 3, "capacity"),
+                ("Starter_PublicIPv4", 730, "capacity"),
+                ("Starter_RegionalLoadBalancer", 730, "capacity"),
+            ],
+        )
+        self.assertIn("OS disks", " ".join(gaps))
+        self.assertIn("processed GB", " ".join(gaps))
+        self.assertEqual(
+            [p[1:] for p in profiles.PROFILES if p[0] == "Starter_DiskS10LRS"],
+            [("Storage", "Standard HDD Managed Disks", "S10 LRS", "S10 LRS Disk", "1/Month")],
+        )
+        node = cluster["attrs"]["node_type"][0]
+        self.assertNotIn("data_disk_type", node)
+        node["data_disk_type"] = "Standard_LRS"
+        self.assertEqual(workloads.map_resource(cluster, rows)[0], mapped)
+        node["vm_instance_count"] = -1
         self.assertIsNone(workloads.map_resource(cluster, rows))
+
+    def test_service_fabric_rejects_unreviewed_defaults(self):
+        rows = resources("compute/service-fabric-managed")
+        cluster = find(rows, "service_fabric_managed_cluster")
+        for section, name, value in (
+            ("cluster", "region", "westus2"),
+            ("cluster", "count", 2),
+            ("attrs", "sku", "Standard"),
+            ("attrs", "dynamic", None),
+            ("node", "vm_size", "Standard_D4s_v3"),
+            ("node", "primary", None),
+            ("node", "stateless", True),
+            ("node", "vm_instance_count", 4),
+        ):
+            with self.subTest(name=name):
+                copy = deepcopy(cluster)
+                attrs = copy["attrs"]
+                targets = {"cluster": copy, "attrs": attrs, "node": attrs["node_type"][0]}
+                targets[section][name] = value
+                mapped, _ = workloads.map_resource(copy, rows)
+                self.assertEqual([item[0] for item in mapped], ["Compute_VM"])
+
+    def test_service_fabric_disk_and_frontend_require_independent_evidence(self):
+        rows = resources("compute/service-fabric-managed")
+        cluster = find(rows, "service_fabric_managed_cluster")
+        disk = "Starter_DiskS10LRS"
+        network = ["Starter_RegionalLoadBalancer", "Starter_PublicIPv4"]
+
+        def extras(item, siblings):
+            mapped, _ = workloads.map_resource(item, siblings)
+            return [row[0] for row in mapped[1:]]
+
+        for key, value in (
+            ("data_disk_size_gb", 127),
+            ("data_disk_size_gb", None),
+            ("data_disk_type", "StandardSSD_LRS"),
+            ("data_disk_type", None),
+        ):
+            with self.subTest(key=key, value=value):
+                copy = deepcopy(cluster)
+                copy["attrs"]["node_type"][0][key] = value
+                self.assertEqual(extras(copy, rows), network)
+        for kind in ("public_ip", "lb", "nat_gateway", "managed_disk"):
+            with self.subTest(kind=kind):
+                siblings = [*rows, {"type": "azurerm_" + kind}]
+                expected = network if kind == "managed_disk" else [disk]
+                self.assertEqual(extras(cluster, siblings), expected)
+        cluster["attrs"]["lb_rule"] = []
+        self.assertEqual(extras(cluster, rows), [disk])
 
 
 class ExactSkuTests(unittest.TestCase):
@@ -284,13 +369,36 @@ class ExactSkuTests(unittest.TestCase):
             ],
         )
 
+    def test_cache_instance_meter_bills_both_redis_nodes_once(self):
+        for case, size in (
+            ("database/managed-redis", "P1"),
+            ("reliability/availability-zones", "P1"),
+            ("data/azure-cache-redis", "C1"),
+            ("industry/gaming-backend", "C1"),
+        ):
+            rows = resources(case)
+            cache = find(rows, "redis_cache")
+            with self.subTest(case=case):
+                for count in (1, 2):
+                    cache["count"] = count
+                    self.assertEqual(
+                        quantities(profiles.map_resource(cache, rows)),
+                        [("Starter_Redis" + size, count * 2 * 730, "capacity")],
+                    )
+                for key in ("shard_count", "replicas_per_primary", "replicas_per_master"):
+                    changed = dict(cache, attrs={**cache["attrs"], key: 2})
+                    self.assertIsNone(profiles.map_resource(changed, rows))
+
     def test_different_ha_compute_units_and_redis_replication(self):
         rows = resources("database/cache-aside-redis-postgresql")
         pg = find(rows, "postgresql_flexible_server")
         # PostgreSQL uses the whole two-core SKU. MySQL uses individual vCore-hours.
         self.assertEqual(
             quantities(profiles.map_resource(pg, rows)),
-            [("Starter_PostgresD2ds5", 1460, "capacity")],
+            [
+                ("Starter_PostgresD2ds5", 1460, "capacity"),
+                ("Starter_PostgresStorage", 64, "capacity"),
+            ],
         )
         pg["attrs"]["dynamic"][0]["high_availability"]["for_each"] = None
         self.assertEqual(profiles.map_resource(pg, rows)[0], [])

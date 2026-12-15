@@ -42,7 +42,7 @@ resource containerGroup 'Microsoft.ContainerInstance/containerGroups@2023-05-01'
           image: 'mcr.microsoft.com/azuredocs/aci-helloworld:latest'
           resources: {
             requests: {
-              cpu: json('0.5')
+              cpu: 1
               memoryInGB: json('1.5')
             }
           }

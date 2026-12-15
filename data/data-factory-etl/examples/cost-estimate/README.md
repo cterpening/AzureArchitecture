@@ -67,7 +67,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Check the API and access tier. Measure average stored GB and add reads, writes, directory operations, SFTP time and transfer separately. [`azurerm_storage_account.raw`](../../terraform/data-factory-etl.tf), [`azurerm_storage_account.curated`](../../terraform/data-factory-etl.tf)
 - Verify DTU tier, extra storage, replicas and backup retention. [`azurerm_mssql_database.main`](../../terraform/data-factory-etl.tf)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/data-factory-etl.tf)
-- Use run history to replace activity counts and billed DIU-hours. Price any managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/data-factory-etl.tf)
+- Count activity, trigger and debug runs. For each copy, round billed time up to the minute before multiplying by data integration units. Add other execution time, managed VNet, self-hosted runtime, data flows and external compute separately. [`azurerm_data_factory.main`](../../terraform/data-factory-etl.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

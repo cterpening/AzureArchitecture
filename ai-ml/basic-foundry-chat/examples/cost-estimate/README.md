@@ -55,7 +55,7 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 ## What to confirm
 
 - Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_role_assignment.calls`](../../terraform/conversation.tf)
-- Resolve exact rates for gpt-5.1 version 2025-11-13 and its deployment scope. Measure billed tokens separately from quota. [`azurerm_cognitive_deployment.model`](../../terraform/resources.tf)
+- Obtain the regional Standard GPT-5.1 2025-11-13 rates for uncached input, cached input and output tokens. Global and Data Zone rates have different billing scopes. [`azurerm_cognitive_deployment.model`](../../terraform/resources.tf)
 - Add excess registry storage, build tasks, geo-replicas and data transfer. [`azurerm_container_registry.images`](../../terraform/resources.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.knowledge`](../../terraform/resources.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.logs`](../../terraform/resources.tf)

@@ -37,6 +37,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
+The template uses the same hierarchical account for the data lake, blob versioning and default Machine Learning workspace storage. The last two require flat storage. Resolve the conflict before deployment. The estimate excludes any new workspace account, compute instance, persistent disk and load balancer.
+
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
 - `Mgmt_LogAnalytics` — `IngestedGB`

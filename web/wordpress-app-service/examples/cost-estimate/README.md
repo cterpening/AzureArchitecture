@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $8.34 | $253.58 | $3,042.96 |
-| Including example usage | $8.34 | $253.70 | $3,044.40 |
+| Priced capacity | $8.46 | $257.26 | $3,087.12 |
+| Including example usage | $8.46 | $257.38 | $3,088.56 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -24,6 +24,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
 | [`azurerm_mysql_flexible_server.site`](../../terraform/main.tf) | eastus | Capacity · vCore (1 Hour) · 1,460 × $0.0855 | $4.10 | $124.83 | $1,497.96 |
+| [`azurerm_mysql_flexible_server.site`](../../terraform/main.tf) | eastus | Capacity · Storage Data Stored (1 GB/Month) · 32 × $0.115 | $0.12 | $3.68 | $44.16 |
 | [`azurerm_service_plan.site`](../../terraform/main.tf) | eastus | Capacity · P1 v3 App (1 Hour) · 730 × $0.155 | $3.72 | $113.15 | $1,357.80 |
 | [`azurerm_private_dns_zone.site["mysql"]`](../../terraform/main.tf) | Zone 1 | Capacity · Private Zone (1) · 1 × $0.5 | $0.02 | $0.50 | $6.00 |
 | [`azurerm_private_dns_zone.site["mysql"]`](../../terraform/main.tf) | Zone 1 | Example · Private Queries (1M) · 0.1 × $0.4 | $0.001315 | $0.04 | $0.48 |
@@ -39,6 +40,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 ## Quantity assumptions
 
 - `azurerm_mysql_flexible_server.site` — GP_Standard_D2ds_v4 compute. Servers × vCores per deployment = 1 × 2.
+- `azurerm_mysql_flexible_server.site` — Assume 32 GiB of standard provisioned storage per server for one month. No standby configured.
 - `azurerm_service_plan.site` — Plan count × configured workers per plan × hours = 1 × 1 × 730. Apps share capacity.
 - `azurerm_private_dns_zone.site["mysql"]` — Hosted private zones for one month, assuming commercial billing Zone 1.
 - `azurerm_private_dns_zone.site["mysql"]` — Example assumes 100,000 monthly queries per private zone in Zone 1.
@@ -64,16 +66,16 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $8.34 | $253.61 | $3,043.32 |
-| M (1×) | $8.34 | $253.70 | $3,044.40 |
-| L (4×) | $8.35 | $254.06 | $3,048.72 |
-| XL (10×) | $8.38 | $254.78 | $3,057.36 |
+| S (0.25×) | $8.46 | $257.29 | $3,087.48 |
+| M (1×) | $8.46 | $257.38 | $3,088.56 |
+| L (4×) | $8.47 | $257.74 | $3,092.88 |
+| XL (10×) | $8.50 | $258.46 | $3,101.52 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 
-- Add provisioned storage, backup, throughput, replication and paid I/O. [`azurerm_mysql_flexible_server.site`](../../terraform/main.tf)
+- Verify the storage tier and growth. Add backup overages, extra IOPS, throughput and replication traffic separately. [`azurerm_mysql_flexible_server.site`](../../terraform/main.tf)
 - Verify actual worker-hours and add applicable network transfer and storage. [`azurerm_service_plan.site`](../../terraform/main.tf)
 - Verify Zone 1 and pool all private zones and queries by subscription for tier pricing. [`azurerm_private_dns_zone.site["mysql"]`](../../terraform/main.tf), [`azurerm_private_dns_zone.site["app"]`](../../terraform/main.tf)
 - Verify the endpoint billing tier, processed GB in each direction and bandwidth. [`azurerm_private_endpoint.site["mysql"]`](../../terraform/main.tf), [`azurerm_private_endpoint.site["app"]`](../../terraform/main.tf)

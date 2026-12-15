@@ -107,8 +107,8 @@ Use a separate Terraform state for a new installation. To adopt existing resourc
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $8.34 | $253.58 | $3,042.96 |
-| Including example usage | $8.34 | $253.70 | $3,044.40 |
+| Priced capacity | $8.46 | $257.26 | $3,087.12 |
+| Including example usage | $8.46 | $257.38 | $3,088.56 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

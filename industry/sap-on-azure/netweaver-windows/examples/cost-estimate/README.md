@@ -4,7 +4,7 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $5.55 | $168.96 | $2,027.52 |
+| Priced capacity | $6.75 | $205.46 | $2,465.52 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -20,6 +20,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
+| [`azurerm_lb.tier["central"]`](../../terraform/main.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
+| [`azurerm_lb.tier["sql"]`](../../terraform/main.tf) | Global | Capacity · Standard Included LB Rules and Outbound Rules (1 Hour) · 730 × $0.025 | $0.60 | $18.25 | $219.00 |
 | [`azurerm_managed_disk.sql["sql1-data"]`](../../terraform/main.tf) | eastus2 | Capacity · P20 LRS Disk (1/Month) · 1 × $66.56 | $2.19 | $66.56 | $798.72 |
 | [`azurerm_managed_disk.sql["sql1-log"]`](../../terraform/main.tf) | eastus2 | Capacity · P10 LRS Disk (1/Month) · 1 × $17.92 | $0.59 | $17.92 | $215.04 |
 | [`azurerm_managed_disk.sql["sql2-data"]`](../../terraform/main.tf) | eastus2 | Capacity · P20 LRS Disk (1/Month) · 1 × $66.56 | $2.19 | $66.56 | $798.72 |
@@ -27,6 +29,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## Quantity assumptions
 
+- `azurerm_lb.tier["central"]` — Standard regional Load Balancer for 730 hours, including up to five rules.
+- `azurerm_lb.tier["sql"]` — Standard regional Load Balancer for 730 hours, including up to five rules.
 - `azurerm_managed_disk.sql["sql1-data"]` — Monthly managed disk count of 1 on the 512 GiB P20 LRS tier.
 - `azurerm_managed_disk.sql["sql1-log"]` — Monthly managed disk count of 1 on the 128 GiB P10 LRS tier.
 - `azurerm_managed_disk.sql["sql2-data"]` — Monthly managed disk count of 1 on the 512 GiB P20 LRS tier.
@@ -36,7 +40,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
-Choose Windows VM sizes for the central services, application and SQL pairs across two zones. Add SQL Server licensing, six OS disks and internal load balancers. Check the four priced data and log disks against the database layout.
+Choose Windows VM sizes for the central services, application and SQL pairs across two zones. Add SQL Server licensing and six OS disks. The two Standard internal load balancers include the central services and SQL listener rules. Add processed GB and check the four priced data and log disks against the database layout.
 
 Check the provisioned counts and hours in the [inventory](inventory.csv). This case has no variable usage example to resize. Add applicable metered usage separately.
 
@@ -45,7 +49,7 @@ Use the [sizing and traffic guide](../../../../../scripts/cost-estimates/SIZING.
 ## What to confirm
 
 - Read the expanded `for_each` addresses from the release plan. Check each location and count only billable resources or usage linked to those entries. [`azurerm_network_interface_backend_address_pool_association.cluster`](../../terraform/main.tf)
-- Price Load Balancer rules and processed GB, including any outbound rules. [`azurerm_lb.tier["central"]`](../../terraform/main.tf), [`azurerm_lb.tier["sql"]`](../../terraform/main.tf)
+- Check processed GB and additional load-balancing or outbound rules above five per balancer. [`azurerm_lb.tier["central"]`](../../terraform/main.tf), [`azurerm_lb.tier["sql"]`](../../terraform/main.tf)
 - Confirm Windows Server PAYG eligibility. Check desktop or custom image licensing. [`azurerm_windows_virtual_machine.host["central1"]`](../../terraform/main.tf), [`azurerm_windows_virtual_machine.host["central2"]`](../../terraform/main.tf), [`azurerm_windows_virtual_machine.host["app1"]`](../../terraform/main.tf), [`azurerm_windows_virtual_machine.host["app2"]`](../../terraform/main.tf), [`azurerm_windows_virtual_machine.host["sql1"]`](../../terraform/main.tf), [`azurerm_windows_virtual_machine.host["sql2"]`](../../terraform/main.tf)
 - Check transactions, burst fees, disk sharing, snapshots and backup separately. [`azurerm_managed_disk.sql["sql1-data"]`](../../terraform/main.tf), [`azurerm_managed_disk.sql["sql1-log"]`](../../terraform/main.tf), [`azurerm_managed_disk.sql["sql2-data"]`](../../terraform/main.tf), [`azurerm_managed_disk.sql["sql2-log"]`](../../terraform/main.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

@@ -11,6 +11,8 @@ The subtotal covers only the priced items. Unresolved costs are excluded.
 
 2026-12-13 · Starter · [Terraform source](../../terraform/) · [Comparison and assumptions](../../../../catalog/cost-estimates.md)
 
+**Deployment check.** Continuous backup is configured with interval and retention settings for periodic backups. Resolve the backup policy and tier before sizing it. [Review assumptions](../../../../scripts/cost-estimates/scope-checks.csv)
+
 Deployment locations in the source include eastus. The headline identifies only priced regions for partial estimates.
 
 [Example variables](../../terraform/terraform.tfvars.example) supplied missing required values. Explicit Terraform defaults take precedence.
@@ -79,7 +81,8 @@ Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md)
 - Measure key and secret operations by class, HSM key versions, renewals and rotations. [`azurerm_key_vault.main`](../../terraform/key-vault.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Check monitored time series, evaluation frequency and notifications. [`azurerm_monitor_metric_alert.openai_tokens`](../../terraform/monitoring.tf), [`azurerm_monitor_metric_alert.openai_errors`](../../terraform/monitoring.tf), [`azurerm_monitor_metric_alert.app_service_response_time`](../../terraform/monitoring.tf), [`azurerm_monitor_metric_alert.cosmos_ru`](../../terraform/monitoring.tf), [`azurerm_monitor_metric_alert.search_throttling`](../../terraform/monitoring.tf)
-- Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability. [`azurerm_cognitive_deployment.gpt4`](../../terraform/openai.tf), [`azurerm_cognitive_deployment.embedding`](../../terraform/openai.tf)
+- GPT-4o 2024-11-20 is legacy. Active offers retire April 14, 2027. Annual figures extrapolate the current rate and exclude migration costs. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.gpt4`](../../terraform/openai.tf)
+- Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028. Verify regional Standard access, actual token counts and cached usage. [`azurerm_cognitive_deployment.embedding`](../../terraform/openai.tf)
 - Check semantic ranking, enrichment, image extraction and embedding usage separately. [`azurerm_search_service.main`](../../terraform/search.tf)
 - Price reads, retrieval, retention, snapshots, replication traffic and egress separately. [`azurerm_storage_account.main`](../../terraform/storage.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.

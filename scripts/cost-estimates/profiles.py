@@ -19,6 +19,22 @@ PROFILES = (
     + workloads.PROFILES
     + [
         (
+            "Starter_QueuePuts",
+            "Storage",
+            "Queues v2",
+            "Standard LRS",
+            "LRS Class 1 Operations",
+            "10K",
+        ),
+        (
+            "Starter_CosmosAutoscale",
+            "Azure Cosmos DB",
+            "Azure Cosmos DB",
+            "RUs",
+            "100 RU/s",
+            "1/Hour",
+        ),
+        (
             "Starter_TrafficMonitor",
             "Traffic Manager",
             "Traffic Manager",
@@ -43,6 +59,30 @@ PROFILES = (
             "vCore",
             "vCore",
             "1 Hour",
+        ),
+        (
+            "Starter_LoadTestVUH",
+            "Azure App Testing",
+            "Azure App Testing",
+            "JMeter",
+            "JMeter Virtual User Additional Usage",
+            "1 Hour",
+        ),
+        (
+            "Starter_PostgresStorage",
+            "Azure Database for PostgreSQL",
+            "Azure Database for PostgreSQL Flex Server Storage",
+            "Storage",
+            "Storage Data Stored",
+            "1 GB/Month",
+        ),
+        (
+            "Starter_MysqlStorage",
+            "Azure Database for MySQL",
+            "Azure Database for MySQL Flexible Server Storage",
+            "Storage",
+            "Storage Data Stored",
+            "1 GB/Month",
         ),
         (
             "Starter_SqlPool100",
@@ -104,10 +144,17 @@ PROFILES = (
             "Redis Cache",
             "Azure Redis Cache Standard",
             "C1",
-            "C1 Cache",
+            "C1 Cache Instance",
             "1 Hour",
         ),
-        ("Starter_RedisP1", "Redis Cache", "Azure Redis Cache Premium", "P1", "P1 Cache", "1 Hour"),
+        (
+            "Starter_RedisP1",
+            "Redis Cache",
+            "Azure Redis Cache Premium",
+            "P1",
+            "P1 Cache Instance",
+            "1 Hour",
+        ),
         (
             "Starter_RedisB3",
             "Redis Cache",
@@ -153,7 +200,7 @@ def definitions(target):
             inputField="Quantity",
             usageUnit=(
                 "operations"
-                if key == "Starter_AzureActivities"
+                if key in ("Starter_AzureActivities", "Starter_QueuePuts")
                 else "tokens"
                 if unit == "1K"
                 else "meter-units"
@@ -186,7 +233,7 @@ def definitions(target):
 
 
 def _traffic_monitors(profile, resources):
-    """Bill standard interval HTTPS monitoring once per enabled Azure endpoint."""
+    """Always Serve retains basic billing while bypassing the HTTPS probes."""
     fallback = "Check DNS queries, monitored endpoints, probe protocol and interval."
     endpoints = [r for r in resources if r["type"] == "azurerm_traffic_manager_azure_endpoint"]
     plans = [r for r in resources if r["type"] == "azurerm_service_plan"]
@@ -205,15 +252,28 @@ def _traffic_monitors(profile, resources):
                 "Choose distinct regions or price external endpoints before adding monitoring charges."
             )
         ]
+    web_profile = (
+        len(plans) == len(endpoints)
+        and {p.get("region") for p in plans} == set(locations)
+        and all(p["attrs"].get("sku_name") in ("S1", "P1v3") for p in plans)
+        and sum(r["count"] for r in resources if r["type"] == profile["type"]) == 1
+    )
+    # The parent nested endpoint adds no health check. Only the regional
+    # profile monitors the two public IPs, even if the parent routes to the edge.
+    gateway_profile = (
+        not plans
+        and profile.get("address") == 'azurerm_traffic_manager_profile.dns["regional"]'
+        and profile["count"] == 1
+        and len(endpoints) == len(set(locations)) == 2
+        and all(r["attrs"].get("regional_gateway") is True for r in endpoints)
+    )
     probes = profile["attrs"].get("monitor_config") or []
     if (
         not endpoints
         or not all(locations)
         or any(r["count"] != 1 for r in endpoints)
-        or len(plans) != len(endpoints)
-        or {p.get("region") for p in plans} != set(locations)
-        or any(p["attrs"].get("sku_name") not in ("S1", "P1v3") for p in plans)
-        or sum(r["count"] for r in resources if r["type"] == profile["type"]) != 1
+        or not (web_profile or gateway_profile)
+        or profile["attrs"].get("profile_status", "Enabled") != "Enabled"
         or len(probes) != 1
         or not isinstance(probes[0], dict)
         or probes[0].get("protocol") != "HTTPS"
@@ -225,22 +285,110 @@ def _traffic_monitors(profile, resources):
         )
     ):
         return [], [fallback]
-    active = sum(
-        r["count"]
-        for r in endpoints
-        if r["attrs"].get("enabled", True) and not r["attrs"].get("always_serve_enabled", False)
-    )
+    active = [r for r in endpoints if r["attrs"].get("enabled", True)]
     if not active:
         return [], [fallback]
+    monitored = sum(not r["attrs"].get("always_serve_enabled", False) for r in active)
     return [
         (
             "Starter_TrafficMonitor" + suffix,
-            {"Region": "Global", "Quantity": active},
+            {"Region": "Global", "Quantity": quantity},
             "capacity",
-            f"{active} monitored Azure endpoints with 30-second probes. {label} for one month.",
+            f"{label} for {quantity} Azure endpoints for one month.",
         )
-        for suffix, label in (("", "Basic monitoring"), ("HTTPS", "HTTPS surcharge"))
+        for suffix, quantity, label in (
+            ("", len(active), "Basic health checks"),
+            ("HTTPS", monitored, "HTTPS surcharge with 30-second probes"),
+        )
+        if quantity
     ], ["Measure Traffic Manager DNS queries and check endpoint eligibility and monitoring status."]
+
+
+def _front_door_always_serve(attrs, resources):
+    # External endpoints referencing Azure services use the Azure rate.
+    # https://learn.microsoft.com/azure/traffic-manager/traffic-manager-endpoint-types#external-endpoints
+    # https://learn.microsoft.com/azure/traffic-manager/traffic-manager-monitoring#always-serve
+    profile = attrs.get("front_door_monitor_profile")
+    if (
+        not profile
+        or attrs.get("always_serve_enabled") is not True
+        or attrs.get("enabled", True) is not True
+    ):
+        return False
+    parents = [r for r in resources if r.get("address") == profile]
+    return (
+        len(parents) == 1
+        and parents[0]["count"] == 1
+        and parents[0]["attrs"].get("profile_status", "Enabled") == "Enabled"
+        and any(
+            r.get("address") == "azurerm_cdn_frontdoor_endpoint.main" and r["count"] == 1
+            for r in resources
+        )
+    )
+
+
+def _flexible_capacity(r, compute, units):
+    """Pair the selected compute meter with reviewed provisioned storage only."""
+    attrs, servers = r["attrs"], r["count"]
+    unresolved = ([], ["Confirm high availability mode and billable standby count."])
+    ha = attrs.get("high_availability", [])
+    if "dynamic" in attrs:
+        block = workloads.one(attrs["dynamic"]).get("high_availability")
+        if "high_availability" in attrs or not isinstance(block, dict):
+            return unresolved
+        items = block.get("for_each")
+        if not isinstance(items, list) or len(items) > 1:
+            return unresolved
+        ha = block.get("content") if items else []
+    mode = workloads.one(ha).get("mode")
+    if ha != [] and mode not in ("SameZone", "ZoneRedundant"):
+        return unresolved
+    copies = 2 if mode else 1
+    rows = [
+        (
+            "Starter_" + compute,
+            {"Quantity": servers * copies * units * H},
+            "capacity",
+            f"{attrs['sku_name']} compute. Servers × vCores per deployment = {copies} × 2.",
+        )
+    ]
+    # https://azure.microsoft.com/pricing/details/postgresql/flexible-server/
+    # https://azure.microsoft.com/pricing/details/mysql/flexible-server/
+    # PostgreSQL bills the primary and the HA standby. The three reviewed MySQL
+    # instances have no standby. Leave other storage tiers or unknown sizes open.
+    mysql = r["type"] == "azurerm_mysql_flexible_server"
+    custom_storage = {"storage_tier", "storage_type"}.intersection(attrs)
+    if attrs.get("create_mode", "Default") != "Default" or custom_storage:
+        storage = None
+    elif mysql:
+        storage = (
+            "Starter_MysqlStorage"
+            if r.get("region") == "eastus"
+            and mode is None
+            and attrs.get("storage") == [{"size_gb": 32}]
+            else None
+        )
+    else:
+        storage = (
+            "Starter_PostgresStorage"
+            if r.get("region") == "eastus2" and attrs.get("storage_mb") == 32768
+            else None
+        )
+    if storage is None:
+        return rows, ["Add provisioned storage, backup, throughput, replication and paid I/O."]
+    rows.append(
+        (
+            storage,
+            {"Quantity": servers * copies * 32},
+            "capacity",
+            "Assume 32 GiB of standard provisioned storage per server for one month. "
+            + ("Includes the matching HA standby." if mode else "No standby configured."),
+        )
+    )
+    return rows, [
+        "Verify the storage tier and growth. Add backup overages, extra IOPS, throughput "
+        "and replication traffic separately."
+    ]
 
 
 def map_resource(r, resources):
@@ -252,6 +400,21 @@ def map_resource(r, resources):
 
     if t == "traffic_manager_profile":
         return _traffic_monitors(r, resources)
+    if t == "traffic_manager_external_endpoint" and _front_door_always_serve(a, resources):
+        return [
+            (
+                "Starter_TrafficMonitor",
+                {"Region": "Global", "Quantity": n},
+                "capacity",
+                "Always Serve bills basic health checks at the Azure rate for the Front Door "
+                "target without an HTTPS surcharge.",
+            )
+        ], ["Confirm the Azure target and measure DNS queries separately."]
+    if t == "traffic_manager_nested_endpoint" and a.get("enabled") is False:
+        return [], [
+            "The nested endpoint is disabled by default. Confirm billing while disabled and "
+            "include the separate nested endpoint fee when enabling the alternate route."
+        ]
 
     if (
         t == "cognitive_deployment"
@@ -273,8 +436,25 @@ def map_resource(r, resources):
                 side = "output" if key.endswith("Output") else "uncached input"
                 note = f"Example for {pin[0]} {pin[1]} at {amount:,} {side} tokens per deployment monthly."
                 rows.append(("Starter_" + key, {"Quantity": n * amount}, "example", note))
+            # https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule
+            lifecycle = {
+                "gpt-4o": "GPT-4o 2024-11-20 is legacy.",
+                "gpt-4o-mini": (
+                    "GPT-4o mini 2024-07-18 is deprecated. This subscription must have deployed "
+                    "that version before."
+                ),
+                "text-embedding-3-large": (
+                    "Text-embedding-3-large v1 has a scheduled retirement of February 9, 2028."
+                ),
+            }[pin[0]]
+            if pin[0] != "text-embedding-3-large":
+                lifecycle += (
+                    " Active offers retire April 14, 2027. Annual figures extrapolate the current "
+                    "rate and exclude migration costs."
+                )
             return rows, [
-                "Check model retirement, regional Standard eligibility, actual token counts, caching and any replacement model pricing. Retail rates alone do not establish availability."
+                lifecycle
+                + " Verify regional Standard access, actual token counts and cached usage."
             ]
     if (
         t == "mssql_elasticpool"
@@ -288,12 +468,7 @@ def map_resource(r, resources):
             "Verify elastic pool storage, backup and geo-replication charges.",
         )
     if t == "postgresql_flexible_server" and sku == "GP_Standard_D2s_v3":
-        return fixed(
-            "PgDsv3",
-            2 * H,
-            "Two Dsv3 vCores per primary for 730 hours.",
-            "Add replicas, standby servers, storage and backup overages.",
-        )
+        return _flexible_capacity(r, "PgDsv3", 2)
     if (
         t == "mssql_database"
         and sku in ("Basic", "S0", "S1")
@@ -306,25 +481,11 @@ def map_resource(r, resources):
             f"{sku} standalone database billed in database-days.",
             "Verify DTU tier, extra storage, replicas and backup retention.",
         )
-    if (t, sku) in (
-        ("mysql_flexible_server", "GP_Standard_D2ds_v4"),
-        ("postgresql_flexible_server", "GP_Standard_D2ds_v5"),
-    ):
-        ha = bool(a.get("high_availability"))
-        for block in a.get("dynamic", []):
-            if "high_availability" in block:
-                instances = block["high_availability"].get("for_each")
-                if instances is None:
-                    return [], ["Confirm high availability mode and billable standby count."]
-                ha = bool(instances)
-        copies = 2 if ha else 1
-        mysql = t.startswith("mysql")
-        return fixed(
-            "MysqlDds4" if mysql else "PostgresD2ds5",
-            copies * H * (2 if mysql else 1),
-            f"{sku} compute. Servers × vCores per deployment = {copies} × 2.",
-            "Add provisioned storage, backup, throughput, replication and paid I/O.",
-        )
+    if t == "mysql_flexible_server" and sku == "GP_Standard_D2ds_v4":
+        return _flexible_capacity(r, "MysqlDds4", 2)
+    if t == "postgresql_flexible_server" and sku == "GP_Standard_D2ds_v5":
+        # The meter covers the entire two-vCore SKU.
+        return _flexible_capacity(r, "PostgresD2ds5", 1)
     if t == "redis_cache" and not any(
         k in a for k in ("shard_count", "replicas_per_primary", "replicas_per_master")
     ):
@@ -332,8 +493,9 @@ def map_resource(r, resources):
         if (sku, size) in [("Standard", "C1"), ("Premium", "P1")]:
             return fixed(
                 "Redis" + size,
-                H,
-                f"One complete {size} cache per resource including its standard replica.",
+                2 * H,
+                f"One {size} cache with a primary and one replica per resource. "
+                "Each node bills 730 hours on the Cache Instance meter.",
                 "Verify clustering, extra replicas, migration timeline and transfer.",
             )
     if t == "managed_redis" and sku == "Balanced_B3" and a.get("high_availability_enabled") is True:
