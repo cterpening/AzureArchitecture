@@ -46,6 +46,12 @@ It compares unrounded decimal prices against both Azure price fields, plus
 the unit, effective timestamps, product ID, service, product and SKU names.
 Conflicting rows with the same latest start require review.
 
+For Azure Cache for Redis Standard and Premium, a live `nonprimary` finding
+also fails the check. The API still lists older whole-cache prices under the
+same SKU IDs as the primary per-node meters. See the [Redis comparison](VALIDATION.md#redis-node-counts).
+Other products can share a single meter across regional entries. Check
+the regional SKU and unit before substituting a different meter.
+
 The [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices)
 queries use version `2023-01-01-preview` and request USD Consumption prices for
 up to 16 meter IDs per region. The client follows up to four pages per query

@@ -97,7 +97,7 @@ class SqlPricingTests(unittest.TestCase):
 
     def test_data_and_log_storage_are_charged_once(self):
         item = resource("database/sql-ledger", "database")
-        for size in (1, 32, 64, 128):
+        for size in (1, 32, 32.0, 64, 128):
             item["attrs"]["max_size_gb"] = size
             rows, _ = batch.mapping(item, [item])
             self.assertNotIn("StorageGB", rows[0][1])

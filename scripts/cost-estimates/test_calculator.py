@@ -75,8 +75,10 @@ class CalculatorTests(unittest.TestCase):
             "compute/azure-container-apps-jobs/atlas-private-link",
             "compute/azure-red-hat-openshift",
             "compute/service-fabric-managed",
+            "database/managed-redis",
             "database/sql-hyperscale",
             "hybrid/azure-vmware-solution",
+            "industry/iot-hub-dps",
             "industry/sap-on-azure",
             "industry/sap-on-azure/netweaver-windows",
             "industry/sap-on-azure/oracle-production",
@@ -84,9 +86,11 @@ class CalculatorTests(unittest.TestCase):
             "networking/front-door-waf/multi-cdn-content",
             "networking/virtual-wan/massive-scale",
             "networking/virtual-wan/private-link-dns",
+            "reliability/availability-zones",
             "security/azure-ddos-ip-protection",
             "storage/azure-container-storage",
             "web/azure-app-service-environment",
+            "web/signalr-realtime",
         }
         published = {
             row["Path"]: row for row in checks.read_csv(publish.CAT / "cost-scenarios.csv")
@@ -158,6 +162,20 @@ class CalculatorTests(unittest.TestCase):
             partial = dict(sample, Service=sample["Service"].split(" + ")[0])
             with self.assertRaisesRegex(ValueError, "Missing or ambiguous|Recheck"):
                 checks.selected_rows(partial, rows)
+
+    def test_basic_health_check_quote_cannot_cover_the_https_surcharge(self):
+        case = "web/multi-region-web-app"
+        groups = [
+            (address, rows)
+            for address, rows in checks.billing_groups(checks.inventory(case), "M")
+            if any(r["ServiceId"].startswith("Starter_TrafficMonitor") for r in rows)
+        ]
+        self.assertEqual(len(groups), 2)
+        self.assertNotEqual(groups[0][0], groups[1][0])
+        self.assertCountEqual(
+            [[r["ServiceId"] for r in rows] for _, rows in groups],
+            [["Starter_TrafficMonitor"], ["Starter_TrafficMonitorHTTPS"]],
+        )
 
     def test_sql_storage_is_independent_of_the_compute_and_license_bundle(self):
         case = "disaster-recovery/sql-auto-failover"

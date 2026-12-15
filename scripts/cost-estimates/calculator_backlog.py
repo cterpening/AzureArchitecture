@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter, defaultdict
+from datetime import date
 from decimal import Decimal
 
 import batch
@@ -11,6 +12,7 @@ import publish
 import sizing
 
 REPORT = publish.CAT / "cost-calculator-backlog.csv"
+LIMITS = coverage.CHECKS.with_name("calculator-limits.csv")
 FIELDS = [
     "Service",
     "Region",
@@ -24,6 +26,8 @@ FIELDS = [
     "Resource",
     "Inputs",
     "AffectedPaths",
+    "LimitReviewed",
+    "CalculatorLimit",
 ]
 
 
@@ -46,7 +50,22 @@ def summarize(inputs, uses, amount):
         "Resource": address.removeprefix(path + "/"),
         "Inputs": json.dumps(rows, separators=(",", ":")),
         "AffectedPaths": " | ".join(paths),
+        "LimitReviewed": "",
+        "CalculatorLimit": "",
     }
+
+
+def apply_limits(report, limits):
+    """Keep unsupported inputs retail-only, even when a substitute price is visible."""
+    remaining = {row["Inputs"]: row for row in report}
+    for item in limits:
+        row = remaining.pop(item["Inputs"], None)
+        if row is None:
+            raise ValueError(f"Stale or duplicate calculator limit for {item['Inputs']}")
+        if not item["CalculatorLimit"].strip():
+            raise ValueError("Describe the calculator limitation")
+        row["LimitReviewed"] = date.fromisoformat(item["ReviewDate"]).isoformat()
+        row["CalculatorLimit"] = item["CalculatorLimit"]
 
 
 def backlog():
@@ -67,6 +86,7 @@ def backlog():
                 )
             uses[inputs].append((path, size, address))
     report = [summarize(key, group, amounts[key]) for key, group in uses.items()]
+    apply_limits(report, coverage.read_csv(LIMITS, allow_empty=True))
     return sorted(
         report,
         key=lambda r: (-int(r["RetailOnlyRows"]), -Decimal(r["MonthlyUSD"]), r["Inputs"]),

@@ -112,10 +112,17 @@ PROFILES = (
             "Redis Cache",
             "Azure Redis Cache Standard",
             "C1",
-            "C1 Cache",
+            "C1 Cache Instance",
             "1 Hour",
         ),
-        ("Starter_RedisP1", "Redis Cache", "Azure Redis Cache Premium", "P1", "P1 Cache", "1 Hour"),
+        (
+            "Starter_RedisP1",
+            "Redis Cache",
+            "Azure Redis Cache Premium",
+            "P1",
+            "P1 Cache Instance",
+            "1 Hour",
+        ),
         (
             "Starter_RedisB3",
             "Redis Cache",
@@ -392,8 +399,9 @@ def map_resource(r, resources):
         if (sku, size) in [("Standard", "C1"), ("Premium", "P1")]:
             return fixed(
                 "Redis" + size,
-                H,
-                f"One complete {size} cache per resource including its standard replica.",
+                2 * H,
+                f"One {size} cache with a primary and one replica per resource. "
+                "Each node bills 730 hours on the Cache Instance meter.",
                 "Verify clustering, extra replicas, migration timeline and transfer.",
             )
     if t == "managed_redis" and sku == "Balanced_B3" and a.get("high_availability_enabled") is True:

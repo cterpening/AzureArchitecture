@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $20.35 | $619.04 | $7,428.48 |
-| Including example usage | $20.81 | $632.84 | $7,594.08 |
+| Priced capacity | $20.33 | $618.31 | $7,419.72 |
+| Including example usage | $20.78 | $632.11 | $7,585.32 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -21,14 +21,14 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 |---|---|---|---:|---:|---:|
 | [`azurerm_public_ip.lb`](../../terraform/availability-zones.tf) | eastus2 | Capacity · Standard IPv4 Static Public IP (1 Hour) · 730 × $0.005 | $0.12 | $3.65 | $43.80 |
 | [`azurerm_linux_virtual_machine_scale_set.main`](../../terraform/availability-zones.tf) | eastus2 | Capacity · D2s v3 (1 Hour) · 2,190 × $0.096 | $6.91 | $210.24 | $2,522.88 |
-| [`azurerm_redis_cache.main`](../../terraform/availability-zones.tf) | eastus2 | Capacity · P1 Cache (1 Hour) · 730 × $0.555 | $13.32 | $405.15 | $4,861.80 |
+| [`azurerm_redis_cache.main`](../../terraform/availability-zones.tf) | eastus2 | Capacity · P1 Cache Instance (1 Hour) · 1,460 × $0.277 | $13.30 | $404.42 | $4,853.04 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 
 ## Quantity assumptions
 
 - `azurerm_public_ip.lb` — Assume 730 total provisioned hours. Assume regional Standard static IPv4 where version or tier is omitted.
 - `azurerm_linux_virtual_machine_scale_set.main` — Linux compute for 2,190 total instance-hours. PAYG compute only. Image and application licenses are excluded.
-- `azurerm_redis_cache.main` — One complete P1 cache per resource including its standard replica.
+- `azurerm_redis_cache.main` — One P1 cache with a primary and one replica per resource. Each node bills 730 hours on the Cache Instance meter.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
@@ -45,10 +45,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $20.35 | $619.04 | $7,428.48 |
-| M (1×) | $20.81 | $632.84 | $7,594.08 |
-| L (4×) | $23.53 | $715.64 | $8,587.68 |
-| XL (10×) | $28.97 | $881.24 | $10,574.88 |
+| S (0.25×) | $20.33 | $618.31 | $7,419.72 |
+| M (1×) | $20.78 | $632.11 | $7,585.32 |
+| L (4×) | $23.50 | $714.91 | $8,578.92 |
+| XL (10×) | $28.95 | $880.51 | $10,566.12 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 

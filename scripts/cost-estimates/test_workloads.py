@@ -369,6 +369,26 @@ class ExactSkuTests(unittest.TestCase):
             ],
         )
 
+    def test_cache_instance_meter_bills_both_redis_nodes_once(self):
+        for case, size in (
+            ("database/managed-redis", "P1"),
+            ("reliability/availability-zones", "P1"),
+            ("data/azure-cache-redis", "C1"),
+            ("industry/gaming-backend", "C1"),
+        ):
+            rows = resources(case)
+            cache = find(rows, "redis_cache")
+            with self.subTest(case=case):
+                for count in (1, 2):
+                    cache["count"] = count
+                    self.assertEqual(
+                        quantities(profiles.map_resource(cache, rows)),
+                        [("Starter_Redis" + size, count * 2 * 730, "capacity")],
+                    )
+                for key in ("shard_count", "replicas_per_primary", "replicas_per_master"):
+                    changed = dict(cache, attrs={**cache["attrs"], key: 2})
+                    self.assertIsNone(profiles.map_resource(changed, rows))
+
     def test_different_ha_compute_units_and_redis_replication(self):
         rows = resources("database/cache-aside-redis-postgresql")
         pg = find(rows, "postgresql_flexible_server")

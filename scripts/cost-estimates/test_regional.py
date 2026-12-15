@@ -43,11 +43,42 @@ class RegionalTests(unittest.TestCase):
             self.assertFalse(batch.mapping(g, changed)[0])
         db = find(rows, "mssql_database")
         self.assertFalse(batch.mapping(group, [*rows, db])[0])
-        db["attrs"]["max_size_gb"] = 128
-        custom, _ = batch.mapping(group, rows)
-        self.assertEqual([row[0] for row in custom], ["DB_SqlDatabase", "Starter_SqlGPLicense"])
+        for key, value in (
+            ("max_size_gb", 128),
+            ("zone_redundant", True),
+            ("zone_redundant", None),
+        ):
+            changed = deepcopy(rows)
+            find(changed, "mssql_database")["attrs"][key] = value
+            custom, _ = batch.mapping(find(changed, "mssql_failover_group"), changed)
+            self.assertEqual([row[0] for row in custom], ["DB_SqlDatabase", "Starter_SqlGPLicense"])
         db["attrs"]["license_type"] = "BasePrice"
         self.assertFalse(batch.mapping(group, rows)[0])
+
+    def test_streaming_units_require_a_supported_tier_and_quantity(self):
+        rows, _ = extract("data/stream-analytics")
+        job = find(rows, "stream_analytics_job")
+        self.assertNotIn("sku_name", job["attrs"])
+        for units in (1, 3, 6, 12):
+            job["attrs"]["streaming_units"] = units
+            (charge,), _ = batch.mapping(job, rows)
+            self.assertEqual(charge[1]["Tier"], "Standard")
+            self.assertEqual(charge[1]["StreamingUnits"], units)
+        for change in (
+            {"sku_name": "StandardV2", "streaming_units": 3},
+            {"sku_name": "StandardV2", "streaming_units": 7},
+            {"sku_name": "StandardV2", "streaming_units": 10},
+            {"sku_name": None},
+            {"stream_analytics_cluster_id": None},
+            {"streaming_units": 0},
+            {"streaming_units": 2},
+            {"streaming_units": True},
+        ):
+            changed = dict(job, attrs={**job["attrs"], **change})
+            with self.subTest(change=change):
+                charges, gaps = batch.mapping(changed, rows)
+                self.assertFalse(charges)
+                self.assertTrue(gaps)
 
     def test_multi_write_counts_each_dedicated_container_in_each_region(self):
         rows, unresolved = extract("data/cosmos-db-multi-region")

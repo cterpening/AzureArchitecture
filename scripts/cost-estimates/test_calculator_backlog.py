@@ -60,6 +60,30 @@ class CalculatorBacklogTests(unittest.TestCase):
             self.assertEqual(int(record["RetailOnlyRows"]), len(uses) * len(inputs))
         self.assertFalse(pending)
 
+    def test_limits_only_annotate_the_exact_pending_configuration(self):
+        limit = {
+            "ReviewDate": "2026-12-14",
+            "Inputs": '[{"Region":"eastus","Quantity":"0.25"}]',
+            "CalculatorLimit": "The calculator resets the quantity to 1.",
+        }
+        rows = [
+            {"Inputs": limit["Inputs"], "MonthlyUSD": "0.13"},
+            {"Inputs": limit["Inputs"].replace("eastus", "eastus2")},
+        ]
+        work.apply_limits(rows, [limit])
+        self.assertEqual(rows[0]["MonthlyUSD"], "0.13")
+        self.assertEqual(rows[0]["LimitReviewed"], limit["ReviewDate"])
+        self.assertEqual(rows[0]["CalculatorLimit"], limit["CalculatorLimit"])
+        self.assertNotIn("CalculatorLimit", rows[1])
+        for invalid in (
+            [limit, limit],
+            [dict(limit, Inputs=limit["Inputs"].replace("0.25", "1"))],
+            [dict(limit, ReviewDate="")],
+            [dict(limit, CalculatorLimit=" ")],
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                work.apply_limits(rows, invalid)
+
     def test_multiple_groups_at_one_address_and_two_region_product(self):
         east = {"Region": "eastus", "ServiceId": "VM", "Quantity": "1"}
         west = dict(east, Region="westus")
@@ -71,6 +95,7 @@ class CalculatorBacklogTests(unittest.TestCase):
         ]
         with (
             patch.object(coverage, "classified", return_value=cases),
+            patch.object(coverage, "read_csv", return_value=[]),
             patch.object(work.prices, "Catalog") as catalog,
         ):
             catalog.return_value.monthly.return_value = Decimal("0.005")

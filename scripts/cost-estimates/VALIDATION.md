@@ -3,19 +3,19 @@
 On December 14, 2026, all **313 partial estimates at four sizes** matched the [independent calculation](INDEPENDENT.md) and local estimator to the cent. The 23 blocked cases retain blank amounts. See the [priced scenarios](../../catalog/cost-scenarios.csv), [coverage by deployment and size](../../catalog/cost-validation.csv) and [outstanding calculator comparisons](BACKLOG.md).
 
 <!-- calculator coverage -->
-The [observations](calculator-checks.csv) record **226 matches from 99 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 51 also have an observed annual amount.
+The [observations](calculator-checks.csv) record **247 matches from 105 deployments** in the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/). All matches cover monthly charges. 64 also have an observed annual amount.
 
-Across all sizes, **397 distinct billing configurations** include 226 matches, 14 [differences](calculator-differences.csv) and 157 [retail-only configurations](BACKLOG.md).
+Across all sizes, **398 distinct billing configurations** include 247 matches, 14 [differences](calculator-differences.csv) and 137 [retail-only configurations](BACKLOG.md).
 
-Every priced row matches at all four sizes for **167 of 313 deployments**. This includes 104 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
+Every priced row matches at all four sizes for **177 of 313 deployments**. This includes 114 of 246 broader estimates and 63 of 67 estimates limited to logs or secrets.
 
 | Size | Direct rows | Same inputs | Different | Retail only | Cases with a match | Cases with all priced rows matched |
 |---|---:|---:|---:|---:|---:|---:|
-| S | 24 | 922 | 89 | 156 | 313 of 313 | 167 of 313 |
-| M | 178 | 873 | 19 | 121 | 313 of 313 | 212 of 313 |
-| L | 33 | 986 | 19 | 153 | 313 of 313 | 201 of 313 |
-| XL | 34 | 989 | 19 | 149 | 313 of 313 | 201 of 313 |
-| All sizes | 269 | 3,770 | 146 | 579 | 1,252 of 1,252 | 781 of 1,252 |
+| S | 27 | 941 | 89 | 134 | 313 of 313 | 177 of 313 |
+| M | 190 | 883 | 19 | 99 | 313 of 313 | 225 of 313 |
+| L | 36 | 1,005 | 19 | 131 | 313 of 313 | 214 of 313 |
+| XL | 37 | 1,008 | 19 | 127 | 313 of 313 | 214 of 313 |
+| All sizes | 290 | 3,837 | 146 | 491 | 1,252 of 1,252 | 830 of 1,252 |
 <!-- end calculator coverage -->
 
 Every priced deployment has at least one direct or identical-input match **in each size**. The public tests check this on every change. A comparison can cover a product, one meter or equivalent billable usage. The same calculator product can supply several comparisons when its itemized charges or billing zone apply to multiple configurations.
@@ -28,6 +28,8 @@ The [calculator uses the Azure Retail Prices API](https://learn.microsoft.com/en
 - **Retail only** covers rows checked by replay and Azure retail rates without a calculator comparison. A blank amount means the estimate is blocked. Zero means a priced example really costs zero under its assumptions.
 
 All estimates are incomplete. In particular, [67 deployments cover only logs or secrets](../../catalog/cost-blockers.md#logs-or-secrets-only). A match on those lines says nothing about the cost of running the application. Never add deployments or sizes together. They can share resources, dependencies and allowances.
+
+The [input limitations](calculator-limits.csv) explain why some retail-only configurations could not be compared. For example, the [Traffic Manager](https://azure.microsoft.com/en-us/pricing/details/traffic-manager/) calculator quoted two basic Azure health checks at $0.72 a month and $8.64 annually. It offered a fast-interval add-on but no HTTPS control. Both add-ons would cost $2.00 for two endpoints. The [multi-region web app](../../web/multi-region-web-app/examples/cost-estimate/README.md) uses HTTPS with a 30-second interval. Only the $0.72 basic charge counts as a match.
 
 ## Calculator differences
 
@@ -104,6 +106,31 @@ For [serverless Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/ser
 In East US and East US 2, the Standard Event Hubs calculator showed $21.90 for one throughput unit and $43.80 for two, without ingress or Capture. [Capture](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-capture-overview) adds $73 per throughput unit in East US 2. Both the [Kafka](../../data/event-hubs-kafka/examples/cost-estimate/README.md) and [ADLS](../../data/event-hubs-capture/examples/cost-estimate/README.md) examples capture one four-partition hub at 300-second intervals. After the first event, 730 full hours give 4 × 730 × 12 = **35,040 archive windows**. Empty intervals may write files and a size limit can trigger earlier writes. Measure billable storage operations instead of equating files with transactions.
 
 For [Premium Container Registry](https://learn.microsoft.com/en-us/azure/reliability/reliability-container-registry), enter 730/24 days for each registry or replica. The calculator showed $50.69 for a primary and $101.38 with one additional region. Its replica field accepts a count. Selecting each product region checks the extra unit charge only. Confirm the replication route, synchronization transfer and excess storage separately. At $1.6666 per day, three regions cost $152.08 together before logs.
+
+### SignalR daily allowances
+
+For the [SignalR pilot](../../web/signalr-realtime/examples/cost-estimate/README.md), choose one Standard unit for 365/12 days. Enter gross messages before the daily allowance. At 0.5, 2, 8 and 20 million messages a day, the calculator gave **$48.97, $79.39, $261.89 and $626.89** per average month for SignalR alone. The M case costs $952.65 annually. Adding $148.92 for the B1 worker and $165.60 for monitoring gives $1,267.17. Check uneven traffic day by day because quiet days cannot offset excess messages on other days. Network transfer is separate.
+
+### Redis node counts
+
+The [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices) identifies billing meters with `isPrimaryMeterRegion`. The East US 2 [P1 SKU](https://prices.azure.com/api/retail/prices?$filter=skuId%20eq%20%27DZH318Z0BQGP%2F001P%27%20and%20priceType%20eq%20%27Consumption%27) returns both a nonprimary whole-cache rate of $0.555 an hour and a primary **P1 Cache Instance** rate of $0.277 per node-hour. The [Premium price](https://azure.microsoft.com/en-us/pricing/details/cache/) covers a two-node shard. At 730 hours the calculator confirmed 2 × $0.277 × 730 = **$404.42** monthly and $4,853.04 annually. The old selection overstated each cache by $0.73 a month.
+
+This reduces the medium subtotal for [the Premium cache](../../database/managed-redis/examples/cost-estimate/README.md) from $426.27 to $425.54 and [availability zones](../../reliability/availability-zones/examples/cost-estimate/README.md) from $632.84 to $632.11. The calculator showed $606.63 with one additional replica and $808.84 with two. Two shards with two additional replicas each cost $1,617.68. These are separate checks of the node rate. The templates specify no additional replicas.
+
+Standard C1 still costs $100.74 monthly at two nodes × 730 hours × $0.069. An [Azure Managed Redis](https://azure.microsoft.com/en-us/pricing/details/managed-redis/) Balanced B3 cache with high availability enabled costs $94.90 for two nodes at $0.065. Keep these products separate and check the [Azure Cache for Redis retirement schedule](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq) before planning new deployments.
+
+### IoT Hub and streaming units
+
+Each of five hubs uses one [Standard S1 unit](https://azure.microsoft.com/en-us/pricing/details/iot-hub/) at $25 per month, including up to 400,000 daily messages metered in 4 KB increments. Check [connection rates and identity limits](https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-devguide-quotas-throttling) separately. For [East US](../../industry/iot-hub-architecture/examples/cost-estimate/README.md) and [East US 2](../../industry/iot-hub-dps/examples/cost-estimate/README.md), turn on Device Provisioning Service and leave Device Update and Device Registry usage at zero. The provisioning comparisons remove the $25 hub charge to avoid counting it twice.
+
+| Size | Provisioning operations in thousands | Provisioning USD | Hub and provisioning USD per month | Hub and provisioning USD per year |
+|---|---:|---:|---:|---:|
+| S | 2.5 | 0.25 | 25.25 | 303.00 |
+| M | 10 | 1.00 | 26.00 | 312.00 |
+| L | 40 | 4.00 | 29.00 | 348.00 |
+| XL | 100 | 10.00 | 35.00 | 420.00 |
+
+All five Stream Analytics jobs use the [AzureRM Standard default](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/internal/services/streamanalytics/resources/stream_analytics_job/r_schema.go#L165-L173). Choose Standard, **zero IoT Edge devices** and 730 hours. At $0.11 per unit-hour the calculator showed $80.30 for one unit in East US and $240.90 or $481.80 for three or six units in East US 2. [Standard V2 uses a different scale](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-streaming-unit-consumption). V2 API values of 3, 7 and 10 represent one third, two thirds and one V2 unit. The estimator leaves V2 jobs unpriced until their meter and tier bands are verified.
 
 ### Private endpoints and managed clusters
 

@@ -84,6 +84,7 @@ def billing_groups(rows, size):
             continue
         independent = (
             services == {"Containers_ACR"}
+            or services == {"Starter_TrafficMonitor", "Starter_TrafficMonitorHTTPS"}
             or (
                 "Compute_VM" in services
                 and all(s in COMPUTE_COMPONENTS or s.startswith("Starter_Disk") for s in services)

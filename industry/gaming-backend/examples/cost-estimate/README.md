@@ -36,7 +36,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 | [`azurerm_kubernetes_cluster_node_pool.game_servers`](../../terraform/game-servers.tf) | eastus2 | Capacity · F8s v2 (1 Hour) · 2,190 × $0.338 | $24.34 | $740.22 | $8,882.64 |
 | [`azurerm_key_vault.main`](../../terraform/key-vault.tf) | eastus2 | Example · Operations (10K) · 1 × $0.03 | $0.000986 | $0.03 | $0.36 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
-| [`azurerm_redis_cache.main`](../../terraform/redis.tf) | eastus2 | Capacity · C1 Cache (1 Hour) · 730 × $0.138 | $3.31 | $100.74 | $1,208.88 |
+| [`azurerm_redis_cache.main`](../../terraform/redis.tf) | eastus2 | Capacity · C1 Cache Instance (1 Hour) · 1,460 × $0.069 | $3.31 | $100.74 | $1,208.88 |
 | [`azurerm_storage_account.assets`](../../terraform/storage.tf) | eastus2 | Example · Hot LRS Data Stored (1 GB/Month) · 10 × $0.0184 | $0.01 | $0.18 | $2.21 |
 | [`azurerm_storage_account.assets`](../../terraform/storage.tf) | eastus2 | Example · Hot LRS Write Operations (10K) · 1 × $0.05 | $0.001644 | $0.05 | $0.60 |
 | [`azurerm_web_pubsub.main`](../../terraform/web-pubsub.tf) | eastus2 | Capacity · Standard Unit (1/Day) · 30.416667 × $1.61 | $1.61 | $48.97 | $587.65 |
@@ -54,7 +54,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 - `azurerm_kubernetes_cluster_node_pool.game_servers` — Linux compute for 2,190 total instance-hours. AKS additional pool at configured capacity. Nodes are separate from cluster management.
 - `azurerm_key_vault.main` — Example. 10,000 secret operations per vault per month.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
-- `azurerm_redis_cache.main` — One complete C1 cache per resource including its standard replica.
+- `azurerm_redis_cache.main` — One C1 cache with a primary and one replica per resource. Each node bills 730 hours on the Cache Instance meter.
 - `azurerm_storage_account.assets` — Example assumes StorageV2 Hot flat namespace blobs with 10 GB and 10,000 writes per account monthly.
 - `azurerm_web_pubsub.main` — Messaging unit count of 1 for an average month. Capacity only.
 

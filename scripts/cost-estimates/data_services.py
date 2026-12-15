@@ -69,6 +69,8 @@ def _sql(attrs, n):
     # https://learn.microsoft.com/azure/azure-sql/database/service-tiers-vcore#data-and-log-storage
     fresh = attrs.get("create_mode", "Default") == "Default"
     size = attrs.get("max_size_gb", 32 if fresh else None)
+    if _positive(size) and size == int(size):
+        size = int(size)  # AzureRM also represents whole GB limits as floats.
     zone = attrs.get("zone_redundant", False)
     storage = None
     if tier == "Hyperscale" and fresh and "max_size_gb" not in attrs and zone is False:
@@ -150,9 +152,9 @@ def _failover_group(group, resources):
     ):
         return unresolved
     # Model a newly created secondary at the default size only when the primary
-    # uses that default too. Verify any custom limit separately on the partner.
+    # uses that default too. Verify any custom limit or redundancy on the partner.
     secondary = {"sku_name": config["sku_name"], "license_type": "LicenseIncluded"}
-    if "max_size_gb" in config:
+    if "max_size_gb" in config or config.get("zone_redundant", False) is not False:
         secondary["max_size_gb"] = None
     charges, _ = _sql(secondary, 1)
     return [
@@ -599,10 +601,17 @@ def _event_hubs(attrs, n, resources):
 
 def _stream(attrs, n):
     units = attrs.get("streaming_units")
-    tier = {"Standard": "Standard", "StandardV2": "Standard V2"}.get(
-        attrs.get("sku_name", "Standard")
-    )
-    if not _positive(units) or not tier or attrs.get("stream_analytics_cluster_id"):
+    tier = attrs.get("sku_name", "Standard")
+    # V2 API values 3, 7 and 10 represent 1/3, 2/3 and 1 SU on a different meter.
+    if tier == "StandardV2":
+        return _gap("Convert the API quantity to Standard V2 units and verify the V2 rate bands.")
+    if (
+        tier != "Standard"
+        or type(units) is not int
+        or units <= 0
+        or (units not in (1, 3) and units % 6)
+        or "stream_analytics_cluster_id" in attrs
+    ):
         return _gap("Resolve the Stream Analytics tier and active streaming units for this job.")
     return _row(
         "Analytics_StreamAnalytics",

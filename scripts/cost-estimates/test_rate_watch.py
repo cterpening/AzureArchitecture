@@ -36,7 +36,7 @@ ROW = {
 LIVE = {**ROW, "retailPrice": ROW["unitPrice"]}
 
 PINNED_SHA256 = {
-    "catalog/cost-rates.csv": "5515be990c95902588ff146ccad71cfa720e5b3f5c432f5cded4116b6d21a588",
+    "catalog/cost-rates.csv": "dd51ed3dba755f867844ca16c2c34bc21dc980f9d0a8f50f87178d21d25316f2",
     "web/signalr-realtime/examples/cost-estimate/retail.csv": (
         "e00a54cc50bb89fa450c32ffd6562c26bac8d69997371054cc8a378dce9075b5"
     ),
@@ -176,6 +176,22 @@ class TestRateWatch(unittest.TestCase):
         self.assertEqual(result["schedules"], 2)
         self.assertEqual(result["counts"], {"tiers_changed": 1})
         self.assertEqual(result["findings"][0]["source"], "rates.csv")
+
+    def test_redis_requires_the_primary_meter_even_if_the_price_did_not_change(self):
+        for product in ("Azure Redis Cache Standard", "Azure Redis Cache Premium"):
+            row = dict(ROW, productName=product)
+            self.write(row)
+            for flag in (True, False, None, "true"):
+                self.opener.open.return_value = payload(
+                    [dict(LIVE, productName=product, isPrimaryMeterRegion=flag)]
+                )
+                if flag is True:
+                    self.assertEqual(self.check()["counts"], {})
+                else:
+                    self.assertEqual(self.check(code=1)["counts"], {"nonprimary": 1})
+        self.write(ROW)
+        self.opener.open.return_value = payload([dict(LIVE, isPrimaryMeterRegion=False)])
+        self.assertEqual(self.check()["counts"], {})
 
     def test_query_retries_pagination_and_shared_ids(self):
         link = watch.ENDPOINT.replace(".com/", ".com:443/") + "?$skip=1000"

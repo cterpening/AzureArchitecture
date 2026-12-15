@@ -121,7 +121,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [database/cosmos-db-postgresql](../database/cosmos-db-postgresql/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [database/cosmos-mongodb](../database/cosmos-mongodb/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [database/event-driven-redis-cosmos](../database/event-driven-redis-cosmos/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $7.15 | $217.36 | $2,608.37 |
-| [database/managed-redis](../database/managed-redis/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $14.01 | $426.27 | $5,115.24 |
+| [database/managed-redis](../database/managed-redis/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $13.99 | $425.54 | $5,106.48 |
 | [database/mariadb](../database/mariadb/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [database/mysql-flexible-ha](../database/mysql-flexible-ha/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $8.66 | $263.46 | $3,161.52 |
 | [database/mysql-flexible-server](../database/mysql-flexible-server/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.86 | $26.21 | $314.52 |
@@ -254,7 +254,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [networking/virtual-wan](../networking/virtual-wan/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $6.45 | $196.30 | $2,355.60 |
 | [networking/virtual-wan-hub-spoke](../networking/virtual-wan-hub-spoke/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $6.45 | $196.30 | $2,355.60 |
 | [networking/vpn-gateway](../networking/vpn-gateway/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.61 | $170.75 | $2,049.00 |
-| [reliability/availability-zones](../reliability/availability-zones/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.81 | $632.84 | $7,594.08 |
+| [reliability/availability-zones](../reliability/availability-zones/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $20.78 | $632.11 | $7,585.32 |
 | [reliability/deployment-stamps](../reliability/deployment-stamps/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $7.89 | $240.10 | $2,881.20 |
 | [reliability/health-endpoint-monitoring](../reliability/health-endpoint-monitoring/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $3.17 | $96.29 | $1,155.48 |
 | [reliability/mission-critical-baseline](../reliability/mission-critical-baseline/examples/cost-estimate/README.md) | eastus, westus2 | Partial | Capacity + examples | $55.61 | $1,691.57 | $20,298.78 |

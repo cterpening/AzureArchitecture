@@ -4,8 +4,8 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $13.56 | $412.45 | $4,949.40 |
-| Including example usage | $14.01 | $426.27 | $5,115.24 |
+| Priced capacity | $13.54 | $411.72 | $4,940.64 |
+| Including example usage | $13.99 | $425.54 | $5,106.48 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -19,7 +19,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
-| [`azurerm_redis_cache.main`](../../terraform/managed-redis.tf) | eastus2 | Capacity · P1 Cache (1 Hour) · 730 × $0.555 | $13.32 | $405.15 | $4,861.80 |
+| [`azurerm_redis_cache.main`](../../terraform/managed-redis.tf) | eastus2 | Capacity · P1 Cache Instance (1 Hour) · 1,460 × $0.277 | $13.30 | $404.42 | $4,853.04 |
 | [`azurerm_private_endpoint.redis`](../../terraform/managed-redis.tf) | Global | Capacity · Standard Private Endpoint (1 Hour) · 730 × $0.01 | $0.24 | $7.30 | $87.60 |
 | [`azurerm_private_endpoint.redis`](../../terraform/managed-redis.tf) | Global | Example · Standard Data Processed - Ingress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
 | [`azurerm_private_endpoint.redis`](../../terraform/managed-redis.tf) | Global | Example · Standard Data Processed - Egress (1 GB) · 1 × $0.01 | $0.000329 | $0.01 | $0.12 |
@@ -27,7 +27,7 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## Quantity assumptions
 
-- `azurerm_redis_cache.main` — One complete P1 cache per resource including its standard replica.
+- `azurerm_redis_cache.main` — One P1 cache with a primary and one replica per resource. Each node bills 730 hours on the Cache Instance meter.
 - `azurerm_private_endpoint.redis` — Assume 730 total provisioned hours. Assume the Standard private endpoint hourly meter in the Global catalog.
 - `azurerm_private_endpoint.redis` — Example uses 1 GB per direction per private endpoint monthly, no peering.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
@@ -47,10 +47,10 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $13.56 | $412.46 | $4,949.46 |
-| M (1×) | $14.01 | $426.27 | $5,115.24 |
-| L (4×) | $16.74 | $509.13 | $6,109.56 |
-| XL (10×) | $22.19 | $674.85 | $8,098.20 |
+| S (0.25×) | $13.54 | $411.73 | $4,940.70 |
+| M (1×) | $13.99 | $425.54 | $5,106.48 |
+| L (4×) | $16.71 | $508.40 | $6,100.80 |
+| XL (10×) | $22.16 | $674.12 | $8,089.44 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 

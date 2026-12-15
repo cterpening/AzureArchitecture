@@ -249,6 +249,47 @@ class IndependentPriceTests(unittest.TestCase):
         self.assertEqual(comparable_usd([D("0.00015")]), "0.00")
         self.assertEqual(display(D("0.00015")), "0.000150")
 
+    def test_redis_p1_calculator_totals_scale_per_node_in_each_shard(self):
+        row = next(
+            r
+            for r in checks.inventory("database/managed-redis")
+            if r["ServiceId"] == "Starter_RedisP1"
+        )
+        self.assertEqual(D(row["Quantity"]), 1460)
+        for shards, extra, monthly, annual in (
+            (1, 0, "404.42", "4853.04"),
+            (1, 1, "606.63", "7279.56"),
+            (1, 2, "808.84", "9706.08"),
+            (2, 2, "1617.68", "19412.16"),
+        ):
+            with self.subTest(shards=shards, extra=extra):
+                usage = dict(row, Quantity=str(shards * (2 + extra) * 730))
+                (charge,) = self.catalog.charges(usage)
+                self.assertEqual(charge.meter, "P1 Cache Instance")
+                self.assertEqual(charge.monthly, D(monthly))
+                self.assertEqual(12 * charge.monthly, D(annual))
+
+    def test_iot_hub_and_provisioning_share_one_product_total(self):
+        # The calculator quotes the hub and DPS together. The comparison for
+        # DPS excludes the hub, which the inventory bills on its own line.
+        for path in ("industry/iot-hub-architecture", "industry/iot-hub-dps"):
+            rows = [r for r in checks.inventory(path) if r["ServiceId"].startswith("IoT_IoTHub")]
+            self.assertEqual(len(rows), 2)
+            quotes = {
+                s["Size"]: s
+                for s in checks.read_csv(checks.CHECKS)
+                if s["Service"] == "IoT_IoTHubDeviceProvisioningService" and s["Path"] == path
+            }
+            for size, annual in {"S": 303, "M": 312, "L": 348, "XL": 420}.items():
+                with self.subTest(path=path, size=size):
+                    amounts = {
+                        r["ServiceId"]: self.catalog.monthly(sizing.resized(r, size)) for r in rows
+                    }
+                    total = sum(amounts.values())
+                    self.assertEqual(amounts["IoT_IoTHub"], D(quotes[size]["ExcludedUSD"]))
+                    self.assertEqual(total, D(quotes[size]["CalculatorProductUSD"]))
+                    self.assertEqual(total * 12, annual)
+
     def test_sql_license_and_standby_alternatives_keep_storage(self):
         """Only the license changes, even when storage or log usage has fractional costs."""
         alternatives = {
