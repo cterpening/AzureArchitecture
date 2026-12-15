@@ -5,9 +5,6 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
-from azure_cost_est.pricing.client import pricing_instant
-from azure_cost_est.validation.preflight import validate_requests
 from batch import PILOT, PILOT_DATE
 from inventory import ROOT
 from profiles import definitions
@@ -32,6 +29,10 @@ def snapshot_date(catalog):
 
 
 def main():
+    from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
+    from azure_cost_est.pricing.client import pricing_instant
+    from azure_cost_est.validation.preflight import validate_requests
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inventory", type=Path)
     parser.add_argument("output", type=Path)

@@ -15,9 +15,6 @@ import platform_services
 import profiles
 import wan_charges
 import workloads
-from azure_cost_est.estimator.orchestrator import read_estimate_requests, run_estimate
-from azure_cost_est.pricing.client import pricing_instant
-from azure_cost_est.validation.preflight import validate_requests
 from inventory import cases, extract, parse
 from resource_guidance import RESOURCE_GUIDANCE
 
@@ -220,6 +217,10 @@ def write_csv(path, rows, fields=None):
 
 
 def prepare(batch, source, definitions):
+    # Building inventories from Terraform does not require the separate estimator.
+    from azure_cost_est.estimator.orchestrator import read_estimate_requests
+    from azure_cost_est.validation.preflight import validate_requests
+
     rows = [rec["data"] for case in batch.values() for rec in case["records"]]
     assert len({r["ResourceId"] for r in rows}) == len(rows)
     write_csv(source, rows)
@@ -231,6 +232,9 @@ def prepare(batch, source, definitions):
 
 
 def price(batch, directory, catalog, *, as_of=None):
+    from azure_cost_est.estimator.orchestrator import run_estimate
+    from azure_cost_est.pricing.client import pricing_instant
+
     instant = pricing_instant(as_of)
     directory = Path(directory)
     directory.mkdir(exist_ok=True, parents=True)
