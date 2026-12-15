@@ -6,7 +6,7 @@ The [comparison](cost-estimates.md) lists 336 deployment scenarios. This index h
 |---|---:|
 | [Blocked estimates](#blocked-estimates) | 23 |
 | [Logs or secrets only](#logs-or-secrets-only) | 67 |
-| [Broader coverage](#broader-coverage) | 49 |
+| [Broader coverage](#broader-coverage) | 53 |
 
 **Partial** means the subtotal covers only the listed charges. Missing amounts remain unknown. Test inputs are examples. Confirm the deployment region and count shared resources and allowances once.
 
@@ -124,7 +124,10 @@ These previously blocked or limited cases now include other charges. They remain
 
 | Case | Previous coverage | Current scope |
 |---|---|---|
+| [ai-ml/ai-foundry-llm-fine-tuning](../ai-ml/ai-foundry-llm-fine-tuning/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
+| [ai-ml/aml-batch-inference](../ai-ml/aml-batch-inference/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [ai-ml/basic-foundry-chat/landing-zone](../ai-ml/basic-foundry-chat/landing-zone/examples/cost-estimate/README.md) | Blocked | Capacity + examples |
+| [ai-ml/mlops-v2](../ai-ml/mlops-v2/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [ai-ml/openai-assistants](../ai-ml/openai-assistants/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [compute/aks-fleet-manager](../compute/aks-fleet-manager/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [compute/azure-container-apps-jobs](../compute/azure-container-apps-jobs/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
@@ -143,6 +146,7 @@ These previously blocked or limited cases now include other charges. They remain
 | [data/data-lake-with-azure-data-lake-storage](../data/data-lake-with-azure-data-lake-storage/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [data/etl-data-factory-synapse](../data/etl-data-factory-synapse/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [data/microsoft-fabric-analytics](../data/microsoft-fabric-analytics/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
+| [data/real-time-analytics-stream-analytics](../data/real-time-analytics-stream-analytics/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |
 | [data/synapse-analytics-end-to-end](../data/synapse-analytics-end-to-end/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [data/synapse-link-cosmos](../data/synapse-link-cosmos/examples/cost-estimate/README.md) | Logs or secrets only | Example usage only |
 | [database/azure-cosmosdb-cassandra](../database/azure-cosmosdb-cassandra/examples/cost-estimate/README.md) | Logs or secrets only | Capacity + examples |

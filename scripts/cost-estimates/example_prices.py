@@ -16,6 +16,7 @@ import sizing
 RATES = Path(__file__).with_name("example-rates.csv")
 CHECKS = RATES.with_name("example-checks.csv")
 REPORT = publish.CAT / "cost-terraform-examples.csv"
+GUIDE = RATES.with_name("EXAMPLES.md")
 
 
 def examples():
@@ -120,12 +121,34 @@ def report(examples):
                 "RetailOnlyRows": str(counts["retail"]),
                 "ChangedServices": changed,
                 "MappingGaps": str(len(job["gaps"])),
-                "Review": "Excludes enabled compute instance, its disk and load balancing."
+                "Review": "Workspace default storage and blob versioning conflict with HNS. "
+                "Excludes replacement storage, enabled compute instance, disk and load balancing."
                 if case == "ai-ml/mlops-v2" and name == "terraform.tfvars.example"
                 else "",
             }
 
 
+def refresh_summary(text, results):
+    before, start, rest = text.partition("<!-- example coverage -->")
+    _, end, after = rest.partition("<!-- end example coverage -->")
+    if not (start and end):
+        raise ValueError("Missing example coverage markers")
+    priced = [r for r in results if int(r["PricedRows"])]
+    complete = sum(r["PricedRows"] == r["CalculatorMatchedRows"] for r in priced)
+    matched, different, retail = (
+        sum(int(r[k]) for r in priced)
+        for k in ("CalculatorMatchedRows", "CalculatorDifferentRows", "RetailOnlyRows")
+    )
+    summary = (
+        f"Across the examples, **{matched:,} rows match** the calculator, "
+        f"{different:,} have known differences and {retail:,} have only retail checks. "
+        f"Of {len(priced):,} priced combinations, {complete:,} have calculator matches for "
+        f"every priced row. The remaining {len(results) - len(priced):,} combinations are blocked."
+    )
+    return before + start + "\n" + summary + "\n" + end + after
+
+
 if __name__ == "__main__":
     results = list(report(examples()))
     batch.write_csv(REPORT, results, list(results[0]))
+    GUIDE.write_text(refresh_summary(GUIDE.read_text(encoding="utf-8"), results), encoding="utf-8")

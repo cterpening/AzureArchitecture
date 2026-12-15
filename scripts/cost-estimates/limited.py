@@ -1,6 +1,20 @@
 """Sizing guidance for starters whose first estimate covers only logs or secrets."""
 
 GUIDANCE = {
+    "ai-ml/ai-foundry-llm-fine-tuning": (
+        "The fine-tuning hub references a hierarchical account for default storage. Confirm a "
+        "supported flat default account before deployment. Price it separately if training data "
+        "stays in the lake. Check training compute and model hosting hours."
+    ),
+    "ai-ml/aml-batch-inference": (
+        "The batch inference workspace references a hierarchical account for default storage. "
+        "Confirm a supported flat default account and include its cost alongside the data lake. "
+        "Measure batch node-hours and output retention separately."
+    ),
+    "data/real-time-analytics-stream-analytics": (
+        "Blob versioning conflicts with the hierarchical namespace. Resolve the storage "
+        "design before deployment and review retained data separately."
+    ),
     "ai-ml/azure-bot-service": (
         "F0 registers the bot with a placeholder messaging endpoint. Group monthly messages by "
         "standard and premium channel in bot analytics. Size the actual endpoint host in "
@@ -10,6 +24,12 @@ GUIDANCE = {
         "Use the FormRecognizer S0 account logs to group billable pages by model and feature. "
         "Multiply monthly documents by pages analyzed per document and add any custom model "
         "training hours separately."
+    ),
+    "ai-ml/mlops-v2": (
+        "The template uses the same hierarchical account for the data lake, blob versioning "
+        "and default Machine Learning workspace storage. The last two require flat storage. "
+        "Resolve the conflict before deployment. The estimate excludes any new workspace "
+        "account, compute instance, persistent disk and load balancer."
     ),
     "ai-ml/openai-assistants": (
         "Microsoft lists August 26, 2026 as the Assistants API sunset date. The model rows "

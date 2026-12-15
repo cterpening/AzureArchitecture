@@ -61,6 +61,30 @@ PROFILES = (
             "1 Hour",
         ),
         (
+            "Starter_LoadTestVUH",
+            "Azure App Testing",
+            "Azure App Testing",
+            "JMeter",
+            "JMeter Virtual User Additional Usage",
+            "1 Hour",
+        ),
+        (
+            "Starter_PostgresStorage",
+            "Azure Database for PostgreSQL",
+            "Azure Database for PostgreSQL Flex Server Storage",
+            "Storage",
+            "Storage Data Stored",
+            "1 GB/Month",
+        ),
+        (
+            "Starter_MysqlStorage",
+            "Azure Database for MySQL",
+            "Azure Database for MySQL Flexible Server Storage",
+            "Storage",
+            "Storage Data Stored",
+            "1 GB/Month",
+        ),
+        (
             "Starter_SqlPool100",
             "SQL Database",
             "SQL Database Elastic Pool - Standard",
@@ -303,6 +327,70 @@ def _front_door_always_serve(attrs, resources):
     )
 
 
+def _flexible_capacity(r, compute, units):
+    """Pair the selected compute meter with reviewed provisioned storage only."""
+    attrs, servers = r["attrs"], r["count"]
+    unresolved = ([], ["Confirm high availability mode and billable standby count."])
+    ha = attrs.get("high_availability", [])
+    if "dynamic" in attrs:
+        block = workloads.one(attrs["dynamic"]).get("high_availability")
+        if "high_availability" in attrs or not isinstance(block, dict):
+            return unresolved
+        items = block.get("for_each")
+        if not isinstance(items, list) or len(items) > 1:
+            return unresolved
+        ha = block.get("content") if items else []
+    mode = workloads.one(ha).get("mode")
+    if ha != [] and mode not in ("SameZone", "ZoneRedundant"):
+        return unresolved
+    copies = 2 if mode else 1
+    rows = [
+        (
+            "Starter_" + compute,
+            {"Quantity": servers * copies * units * H},
+            "capacity",
+            f"{attrs['sku_name']} compute. Servers × vCores per deployment = {copies} × 2.",
+        )
+    ]
+    # https://azure.microsoft.com/pricing/details/postgresql/flexible-server/
+    # https://azure.microsoft.com/pricing/details/mysql/flexible-server/
+    # PostgreSQL bills the primary and the HA standby. The three reviewed MySQL
+    # instances have no standby. Leave other storage tiers or unknown sizes open.
+    mysql = r["type"] == "azurerm_mysql_flexible_server"
+    custom_storage = {"storage_tier", "storage_type"}.intersection(attrs)
+    if attrs.get("create_mode", "Default") != "Default" or custom_storage:
+        storage = None
+    elif mysql:
+        storage = (
+            "Starter_MysqlStorage"
+            if r.get("region") == "eastus"
+            and mode is None
+            and attrs.get("storage") == [{"size_gb": 32}]
+            else None
+        )
+    else:
+        storage = (
+            "Starter_PostgresStorage"
+            if r.get("region") == "eastus2" and attrs.get("storage_mb") == 32768
+            else None
+        )
+    if storage is None:
+        return rows, ["Add provisioned storage, backup, throughput, replication and paid I/O."]
+    rows.append(
+        (
+            storage,
+            {"Quantity": servers * copies * 32},
+            "capacity",
+            "Assume 32 GiB of standard provisioned storage per server for one month. "
+            + ("Includes the matching HA standby." if mode else "No standby configured."),
+        )
+    )
+    return rows, [
+        "Verify the storage tier and growth. Add backup overages, extra IOPS, throughput "
+        "and replication traffic separately."
+    ]
+
+
 def map_resource(r, resources):
     t, a, n = r["type"].removeprefix("azurerm_"), r["attrs"], r["count"]
     sku = a.get("sku_name")
@@ -380,12 +468,7 @@ def map_resource(r, resources):
             "Verify elastic pool storage, backup and geo-replication charges.",
         )
     if t == "postgresql_flexible_server" and sku == "GP_Standard_D2s_v3":
-        return fixed(
-            "PgDsv3",
-            2 * H,
-            "Two Dsv3 vCores per primary for 730 hours.",
-            "Add replicas, standby servers, storage and backup overages.",
-        )
+        return _flexible_capacity(r, "PgDsv3", 2)
     if (
         t == "mssql_database"
         and sku in ("Basic", "S0", "S1")
@@ -398,25 +481,11 @@ def map_resource(r, resources):
             f"{sku} standalone database billed in database-days.",
             "Verify DTU tier, extra storage, replicas and backup retention.",
         )
-    if (t, sku) in (
-        ("mysql_flexible_server", "GP_Standard_D2ds_v4"),
-        ("postgresql_flexible_server", "GP_Standard_D2ds_v5"),
-    ):
-        ha = bool(a.get("high_availability"))
-        for block in a.get("dynamic", []):
-            if "high_availability" in block:
-                instances = block["high_availability"].get("for_each")
-                if instances is None:
-                    return [], ["Confirm high availability mode and billable standby count."]
-                ha = bool(instances)
-        copies = 2 if ha else 1
-        mysql = t.startswith("mysql")
-        return fixed(
-            "MysqlDds4" if mysql else "PostgresD2ds5",
-            copies * H * (2 if mysql else 1),
-            f"{sku} compute. Servers × vCores per deployment = {copies} × 2.",
-            "Add provisioned storage, backup, throughput, replication and paid I/O.",
-        )
+    if t == "mysql_flexible_server" and sku == "GP_Standard_D2ds_v4":
+        return _flexible_capacity(r, "MysqlDds4", 2)
+    if t == "postgresql_flexible_server" and sku == "GP_Standard_D2ds_v5":
+        # The meter covers the entire two-vCore SKU.
+        return _flexible_capacity(r, "PostgresD2ds5", 1)
     if t == "redis_cache" and not any(
         k in a for k in ("shard_count", "replicas_per_primary", "replicas_per_master")
     ):

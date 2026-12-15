@@ -59,6 +59,13 @@ class EvidenceTests(unittest.TestCase):
             amount = total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
             self.assertEqual(str(amount), checks[case]["AlternativeMUSD"], case)
 
+        resource = rate("0dae6d10-8474-58f8-8439-26f7a005d8dd", "eastus2", "1")
+        for load in ("devops/azure-load-testing", "devops/azure-load-testing-new"):
+            compare(load, Decimal(checks[load]["PublishedMUSD"]) + resource)
+        pipeline = "devops/cicd-pipeline-azure-devops"
+        probe = rate("9171690a-7332-5fba-abef-fd374d09e1f7", "eastus", "1")
+        compare(pipeline, Decimal(checks[pipeline]["PublishedMUSD"]) + 2 * 730 * 12 * probe)
+
         # M logs assume the first 5 GB are still free. Moving regions changes the rate.
         logs = 5 * rate("ec00a25a-ab14-4b7b-a94f-66581f123295", "eastus2", "1 GB", "5")
         east_logs = 5 * rate("ffbd06c0-e72e-42b6-b612-f03144b476df", "eastus", "1 GB", "5")

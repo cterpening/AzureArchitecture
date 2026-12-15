@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import re
+from decimal import Decimal
 
 HOURS = 730
 DAYS = 365 / 12
@@ -209,15 +210,17 @@ def _containers(r):
         return [], ["Verify the container group priority and applicable rate."]
     elif tier == "Confidential":
         tier = "Confidential containers ACI"
-    cpu = memory = 0.0
+    cpu = memory = Decimal(0)
     for container in attrs.get("container") or []:
         cores, gb = _positive(container.get("cpu")), _positive(container.get("memory"))
         if not cores or not gb or container.get("gpu"):
             return [], ["Supply container group CPU, memory and any GPU billing dimensions."]
-        cpu += cores
-        memory += gb
+        cpu += Decimal(str(cores))
+        memory += Decimal(str(gb))
     if not cpu or attrs.get("init_container"):
         return [], ["Verify resource requests and initialization stages for each container group."]
+    if cpu < 1 or memory < 1:
+        return [], ["Allocate at least 1 vCPU and 1 GB across the entire container group."]
     # Round each group's aggregate before multiplying by copies and duration.
     cores = math.ceil(cpu)
     gb = math.ceil(memory * 10) / 10

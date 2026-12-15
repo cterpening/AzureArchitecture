@@ -126,8 +126,8 @@ This solution implements a complete CI/CD pipeline using Azure DevOps services i
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Priced capacity | $0.86 | $26.07 | $312.81 |
-| Including example usage | $1.24 | $37.86 | $454.26 |
+| Priced capacity | $0.57 | $17.31 | $207.69 |
+| Including example usage | $0.96 | $29.10 | $349.14 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

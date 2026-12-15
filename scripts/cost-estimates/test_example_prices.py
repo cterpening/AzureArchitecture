@@ -27,8 +27,10 @@ class ExamplePriceTests(unittest.TestCase):
         self.assertEqual(len(self.examples), 115)
         self.assertEqual(len({case for case, _ in self.examples}), 108)
         self.assertEqual(len(report), len(self.examples) * 4)
-        self.assertEqual(sum(int(r["PricedRows"]) for r in report), 1972)
-        self.assertEqual(sum(bool(r["ChangedServices"]) for r in report), 16 * 4)
+        self.assertEqual(sum(int(r["PricedRows"]) for r in report), 1988)
+        guide = examples.GUIDE.read_text(encoding="utf-8")
+        self.assertEqual(examples.refresh_summary(guide, report), guide)
+        self.assertEqual(sum(bool(r["ChangedServices"]) for r in report), 17 * 4)
         self.assertEqual(sum(r["Status"] == "Blocked" for r in report), 2 * 4)
         for row in report:
             priced = int(row["PricedRows"])
@@ -53,6 +55,15 @@ class ExamplePriceTests(unittest.TestCase):
         agent = "ai-ml/azure-ai-foundry-agent-baseline"
         self.assertIn("Starter_MiniInput", {r["ServiceId"] for r in checks.inventory(agent)})
         self.assertNotIn("Starter_MiniInput", services(agent))
+        fabric = "data/microsoft-fabric-analytics"
+        self.assertEqual(services(fabric).count("Starter_LakeHotLRS"), 2)
+        self.assertEqual(
+            sum(r["ServiceId"] == "Starter_LakeHotLRS" for r in checks.inventory(fabric)), 1
+        )
+        _, mlops = self.examples["ai-ml/mlops-v2", "terraform.tfvars.example"]
+        self.assertEqual(
+            [r["SkuOrTier"] for r in mlops if r["ServiceId"] == "Containers_ACR"], ["Basic"]
+        )
         netapp = "storage/azure-netapp-files"
         for name in ("sql-server", "producer-export", "object-bucket"):
             self.assertEqual(
@@ -71,13 +82,22 @@ class ExamplePriceTests(unittest.TestCase):
             for _, _, rows in entries
         }
         examples.observations(self.examples)
+        alternate = {
+            checks.signature(group)
+            for _, rows in self.examples.values()
+            for size in sizing.FACTORS
+            for _, group in checks.billing_groups(rows, size)
+        } - published
+        recorded = set()
         for sample in checks.read_csv(examples.CHECKS):
             _, rows = self.examples[sample["Path"], sample["Example"]]
             group = checks.selected_rows(sample, rows)
             self.assertNotIn(checks.signature(group), published)
+            recorded.add(checks.signature(group))
             self.assertTrue(sample["Configuration"] and sample["ComparableAnnualUSD"])
             with self.assertRaises(ValueError):
                 examples.verify_quote(Decimal("9999999"), sample)
+        self.assertEqual(recorded, alternate)
 
     def test_full_replay_of_example_inputs(self):
         schedules = publish.CAT / "cost-rates.csv"

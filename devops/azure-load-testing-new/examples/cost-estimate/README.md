@@ -4,7 +4,7 @@
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $1.28 | $38.80 | $465.60 |
+| Example usage only | $0.95 | $28.80 | $345.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 
@@ -18,13 +18,12 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 | Terraform resource | Pricing region or zone | Meter and quantity | Day | Month | Year |
 |---|---|---|---:|---:|---:|
-| [`azurerm_load_test.main`](../../terraform/azure-load-testing-new.tf) | eastus2 | Example · JMeter Load Testing Resource (1) · 1 × $10.0 | $0.33 | $10.00 | $120.00 |
 | [`azurerm_load_test.main`](../../terraform/azure-load-testing-new.tf) | eastus2 | Example · JMeter Virtual User Additional Usage (1 Hour) · 100 × $0.15 | $0.49 | $15.00 | $180.00 |
 | [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf) | eastus2 | Example · Analytics Logs Data Ingestion (1 GB) · 5 × $0.0 + 5 × $2.76 | $0.45 | $13.80 | $165.60 |
 
 ## Quantity assumptions
 
-- `azurerm_load_test.main` — Example. 100 virtual users for one hour per resource each month.
+- `azurerm_load_test.main` — Example. One JMeter engine with 100 virtual users for one hour per resource each month. Usage only, as shown by the current Azure App Testing calculator.
 - `azurerm_log_analytics_workspace.main` — Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains.
 
 [Bulk import](inventory.csv) · [Retail rates](../../../../catalog/cost-rates.csv) · [Reproduction instructions](../../../../scripts/cost-estimates/README.md)
@@ -33,8 +32,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
-- `DevOps_LoadTesting` — `VirtualUserHours`
 - `Mgmt_LogAnalytics` — `IngestedGB`
+- `Starter_LoadTestVUH` — `Quantity`
 
 ### Usage scenarios
 
@@ -42,16 +41,16 @@ The sizes change only those examples. Provisioned capacity stays fixed. Each row
 
 | Usage size | Average day | Average month | Year |
 |---|---:|---:|---:|
-| S (0.25×) | $0.45 | $13.75 | $165.00 |
-| M (1×) | $1.28 | $38.80 | $465.60 |
-| L (4×) | $5.48 | $166.60 | $1,999.20 |
-| XL (10×) | $13.88 | $422.20 | $5,066.40 |
+| S (0.25×) | $0.12 | $3.75 | $45.00 |
+| M (1×) | $0.95 | $28.80 | $345.60 |
+| L (4×) | $5.15 | $156.60 | $1,879.20 |
+| XL (10×) | $13.55 | $412.20 | $4,946.40 |
 
 Use the [sizing and traffic guide](../../../../scripts/cost-estimates/SIZING.md) for measurements and examples. Use the [supplemental CSV](../../../../scripts/cost-estimates/SUPPLEMENTAL.md) for unpriced charges or private quotes. Check existing items first so each charge appears once.
 
 ## What to confirm
 
-- Confirm concurrent users, test time and billing tiers. [`azurerm_load_test.main`](../../terraform/azure-load-testing-new.tf)
+- Apply the minimum per test run. Check the invoice before adding the separate USD 10 resource meter still listed in retail prices. [`azurerm_load_test.main`](../../terraform/azure-load-testing-new.tf)
 - Replace the example with combined monthly billable Analytics Logs GB and check the remaining billing account allowance. [`azurerm_log_analytics_workspace.main`](../../terraform/monitoring.tf)
 - Verify billable outbound GB by source, destination and route. Include shared services and existing dependencies only once.
 

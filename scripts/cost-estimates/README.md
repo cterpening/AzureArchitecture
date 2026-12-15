@@ -12,7 +12,7 @@ Use the [Excel comparison](../../catalog/cost-estimates.xlsx) to filter by cover
 
 - Source configuration comes from [AzureArchitecture at 126c71d](https://github.com/cterpening/AzureArchitecture/tree/126c71dfd05fe42d563845a3075c002aea912602). The [starter catalog](../../catalog/azure-architecture-catalog.yaml) identifies the 279 starters. The [native Terraform audit](../../catalog/terraform-audit.json) adds 57 companion roots. Each root appears once. The template, repeated index titles, Bicep and AVM variants do not create additional deployments.
 - [AzureCostEstScripts at ff9ef35](https://github.com/cterpening/AzureCostEstScripts/tree/ff9ef3578d7e7c827a6896415014d0763db7e625) priced the corrected inventories using public USD consumption rates effective December 13, 2026. The [catalog](../../catalog/cost-rates.csv) uses the 18:23 UTC snapshot with additional meters and [corrected Redis selections](VALIDATION.md#redis-node-counts) verified on December 14 Eastern. The [SignalR pilot](../../web/signalr-realtime/examples/cost-estimate/README.md) retains its earlier same-day snapshot. See the [calculator comparisons and rate checks](VALIDATION.md).
-- All 1,188 rows in the expansion passed preflight and matched rates across 112 service profiles. The pilot brings the total to 1,191 rows in 313 partial estimates. The remaining 23 have no priced rows. The import combines Event Grid topics and domains before applying the [monthly free band](https://azure.microsoft.com/en-us/pricing/details/event-grid/). The estimator's raw workbook sums all rows mechanically. Its grand total has no portfolio interpretation.
+- All 1,192 rows in the expansion passed preflight and matched rates across 114 service profiles. The pilot brings the total to 1,195 rows in 313 partial estimates. The remaining 23 have no priced rows. The import combines Event Grid topics and domains before applying the [monthly free band](https://azure.microsoft.com/en-us/pricing/details/event-grid/). The estimator's raw workbook sums all rows mechanically. Its grand total has no portfolio interpretation.
 
 The [pre-deployment guide](EVIDENCE.md) and [evidence plan](evidence-plan.csv) identify which existing measurements, inventories, contracts and settings to use first. Run the [usage](USAGE.md) and [protection](EVIDENCE.md#vm-backup-and-recovery) tools offline for unpriced meters. Their results stay separate from published subtotals.
 
@@ -51,6 +51,7 @@ The following command rewrites the generated pages, marked sections, CSVs and co
 python scripts/cost-estimates/publish.py --estimate --run ../estimate-review --catalog catalog/cost-rates.csv --date 2026-12-13
 python scripts/cost-estimates/calculator_coverage.py
 python scripts/cost-estimates/calculator_backlog.py
+python scripts/cost-estimates/example_prices.py
 ```
 
 Omit `--estimate` to republish a saved run. The publisher checks matched rate bands against the usage quantities, meter identities, price units and row totals. A rate failure stops publication. Review any starter changes and refresh case-specific guidance before publishing a future snapshot.

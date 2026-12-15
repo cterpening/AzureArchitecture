@@ -18,6 +18,62 @@ def find(rows, kind):
 
 
 class RegionalTests(unittest.TestCase):
+    def test_charge_only_enabled_standard_web_tests(self):
+        kind = "application_insights_standard_web_test"
+        devops, _ = extract("devops/cicd-pipeline-azure-devops")
+        test = find(devops, kind)
+        self.assertNotIn("enabled", test["attrs"])
+        self.assertFalse(batch.mapping(test, devops)[0])
+        for enabled in (False, None, "${var.enabled}"):
+            test["attrs"]["enabled"] = enabled
+            self.assertFalse(batch.mapping(test, devops)[0])
+        test["attrs"]["enabled"] = True
+        (charge,), _ = batch.mapping(test, devops)
+        self.assertEqual(charge[1], {"AvailabilityTests": 17520})
+        health, _ = extract("reliability/health-endpoint-monitoring")
+        (charge,), _ = batch.mapping(find(health, kind), health)
+        self.assertEqual(charge[1], {"AvailabilityTests": 26280})
+
+    def test_container_group_minimum_and_rounding_precede_duration(self):
+        rows, _ = extract("compute/container-instances")
+        init = next(r for r in rows if r["address"] == "azurerm_container_group.init")
+
+        def quantities(containers):
+            item = deepcopy(init)
+            item["attrs"]["container"] = [dict(cpu=cpu, memory=gb) for cpu, gb in containers]
+            return [charge[1] for charge in batch.mapping(item, rows)[0]]
+
+        (charge,), _ = batch.mapping(init, rows)
+        self.assertEqual(charge[1], dict(SkuOrTier="Standard", VcpuHours=1, MemoryGBHours=1))
+        for undersized in ([(1, 0.5)], [(0.5, 1)], [(0.5, 0.5)]):
+            self.assertEqual(quantities(undersized), [])
+        self.assertEqual(
+            quantities([(0.5, 0.8), (0.5, 0.4)]),
+            [dict(SkuOrTier="Standard", VcpuHours=1, MemoryGBHours=1.2)],
+        )
+        self.assertEqual(
+            quantities([(1.3, 2.15)]),
+            [dict(SkuOrTier="Standard", VcpuHours=2, MemoryGBHours=2.2)],
+        )
+
+    def test_fabric_azapi_charges_only_hot_lrs_hierarchical_storage(self):
+        case = "data/microsoft-fabric-analytics"
+        folder = case + "/terraform"
+        rows, *_ = inventory.extract(
+            case, folder, inventory.parse(folder), example_override="terraform.tfvars.example"
+        )
+        account = next(r for r in rows if r["address"] == "azapi_resource.product")
+        child = next(r for r in rows if r["address"] == "azapi_resource.published")
+        self.assertFalse(batch.mapping(child, rows)[0])
+        (charge,), _ = batch.mapping(account, rows)
+        self.assertEqual(charge[:3], ("Starter_LakeHotLRS", {"Quantity": 10}, "example"))
+        for prop in ({"accessTier": "Cool"}, {"isSftpEnabled": True}, {"isNfsV3Enabled": True}):
+            changed = deepcopy(account)
+            changed["attrs"]["body"]["properties"].update(prop)
+            self.assertFalse(batch.mapping(changed, rows)[0])
+        account["attrs"]["body"]["sku"]["name"] = "Standard_GRS"
+        self.assertFalse(batch.mapping(account, rows)[0])
+
     def test_event_grid_queue_charge_requires_the_declared_delivery_path(self):
         rows, _ = extract("integration/azure-event-grid")
         queue = find(rows, "storage_queue")

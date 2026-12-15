@@ -395,7 +395,10 @@ class ExactSkuTests(unittest.TestCase):
         # PostgreSQL uses the whole two-core SKU. MySQL uses individual vCore-hours.
         self.assertEqual(
             quantities(profiles.map_resource(pg, rows)),
-            [("Starter_PostgresD2ds5", 1460, "capacity")],
+            [
+                ("Starter_PostgresD2ds5", 1460, "capacity"),
+                ("Starter_PostgresStorage", 64, "capacity"),
+            ],
         )
         pg["attrs"]["dynamic"][0]["high_availability"]["for_each"] = None
         self.assertEqual(profiles.map_resource(pg, rows)[0], [])

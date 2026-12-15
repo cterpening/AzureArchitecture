@@ -115,8 +115,8 @@ resource "azurerm_container_group" "init" {
   container {
     name   = "init-job"
     image  = "mcr.microsoft.com/azure-cli:latest"
-    cpu    = 0.5
-    memory = 0.5
+    cpu    = 1
+    memory = 1
 
     commands = ["/bin/sh", "-c", "echo 'init completed'"]
 

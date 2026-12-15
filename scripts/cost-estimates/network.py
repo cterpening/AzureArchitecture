@@ -5,6 +5,7 @@ from __future__ import annotations
 from math import isfinite
 
 import wan_charges
+import workloads
 
 HOURS = 730
 
@@ -368,17 +369,27 @@ def map_resource(r, resources):
             sku = (body.get("sku") or {}).get("name") or ""
             tier, _, replication = sku.partition("_")
             props = body.get("properties") or {}
-            return _storage(
-                r,
-                resources,
-                {
-                    "account_kind": body.get("kind"),
-                    "account_tier": tier,
-                    "account_replication_type": replication,
-                    "is_hns_enabled": props.get("isHnsEnabled", False),
-                    "access_tier": props.get("accessTier", "Hot"),
-                },
-            )
+            attrs = {
+                "account_kind": body.get("kind"),
+                "account_tier": tier,
+                "account_replication_type": replication,
+                "is_hns_enabled": props.get("isHnsEnabled", False),
+                "access_tier": props.get("accessTier", "Hot"),
+                "nfsv3_enabled": props.get("isNfsV3Enabled", False),
+                "sftp_enabled": props.get("isSftpEnabled", False),
+            }
+            if (
+                attrs["is_hns_enabled"] is True
+                and attrs["nfsv3_enabled"] is False
+                and attrs["sftp_enabled"] is False
+            ):
+                # Reuse the same exact tier and redundancy selectors for ARM
+                # storage accounts. Child containers never add another account.
+                account = dict(r, type="azurerm_storage_account", attrs=attrs)
+                lake = workloads.map_resource(account, resources)
+                if lake is not None:
+                    return lake
+            return _storage(r, resources, attrs)
         if kind.startswith("microsoft.storage/storageaccounts/"):
             if kind.endswith("/tables"):
                 return _gap(_GAPS["storage_table"])

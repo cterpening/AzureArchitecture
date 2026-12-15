@@ -39,6 +39,8 @@ Each amount is part of the same monthly estimate. The daily and yearly amounts u
 
 ## How to complete this estimate
 
+Blob versioning conflicts with the hierarchical namespace. Resolve the storage design before deployment and review retained data separately.
+
 In a private copy of the [inventory](inventory.csv), replace the monthly examples with measured values. Use the original import units and update the notes with your source and time window.
 
 - `Mgmt_LogAnalytics` — `IngestedGB`

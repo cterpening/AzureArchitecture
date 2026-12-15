@@ -249,6 +249,18 @@ class IndependentPriceTests(unittest.TestCase):
         self.assertEqual(comparable_usd([D("0.00015")]), "0.00")
         self.assertEqual(display(D("0.00015")), "0.000150")
 
+    def test_jmeter_usage_does_not_add_the_optional_resource_fee(self):
+        (row,) = (
+            r
+            for r in checks.inventory("devops/azure-load-testing")
+            if r["ServiceId"] == "Starter_LoadTestVUH"
+        )
+        for size, hours in (("S", 25), ("M", 100), ("L", 400), ("XL", 1000)):
+            priced = sizing.resized(row, size)
+            self.assertEqual(D(priced["Quantity"]), hours)
+            self.assertEqual(self.catalog.monthly(priced), hours * D("0.15"))
+        self.assertEqual(self.catalog.monthly(dict(row, Quantity="10001")), D("1500.06"))
+
     def test_basic_event_grid_deliveries_and_queue_writes(self):
         source = checks.inventory("integration/azure-event-grid")
         self.assertCountEqual(

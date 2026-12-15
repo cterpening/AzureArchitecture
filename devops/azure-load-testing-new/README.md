@@ -35,7 +35,7 @@ From the repository root, run `python scripts/avm-bicep-batches/check.py devops/
 
 | USD retail | Average day | Average month | Year |
 |---|---:|---:|---:|
-| Example usage only | $1.28 | $38.80 | $465.60 |
+| Example usage only | $0.95 | $28.80 | $345.60 |
 
 The subtotal covers only the priced items. Unresolved costs are excluded.
 

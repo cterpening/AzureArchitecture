@@ -81,7 +81,7 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [compute/container-apps-dapr](../compute/container-apps-dapr/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.94 | $28.68 | $344.15 |
 | [compute/container-apps-jobs](../compute/container-apps-jobs/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [compute/container-apps-microservices](../compute/container-apps-microservices/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $0.87 | $26.41 | $316.91 |
-| [compute/container-instances](../compute/container-instances/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.25 | $68.56 | $822.67 |
+| [compute/container-instances](../compute/container-instances/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $2.25 | $68.56 | $822.70 |
 | [compute/functions-durable](../compute/functions-durable/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [compute/functions-flex-consumption](../compute/functions-flex-consumption/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
 | [compute/functions-premium-event-driven](../compute/functions-premium-event-driven/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $5.58 | $169.77 | $2,037.28 |
@@ -115,9 +115,9 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [data/synapse-analytics-end-to-end](../data/synapse-analytics-end-to-end/examples/cost-estimate/README.md) | eastus | Partial | Example usage only | $0.39 | $11.74 | $140.86 |
 | [data/synapse-link-cosmos](../data/synapse-link-cosmos/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $13.98 | $167.81 |
 | [database/azure-cosmosdb-cassandra](../database/azure-cosmosdb-cassandra/examples/cost-estimate/README.md) | eastus2, westus2 | Partial | Capacity + examples | $1.99 | $60.52 | $726.24 |
-| [database/azure-postgresql-geo-redundant](../database/azure-postgresql-geo-redundant/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $4.56 | $138.63 | $1,663.56 |
+| [database/azure-postgresql-geo-redundant](../database/azure-postgresql-geo-redundant/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $4.68 | $142.31 | $1,707.72 |
 | [database/azure-sql-managed-instance-auto](../database/azure-sql-managed-instance-auto/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $15.07 | $458.28 | $5,499.32 |
-| [database/cache-aside-redis-postgresql](../database/cache-aside-redis-postgresql/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $14.91 | $453.65 | $5,443.80 |
+| [database/cache-aside-redis-postgresql](../database/cache-aside-redis-postgresql/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $15.16 | $461.01 | $5,532.12 |
 | [database/cosmos-db-postgresql](../database/cosmos-db-postgresql/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [database/cosmos-mongodb](../database/cosmos-mongodb/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [database/event-driven-redis-cosmos](../database/event-driven-redis-cosmos/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $7.15 | $217.36 | $2,608.37 |
@@ -137,15 +137,15 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [devops/app-configuration-feature-flags](../devops/app-configuration-feature-flags/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $1.65 | $50.33 | $603.96 |
 | [devops/azure-dashboard](../devops/azure-dashboard/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/azure-dev-box](../devops/azure-dev-box/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [devops/azure-load-testing](../devops/azure-load-testing/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $1.28 | $39.03 | $468.41 |
-| [devops/azure-load-testing-new](../devops/azure-load-testing-new/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $1.28 | $38.80 | $465.60 |
+| [devops/azure-load-testing](../devops/azure-load-testing/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.95 | $29.03 | $348.41 |
+| [devops/azure-load-testing-new](../devops/azure-load-testing-new/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.95 | $28.80 | $345.60 |
 | [devops/azure-managed-grafana](../devops/azure-managed-grafana/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $3.14 | $95.40 | $1,144.79 |
 | [devops/azure-monitor-baseline](../devops/azure-monitor-baseline/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.50 | $15.30 | $183.60 |
 | [devops/azure-monitor-logs](../devops/azure-monitor-logs/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/backup-disaster-recovery](../devops/backup-disaster-recovery/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/backup-recovery-vault](../devops/backup-recovery-vault/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/chaos-studio](../devops/chaos-studio/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
-| [devops/cicd-pipeline-azure-devops](../devops/cicd-pipeline-azure-devops/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $1.24 | $37.86 | $454.26 |
+| [devops/cicd-pipeline-azure-devops](../devops/cicd-pipeline-azure-devops/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $0.96 | $29.10 | $349.14 |
 | [devops/container-registry-geo-replication](../devops/container-registry-geo-replication/examples/cost-estimate/README.md) | eastus, westeurope, westus2 | Partial | Capacity + examples | $5.38 | $163.61 | $1,963.29 |
 | [devops/deployment-environments](../devops/deployment-environments/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [devops/devtest-labs](../devops/devtest-labs/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
@@ -301,14 +301,14 @@ An asterisk after the region identifies a Terraform test fixture. Confirm its va
 | [web/azure-web-pubsub](../web/azure-web-pubsub/examples/cost-estimate/README.md) | eastus2 | Partial | Log ingestion only | $0.45 | $13.80 | $165.60 |
 | [web/basic-web-application](../web/basic-web-application/examples/cost-estimate/README.md) | eastus | Partial | Capacity + examples | $1.27 | $38.66 | $463.90 |
 | [web/cdn-blob-static-site](../web/cdn-blob-static-site/examples/cost-estimate/README.md) | eastus2 | Partial | Example usage only | $0.46 | $14.03 | $168.41 |
-| [web/moodle-netapp-files](../web/moodle-netapp-files/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity only | $28.57 | $868.99 | $10,427.83 |
+| [web/moodle-netapp-files](../web/moodle-netapp-files/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity only | $28.69 | $872.67 | $10,471.99 |
 | [web/multi-region-web-app](../web/multi-region-web-app/examples/cost-estimate/README.md) | Global, eastus, westus2 | Partial | Capacity + examples | $5.64 | $171.47 | $2,057.61 |
 | [web/signalr-realtime](../web/signalr-realtime/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $3.47 | $105.60 | $1,267.17 |
 | [web/static-web-apps-cdn](../web/static-web-apps-cdn/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.76 | $23.27 | $279.22 |
 | [web/static-web-apps-hybrid](../web/static-web-apps-hybrid/examples/cost-estimate/README.md) | eastus2 | Partial | Capacity + examples | $0.75 | $22.80 | $273.60 |
 | [web/static-website](../web/static-website/examples/cost-estimate/README.md) | eastus | Partial | Log ingestion only | $0.38 | $11.50 | $138.00 |
-| [web/wordpress-aks](../web/wordpress-aks/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $4.36 | $132.69 | $1,592.28 |
-| [web/wordpress-app-service](../web/wordpress-app-service/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $8.34 | $253.70 | $3,044.40 |
+| [web/wordpress-aks](../web/wordpress-aks/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $4.48 | $136.37 | $1,636.44 |
+| [web/wordpress-app-service](../web/wordpress-app-service/examples/cost-estimate/README.md) | eastus\* | Partial | Capacity + examples | $8.46 | $257.38 | $3,088.56 |
 
 ## Companion estimates
 

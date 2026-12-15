@@ -1,3 +1,4 @@
 ServiceId,ResourceId,ScenarioName,Currency,Region,Quantity,SkuOrTier,IngestedGB,Notes
-Starter_PgDsv3,database/azure-postgresql-geo-redundant/azurerm_postgresql_flexible_server.primary,database/azure-postgresql-geo-redundant,USD,eastus2,1460,,,Capacity. Two Dsv3 vCores per primary for 730 hours.
+Starter_PgDsv3,database/azure-postgresql-geo-redundant/azurerm_postgresql_flexible_server.primary#1,database/azure-postgresql-geo-redundant,USD,eastus2,1460,,,Capacity. GP_Standard_D2s_v3 compute. Servers × vCores per deployment = 1 × 2.
+Starter_PostgresStorage,database/azure-postgresql-geo-redundant/azurerm_postgresql_flexible_server.primary#2,database/azure-postgresql-geo-redundant,USD,eastus2,32,,,Capacity. Assume 32 GiB of standard provisioned storage per server for one month. No standby configured.
 Mgmt_LogAnalytics,database/azure-postgresql-geo-redundant/azurerm_log_analytics_workspace.main,database/azure-postgresql-geo-redundant,USD,eastus2,,Pay-As-You-Go,10,"Example. 10 GB per month across the listed workspace resources, counting linked telemetry once. Assumes the full 5 GB allowance remains."

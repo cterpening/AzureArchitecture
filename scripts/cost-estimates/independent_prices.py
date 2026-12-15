@@ -294,9 +294,6 @@ class Catalog:
         elif service == "Web_StaticWebApps" and sku == "Standard App":
             require("UsageUnit", "months")
             bill("UsageQuantity", sku, "1/Month")
-        elif service == "DevOps_LoadTesting" and not sku:
-            bill("LoadTestingResources", "JMeter Load Testing Resource", "1")
-            bill("VirtualUserHours", "JMeter Virtual User Additional Usage", "1 Hour")
         elif service == "Networking_AppGatewayForContainers" and sku == "Standard AGC WAF":
             bill("GatewayHours", "Standard AGC", "1 Hour")
             bill("FrontendHours", "Standard Frontend", "1 Hour")

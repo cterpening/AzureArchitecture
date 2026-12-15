@@ -9,3 +9,5 @@ Backup,eastus2,USD,Consumption,Backup,Standard,,Standard LRS Data Stored,1 GB/Mo
 Backup,eastus2,USD,Consumption,Backup,Standard,,Standard RA-GRS Data Stored,1 GB/Month,0.0,0.0569,e88790d4-83cd-5ade-b1ad-d4362de166f5,DZH318Z0BP05,DZH318Z0BP05/006K,2022-05-01T00:00:00Z,
 Backup,eastus2,USD,Consumption,Backup,Standard,,Standard ZRS Data Stored,1 GB/Month,0.0,0.028,3c92d3cb-bf6c-551f-88a7-6b4c1f933de1,DZH318Z0BP05,DZH318Z0BP05/006K,2023-01-01T00:00:00Z,
 Microsoft Azure Payment HSM,eastus,USD,Consumption,Microsoft Azure Payment HSM,payShield10K_LMK1_CPS60,,payShield10K_LMK1_CPS60 Instance,1 Hour,0.0,2.8,56de2872-64e9-5a11-82f1-b1c0d1564a12,DZH318Z09K90,DZH318Z09K90/000H,2023-10-01T00:00:00Z,
+Azure Monitor,eastus,USD,Consumption,Azure Monitor,Standard Web Test,,Standard Web Test Execution,1,0.0,0.0005,9171690a-7332-5fba-abef-fd374d09e1f7,DZH318Z0BQLB,DZH318Z0BQLB/08LT,2021-09-01T00:00:00Z,
+Azure App Testing,eastus2,USD,Consumption,Azure App Testing,JMeter,,JMeter Load Testing Resource,1,0.0,10.0,0dae6d10-8474-58f8-8439-26f7a005d8dd,DZH318Z0B21Q,DZH318Z0B21Q/0001,2025-03-01T00:00:00Z,
